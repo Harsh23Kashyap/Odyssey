@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "operation": "RESUME_AFTER_REVIEW",
+  "stop_request_sha256": "cb5cac1a47f52d2ea8d2da749b027b864ba839a67b89ce1f835cf7465543b8c2",
+  "reviewed_utc_ns": 1794236956105157000,
+  "basis": "Requested full mail/plan review completed; full original goal retained and user resumed it. AWS STS and ordinary launch preconditions now pass; 77 overhead dispatches/outcomes settled with CLOSED auditor. Continue original approved scope and caps.",
+  "overhead_counts": {
+    "DISPATCH": 77,
+    "OUTCOME": 77
+  },
+  "all_attempt_caps_unchanged": true,
+  "goal_remains_active": true
+}

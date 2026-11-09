@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-11-09T15:06:14.881370+00:00",
+  "operation": "read-only exact S3 GETs; no benchmark invocation",
+  "chunks": 26,
+  "max_decoded_bytes": 71799056,
+  "cache": "/Users/harshkashyap/.cache/edinburgh-granular-v3/worked-invocation-v1"
+}

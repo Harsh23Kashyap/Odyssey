@@ -1,0 +1,67 @@
+{
+  "status": "ALL_CODEC_CALLS_ATTRIBUTED_TO_NATIVE_COLUMN_METADATA",
+  "finished_utc": "2026-11-09T15:11:37.682935+00:00",
+  "trace_index_sha256": "a158aee7d049c5efdc21f37ffc9f5a1cadb425358cefbfe8d6f150ee3432c240",
+  "codec_calls": {
+    "SNAPPY": 3740
+  },
+  "codec_duration_sums_ns": {
+    "SNAPPY": 220047873
+  },
+  "compressed_input_bytes": {
+    "SNAPPY": 181727626
+  },
+  "column_metadata": {
+    "parquet/column/Some(17962755182798809025)/18440936477476561907": {
+      "codec": "SNAPPY",
+      "column_path": "c_custkey",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(17962755182798809025)/13358504782719208778": {
+      "codec": "SNAPPY",
+      "column_path": "c_mktsegment",
+      "physical_type": "BYTE_ARRAY"
+    },
+    "parquet/column/Some(1923749707982031284)/16217074990624486044": {
+      "codec": "SNAPPY",
+      "column_path": "o_orderkey",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(1923749707982031284)/5505047224351001839": {
+      "codec": "SNAPPY",
+      "column_path": "o_custkey",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(1923749707982031284)/2429157465917007561": {
+      "codec": "SNAPPY",
+      "column_path": "o_orderdate",
+      "physical_type": "INT32"
+    },
+    "parquet/column/Some(1923749707982031284)/1851108775558982925": {
+      "codec": "SNAPPY",
+      "column_path": "o_shippriority",
+      "physical_type": "INT32"
+    },
+    "parquet/column/Some(5543332283970089460)/2233900632797512211": {
+      "codec": "SNAPPY",
+      "column_path": "l_orderkey",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(5543332283970089460)/11140363954144803066": {
+      "codec": "SNAPPY",
+      "column_path": "l_extendedprice",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(5543332283970089460)/7926702040966965487": {
+      "codec": "SNAPPY",
+      "column_path": "l_discount",
+      "physical_type": "INT64"
+    },
+    "parquet/column/Some(5543332283970089460)/11947714785729987954": {
+      "codec": "SNAPPY",
+      "column_path": "l_shipdate",
+      "physical_type": "INT32"
+    }
+  },
+  "scope": "Every codec boundary identity joined to file/column metadata in the exact restored invocation index; no codec inferred from filename."
+}

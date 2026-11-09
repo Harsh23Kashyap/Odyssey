@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-11-09T15:10:31.334630+00:00",
+  "source_ranges": [
+    "crates/granular-trace/src/lib.rs:2800-2865",
+    "crates/granular-trace/src/lib.rs:2955-2982",
+    "vendor/parquet-56.2.1/src/file/serialized_reader.rs:370-412"
+  ],
+  "interpretation": "SpanGuard records Begin before initializing its duration start; End carries elapsed duration and receives a later event offset. Therefore interval_union_elapsed_ns in the initial analysis is the union of BEGIN/END record envelopes and includes boundary-recording work. It is not the exact union of timed codec calls. Use duration_ns sums as recorded overlapping elapsed call work; do not label envelope union as decompression wall time or CPU.",
+  "codec_algorithm_identity": "Not resolved; do not label measured calls Snappy without metadata proof.",
+  "trace_analysis_sha256": "ac3b3e27f7a5a5dac78d53077d5d13d19004e3af7b19c336404f7283d334344b"
+}

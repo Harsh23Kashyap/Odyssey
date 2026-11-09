@@ -1,0 +1,10 @@
+{
+  "status": "UPDATED",
+  "finished_utc": "2026-11-09T15:13:20.634257+00:00",
+  "section_id": "direct-snappy-example-20261109",
+  "checks": [
+    "One closing body preserved",
+    "New section appears exactly once",
+    "Existing guide content retained"
+  ]
+}

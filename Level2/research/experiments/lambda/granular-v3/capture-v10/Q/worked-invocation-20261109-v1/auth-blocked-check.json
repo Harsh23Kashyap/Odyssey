@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-11-09T14:37:18.863631+00:00",
+  "status": "BLOCKED_AWS_AUTHENTICATION",
+  "verification": {
+    "command": "aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 8 --cli-read-timeout 10",
+    "exit_code": 255,
+    "error": "Your session has expired. Please reauthenticate using aws login.",
+    "live_campaign_processes": 0
+  },
+  "repeated_condition": "Expired Edinburgh session has prevented archive restoration/cloud continuation across at least three consecutive goal turns; intervening offline analysis and branch preservation are now complete.",
+  "last_verified_pushed_commit": "e1f68b05677fb2168151587d56100be77b865d6f",
+  "resume_order": [
+    "Verify STS identity after owner completes AWS login",
+    "Restore exact 26 indexed Q3 trace chunks with SHA-256 checks; retain failed restoration receipt",
+    "Parse codec/page and fine operator spans; preserve nested timing semantics",
+    "Revalidate all ordinary admission, budget, unresolved-attempt and source/build gates before resuming the supported overhead continuation",
+    "Continue the full plan through discovery, model freeze, confirmation, sealed reserve integrity capture and archive/replay/reporting; never inspect reserve outcomes"
+  ],
+  "completion_claim": false,
+  "new_invocations": 0
+}

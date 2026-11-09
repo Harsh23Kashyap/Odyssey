@@ -1,0 +1,138 @@
+{
+  "status": "RESTORED_HASH_VERIFIED",
+  "finished_utc": "2026-11-09T15:09:16.577464+00:00",
+  "chunks": [
+    {
+      "filename": "chunk-00000000.gtrace",
+      "bytes": 1074664,
+      "sha256": "cc494bd5e9540a5042682e180c82f185196e72500f0568d569b707c270c8c120"
+    },
+    {
+      "filename": "chunk-00000001.gtrace",
+      "bytes": 1549336,
+      "sha256": "e57e470746d5f158426e074e83b0083ac4efb205c9c654da776c0ea8ecd3a760"
+    },
+    {
+      "filename": "chunk-00000002.gtrace",
+      "bytes": 684648,
+      "sha256": "98122f6acf69b965f8264fa06a58ccb87b5fae5ded02824e6b645974e36027ce"
+    },
+    {
+      "filename": "chunk-00000003.gtrace",
+      "bytes": 730232,
+      "sha256": "fd83d7c608e087c805a334b57edd77b8ca1514d1e5082b5b902951378f8da5e9"
+    },
+    {
+      "filename": "chunk-00000004.gtrace",
+      "bytes": 823512,
+      "sha256": "7562e334309eb92729b0d0f7ad6dfc1a4a4c945156f949042edd074ab1c750e6"
+    },
+    {
+      "filename": "chunk-00000005.gtrace",
+      "bytes": 659304,
+      "sha256": "b92fa3aa28bb387c3373aead15910de129ef036d1cc704b400eda18058a63034"
+    },
+    {
+      "filename": "chunk-00000006.gtrace",
+      "bytes": 676904,
+      "sha256": "ee788a2e7c1da59cf7303cda6f7a52f38db7b6a2e52464947cb15be7850e4337"
+    },
+    {
+      "filename": "chunk-00000007.gtrace",
+      "bytes": 423464,
+      "sha256": "e12fe32da2b70fe316dd64d8a629d4cbf8f9253851d0dbe1a5e1178c9be6cce5"
+    },
+    {
+      "filename": "chunk-00000008.gtrace",
+      "bytes": 119336,
+      "sha256": "f86a6140bd0432a8e998ad51b407406b971613ba963aacda8dc7e79bf02f2386"
+    },
+    {
+      "filename": "chunk-00000009.gtrace",
+      "bytes": 120568,
+      "sha256": "a222c70b443d4a8889aa9d2f5212993263e4a62a04f687736bad72a8fb9ddd08"
+    },
+    {
+      "filename": "chunk-00000010.gtrace",
+      "bytes": 4194264,
+      "sha256": "d8d0de9ad8a2bec34af467608621c5c0b105fdf0fba2af04b5de8979272c7850"
+    },
+    {
+      "filename": "chunk-00000011.gtrace",
+      "bytes": 4194264,
+      "sha256": "b951ff064cdc74eaef06257f7263128bc1705763a62b3da50af311f1be04b483"
+    },
+    {
+      "filename": "chunk-00000012.gtrace",
+      "bytes": 4194264,
+      "sha256": "c2548d5164dd4f16b8a13677a9c42baa0c58d83db3cd40a3f126c078451c923b"
+    },
+    {
+      "filename": "chunk-00000013.gtrace",
+      "bytes": 4194264,
+      "sha256": "3f4bf361203306c03176a1811dd7ab350349e57ad6d5c84cf2d00334052b74dd"
+    },
+    {
+      "filename": "chunk-00000014.gtrace",
+      "bytes": 4194264,
+      "sha256": "676a34d9235525bedb43c57bdec1eed536e927cfce867c43c07f65b5507aa483"
+    },
+    {
+      "filename": "chunk-00000015.gtrace",
+      "bytes": 4194264,
+      "sha256": "4110794fd5c683f1a1f4f6c6cac0a5f0d900f02a9dcce6a5a48a22e3c2fe45be"
+    },
+    {
+      "filename": "chunk-00000016.gtrace",
+      "bytes": 4194264,
+      "sha256": "ef5ad27af1424d0dc3eba1e51d248fd1037059eaa33a7b42827919010e819359"
+    },
+    {
+      "filename": "chunk-00000017.gtrace",
+      "bytes": 4194264,
+      "sha256": "c527fcb73dd67ed2e103c6fb25fed6b8f68ed1d512fc9613f486e6e16070f3bf"
+    },
+    {
+      "filename": "chunk-00000018.gtrace",
+      "bytes": 4194264,
+      "sha256": "fdb075c87e910b0c8580377b864fb134ec5311b2344f3d237c9513c98c3dad0b"
+    },
+    {
+      "filename": "chunk-00000019.gtrace",
+      "bytes": 4194264,
+      "sha256": "16ca555a12f7be845b626a503a6958f2fb72ba551575b9f927c575e2d14a0ce2"
+    },
+    {
+      "filename": "chunk-00000020.gtrace",
+      "bytes": 4194264,
+      "sha256": "e2e7355ad1f2f3e30f2a92f5517474328e3a90d6aef07f669a94f8b32ef2e3e9"
+    },
+    {
+      "filename": "chunk-00000021.gtrace",
+      "bytes": 4194264,
+      "sha256": "4e0f08b33df5e8c7ae44e8466f02e65744a100dd26da4c592dd93641a77d12b1"
+    },
+    {
+      "filename": "chunk-00000022.gtrace",
+      "bytes": 4194264,
+      "sha256": "f2e2df0dd1baa937cef6287f2264ccd4adadeaf3943f57586bce6c30d07ec546"
+    },
+    {
+      "filename": "chunk-00000023.gtrace",
+      "bytes": 4194264,
+      "sha256": "7ae77a2afc2eb6ed878e3d77342752081208135a470700e8565e93d6a8790d9e"
+    },
+    {
+      "filename": "chunk-00000024.gtrace",
+      "bytes": 4194264,
+      "sha256": "bcc97392c821059facd74af8e257ca76aa50bc8b82b416e73117a5c75e8b2633"
+    },
+    {
+      "filename": "chunk-00000025.gtrace",
+      "bytes": 2023128,
+      "sha256": "8a620571df08b2832e2540ba6ab3ec933aed2451f8da9b3594423b643de7ec5f"
+    }
+  ],
+  "cache": "/Users/harshkashyap/.cache/edinburgh-granular-v3/worked-invocation-v1",
+  "account": "356764711652"
+}
