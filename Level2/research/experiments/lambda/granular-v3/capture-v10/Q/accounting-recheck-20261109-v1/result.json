@@ -1,0 +1,17 @@
+{
+  "stress": {
+    "evaluation_returned": true,
+    "status": "ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED",
+    "accounting_complete": true,
+    "module_sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+  },
+  "faults": {
+    "evaluation_returned": false,
+    "error_type": "AccountingError",
+    "error": "BOUND_PATH_ESCAPES_ROOT_OR_MISSING"
+  },
+  "finished_utc": "2026-11-09T22:11:12.083938+00:00",
+  "query_invoked": false,
+  "gate_changed": false,
+  "reserve_access": false
+}

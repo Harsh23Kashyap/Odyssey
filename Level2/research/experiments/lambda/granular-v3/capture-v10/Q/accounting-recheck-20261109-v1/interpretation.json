@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-09T22:11:50.666318+00:00",
+  "stress": "Pinned evaluator returned ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED and accounting_complete true; no gate changed.",
+  "faults": "Standalone evaluate was out of normal sequence: campaign._qualification_platform_evidence materializes the file-backed fault binding before fault_module.evaluate. Missing default binding is a pending dependency here, not evidence of failed captured fault cases.",
+  "normal_path_source": {
+    "path": "python/campaign.py",
+    "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "selected_lines": [
+      1151,
+      1160
+    ]
+  },
+  "recovery": "Use ordinary qualification path after all prerequisite gates; do not fabricate binding or mutate gates.",
+  "reserve_access": false
+}

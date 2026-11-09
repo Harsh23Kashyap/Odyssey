@@ -633060,3 +633060,8 @@ Read-only inventory completed at 2026-11-09T21:51:15.357527+00:00. All six curre
 ### Interim overhead diagnostic check 20261109-v1
 
 The installed full_overhead_diagnostics helper ran over all 332 outcomes in the closed overhead ledger; its SHA-256 was checked before and after. It observed 54 base configurations, with matched retained physical-plan fingerprints in 8 and plan parity not yet checkable in 46. No mismatch was found among the comparable pairs. This does not prove parity for the incomplete pairs or complete the 320-treatment-cell block. Full timing/resource diagnostics retain missing values and every failed outcome. No gate changed, no model was fitted, no query was invoked and no reserve was accessed. [Summary](capture-v10/Q/interim-overhead-diagnostics-20261109-v1/result.json) and [diagnostic output](capture-v10/Q/interim-overhead-diagnostics-20261109-v1/diagnostics.json).
+
+
+### Offline accounting recheck 20261109-v1
+
+Installed stress accounting returned ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED with accounting_complete true. The standalone controlled-fault evaluator stopped on its missing default binding. Source inspection confirmed that the normal qualification path first calls the pinned binding producer and only then evaluates fault accounting. Therefore the standalone call was out of sequence; its failed result and traceback remain visible, without claiming a captured-fault failure or bypassing materialization. No campaign gates or ledgers changed and no cloud call was made. [Results](capture-v10/Q/accounting-recheck-20261109-v1/result.json) and [interpretation](capture-v10/Q/accounting-recheck-20261109-v1/interpretation.json).

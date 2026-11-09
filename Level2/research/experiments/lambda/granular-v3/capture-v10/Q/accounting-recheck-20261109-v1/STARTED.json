@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T22:11:11.881242+00:00",
+  "operation": "Read-only installed stress and controlled-fault accounting evaluations",
+  "query_invoked": false,
+  "gate_changed": false,
+  "reserve_access": false
+}

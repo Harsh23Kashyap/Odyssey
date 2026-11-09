@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 641, in evaluate
+    return load_fault_capture_inputs(root)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 498, in load_fault_capture_inputs
+    manifest_path = safe_path(root, binding_path)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 93, in safe_path
+    raise AccountingError("BOUND_PATH_ESCAPES_ROOT_OR_MISSING") from None
+expected_fault_accounting.AccountingError: BOUND_PATH_ESCAPES_ROOT_OR_MISSING
