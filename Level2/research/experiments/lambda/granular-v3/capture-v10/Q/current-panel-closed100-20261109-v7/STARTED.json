@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T21:52:45.776700+00:00",
+  "operation": "Replace fixed-size current-status panel while preserving journal history",
+  "offset": 39,
+  "bytes": 6328,
+  "before_sha256": "b524728cc7b69226af33b638dca5300e7cfbc1d20f7bce41048363183f4c147d"
+}
