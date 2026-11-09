@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-09T22:07:52.481643+00:00",
+  "function": "qualification.full_overhead_diagnostics(root, controller.read_records(root / \"evidence/raw/overhead.jsonl\"))",
+  "source_refs": [
+    {
+      "path": "python/qualification.py",
+      "bytes": 43141,
+      "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    }
+  ],
+  "input_ledger_sha256": "cc3a282f1537cfc96c8aa916b44e34b7d41d92eb59dfe4aed82038517e951056",
+  "output_sha256": "c34e9479915af027dc1aebd28ed2ada5ee1f96d59c1ed507c5864b7cc1482e90",
+  "scope": "Existing diagnostic helper only, partial overhead block; no model selection or qualification acceptance",
+  "reserve_access": false
+}

@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T22:07:26.539409+00:00",
+  "ledger_sha256": "cc3a282f1537cfc96c8aa916b44e34b7d41d92eb59dfe4aed82038517e951056",
+  "operation": "Existing full_overhead_diagnostics over closed nonreserve overhead ledger",
+  "qualification_gate_changed": false
+}
