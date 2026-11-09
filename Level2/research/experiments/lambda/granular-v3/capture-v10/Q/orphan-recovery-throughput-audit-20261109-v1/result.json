@@ -1,0 +1,45 @@
+{
+  "status": "READ_ONLY_GAP_IDENTIFIED_NO_ACTIVE_SOURCE_CHANGE",
+  "recorded_utc": "2026-11-09T23:18:37.541505+00:00",
+  "reviewer": "Existing recorder_timeout_review agent; root checked source excerpts",
+  "source_refs": [
+    {
+      "path": "python/controller.py",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    {
+      "path": "python/operations.py",
+      "bytes": 25103,
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "path": "python/remote_archive.py",
+      "bytes": 57700,
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    }
+  ],
+  "observed_bottleneck": "settle_function_failure synchronously runs salvage_attempt_artifacts before writing OUTCOME; orphan bodies are downloaded serially to local temporary files then hash-checked.",
+  "existing_guards": {
+    "max_listing_pages": 32,
+    "max_objects": 8192,
+    "max_bytes": 21474836480,
+    "attempt_prefix_ownership_required": true,
+    "per_object_disk_guard": true
+  },
+  "existing_remote_only_route_limitation": "Remote trace registration requires expected worker trace-index chunks and exact auditor/artifact-index proofs; no such index exists for this terminal OOM shape.",
+  "no_installed_orphan_remote_only_mode": true,
+  "future_route_requirements": [
+    "Bound exact original attempt ownership and listing/byte limits",
+    "Full streamed object SHA/size/version/ETag evidence, not listing-only proof",
+    "Immutable dispatch/outcome/salvage linkage and compatible remote-cache registration",
+    "Preserve trace_complete=false, archive_complete=false and benchmark_eligible=false",
+    "Preserve applicable audit-session and global invocation charges"
+  ],
+  "decision": "Keep current frozen recovery unchanged; do not apply indexed-trace remote-only path to unindexed orphans. No new implementation is activated.",
+  "query_invoked_by_review": false,
+  "cloud_calls_by_review": false,
+  "source_modified": false,
+  "gate_changed": false,
+  "reserve_access": false
+}

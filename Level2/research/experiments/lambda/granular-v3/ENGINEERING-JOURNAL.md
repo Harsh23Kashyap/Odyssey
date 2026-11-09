@@ -633107,3 +633107,8 @@ Attempt 978f5067-ad6c-435b-ae0e-c0980850a24a, Q18/SF10/1769MB/N1/tracing-on, rep
 ### OOM trace salvage completed and independently checked
 
 Attempt b8fdc41b-6962-40d2-98e9-f08c6da77f9a, Q18/SF10/1769MB/N1/tracing-on, ended with explicit Runtime.OutOfMemory. Normal recovery downloaded all 120 objects in its complete listing, totaling 160,891,984 bytes. Root independently streamed every recovered local object and matched its declared size and SHA-256. The terminal outcome remains excluded/charged, with failure identity and REPORT joined, and archive_complete/trace_complete false. Surviving bytes do not reconstruct missing events or a terminal worker observation. The long pending interval was recovery download time, not an unresolved query retry. [Independent salvage audit](capture-v10/Q/overhead-oom-salvage-b8fdc41b-v1/result.json).
+
+
+### Independent orphan-recovery throughput audit
+
+The reviewer confirmed a concrete delay source: settle_function_failure synchronously downloads/hashes every surviving orphan object before OUTCOME. The installed remote-only auditor path requires a worker trace index; this terminal OOM shape has none, so it cannot use that path without new verified implementation. Existing salvage binds the exact attempt prefix and enforces 32 pages, 8,192 objects, 20 GiB and per-object disk checks. Root checked the source excerpts. Current frozen code remains unchanged; an object listing alone will not replace full-byte preservation/hash evidence or promote the failed trace. [Audit and explicit future-route requirements](capture-v10/Q/orphan-recovery-throughput-audit-20261109-v1/result.json).
