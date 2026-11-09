@@ -1,0 +1,20 @@
+{
+  "status": "READ_ONLY_LIVE_PREFIX_CHECKPOINT",
+  "finished_utc": "2026-11-09T18:35:47.243532+00:00",
+  "ledger_path": "evidence/raw/overhead.jsonl",
+  "prefix_bytes": 81148219,
+  "prefix_sha256": "ce358added67e4fbc324f11e5e004405a63b833128f969faeee9c961a2df4f1a",
+  "prior_dispatch_count": 139,
+  "batch_dispatches_observed": 42,
+  "batch_outcomes_observed": 41,
+  "qualification_counts": {
+    "eligible": 41
+  },
+  "pending_ids": [
+    "9e56ddba-1a2e-4320-a313-4a9f360dc0d3"
+  ],
+  "terminal_action_present": false,
+  "reserve_access": false,
+  "source_or_gate_changed": false,
+  "whole_batch_complete_claimed": false
+}

@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-11-09T18:35:46.965582+00:00",
+  "operation": "Read-only bounded-prefix audit of active overhead batch",
+  "action_id": "1ff32bd017d34725bdb4538f3fcf752d",
+  "reserve_access": false
+}
