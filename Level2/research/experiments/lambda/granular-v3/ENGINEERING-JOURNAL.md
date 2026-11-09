@@ -632679,3 +632679,18 @@ These are pooled descriptions of an unbalanced, successful qualification sample.
 Meeting explanation: the application fetches inputs, verifies their bytes, plans and executes the query, then finalizes evidence. Decompression and operator work occur inside query execution and can overlap across tasks; they require nested trace interpretation. Input verification and evidence finalization are separate measurable work and help explain why the handler target is larger than query execution. The table does not isolate the causal cost of instrumentation; that requires the planned matched on/off comparison.
 
 Remaining dependency: AWS LoginRefreshRequired blocked the exact-chunk read for the selected worked invocation. Complete codec/page and fine join examples after renewed authentication; no speculative duration is filled in.
+
+
+### Authentication blocker verified — 2026-11-09T14:37:18.863631+00:00
+
+Fresh STS check returned exit 255: session expired. No live campaign process. Offline Q3 example, all-80 stage accounting and journal checkpoint are pushed at e1f68b05677fb2168151587d56100be77b865d6f. The same authentication blocker has persisted across consecutive goal turns; local analysis/preservation work for this dependency is complete. Full phase remains incomplete. Exact resumption order is saved in [authentication checkpoint](capture-v10/Q/worked-invocation-20261109-v1/auth-blocked-check.json). No query dispatch or reserve access occurred.
+
+
+### Direct codec trace restored and parsed — 2026-11-09T15:10:31.334630+00:00
+
+AWS STS confirmed the expected account after goal resume. All 26 exact Q3 trace chunks were restored and SHA-256 verified; full existing trace integrity audit passed. Parsed direct codec, value-decoder, Arrow-batch and join spans. Codec: 3,740 calls, 181,727,626 compressed payload bytes, 247,556,749 expected decoded bytes, 220.047873 ms summed recorded elapsed duration. Real page 971 has 171,543 compressed bytes, 342,856 expected decoded bytes, 0.739541 ms recorded codec duration. These are overlapping elapsed measurements, not CPU or independent wall stages. Source review established that event-envelope unions include recorder boundary work; they are explicitly not labelled exact codec wall coverage. Codec algorithm identity remains unresolved. [Full evidence](capture-v10/Q/worked-invocation-20261109-v1/trace-analysis-result.json), [timing interpretation](capture-v10/Q/worked-invocation-20261109-v1/trace-timing-interpretation.json). Ordinary launch preconditions passed and the completed scope-review hold was acknowledged with every cap unchanged. A normal bounded overhead continuation is running; its outcome is not yet claimed. Reserve untouched.
+
+
+### Codec algorithm attribution verified — 2026-11-09T15:11:37.682935+00:00
+
+Every codec span and byte counter was joined by exact file/column IDs to native Parquet column metadata in the restored trace index. All 3,740 completed codec calls identify SNAPPY, summing 220.047873 ms recorded overlapping elapsed work and 181,727,626 compressed codec-input bytes. This resolves the earlier codec-identity uncertainty without inferring from file naming. [Attribution proof](capture-v10/Q/worked-invocation-20261109-v1/codec-attribution.json).
