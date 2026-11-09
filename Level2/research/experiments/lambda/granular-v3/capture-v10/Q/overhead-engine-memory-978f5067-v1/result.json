@@ -1,0 +1,37 @@
+{
+  "status": "ENGINE_RESOURCE_FAILURE_WITH_COMPLETE_CAPTURE_NOT_TIMING_SAMPLE",
+  "recorded_utc": "2026-11-09T22:54:48.776359+00:00",
+  "attempt_id": "978f5067-ad6c-435b-ae0e-c0980850a24a",
+  "cell_id": "Q18-sf10-m1769-n1-on",
+  "cohort": "excluded",
+  "qualification": {
+    "query_correct": false,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": []
+  },
+  "failure": {
+    "category": "ENGINE_MEMORY_EXHAUSTED",
+    "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+  },
+  "raw_record_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "offset_bytes": 168961425,
+    "bytes": 578265,
+    "sha256": "134de66b6378c7726c9617271c895a6f6c2555636eae22f6fbbede686dd41911"
+  },
+  "artifact_index_ref": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/978f5067-ad6c-435b-ae0e-c0980850a24a/artifact-index.json",
+    "bytes": 213172,
+    "sha256": "fde24fa3a5f34598e15067b32da51d3d16e58b7997e4f7ff7fd54ed06b4f1b04"
+  },
+  "attempt_charge_retained": true,
+  "resource_caps_changed": false,
+  "cell_infeasibility_inferred_by_checkpoint": false,
+  "reserve_access": false
+}
