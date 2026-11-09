@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T23:06:38.037479+00:00",
+  "operation": "Independently hash every locally recovered object against normal salvage result",
+  "query_invoked": false,
+  "reserve_access": false
+}

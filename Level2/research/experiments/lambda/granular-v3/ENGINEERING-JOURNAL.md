@@ -633102,3 +633102,8 @@ The existing reviewer independently inspected archive/replay code while overhead
 ### Complete failure capture for engine memory exhaustion
 
 Attempt 978f5067-ad6c-435b-ae0e-c0980850a24a, Q18/SF10/1769MB/N1/tracing-on, reported ENGINE_MEMORY_EXHAUSTED while requesting another 560.0 KB for HashJoinInput, with 980.8 MB reserved and 251.0 KB available in the pool. The query failed, but all trace/archive/identity/platform/cleanup integrity flags passed. The outcome remains excluded and charged; no timing-model sample or manual cell-infeasibility declaration is created. The raw ledger record is bound by byte offset, length and SHA-256. Normal bounded capture remains live. [Failure checkpoint](capture-v10/Q/overhead-engine-memory-978f5067-v1/result.json).
+
+
+### OOM trace salvage completed and independently checked
+
+Attempt b8fdc41b-6962-40d2-98e9-f08c6da77f9a, Q18/SF10/1769MB/N1/tracing-on, ended with explicit Runtime.OutOfMemory. Normal recovery downloaded all 120 objects in its complete listing, totaling 160,891,984 bytes. Root independently streamed every recovered local object and matched its declared size and SHA-256. The terminal outcome remains excluded/charged, with failure identity and REPORT joined, and archive_complete/trace_complete false. Surviving bytes do not reconstruct missing events or a terminal worker observation. The long pending interval was recovery download time, not an unresolved query retry. [Independent salvage audit](capture-v10/Q/overhead-oom-salvage-b8fdc41b-v1/result.json).

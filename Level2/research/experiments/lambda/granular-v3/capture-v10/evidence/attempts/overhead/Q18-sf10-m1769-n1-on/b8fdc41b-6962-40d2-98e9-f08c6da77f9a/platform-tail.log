@@ -1,0 +1,3 @@
+START RequestId: 681a1d2d-54da-4f82-be44-4ef25042fd79 Version: 1
+END RequestId: 681a1d2d-54da-4f82-be44-4ef25042fd79
+REPORT RequestId: 681a1d2d-54da-4f82-be44-4ef25042fd79	Duration: 97609.52 ms	Billed Duration: 97610 ms	Memory Size: 1769 MB	Max Memory Used: 1769 MB	Status: error	Error Type: Runtime.OutOfMemory

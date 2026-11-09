@@ -1,0 +1,20 @@
+{
+  "status": "ALL_SALVAGED_LOCAL_OBJECTS_HASH_VERIFIED_PARTIAL_CAPTURE_STILL_EXCLUDED",
+  "finished_utc": "2026-11-09T23:06:38.132282+00:00",
+  "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+  "objects": 120,
+  "bytes": 160891984,
+  "salvage_status": "INCOMPLETE_TERMINAL_ATTEMPT_SALVAGE",
+  "salvage_errors": [],
+  "listing_complete": true,
+  "source_result_ref": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/b8fdc41b-6962-40d2-98e9-f08c6da77f9a/orphan-salvage/94ea872432d74bcca0a8fae3531edfc2/result.json",
+    "bytes": 120054,
+    "sha256": "14299efa928d90bbe96dd49b2e1f0987c64a9cd5067495fd2b51f7331790db8a"
+  },
+  "archive_complete": false,
+  "trace_complete": false,
+  "benchmark_eligible": false,
+  "query_invoked": false,
+  "reserve_access": false
+}
