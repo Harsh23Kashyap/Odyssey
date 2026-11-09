@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 9086834,
+  "conditional_write": "IfNoneMatch=*",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8/overhead-ledger-prefix.jsonl.gz",
+  "schema_version": 1,
+  "sha256": "780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8",
+  "source_bytes": 109505939,
+  "source_sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c",
+  "started_utc": "2026-11-09T19:49:01.940635+00:00"
+}

@@ -632998,3 +632998,12 @@ The pinned Python then started the ordinary `python/campaign.py overhead --limit
 
 
 The first ordinary attempt after the new exact review, `cfa7a241-6358-4abd-b766-3406286cfee8` at the same Q9/SF5/6144MB/N1/tracing-on cell, settled with every qualification flag true and no qualification errors. It is conditioning, not a retained model sample. The result is bound to its exact raw outcome hash in `settled-recorder-loss-56763f9a-v1/first-post-review-capture.json`. At the preceding ledger checkpoint, a second separately charged ordinary attempt was in flight under action `ea4df9283c71483f87d3eabbc273d637`; no completed-batch claim is made. Commit `39ef0478c` successfully pushed the preceding closed-batch, preservation, rejected-draft/correction, publication and journal/study-guide evidence.
+
+
+### Recovery-publication ledger input archived independently
+
+At2026-11-09T19:49:40Z, `Q/settled-recorder-loss-56763f9a-v1/archive_ledger_prefix.py` completed successfully under the pinned controller Python from capture-v10. STARTED, upload-started and result receipts are retained under `overhead-ledger-prefix/remote-preservation-v1/`. The exact109,505,939-byte publication-input prefix (SHA1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c) was losslessly gzip-encoded with fixed mtime0. A complete local decompression/read/hash check matched the original bytes.
+
+The9,086,834-byte compressed payload (SHA780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8) was conditionally created on the approved S3 bucket under its content-addressed engineering ledger-prefix key, then independently fully downloaded and SHA-verified. Exact bucket/key, ETag and explicit null version ID are retained in the result receipt. Current readback proves these object bytes; an unversioned object must be verified again on restoration. The large raw/compressed payloads stay outside Git and remain locally retained. This closes preservation of one exact publication input; it does not establish full campaign archive closure or support a claim that the generic campaign rehydrator has been tested on this supplemental gzip object. No query, live-ledger mutation or reserve access occurred.
+
+At the subsequent live ledger check, the new overhead action had4 dispatches and3 outcomes:2 conditioning and1 retained, all3 capture-eligible. That remains a prefix observation, not a completed batch or model-fitting result.
