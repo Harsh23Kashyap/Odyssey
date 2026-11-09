@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T22:15:06.088947+00:00",
+  "operation": "Count current nonreserve campaign platform-status object metadata only",
+  "query_invoked": false,
+  "resource_mutation": false
+}

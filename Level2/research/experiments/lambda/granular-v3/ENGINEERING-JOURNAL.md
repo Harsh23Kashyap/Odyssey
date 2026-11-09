@@ -633065,3 +633065,8 @@ The installed full_overhead_diagnostics helper ran over all 332 outcomes in the 
 ### Offline accounting recheck 20261109-v1
 
 Installed stress accounting returned ACCOUNTED_WITH_PLATFORM_INCOMPLETE_NOT_ADMITTED with accounting_complete true. The standalone controlled-fault evaluator stopped on its missing default binding. Source inspection confirmed that the normal qualification path first calls the pinned binding producer and only then evaluates fault accounting. Therefore the standalone call was out of sequence; its failed result and traceback remain visible, without claiming a captured-fault failure or bypassing materialization. No campaign gates or ledgers changed and no cloud call was made. [Results](capture-v10/Q/accounting-recheck-20261109-v1/result.json) and [interpretation](capture-v10/Q/accounting-recheck-20261109-v1/interpretation.json).
+
+
+### Normal readiness platform collection closed 20261109
+
+Action 11903f617fe949818d1a19efe97cabae completed successfully after full ordinary collection. REPORT joins are 121/121 with zero missing. All 40 current-cohort attempts have complete runtimeDone, REPORT and environment-integrity coverage, so the current-cohort platform gate is eligible. All recorded historical attempts are not platform complete: three historical runtimeDone records remain missing and are explicitly listed in the terminal. No historical gap was promoted or removed. Normal stress --limit 1 was started only after the collector exited successfully. [Summary](capture-v10/Q/platform-readiness-closed-20261109-v1/result.json).

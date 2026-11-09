@@ -1,0 +1,11 @@
+{
+  "status": "METADATA_COUNT_COMPLETE",
+  "finished_utc": "2026-11-09T22:15:13.275987+00:00",
+  "object_count": 5171,
+  "object_bytes": 7900809,
+  "listing_pages": 6,
+  "contents_downloaded": false,
+  "query_invoked": false,
+  "resource_mutation": false,
+  "not_a_capture_integrity_check": true
+}
