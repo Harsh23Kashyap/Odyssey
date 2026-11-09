@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-09T20:15:58.828344+00:00",
+  "status": "COMBINED_QUERY_AND_AUDITOR_INVOCATION_GUARDS_PRESENT_BY_SOURCE_INSPECTION",
+  "sources": [
+    {
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+      "selected_line_ranges": [
+        [
+          1245,
+          1288
+        ],
+        [
+          920,
+          965
+        ]
+      ]
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "selected_line_ranges": [
+        [
+          584,
+          628
+        ],
+        [
+          1144,
+          1188
+        ]
+      ]
+    }
+  ],
+  "findings": [
+    "shared_dispatch_count uses combined shared_budget_summary total, including query and archive-auditor session dispatches.",
+    "Auditor _record_budget requires dispatch_admission, records charge before invocation and never refunds failed/ambiguous starts.",
+    "The current-generation auditor constructor wires dispatch admission to admit_archive_auditor_session_dispatch under the shared budget lock and global ceiling15584.",
+    "Traced-query preflight reserves availability for a possible fresh auditor session; job assignments are separately capped and are not independent Lambda invocations."
+  ],
+  "limitations": [
+    "Selected-source inspection only, not a new runtime/test or cloud billing reconciliation.",
+    "No invocation counts or progress percentage derived from budget use."
+  ],
+  "source_or_gate_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}
