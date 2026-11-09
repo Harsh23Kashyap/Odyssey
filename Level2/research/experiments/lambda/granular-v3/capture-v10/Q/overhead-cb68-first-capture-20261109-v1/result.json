@@ -1,0 +1,21 @@
+{
+  "status": "FIRST_NEW_OVERHEAD_OUTCOME_OBSERVED",
+  "recorded_utc": "2026-11-09T22:34:28.814522+00:00",
+  "action_id": "cb68f1baa0614f0aae3a20152b4ab97b",
+  "attempt_id": "313a9d00-06e3-494f-8eb9-7598bc184d17",
+  "cell_id": "Q18-sf2-m6144-n1-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "full_batch_complete": false,
+  "reserve_access": false
+}

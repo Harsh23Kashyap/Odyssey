@@ -1,0 +1,6 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T22:34:56.982973+00:00",
+  "operation": "Refresh fixed-size current state after verified overhead resumption",
+  "before_panel_sha256": "462f787fb3700b9cf689540e80490ec1ae4950f771a9c73e05162436165bd240"
+}
