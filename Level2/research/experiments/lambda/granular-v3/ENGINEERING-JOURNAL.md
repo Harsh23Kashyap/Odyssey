@@ -632965,3 +632965,12 @@ Commit `167b281b7` was pushed successfully to `origin/codex/lambda-granular-v3-r
 ### Current prerequisite receipts inspected without mutation
 
 At 2026-11-09T18:37:01Z, the pinned Python imported the frozen campaign validator and called `require_gate` only for the explicitly selected non-reserve readiness/platform-readiness, stress/platform-stress, calibration/platform-calibration, overhead/platform-overhead, faults/platform-faults, operator-mapping and qualification names. STARTED/result receipts are in `capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/prerequisite-gate-audit-v3/`. Readiness validated. Older platform-readiness, stress, calibration and mapping receipts bind an older `application_timing.py`; faults receipts bind an older `campaign.py`. Overhead and qualification receipts are absent because these blocks have not closed. Exact errors remain in the audit rather than treating old receipts as current passes. The audit made no source, gate, budget, cloud or reserve mutation. The saved next steps are intended commands/dependencies only, not completed work.
+
+
+### Independent model-route preparation audit
+
+While the overhead batch remained live, the existing `recorder_timeout_review` agent performed a bounded read-only comparison of plan sections12/15 with the schema4 frontdoor and existing runbook audits. Its findings are retained in `capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/model-route-readonly-audit-v1/`. No source/gate/ledger changes, AWS calls, reserve access, model fits or additional test runs were made by this review.
+
+The individually gated schema4 fitting operations had no blocker identified in this bounded inspection. Actual qualified discovery and auxiliary-T outputs must exist before `model-inputs4` population bindings and manifest references can be finalized. The draft runbook remains deliberately non-executable; no hash/byte placeholders are treated as real data. Model freeze must precede confirmation, and confirmation evaluation authority is constructed only after the frozen model and confirmation evidence exist.
+
+The cumulative `run --until qualification` shortcut retains its documented historical `platform:stress` checkpoint limitation. The candidate facade remains uninstalled. This is an outstanding interface acceptance item; normal individual guarded commands remain the execution path, and this audit does not claim the full proposed runbook interface or model analysis complete.
