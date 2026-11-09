@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "FOUR_KNOWN_HISTORICAL_OVERHEAD_VERSIONS_PRESERVED",
+  "recorded_utc": "2026-11-09T19:56:34.412158+00:00",
+  "exact_versions": [
+    {
+      "receipt_ref": {
+        "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/ef78a09f447f446dafb5505c4f82c01d/result.json",
+        "sha256": "eb7a3c704c8d1f98d9e16fb240e38743576d6fb4ac371405f444c42059d99579"
+      },
+      "source_sha256": "cd80745be23e6fc137bad706f607161b09b36238850179398683fe358929c7fc",
+      "source_bytes": 53268572,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4401047,
+        "etag": "\"1c737a5a45efbee5ebda13edd78f7e5c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/a3278bd396472bd0c2c3dc08cb45ba523be9c788b3af834fb090f8c3139fca6a/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "a3278bd396472bd0c2c3dc08cb45ba523be9c788b3af834fb090f8c3139fca6a",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "receipt_ref": {
+        "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/27cb8b01560949399bb66a086bb25fcc/result.json",
+        "sha256": "7752faa13adfb0d5b302f19484a99489acf24b59c6e34034e734f1d68e6d038b"
+      },
+      "source_sha256": "00975e1c95cfd1bf8b1eea6c51e658ceb2620ebeb479be086625e38d3e92e83c",
+      "source_bytes": 53643389,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4452217,
+        "etag": "\"1e146cfa7562a785c41baf967e815106\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/dd77266f82a0f42afb35fe72497d1831c478dcf7b15df1ae6f97537b0caad725/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "dd77266f82a0f42afb35fe72497d1831c478dcf7b15df1ae6f97537b0caad725",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "receipt_ref": {
+        "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/6548401becb64eaa8e1464cf96803e86/result.json",
+        "sha256": "ce76502588ca3532f27e16eb00d4706c5eeaa8fdd7efaa3eb031dab4208b9592"
+      },
+      "source_sha256": "aa6111636293448e6f54166d92b6a0dccc38805eee3ae91210f90241394e9470",
+      "source_bytes": 65416245,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 5578676,
+        "etag": "\"b8cd74016583a9ef14d6af07b02d9d18\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/0e3a554557b6eedd839e88d4dacde74add1fafd0571acbac4f74727ef2b96790/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "0e3a554557b6eedd839e88d4dacde74add1fafd0571acbac4f74727ef2b96790",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "receipt_ref": {
+        "path": "Q/settled-recorder-loss-56763f9a-v1/overhead-ledger-prefix/remote-preservation-v1/result.json",
+        "sha256": "0a7a7cd85047656934e3111c74c1c1afb0b47da3bcb78b9d0cb77e6e1e6b6ff3"
+      },
+      "source_sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c",
+      "source_bytes": 109505939,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 9086834,
+        "etag": "\"84058395c855577b83389e979831bccf\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    }
+  ],
+  "compressed_remote_bytes_total": 23518774,
+  "versions_overlap": true,
+  "unique_benchmark_observations_added": 0,
+  "whole_campaign_closure_claimed": false,
+  "generic_rehydrator_tested": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

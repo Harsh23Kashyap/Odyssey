@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-09T19:57:06.784567+00:00",
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "script_ref": {
+    "path": "Q/settled-recorder-loss-56763f9a-v1/archive_historical_prefix_v2.py",
+    "sha256": "723f5623c0e3ef156d2d65648b19513b272cc80da34a6cb889aedb6c56d3f5e4"
+  },
+  "execution": "Three independent processes started in parallel; every terminal exit0 verified through original exec handles",
+  "commands": [
+    {
+      "action_id": "ef78a09f447f446dafb5505c4f82c01d",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "Q/settled-recorder-loss-56763f9a-v1/archive_historical_prefix_v2.py",
+        "--source-proof",
+        "historical-prefix-inputs-v1/ef78a09f447f446dafb5505c4f82c01d/result.json",
+        "--archive-id",
+        "ef78a09f447f446dafb5505c4f82c01d"
+      ],
+      "started_utc": "2026-11-09T19:55:06.198045+00:00",
+      "finished_utc": "2026-11-09T19:55:53.222842+00:00",
+      "actual_exit_code": 0,
+      "result_status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+    },
+    {
+      "action_id": "27cb8b01560949399bb66a086bb25fcc",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "Q/settled-recorder-loss-56763f9a-v1/archive_historical_prefix_v2.py",
+        "--source-proof",
+        "historical-prefix-inputs-v1/27cb8b01560949399bb66a086bb25fcc/result.json",
+        "--archive-id",
+        "27cb8b01560949399bb66a086bb25fcc"
+      ],
+      "started_utc": "2026-11-09T19:55:06.198037+00:00",
+      "finished_utc": "2026-11-09T19:55:21.793521+00:00",
+      "actual_exit_code": 0,
+      "result_status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+    },
+    {
+      "action_id": "6548401becb64eaa8e1464cf96803e86",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "Q/settled-recorder-loss-56763f9a-v1/archive_historical_prefix_v2.py",
+        "--source-proof",
+        "historical-prefix-inputs-v1/6548401becb64eaa8e1464cf96803e86/result.json",
+        "--archive-id",
+        "6548401becb64eaa8e1464cf96803e86"
+      ],
+      "started_utc": "2026-11-09T19:55:06.198031+00:00",
+      "finished_utc": "2026-11-09T19:55:41.127648+00:00",
+      "actual_exit_code": 0,
+      "result_status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+    }
+  ],
+  "query_invoked": false,
+  "reserve_access": false
+}

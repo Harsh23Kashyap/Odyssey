@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-09T19:54:51.858924+00:00",
+  "operation": "Preserve exact output prefixes of three explicitly named closed non-reserve overhead actions",
+  "query_invoked": false,
+  "reserve_access": false
+}

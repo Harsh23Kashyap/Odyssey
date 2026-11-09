@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "EXACT_DECLARED_HISTORICAL_PREFIX_PRESERVED",
+  "finished_utc": "2026-11-09T19:54:51.887263+00:00",
+  "action_id": "ef78a09f447f446dafb5505c4f82c01d",
+  "source_receipt_ref": {
+    "path": "evidence/actions/ef78a09f447f446dafb5505c4f82c01d/terminal.json",
+    "sha256": "fe0c02de3e4cb9f46a6b7391bda907287e258ca03f84f63977183f8bc6bb76a3"
+  },
+  "payload_path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/ef78a09f447f446dafb5505c4f82c01d/overhead-prefix.jsonl",
+  "bytes": 53268572,
+  "sha256": "cd80745be23e6fc137bad706f607161b09b36238850179398683fe358929c7fc",
+  "query_invoked": false,
+  "live_ledger_mutated": false,
+  "reserve_access": false
+}

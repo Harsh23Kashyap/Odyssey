@@ -1,0 +1,36 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "compressed_ref": {
+    "bytes": 4452217,
+    "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/27cb8b01560949399bb66a086bb25fcc/overhead-ledger-prefix.jsonl.gz",
+    "sha256": "dd77266f82a0f42afb35fe72497d1831c478dcf7b15df1ae6f97537b0caad725"
+  },
+  "finished_utc": "2026-11-09T19:55:21.793521+00:00",
+  "gzip_mtime": 0,
+  "live_ledger_mutated": false,
+  "local_decode_verification": "FULL_DECOMPRESSED_BYTES_SHA256_MATCH",
+  "put_status": "CREATED_CONDITIONALLY",
+  "query_invoked": false,
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 4452217,
+    "etag": "\"1e146cfa7562a785c41baf967e815106\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/dd77266f82a0f42afb35fe72497d1831c478dcf7b15df1ae6f97537b0caad725/overhead-ledger-prefix.jsonl.gz",
+    "sha256": "dd77266f82a0f42afb35fe72497d1831c478dcf7b15df1ae6f97537b0caad725",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "One exact historical overhead output prefix only; not full campaign archive closure.",
+  "source_proof_ref": {
+    "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/27cb8b01560949399bb66a086bb25fcc/result.json",
+    "sha256": "4728fa342da7f843e13ff9543cf96696c42dff3e17b5fcd95b58fdfb1f2b137a"
+  },
+  "source_ref": {
+    "bytes": 53643389,
+    "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/27cb8b01560949399bb66a086bb25fcc/overhead-prefix.jsonl",
+    "sha256": "00975e1c95cfd1bf8b1eea6c51e658ceb2620ebeb479be086625e38d3e92e83c"
+  },
+  "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+}
