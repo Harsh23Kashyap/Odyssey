@@ -1,0 +1,105 @@
+{
+  "basis": [
+    "Exact preimage and staged source hash checks",
+    "Classifier AST unchanged except pinned source identities",
+    "Budget constants unchanged; locator-only cap update",
+    "28 focused integration methods passed",
+    "24 portable methods passed with live evidence reads denied",
+    "Final 33-path contract accepts valid scope and rejects duplicate",
+    "All successor source objects hash-verified"
+  ],
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "files": [
+    {
+      "bytes": 119737,
+      "changed_from_installed": true,
+      "installed_before_sha256": "78a1d6103e4e536ef7058bc90f7514b8c21f244c08c79de845d31d5b73a2aea7",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "path": "python/campaign.py",
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    },
+    {
+      "bytes": 218631,
+      "changed_from_installed": true,
+      "installed_before_sha256": "356ca46ff782d32e1f210260ebb8fc71b2be3b3ff9fb16a1e7431921e0c3a1c3",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    {
+      "bytes": 81611,
+      "changed_from_installed": true,
+      "installed_before_sha256": "8f6157c7ba7dfa3b23e5f4721075bb539596ce11e7c61abd65babb58e3b476dd",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "bytes": 37364,
+      "changed_from_installed": true,
+      "installed_before_sha256": "871a7665636216bcab91623ee6a95a9799b2ab343b3bba763d1b1102c463ce12",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+    },
+    {
+      "bytes": 34621,
+      "changed_from_installed": true,
+      "installed_before_sha256": "843bc9b3c600f03a743957644c3324c984c25bc824e34fd4b7ec364f3dd52c22",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+      "path": "python/expected_fault_accounting.py",
+      "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+    },
+    {
+      "bytes": 40114,
+      "changed_from_installed": true,
+      "installed_before_sha256": "a53333cccc1ddf03e62439a5a16e430f8ad7ef23020e3b3b8dd06d97d74ba0bd",
+      "mode": 384,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/09da351e98f885bb70bdfd1f12321a860b57322562ca85b861156c05bb80c53b",
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "09da351e98f885bb70bdfd1f12321a860b57322562ca85b861156c05bb80c53b"
+    },
+    {
+      "bytes": 32773,
+      "changed_from_installed": true,
+      "installed_before_sha256": "809263187e9acf91516414a0eaebbfcb89371c3b9125b93bac818fc5031cd775",
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+    },
+    {
+      "bytes": 555323,
+      "changed_from_installed": true,
+      "installed_before_sha256": null,
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/e3382b25e46fca7979a36b62f5832a0784b9bff40045657baa994f0fc71ea9b3",
+      "path": "tests/fixtures/recorder-capacity-loss-v1.json",
+      "sha256": "e3382b25e46fca7979a36b62f5832a0784b9bff40045657baa994f0fc71ea9b3"
+    },
+    {
+      "bytes": 20323,
+      "changed_from_installed": true,
+      "installed_before_sha256": null,
+      "mode": 420,
+      "object_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/actual-byte-package-v2/objects/c2973eb02fc2f9efe26ba5f083c38ff6eb25a4cd55dce76370e9ff84857efe4a",
+      "path": "tests/test_recorder_capacity_review.py",
+      "sha256": "c2973eb02fc2f9efe26ba5f083c38ff6eb25a4cd55dce76370e9ff84857efe4a"
+    }
+  ],
+  "known_pending": [
+    "Full installed-source test suite",
+    "Canonical freeze and activation contracts",
+    "Normal admission"
+  ],
+  "query_invoked": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T16:49:13.639546+00:00",
+  "status": "ROOT_REVIEWED_CONTROLLER_DELTA_FOR_LOCAL_INSTALLATION_ONLY"
+}

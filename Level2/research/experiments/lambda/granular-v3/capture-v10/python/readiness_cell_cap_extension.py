@@ -179,15 +179,15 @@ def _apply_active_q3_extension(root,config,caps,prior_caps=None):
 # Inactive three-cell extension candidate. The existing Q3 extension above remains
 # the first authority layer and is independently validated before this layer runs.
 TRI_DIR="evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1"
-TRI_CANDIDATE_REL="Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/cap-v10/candidate-v10.json"
-TRI_BOOTSTRAP_CANDIDATE_REL="Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/cap-v10/bootstrap-candidate-v10.json"
+TRI_CANDIDATE_REL="Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json"
+TRI_BOOTSTRAP_CANDIDATE_REL="Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/bootstrap-candidate-v11.json"
 TRI_OWNER_REL=TRI_DIR+"/owner-consent-v1.json"
-TRI_REVIEW_REL="Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/cap-v10/root-review-v10.json"
-TRI_ACTIVATION_REL="Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/cap-v10/activation-v9.json"
-TRI_BRIDGE_DIR="Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/bridge-v10"
-TRI_BRIDGE_CANDIDATE_REL=TRI_BRIDGE_DIR+"/bridge-candidate-v10.json"
-TRI_BRIDGE_REVIEW_REL=TRI_BRIDGE_DIR+"/bridge-root-review-v10.json"
-TRI_BRIDGE_ACTIVATION_REL=TRI_BRIDGE_DIR+"/bridge-activation-v9.json"
+TRI_REVIEW_REL="Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json"
+TRI_ACTIVATION_REL="Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json"
+TRI_BRIDGE_DIR="Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge"
+TRI_BRIDGE_CANDIDATE_REL=TRI_BRIDGE_DIR+"/bridge-candidate-v11.json"
+TRI_BRIDGE_REVIEW_REL=TRI_BRIDGE_DIR+"/bridge-root-review-v11.json"
+TRI_BRIDGE_ACTIVATION_REL=TRI_BRIDGE_DIR+"/bridge-activation-v11.json"
 TRI_BRIDGE_MODULE_REL="python/runtime99_controller_bridge.py"
 TRI_Q3_MODULE_REL=TRI_DIR+"/candidate-v2/parent-q3/readiness_cell_cap_extension.py"
 TRI_Q3_MODULE_REF={"path":TRI_Q3_MODULE_REL,"bytes":14008,"sha256":"6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de"}
@@ -227,7 +227,7 @@ TRI_EXPECTED_SOURCE_PINS={
  "python/fresh_qualification_budget_policy.py":{"bytes":18431,"sha256":"c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"},
  "python/fresh_qualification_budget_contract.json":{"bytes":7363,"sha256":"4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"},
  "python/fresh_qualification_budget_approval.json":{"bytes":1521,"sha256":"35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"},
- "python/runtime99_controller_bridge.py":{"bytes":32778,"sha256":"809263187e9acf91516414a0eaebbfcb89371c3b9125b93bac818fc5031cd775"},
+ "python/runtime99_controller_bridge.py":{"bytes":32773,"sha256":"c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"},
 }
 TRI_PATCH_PATHS={"python/readiness_cell_cap_extension.py","python/current_native_qualification_transition.py","python/runtime99_readiness_continuity.py","python/runtime99_controller_bridge.py"}
 

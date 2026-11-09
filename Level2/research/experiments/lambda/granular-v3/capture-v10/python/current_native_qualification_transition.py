@@ -728,10 +728,10 @@ def verify_native_epoch_transition(root, allocation, candidate_ref):
 # fixed runtime99 candidate path; invalid or incomplete documents never fall
 # through to the historical 551->99 verifier.
 RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1"
-RUNTIME99_SOURCE_CANDIDATE_PATH = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-transition-v10/source-transition-candidate-v10.json"
-RUNTIME99_SOURCE_REVIEW_PATH = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v10/source-transition-root-review-v10.json"
-RUNTIME99_SOURCE_CONTRACT_PATH = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-transition-v10/source-contract-candidate-v1.json"
-RUNTIME99_SOURCE_AUTHORITY_SHA256="a20a4cb8af9b415d3afffa57b4d54bb1eacd98ec5c895d8e50108a913c25b6e8"
+RUNTIME99_SOURCE_CANDIDATE_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json"
+RUNTIME99_SOURCE_REVIEW_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json"
+RUNTIME99_SOURCE_CONTRACT_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json"
+RUNTIME99_SOURCE_AUTHORITY_SHA256="1a025228d1a779fba77e98f935b040f6b13b32a2664b3a03054a354512a3f700"
 RUNTIME99_PARENT_GATE_SNAPSHOT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py"
 RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES = 51223
 RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256 = "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"
@@ -747,7 +747,7 @@ RUNTIME99_SOURCE_PARENT = {
 }
 CONTROLLER_SOURCE_PARENT = {'source_freeze_ref': {'path': 'evidence/source/freeze.json', 'bytes': 15148282, 'sha256': '7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1'}, 'build_manifest_ref': {'path': 'evidence/build/manifest.json', 'bytes': 12278, 'sha256': '20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811'}}
 CONTROLLER_SOURCE_PARENT_HISTORY = {'source_freeze_ref': {'path': 'Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/source/freeze.json', 'bytes': 15148282, 'sha256': '7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1'}, 'build_manifest_ref': {'path': 'Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/build/manifest.json', 'bytes': 12278, 'sha256': '20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811'}}
-CONTROLLER_SOURCE_CURRENT = {'freeze': {'path': 'evidence/source/freeze.json', 'bytes': 15148282, 'sha256': '7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1'}, 'build': {'path': 'evidence/build/manifest.json', 'bytes': 12278, 'sha256': '20d07d1449d41ffc8207c448fe28552d67257c7de6603424cbdce6ed96bb1811'}}
+CONTROLLER_SOURCE_CURRENT = {'freeze': {'path': 'Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/source/freeze.json', 'bytes': 15148282, 'sha256': 'e5c85564d676b6537cc5e195f0022f418e4be671fef3876c13c188ad28b51cdf'}, 'build': {'path': 'Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/build/manifest.json', 'bytes': 12278, 'sha256': '949dd23a8c3c714b6e1bf78566304322c320c1ff09e814289a62c1c7e34e214a'}}
 
 RUNTIME99_CONTROLLER_PATCH_PATHS = frozenset({
     "python/platform_logs.py",
@@ -783,6 +783,8 @@ RUNTIME99_TEST_PATCH_PATHS = frozenset({
     "tests/test_model_source_pin.py",
     "tests/test_operations.py",
     "tests/test_controller_current_generation_auditor.py",
+    'tests/test_recorder_capacity_review.py',
+    'tests/fixtures/recorder-capacity-loss-v1.json',
 })
 RUNTIME99_PATCH_ALLOWLIST = RUNTIME99_CONTROLLER_PATCH_PATHS | RUNTIME99_TEST_PATCH_PATHS
 
@@ -885,8 +887,8 @@ def _verify_runtime99_composite_source_contract(root, candidate, review, parent_
     files = contract.get("files")
     paths = contract.get("allowed_source_paths")
     need(isinstance(paths, list) and paths == sorted(RUNTIME99_PATCH_ALLOWLIST)
-         and len(paths) == 31 and len(set(paths)) == 31
-         and isinstance(files, list) and len(files) == 31
+         and len(paths) == 33 and len(set(paths)) == 33
+         and isinstance(files, list) and len(files) == 33
          and {row.get("path") for row in files if isinstance(row, dict)} == set(paths),
          "RUNTIME99_SOURCE_CONTRACT_SCOPE")
     need(contract.get("source_patch_paths") == patch_paths

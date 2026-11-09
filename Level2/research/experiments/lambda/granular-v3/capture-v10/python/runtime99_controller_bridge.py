@@ -13,12 +13,12 @@ import stat
 import importlib.util
 from pathlib import Path, PurePosixPath
 
-DIR = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/bridge-v10"
-CANDIDATE_REL = DIR + "/bridge-candidate-v10.json"
-REVIEW_REL = DIR + "/bridge-root-review-v10.json"
-ACTIVATION_REL = DIR + "/bridge-activation-v9.json"
-SOURCE_TRANSITION_CANDIDATE_REL = "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-transition-v10/source-transition-candidate-v10.json"
-SOURCE_TRANSITION_REVIEW_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v10/source-transition-root-review-v10.json"
+DIR = "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge"
+CANDIDATE_REL = DIR + "/bridge-candidate-v11.json"
+REVIEW_REL = DIR + "/bridge-root-review-v11.json"
+ACTIVATION_REL = DIR + "/bridge-activation-v11.json"
+SOURCE_TRANSITION_CANDIDATE_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json"
+SOURCE_TRANSITION_REVIEW_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json"
 CONTINUITY_CONTRACT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json"
 CONTINUITY_RESULT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json"
 CONTINUITY_VERIFIER_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"
@@ -74,6 +74,8 @@ ALLOWED_CONTROLLER_PATCHES = frozenset({
     "tests/test_runtime99_controller_bridge.py",
     "python/application_timing.py",
     "tests/test_controller_current_generation_auditor.py",
+    'tests/test_recorder_capacity_review.py',
+    'tests/fixtures/recorder-capacity-loss-v1.json',
 })
 
 class Runtime99BridgeError(ValueError):

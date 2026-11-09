@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-09T16:46:42.000378+00:00",
+  "valid_33_path_contract": "ACCEPTED",
+  "duplicate_path_contract": "REJECTED",
+  "scope": "Final composite contract validator with in-memory candidate metadata and actual source identities; not full source admission",
+  "aws_calls": 0,
+  "installed_changes": false
+}

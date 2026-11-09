@@ -1,0 +1,33 @@
+{
+  "all_source_object_bytes_audited": false,
+  "build_candidate_ref": {
+    "bytes": 12278,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v2/build-candidate.json",
+    "sha256": "f953c5b85ea957d94211b08f882d44b3da142c7875add5befeaafeb898231f48"
+  },
+  "canonical_freeze_written": false,
+  "contract_draft_ref": {
+    "bytes": 30441,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v2/contract-draft.json",
+    "sha256": "31ee0ea71c548dfa4ed9eab63ff2e20acbc69f93901ca1bf53dbeb42723acdae"
+  },
+  "cumulative_patch_count": 33,
+  "finished_utc": "2026-11-09T16:47:47.444917+00:00",
+  "freeze_candidate_ref": {
+    "bytes": 15148868,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v2/freeze-candidate.json",
+    "sha256": "2fa294f403fcc09a8a08b159b0f8d632b82dc73067c13e8f8a73726da188be06"
+  },
+  "native_fields_unchanged": true,
+  "query_invoked": false,
+  "remaining": [
+    "Archive and verify all successor source objects",
+    "Independent source review",
+    "Installed source and full local verification",
+    "Canonical freeze and source/bridge/cap activation contracts",
+    "Ordinary campaign admission"
+  ],
+  "reserve_access": false,
+  "source_rows": 46015,
+  "status": "Q_ONLY_SUCCESSOR_METADATA_PREPARED_NOT_INSTALLED_OR_FULLY_ARCHIVED"
+}

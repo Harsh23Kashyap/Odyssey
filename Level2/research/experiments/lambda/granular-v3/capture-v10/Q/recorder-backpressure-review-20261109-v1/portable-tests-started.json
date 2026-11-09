@@ -1,0 +1,4 @@
+{
+  "started_utc": "2026-11-09T16:31:03.349961+00:00",
+  "purpose": "Make recovery unit tests self-contained source artifacts, no installed edit or dispatch"
+}

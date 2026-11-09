@@ -1,0 +1,12 @@
+{
+  "status": "STAGED_FINAL_CONTRACT_CARDINALITY_CORRECTED_NOT_INSTALLED",
+  "finished_utc": "2026-11-09T16:46:06.020846+00:00",
+  "before_sha256": "96b591e590a0935d90fdb65b048809ff32df803b9ca2c4afaf2a1b1681526631",
+  "after_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+  "normalized_authority_sha256": "1a025228d1a779fba77e98f935b040f6b13b32a2664b3a03054a354512a3f700",
+  "allowed_paths": 33,
+  "expected_unique_paths": 33,
+  "installed_source_changed": false,
+  "query_invoked": false,
+  "supersedes_staged_gate_only": true
+}

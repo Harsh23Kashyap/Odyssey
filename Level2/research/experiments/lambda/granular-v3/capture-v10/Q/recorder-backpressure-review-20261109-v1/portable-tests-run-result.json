@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-09T16:32:59.177856+00:00",
+  "test_methods": 24,
+  "errors": 0,
+  "failures": 0,
+  "live_evidence_reads_denied": [],
+  "cloud_invocations": 0,
+  "installed_source_changed": false
+}

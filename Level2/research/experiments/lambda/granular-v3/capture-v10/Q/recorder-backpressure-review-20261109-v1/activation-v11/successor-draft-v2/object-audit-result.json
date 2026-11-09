@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "finished_utc": "2026-11-09T16:48:20.386557+00:00",
+  "new_objects_archived": [
+    "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+    "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+    "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+    "09da351e98f885bb70bdfd1f12321a860b57322562ca85b861156c05bb80c53b",
+    "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+    "e3382b25e46fca7979a36b62f5832a0784b9bff40045657baa994f0fc71ea9b3",
+    "c2973eb02fc2f9efe26ba5f083c38ff6eb25a4cd55dce76370e9ff84857efe4a"
+  ],
+  "query_invoked": false,
+  "scope": "Local successor source object closure only, not native dependency or remote full campaign closure",
+  "source_installation": false,
+  "source_rows": 46015,
+  "status": "PASS",
+  "unique_objects": 21273,
+  "verified_bytes": 793824099
+}

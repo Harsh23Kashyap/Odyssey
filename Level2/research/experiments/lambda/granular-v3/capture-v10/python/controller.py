@@ -12,7 +12,7 @@ import shutil
 import stat
 import random
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import time
 import threading
 import uuid
@@ -2809,12 +2809,16 @@ def run_block(root, config, block, limit=None):
                     [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids, cell_id=c['cell_id']) for c in order}
     if epoch is not None:
         states = epoch.states
+    reviewed_capacity_losses = set()
     for record in records:
         if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
             continue
         failure = unexpected_recorder_failure(block, record)
         if failure is not None:
-            return recorder_pause_result(root, block, failure, 0, existing=True)
+            if reviewed_recorder_capacity_loss(root, config, block, record, records):
+                reviewed_capacity_losses.add(record['attempt_id'])
+            else:
+                return recorder_pause_result(root, block, failure, 0, existing=True)
     dispatch_by_attempt = {r.get('attempt_id'): r for r in records if r.get('record_type') == 'DISPATCH'}
     if block != 'faults' and any(
             (current_attempt_ids is None or r.get('attempt_id') in current_attempt_ids)
@@ -2822,6 +2826,7 @@ def run_block(root, config, block, limit=None):
                  (r.get('observation', {}).get('query_success')
                   and r.get('qualification', {}).get('query_correct') is False) or
                  terminal_failure_requires_review(r.get('observation', {})))
+            and r.get('attempt_id') not in reviewed_capacity_losses
             and not is_partial_audit_incomplete_outcome(
                 root, r, dispatch_by_attempt.get(r.get('attempt_id')))
             for r in records if r['record_type'] == 'OUTCOME'):
@@ -3221,3 +3226,184 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epo
                 row['feasibility_status'] = 'FEASIBLE_COMPLETE_ORIGINAL_RUNTIME'
                 row['historical_complete_cell_binding'] = epoch_view.carried[cid]
     return result
+
+
+_RECORDER_REVIEW_REASONS={'REMOTE_PRODUCER_INCOMPLETE','PRODUCER_BACKPRESSURE_TIMEOUT','EVENT_COUNT_MISMATCH'}
+def _recorder_review_need(ok,code):
+ if not ok:raise ValueError('CAPACITY_REVIEW:'+code)
+def _recorder_review_digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+def _recorder_review_strict_json(raw):
+ def pairs(items):
+  obj={}
+  for key,value in items:
+   _recorder_review_need(key not in obj,'DUPLICATE_JSON_KEY');obj[key]=value
+  return obj
+ return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda value:_recorder_review_need(False,'NONFINITE_JSON'))
+def _recorder_review_assess(dispatch,outcome,request,index,helper,auditor,preservation,raw_evidence):
+ objects={'dispatch':dispatch,'outcome':outcome,'request':request,'artifact_index':index,'helper':helper,'auditor':auditor,'preservation':preservation}
+ _recorder_review_need(isinstance(raw_evidence,dict) and set(raw_evidence)==set(objects),'RAW_EVIDENCE_SET')
+ for key,obj in objects.items():
+  _recorder_review_need(type(raw_evidence[key]) is bytes and _recorder_review_digest(_recorder_review_strict_json(raw_evidence[key]))==_recorder_review_digest(obj),'RAW_BINDING:'+key)
+ _recorder_review_need(preservation.get('artifact_index_sha256')==hashlib.sha256(raw_evidence['artifact_index']).hexdigest(),'RAW_INDEX_HASH')
+ _recorder_review_need(index.get('trace_auditor_receipt',{}).get('sha256')==hashlib.sha256(raw_evidence['auditor']).hexdigest(),'RAW_AUDITOR_HASH')
+ _recorder_review_need(outcome.get('observation',{}).get('helper_capture',{}).get('evidence',{}).get('sha256')==hashlib.sha256(raw_evidence['helper']).hexdigest(),'RAW_HELPER_HASH')
+ before=_recorder_review_digest(outcome);o=outcome['observation'];q=outcome['qualification'];t=o['trace_index'];aid=outcome['attempt_id']
+ _recorder_review_need(dispatch.get('record_type')=='DISPATCH' and outcome.get('record_type')=='OUTCOME','ROW_TYPES')
+ _recorder_review_need(all(x.get('attempt_id')==aid for x in [dispatch,request,helper,preservation]),'ATTEMPT_ID')
+ _recorder_review_need(all(x.get('block')==outcome['block'] and x.get('cell_id')==outcome['cell_id'] for x in [dispatch,request]),'CELL_BLOCK')
+ _recorder_review_need(outcome['block']!='reserve' and request.get('fault_case') is None,'SCOPE')
+ prefix=request.get('artifact_prefix')
+ _recorder_review_need(isinstance(prefix,str) and not prefix.startswith('/') and PurePosixPath(prefix).as_posix()==prefix and all(part not in ('','.','..') for part in prefix.split('/')) and prefix.endswith('/'+outcome['block']+'/'+outcome['cell_id']+'/'+aid),'ATTEMPT_PREFIX')
+ _recorder_review_need(outcome.get('cohort')=='excluded','EXCLUDED_COHORT')
+ _recorder_review_need(index['trace_auditor_receipt'].get('path','').endswith('/'+outcome['block']+'/'+outcome['cell_id']+'/'+aid+'/trace-auditor-receipt.json'),'AUDITOR_ATTEMPT_PATH')
+ _recorder_review_need(request.get('trace_enabled') is True and t.get('enabled') is True,'TRACE_ENABLED')
+ _recorder_review_need(request['expected_identities']['build']==dispatch['deployment_identity']['package_sha256'],'BUILD')
+ _recorder_review_need(_recorder_review_digest(o.get('identities'))==_recorder_review_digest(request['expected_identities']) and _recorder_review_digest(o.get('original_identities'))==_recorder_review_digest(request['expected_identities']),'IDENTITY_FIELDS')
+ for key in ['query_success','query_correct','correctness_success','identity_complete','platform_join_complete','collector_s3_capture_complete']:
+  _recorder_review_need(o.get(key) is True,'OBSERVATION:'+key)
+ for key in ['query_correct','identity_complete','platform_join_complete','collector_s3_capture_complete']:
+  _recorder_review_need(q.get(key) is True,'QUALIFICATION:'+key)
+ for key in ['benchmark_eligible','trace_complete','archive_complete','cleanup_success']:
+  _recorder_review_need(o.get(key) is False and q.get(key) is False,'EXCLUSION:'+key)
+ _recorder_review_need(o.get('qualification_errors')==q.get('qualification_errors')==['TRACE_ARCHIVE_AUDIT_INCOMPLETE'],'QUALIFICATION_ERRORS')
+ _recorder_review_need(o.get('cleanup_errors')==[] and o.get('failure') is None and o.get('controller_terminal_failure') is not True,'OTHER_FAILURE')
+ _recorder_review_need(outcome.get('platform',{}).get('join_complete') is True and outcome['platform'].get('request_id')==o.get('request_id')==helper.get('aws_request_id'),'PLATFORM_JOIN')
+ _recorder_review_need(t.get('complete') is False and set(t.get('failure_reasons',[]))==_RECORDER_REVIEW_REASONS and len(t['failure_reasons'])==3,'_RECORDER_REVIEW_REASONS')
+ for k in ['attempted_events','written_events','rejected_events','configured_producer_wait_ms']:
+  _recorder_review_need(type(t.get(k)) is int and 0<=t[k]<2**64,'COUNTER:'+k)
+ _recorder_review_need(t['configured_producer_wait_ms']==100,'WAIT')
+ _recorder_review_need(t['rejected_events']>0 and t['written_events']>0 and t['attempted_events']==t['written_events']+t['rejected_events'],'COUNTER_BALANCE')
+ _recorder_review_need(helper.get('status')=='INCOMPLETE' and helper.get('trace_complete') is False and helper.get('final_workspace_cleanup') is False,'RETAINED_WORKSPACE')
+ _recorder_review_need(all(helper.get(k) is True for k in ['archive_complete','resources_complete','declared_resources_complete','worker_prefix_unchanged']),'HELPER_FLAGS')
+ for key in ['retention_integrity_audit','resource_identity_audit']:
+  _recorder_review_need(helper.get(key,{}).get('complete') is True and helper[key].get('errors')==[],'HELPER_AUDIT:'+key)
+ _recorder_review_need(helper['retention_integrity_audit'].get('chunk_count')==len(t['chunks']),'CHUNK_COUNT')
+ _recorder_review_need(auditor.get('trace_integrity_status')=='NOT_RUN' and auditor.get('trace_audit') is None,'AUDITOR_STATUS')
+ _recorder_review_need(preservation.get('status')=='DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE' and preservation.get('trace_complete') is False and preservation.get('benchmark_eligible') is False,'PRESERVATION_STATUS')
+ expected={}
+ def add(key,sha,size):
+  _recorder_review_need(type(size) is int and size>0 and isinstance(key,str) and key.startswith(request['artifact_prefix']+'/'),'OBJECT_IDENTITY')
+  _recorder_review_need(not key.startswith('/') and PurePosixPath(key).as_posix()==key and all(part not in ('','.','..') for part in key.split('/')),'OBJECT_PATH')
+  _recorder_review_need(isinstance(sha,str) and re.fullmatch('[0-9a-f]{64}',sha) is not None,'OBJECT_HASH')
+  _recorder_review_need(key not in expected,'DUPLICATE_DECLARATION');expected[key]=(sha,size)
+ for a in index['artifacts']:
+  s=a['source'];_recorder_review_need(s.get('bucket',request['artifact_bucket'])==request['artifact_bucket'],'BUCKET');add(s.get('key',s.get('s3_key')),a['sha256'],a['bytes'])
+ for ch in t['chunks']:
+  _recorder_review_need(type(ch.get('ordinal')) is int and 0<=ch['ordinal']<2048 and ch.get('filename')==f"chunk-{ch['ordinal']:08d}.gtrace",'CHUNK_FILENAME')
+  add(request['artifact_prefix']+'/trace/'+ch['filename'],ch['sha256'],ch['bytes'])
+ actual={}
+ for obj in preservation['objects']:
+  key=obj['key'];_recorder_review_need(key not in actual,'DUPLICATE_PROOF');_recorder_review_need(obj.get('verification')=='DOWNLOADED_FULL_OBJECT_SHA256' and obj.get('bucket')==request['artifact_bucket'],'GET_PROOF');actual[key]=(obj['sha256'],obj['bytes'])
+ _recorder_review_need(expected==actual,'OBJECT_INVENTORY')
+ _recorder_review_need(type(preservation.get('total_bytes')) is int and preservation['total_bytes']==sum(size for sha,size in actual.values()),'PROOF_TOTAL_BYTES')
+ _recorder_review_need(type(preservation.get('trace_chunks')) is int and preservation['trace_chunks']==len(t['chunks']),'PROOF_TRACE_CHUNKS')
+ _recorder_review_need(_recorder_review_digest(outcome)==before,'OUTCOME_MUTATED')
+ return {'status':'ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY','attempt_id':aid,'raw_evidence_sha256':{key:hashlib.sha256(raw).hexdigest() for key,raw in raw_evidence.items()},'canonical_outcome_sha256':before,'hash_convention':'Dispatch/outcome raw JSON record bytes excluding line delimiter; other evidence complete raw file bytes. Canonical hashes explicitly labelled separately.','trace_complete':False,'benchmark_eligible':False,'dispatch_authorized':False,'caps_changed':False}
+
+
+def reviewed_recorder_capacity_loss(root, config, block, outcome, records):
+    """Acknowledge one preserved, settled loss; never changes cohort or budgets."""
+    root = Path(root).resolve()
+    if block == 'reserve':
+        return False
+    aid = outcome.get('attempt_id')
+    if not isinstance(aid, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}', aid):
+        raise ValueError('RECORDER_REVIEW_ATTEMPT_ID')
+    rel = f'evidence/reviews/recorder-capacity-loss/{aid}.json'
+    path = root / rel
+    if not path.exists() and not path.is_symlink():
+        return False
+    def read_raw(relative, cap=32 * 1024 * 1024):
+        if not isinstance(relative, str) or Path(relative).is_absolute() or '..' in Path(relative).parts:
+            raise ValueError('RECORDER_REVIEW_PATH')
+        candidate = contained(root, relative)
+        if not candidate.is_file() or candidate.stat().st_size > cap:
+            raise ValueError('RECORDER_REVIEW_FILE_CAP')
+        raw = candidate.read_bytes()
+        if len(raw) > cap:
+            raise ValueError('RECORDER_REVIEW_FILE_CHANGED')
+        return raw
+    review = _recorder_review_strict_json(read_raw(rel, 256 * 1024))
+    if (type(review.get('schema_version')) is not int or review.get('schema_version') != 1
+            or review.get('status') != 'ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS'
+            or review.get('decision') != 'ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS'
+            or review.get('attempt_id') != aid or review.get('block') != block
+            or review.get('cell_id') != outcome.get('cell_id')
+            or review.get('campaign_id') != config.get('campaign_id')):
+        raise ValueError('RECORDER_REVIEW_IDENTITY')
+    for name in ('reviewed_utc', 'rationale'):
+        if not isinstance(review.get(name), str) or not review[name].strip() or len(review[name]) > 4096:
+            raise ValueError('RECORDER_REVIEW_HUMAN_FIELDS')
+    from datetime import datetime
+    try:
+        reviewed_at = datetime.fromisoformat(review['reviewed_utc'].replace('Z', '+00:00'))
+        if reviewed_at.utcoffset() is None:
+            raise ValueError('timezone required')
+    except (TypeError, ValueError) as error:
+        raise ValueError('RECORDER_REVIEW_TIMESTAMP') from error
+    reviewers = review.get('reviewed_by')
+    if (not isinstance(reviewers, list) or len(reviewers) < 2
+            or any(not isinstance(x, str) or not x.strip() or len(x) > 256 for x in reviewers)
+            or len(set(reviewers)) != len(reviewers)):
+        raise ValueError('RECORDER_REVIEW_REVIEWERS')
+    for name in ('trace_promoted', 'budget_refunded', 'caps_changed', 'cell_declared_infeasible', 'automatic_future_recovery'):
+        if review.get(name) is not False:
+            raise ValueError('RECORDER_REVIEW_PROTECTED_CHANGE')
+    expected = {'config_sha256': digest(root / 'config/campaign.json'),
+                'source_freeze_sha256': digest(root / 'evidence/source/freeze.json'),
+                'controller_sha256': digest(Path(__file__))}
+    if any(review.get(key) != value for key, value in expected.items()):
+        raise ValueError('RECORDER_REVIEW_ACTIVE_SOURCE_OR_CONFIG')
+    frozen_config = _recorder_review_strict_json(read_raw('config/campaign.json'))
+    wait = frozen_config.get('telemetry_resource_contract', {}).get('recorder', {}).get('producer_wait_ms')
+    if type(wait) is not int or wait != 100 or frozen_config.get('campaign_id') != config.get('campaign_id'):
+        raise ValueError('RECORDER_REVIEW_FROZEN_WAIT')
+    raw_evidence = {}
+    pairs = {'DISPATCH': [], 'OUTCOME': []}
+    pair_order = []
+    with ledger_path(root, block).open('rb') as stream:
+        while raw := stream.readline(32 * 1024 * 1024 + 1):
+            if len(raw) > 32 * 1024 * 1024 or not raw.endswith(b'\n'):
+                raise ValueError('RECORDER_REVIEW_LEDGER_RECORD')
+            row = _recorder_review_strict_json(raw)
+            if row.get('attempt_id') == aid and row.get('record_type') in pairs:
+                pairs[row['record_type']].append((row, raw[:-1]))
+                pair_order.append(row['record_type'])
+    if any(len(value) != 1 for value in pairs.values()):
+        raise ValueError('RECORDER_REVIEW_UNIQUE_SETTLED_PAIR')
+    if pair_order != ['DISPATCH', 'OUTCOME']:
+        raise ValueError('RECORDER_REVIEW_SETTLEMENT_ORDER')
+    dispatch, raw_evidence['dispatch'] = pairs['DISPATCH'][0]
+    recorded, raw_evidence['outcome'] = pairs['OUTCOME'][0]
+    if _recorder_review_digest(recorded) != _recorder_review_digest(outcome):
+        raise ValueError('RECORDER_REVIEW_OUTCOME_CHANGED')
+    refs = review.get('evidence_refs')
+    if not isinstance(refs, dict) or set(refs) != {'request', 'artifact_index', 'helper', 'auditor', 'preservation'}:
+        raise ValueError('RECORDER_REVIEW_REFERENCE_SET')
+    base = str(Path(outcome['artifact_index_path']).parent)
+    fixed = {'request': base + '/request.json', 'artifact_index': outcome['artifact_index_path'],
+             'helper': base + '/helper-capture-join.json', 'auditor': base + '/trace-auditor-receipt.json'}
+    docs = {}
+    for name, ref in refs.items():
+        if not isinstance(ref, dict) or set(ref) != {'path', 'bytes', 'sha256'}:
+            raise ValueError('RECORDER_REVIEW_REFERENCE_SHAPE')
+        if name in fixed and ref['path'] != fixed[name]:
+            raise ValueError('RECORDER_REVIEW_REFERENCE_PATH')
+        raw = read_raw(ref['path'])
+        if type(ref['bytes']) is not int or ref['bytes'] != len(raw) or hashlib.sha256(raw).hexdigest() != ref['sha256']:
+            raise ValueError('RECORDER_REVIEW_REFERENCE_HASH')
+        raw_evidence[name] = raw
+        docs[name] = _recorder_review_strict_json(raw)
+    if (dispatch.get('request_path') != fixed['request']
+            or dispatch.get('request_sha256') != hashlib.sha256(raw_evidence['request']).hexdigest()):
+        raise ValueError('RECORDER_REVIEW_DISPATCH_REQUEST_BINDING')
+    if docs['request']['expected_identities']['config'] != expected['config_sha256']:
+        raise ValueError('RECORDER_REVIEW_REQUEST_CONFIG')
+    assessment = _recorder_review_assess(dispatch, recorded, docs['request'], docs['artifact_index'],
+        docs['helper'], docs['auditor'], docs['preservation'], raw_evidence)
+    if review.get('raw_evidence_sha256') != assessment['raw_evidence_sha256']:
+        raise ValueError('RECORDER_REVIEW_RAW_EVIDENCE_HASHES')
+    if (docs['preservation'].get('query_invoked') is not False
+            or docs['preservation'].get('test_fixture_only') is not None):
+        raise ValueError('RECORDER_REVIEW_PRESERVATION_PROVENANCE')
+    return True

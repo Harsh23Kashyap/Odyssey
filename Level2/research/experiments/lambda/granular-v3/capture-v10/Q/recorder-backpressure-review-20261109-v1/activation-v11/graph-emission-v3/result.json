@@ -1,0 +1,60 @@
+{
+  "bridge_refs": {
+    "activation_ref": {
+      "bytes": 3872,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+      "sha256": "4b342b2dd001521cffc6769d60df3cf66a97bf983d3c16e48991ee10f4ff820e"
+    },
+    "candidate_ref": {
+      "bytes": 12525,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+      "sha256": "00013aec7c7b8a7bc38cb1679aec55fb47a20b5fcd5a8000f4b39d12cf9f320a"
+    },
+    "root_review_ref": {
+      "bytes": 3648,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+      "sha256": "49c50a8dfc49e69c4898b175d36e149b15cba36ac1a662ecff4cf0fe1cde77c9"
+    }
+  },
+  "cap_activation_ref": {
+    "bytes": 3787,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json",
+    "sha256": "537b5ef106393eb2c394e480aea68374671fe2ad27538a840c8ba9ea152b1689"
+  },
+  "cap_candidate_ref": {
+    "bytes": 10119,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
+    "sha256": "1694ad148cb707c676c6883a72d478bedcc58effd2abd02af3de1a4fdad218e1"
+  },
+  "cap_review_ref": {
+    "bytes": 4130,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json",
+    "sha256": "230f64e55ceee7409b606365e23072da71eb57ed40b4c8377a4fd98cfee389f0"
+  },
+  "finished_utc": "2026-11-09T16:53:15.603179+00:00",
+  "installed_source_entries_verified": 46015,
+  "query_invoked": false,
+  "remaining": "Strict source/bridge/cap verification, full local suite and normal admission",
+  "reserve_access": false,
+  "source_candidate_ref": {
+    "bytes": 24157,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
+    "sha256": "abecd233a548c2fd8aa26a4bd8f067fa3c9382b4b01d7c84538e9dcd7c12eab5"
+  },
+  "source_review_ref": {
+    "bytes": 20793,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json",
+    "sha256": "312a8612bc311960617c2a3db5f057f04f9305b2f676d512df29c40cacd9fe33"
+  },
+  "status": "SUCCESSOR_GRAPH_EMITTED_CANONICAL_METADATA_PROMOTED_NOT_CAMPAIGN_ADMISSION",
+  "successor_build_ref": {
+    "bytes": 12278,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/build-candidate.json",
+    "sha256": "fe277415a986f21654e1cb58219a60e24584df9692a6fcc3b59f360705f7ac57"
+  },
+  "successor_freeze_ref": {
+    "bytes": 15148868,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/freeze-candidate.json",
+    "sha256": "a916c74232a8dc31846fd920513653eefcc94e79d0a44c11bc0fd625f09a2f6a"
+  }
+}

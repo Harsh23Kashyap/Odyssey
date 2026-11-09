@@ -1,0 +1,19 @@
+{
+  "campaign_admission": false,
+  "dependency_and_native_parent_closure_retained_from_predecessor": true,
+  "installed_source_entries_verified": 46015,
+  "object_audit_ref": {
+    "bytes": 449,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/object-audit-result.json",
+    "sha256": "81fe69e73a78bf342d103ebc6090b33d0985004cbaeab99d91c7e98bd5353306"
+  },
+  "query_invoked": false,
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T16:52:57.918871+00:00",
+  "status": "ROOT_REVIEWED_LOCAL_SOURCE_OBJECT_CLOSURE_ONLY",
+  "successor_freeze_ref": {
+    "bytes": 15148868,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v3/freeze-candidate.json",
+    "sha256": "a916c74232a8dc31846fd920513653eefcc94e79d0a44c11bc0fd625f09a2f6a"
+  }
+}

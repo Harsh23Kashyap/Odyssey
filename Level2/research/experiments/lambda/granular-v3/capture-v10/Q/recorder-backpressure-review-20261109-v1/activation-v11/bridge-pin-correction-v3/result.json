@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_BRIDGE_SOURCE_PIN_UPDATED_NO_POLICY_CHANGE",
+  "finished_utc": "2026-11-09T16:50:41.714110+00:00",
+  "old_cap_sha256": "09da351e98f885bb70bdfd1f12321a860b57322562ca85b861156c05bb80c53b",
+  "new_cap_sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+  "bridge_sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+  "bridge_bytes": 32773,
+  "cap_policy_ast_unchanged": true,
+  "query_invoked": false
+}

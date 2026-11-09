@@ -1,0 +1,8 @@
+{
+  "finished_utc": "2026-11-09T16:49:58.071251+00:00",
+  "exit_code": 1,
+  "status": "FAIL",
+  "log_sha256": "519f8873f4f042ec83d5e7eac41df60c7427a93b1bf49bf0fbf3f444243a7e2e",
+  "log_bytes": 191574,
+  "query_invoked_by_runner": false
+}

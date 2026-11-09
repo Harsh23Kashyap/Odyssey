@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-09T16:56:16.457730+00:00",
+  "normal_reuse_action_id": "b57fdbbe6c7d45819a4224b0a71f2861",
+  "python_tests": {
+    "methods": 890,
+    "elapsed_seconds": 51.813,
+    "result": "PASS"
+  },
+  "overall_result": "FAILED_AFTER_PYTHON_PASS",
+  "error": "NON_CONTROLLER_SOURCE_DIFF:config/model-protocol.json",
+  "recovery": "Run normal verify-local with fresh Rust suites",
+  "fresh_test_environment": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "worker_release_binary_changed": false,
+  "query_invoked": false
+}
