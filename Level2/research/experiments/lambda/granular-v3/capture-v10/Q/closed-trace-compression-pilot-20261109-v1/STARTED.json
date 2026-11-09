@@ -1,0 +1,20 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-09T23:21:24.388587+00:00",
+  "operation": "Compress a COPY of one closed orphan trace object; original unchanged",
+  "command": [
+    "/usr/bin/ditto",
+    "--hfsCompression",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q18-sf10-m1769-n1-on/b8fdc41b-6962-40d2-98e9-f08c6da77f9a/orphan-salvage/94ea872432d74bcca0a8fae3531edfc2/objects/c962219c3dd9c7c1347287e5e6414514858c0588faef75e447f7c8fd78e31cd7",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/closed-trace-compression-pilot-20261109-v1/compressed-copy.gtrace"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "source_ref": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/b8fdc41b-6962-40d2-98e9-f08c6da77f9a/orphan-salvage/94ea872432d74bcca0a8fae3531edfc2/objects/c962219c3dd9c7c1347287e5e6414514858c0588faef75e447f7c8fd78e31cd7",
+    "bytes": 4194264,
+    "sha256": "c962219c3dd9c7c1347287e5e6414514858c0588faef75e447f7c8fd78e31cd7"
+  },
+  "original_replaced": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

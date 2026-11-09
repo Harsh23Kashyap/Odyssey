@@ -1,0 +1,17 @@
+{
+  "status": "COPY_LOGICAL_BYTES_VERIFIED_ORIGINAL_UNCHANGED",
+  "finished_utc": "2026-11-09T23:21:24.411255+00:00",
+  "source_logical_bytes": 4194264,
+  "source_allocated_bytes": 4194304,
+  "copy_allocated_bytes": 528384,
+  "copy_flags": 32,
+  "copy_transparently_compressed": true,
+  "allocation_ratio": 0.1259765625,
+  "sha256": "c962219c3dd9c7c1347287e5e6414514858c0588faef75e447f7c8fd78e31cd7",
+  "original_replaced": false,
+  "source_changed": false,
+  "campaign_gate_changed": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "limitation": "One local copy only; no bulk compression or active-file change performed."
+}
