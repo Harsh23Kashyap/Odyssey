@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-09T20:31:35.179308+00:00",
+  "operation": "Prepare non-authorizing current local resource bindings for final cleanup readiness",
+  "aws_calls": false,
+  "resource_mutation": false,
+  "reserve_access": false
+}

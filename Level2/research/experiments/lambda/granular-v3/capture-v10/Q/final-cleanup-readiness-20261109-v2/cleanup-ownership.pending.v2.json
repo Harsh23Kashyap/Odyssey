@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-09T20:31:35.180262+00:00",
+  "status": "PENDING_FINAL_CLOSURE_LIVE_INVENTORY_AND_ROOT_REVIEW",
+  "account": "356764711652",
+  "region": "us-west-1",
+  "controller_source_ref": {
+    "path": "evidence/source/freeze.json",
+    "bytes": 15148868,
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "controller_build_ref": {
+    "path": "evidence/build/manifest.json",
+    "bytes": 12278,
+    "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+  },
+  "known_current_function_bindings": [
+    {
+      "role": "main",
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769:1",
+      "version": "1",
+      "memory_mb": 1769,
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "bytes": 13755,
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "saved_tags": null,
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    },
+    {
+      "role": "main",
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072:1",
+      "version": "1",
+      "memory_mb": 3072,
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "bytes": 13755,
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "saved_tags": null,
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    },
+    {
+      "role": "main",
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144:1",
+      "version": "1",
+      "memory_mb": 6144,
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "bytes": 13755,
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "saved_tags": null,
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    },
+    {
+      "role": "main",
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240:1",
+      "version": "1",
+      "memory_mb": 10240,
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "bytes": 13755,
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "saved_tags": null,
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    },
+    {
+      "role": "output-and-operator-probe",
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769:1",
+      "version": "1",
+      "memory_mb": 1769,
+      "source_freeze_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+      "build_manifest_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+      "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/output-deployment-index.json",
+        "bytes": 10030,
+        "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+      },
+      "saved_tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    },
+    {
+      "role": "output-and-operator-probe",
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240:1",
+      "version": "1",
+      "memory_mb": 10240,
+      "source_freeze_sha256": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+      "build_manifest_sha256": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+      "package_sha256": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+      "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1",
+      "deployment_index_ref": {
+        "path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/evidence/qualification/current-output-role/output-deployment-index.json",
+        "bytes": 10030,
+        "sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e"
+      },
+      "saved_tags": {
+        "Name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+        "Owner": "harsh",
+        "Project": "EdinburghLambdaGranularV3",
+        "build_manifest": "279c68f955c3141e8649563a217bedf6d8090218f4f08445b43b2965760870e6",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9",
+        "worker_role": "output"
+      },
+      "live_existence_verified": false,
+      "current_ownership_verified": false,
+      "aliases_versions_verified": false,
+      "cleanup_authorized": false
+    }
+  ],
+  "operator_role_reuses_output_functions": true,
+  "operator_role_manifest_ref": {
+    "path": "evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json",
+    "bytes": 133087,
+    "sha256": "cb685465bce5f3c217f284ae10f60312c508d5a199be938d9615f08baedb63e9"
+  },
+  "known_layer_consumers": {
+    "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1": [
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m1769:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-13285c62-3a752e08-m10240:1"
+    ]
+  },
+  "auditor_ownership": "UNRESOLVED_REQUIRES_ORIGINAL_CREATION_AND_CURRENT_CONFIG_PROOF",
+  "historical_generation_inventory_complete": false,
+  "all_layer_consumers_verified": false,
+  "live_inventory_complete": false,
+  "cleanup_authorized": false,
+  "s3_input_or_evidence_deletion_allowed": false,
+  "actual_deletions": 0,
+  "current_command_gap": [
+    "controller.cleanup covers only the main resolved generation, not the output/operator shared functions or auditor.",
+    "Current layer cleanup does not enumerate all aliases, versions or layer consumers.",
+    "The CLI close/archive-upload prerequisites do not by themselves prove remote raw audit completion, real analysis replay or a root-reviewed complete ownership inventory."
+  ],
+  "required_before_any_final_deletion": [
+    "Complete actual scientific/platform/model/report gates and settle live attempts.",
+    "Pass full remote raw durability audit, required analysis replay and final archive upload.",
+    "Fresh complete owned-resource inventory including historical generations, output/operator functions and auditor, with original ownership proof.",
+    "Verify exact current account/region/configuration/code/source/build/tags/aliases/versions and all layer consumers.",
+    "Approve an exact root-reviewed cleanup inventory and implementation that covers all roles; reject unknown/changed resources.",
+    "Delete only proven phase workers, verify absence, and remove a shared layer only after its last verified consumer; retain all inputs/evidence and report ongoing storage costs."
+  ],
+  "superseded_metadata_ref": {
+    "path": "evidence/qualification/final-closure-ownership-v1/metadata-r1/cleanup-ownership.pending.json",
+    "bytes": 10682,
+    "sha256": "c1ae554ed0cadd831341b63d34708f7801c141cba7338dfbcaccf0413f120cb7"
+  },
+  "source_inspection_refs": [
+    {
+      "path": "python/campaign.py",
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    }
+  ],
+  "aws_calls": false,
+  "resource_mutation": false,
+  "reserve_access": false,
+  "scope": "Local deployment bindings only, not a live AWS inventory, deletion permission or passing cleanup gate."
+}

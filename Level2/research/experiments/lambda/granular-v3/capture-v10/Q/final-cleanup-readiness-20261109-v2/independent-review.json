@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-09T20:34:28.026380+00:00",
+  "reviewer": "recorder_timeout_review",
+  "status": "NON_AUTHORIZING_LOCAL_METADATA_REVIEW_PASS",
+  "candidate_ref": {
+    "path": "Q/final-cleanup-readiness-20261109-v2/cleanup-ownership.pending.v2.json",
+    "sha256": "ba47ca2b740cb05d886eea36e6668516995be1f535f1f1f93d81c37557f6c761"
+  },
+  "checked": [
+    "Four main and two output/operator rows match exact deployment index bytes/hashes and resource identities.",
+    "All six declared current functions share the native99 telemetry layer.",
+    "T manifest reuses W functions; no extra deployment invented.",
+    "Controller source/build refs match b53/ac937.",
+    "Live ownership, historical census, auditor proof and all-consumer checks remain unresolved; all deletion flags false.",
+    "Cleanup gap descriptions match installed close/cleanup code."
+  ],
+  "aws_calls": false,
+  "resource_mutation": false,
+  "reserve_access": false
+}
