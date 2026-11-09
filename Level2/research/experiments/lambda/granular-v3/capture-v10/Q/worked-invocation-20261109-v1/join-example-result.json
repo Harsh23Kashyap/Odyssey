@@ -1,0 +1,12 @@
+{
+  "status": "NATIVE_JOIN_EXAMPLE_AND_SOURCE_SEMANTICS_RECORDED_TRACE_RESTORE_AUTH_REQUIRED",
+  "finished_utc": "2026-11-09T14:33:32.347098+00:00",
+  "files": {
+    "EXAMPLE.md": "28b682139eeaa773f4a52c6a2efa9bd79d1b73cedef40476b787df755eb1b236",
+    "example.json": "8fde649948ac2b577c0002928b1f410a6ee2498441302a3cceca2999b197126a",
+    "restore_trace.py": "bd4e2edfe852c9887934732da2a359617470fc5952101b468144bc7f8efb946c",
+    "restore-started.json": "e56ac123a60bebce69ef67f0ef8925dbf52b6e0963afd1bb4460303afa0c753c",
+    "restore-result.json": "98a7fce5873d6c9c5190af76b3a68d0ce0d8f242d7b2d6b5ca89ed1c1b82eb31"
+  },
+  "next_dependency": "Renew Edinburgh AWS session, then restore exact indexed chunks and parse spans; no benchmark retry."
+}

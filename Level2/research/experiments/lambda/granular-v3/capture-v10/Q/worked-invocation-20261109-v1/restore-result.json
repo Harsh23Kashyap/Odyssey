@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "finished_utc": "2026-11-09T14:32:31.801562+00:00",
+  "exception_type": "LoginRefreshRequired",
+  "error": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'."
+}
