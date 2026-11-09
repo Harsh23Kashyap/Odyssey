@@ -633117,3 +633117,8 @@ The reviewer confirmed a concrete delay source: settle_function_failure synchron
 ### Closed trace filesystem-compression pilot
 
 A copy-only pilot used /usr/bin/ditto --hfsCompression on one already settled, independently verified orphan trace object. It preserved all 4,194,264 logical bytes and their SHA-256 while allocated space fell from 4,194,304 to 528,384 bytes (ratio 0.1259765625); UF_COMPRESSED was observed. Original inode, mtime and full content hash remained unchanged. No active artifact, frozen source, gate or attempt changed. This is one-copy evidence only, not a bulk compression or generalized savings claim. The previous historical compression implementation requires the campaign lock; no such mutation is run alongside this active controller. Disk headroom remains about 52 GiB, above the 48 GiB guard. [Exact command and source identity](capture-v10/Q/closed-trace-compression-pilot-20261109-v1/STARTED.json) and [pilot result](capture-v10/Q/closed-trace-compression-pilot-20261109-v1/result.json).
+
+
+### Study-guide resource failure worked example
+
+Added an evidence-backed Q18 example distinguishing a fully captured ENGINE_MEMORY_EXHAUSTED query from a platform OOM with only partial trace salvage. It preserves engine-reported units and explicitly excludes failed invocations from successful model timings. HTML parser verification passed; no visual render is claimed. No runtime source, gate, model or reserve changed. [Documentation receipt](capture-v10/Q/study-resource-failure-example-20261109-v1/result.json).
