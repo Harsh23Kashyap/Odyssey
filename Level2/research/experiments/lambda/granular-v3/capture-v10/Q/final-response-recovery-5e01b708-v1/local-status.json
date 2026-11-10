@@ -1,0 +1,15 @@
+{
+  "status": "AWAITING_AWS_AUTHENTICATION_BEFORE_RECONCILIATION",
+  "utc": "2026-11-10T03:07:52.495008+00:00",
+  "terminal_sha256": "720562033f77838ee03b33a3ebee313b2072d36f11d83351eb1ff9e50e88aa51",
+  "dispatches": 473,
+  "outcomes": 472,
+  "unresolved_attempt": "5e01b708-770d-45b9-953a-685c16bfe658",
+  "primary_error": "S3 HeadObject 400 Bad Request",
+  "terminal_error": "SESSION_OBJECT_GET_FAILED",
+  "subsequent_sts_error": "ExpiredToken",
+  "root_cause_caution": "Expired session verified subsequently; original S3 400 did not explicitly identify expiration.",
+  "worker_reinvoked": false,
+  "proof_prepared": true,
+  "proof_executed": false
+}

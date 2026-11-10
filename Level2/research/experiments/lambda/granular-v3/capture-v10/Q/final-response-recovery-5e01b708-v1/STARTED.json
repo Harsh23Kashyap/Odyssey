@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T03:06:34.589475+00:00",
+  "purpose": "Reconcile saved final invoke response without worker reinvocation after S3 HEAD 400 and auditor close failure",
+  "attempt_id": "5e01b708-770d-45b9-953a-685c16bfe658",
+  "worker_reinvoke": false,
+  "command": "python/campaign.py reconcile --block overhead --attempt-id 5e01b708-770d-45b9-953a-685c16bfe658 --proof Q/final-response-recovery-5e01b708-v1/proof.json"
+}

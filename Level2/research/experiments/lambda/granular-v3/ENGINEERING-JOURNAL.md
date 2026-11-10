@@ -2,21 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-## Current status (2026-11-10T02:20:23.115022+00:00)
+Cloud capture is stopped pending AWS authentication and reconciliation of attempt `5e01b708-770d-45b9-953a-685c16bfe658`. Action `8d2f25f0dd624a4e9e90cd405ddc8ace` is terminal after S3 HEAD 400 and an auditor close error; a subsequent STS check returned ExpiredToken. The ledger has 473 dispatches and 472 outcomes. The saved final invoke response and metadata have a hash-bound recovery proof under `capture-v10/Q/final-response-recovery-5e01b708-v1/`; reconciliation has not run and the worker will not be blindly retried. Source and native identities remain unchanged.
 
-**ACTIVE full goal; the exact settled recorder loss is reviewed and acknowledged, and ordinary overhead capture has resumed.**
-
-Ordinary overhead action `644346d0c4bc40359b3128b8053dc86d` ended PAUSED_RECORDER_FAILURE after65 new attempts:26 conditioning,38 retained and one excluded. Sixty-four new outcomes are capture eligible. The cumulative ledger is fully settled at445 dispatches/445 outcomes. The full overhead block is incomplete.
-
-Exact failed attempt `fcad928b-9cfb-41ca-ad0b-42a646d647f5`, Q3/SF10/1769MB/N1/tracing-on, completed the query correctly but wrote264364 of342578 attempted events and rejected78214. Reasons are REMOTE_PRODUCER_INCOMPLETE, PRODUCER_BACKPRESSURE_TIMEOUT and EVENT_COUNT_MISMATCH. Trace/archive/cleanup flags are false; identity, correctness and platform joins passed. It remains excluded and charged. No retry, trace promotion, automatic acknowledgement or budget change is authorized by this failure. All 83 declared partial objects (51,573,143 bytes) passed independent full-GET/SHA verification. Final independent review and the installed isolated loader passed; guarded publication action70004c4a447c4aaca3d892fc490f9b65 succeeded with the445/445 ledger unchanged. New ordinary overhead action8d2f25f0dd624a4e9e90cd405ddc8ace is live under --limit500; it is not complete.
-
-Earlier exact acknowledgements cover2f495869,56763f9a and82ed40f0. The fourth acknowledgement covers onlyfcad928b; no receipt covers future failures. The previous closed ledger and newer431-dispatch/430-outcome live prefix are remotely preserved and full-GET/hash verified; the live prefix explicitly keeps one pending attempt at its snapshot and is not batch closure.
-
-Native source/build remain99a0fdc0/2731cf75; controller freeze/build remainb53adbfc/ac937530. Readiness40/40, local validation and prior stress/calibration evidence remain preserved. Q18/SF10/3072MB/N2/on completed two conditioning plus three retained full-capture observations in the same process. Resource failures and incomplete captures stay visible.
-
-An isolated auxiliary correction fixes stale generation selection and evidence-reference schema handling. It passed22 focused checks and191 artifact references; live source is unchanged. A reviewed controller-only source/bridge transition is prepared in outline, not activated; native reuse requires exact existing checks.
-
-Approximately35% of the full approved plan is done and65% remains. The documented conditional remaining-time range is7–14days, assuming stable access/no major repair; new failures can extend it. This is a subjective milestone/runtime estimate, not budget consumption or a deadline. Finish overhead, platform evidence/operator mapping and qualification before auxiliary/discovery. No granularv3 fitted/frozen model exists yet. Confirmation, unopened reserve integrity capture, full archive/replay/report and reviewed cleanup remain incomplete. Reserve outcomes remain unopened. Cleanup ownership/permissions and study-guide visual verification remain unresolved.
+Approximately 35% of the full approved plan is done and 65% remains. The conditional remaining-time estimate is 7–14 days assuming stable access and no major repairs; authentication downtime and new failures may extend it. This is a subjective milestone estimate, not attempt consumption. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Confirmation, sealed reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding. The reserve remains unopened.
 
 <!-- CURRENT ENGINEERING STATE END -->
 
@@ -633234,3 +633222,7 @@ New budgeted attempt d6410a20-8047-4ddd-9f60-440c7fe3b478 for Q3-sf10-m1769-n1-o
 ### Conditional full-scope estimate refreshed from five closed batches
 
 Added the65-attempt closed ordinary batch to the prior four same-controller batches. Independent review verified all receipt hashes/counts/elapsed values and recomputed336 total attempts,76.078560328seconds per attempt, conservative7675 remaining design slots and6.758136 nominal capture days. With1.5x slower-mix scenario and1–3engineering/analysis/archive/report/cleanup days, rounded range is7–14days. This supersedes7–13days, not a deadline or confidence interval; future failures/reconditioning/access interruptions can extend it. Overall35%done/65%left remains the separate subjective milestone estimate; no new model was fitted and reserve data was not read. [Derivation](capture-v10/Q/overall-progress-estimate-20261110-v5/estimate.json) and [independent review](capture-v10/Q/overall-progress-estimate-20261110-v5/independent-arithmetic-review.json).
+
+### 2026-11-10: Saved-response reconciliation prepared after cloud evidence-fetch failure
+
+The ordinary overhead action ended after 28 new dispatches: 27 settled outcomes and one unresolved final response. The primary saved error is S3 HeadObject 400 Bad Request; auditor shutdown then raised SESSION_OBJECT_GET_FAILED. A subsequent STS verification returned ExpiredToken, which establishes the current authentication blocker without proving the original 400 cause. Exact response and metadata SHA-256 values are preserved in [the recovery proof](capture-v10/Q/final-response-recovery-5e01b708-v1/proof.json), with STARTED and local-status receipts. Reconciliation has not yet executed. All charges remain; no worker reinvocation, source change, gate override or reserve access occurred.
