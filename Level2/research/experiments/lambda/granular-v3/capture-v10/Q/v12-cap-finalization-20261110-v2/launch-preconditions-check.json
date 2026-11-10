@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-11-10T18:04:08.704089+00:00",
+  "query_invoked": false,
+  "cap_activation_pending": true,
+  "status": "LAUNCH_PRECONDITIONS_PASS_CAP_AND_DEPLOY_READINESS_REFRESH_STILL_PENDING"
+}

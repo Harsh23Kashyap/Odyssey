@@ -1,0 +1,72 @@
+{
+  "campaign_admission": false,
+  "completed_utc": "2026-11-10T18:05:06.265534+00:00",
+  "deployment_authorized": false,
+  "dispatch_refunds": false,
+  "independent_review_ref": {
+    "bytes": 14402,
+    "path": "Q/v12-cap-finalization-20261110-v2/independent-review-result.json",
+    "sha256": "b1101fb4d96143d71e3a10e0cd087cbb35224b09357c9df4d55e870f20129b10"
+  },
+  "published_refs": [
+    {
+      "bytes": 10025,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "sha256": "facf496fb9c3d75d93da92c7dbe480abf30887812d8ca3a435a3d84b2192a529"
+    },
+    {
+      "bytes": 4036,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+      "sha256": "017a5c048b77b420b8855fffafc099f0a9649ad9c4f79cb3a348ac62a17ff2a7"
+    },
+    {
+      "bytes": 3693,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json",
+      "sha256": "5848a5e56b9de6ff84d78d601965a410bf6e9d42953210faf41ee760e4f5a6ce"
+    }
+  ],
+  "query_invoked": false,
+  "readiness_caps": {
+    "Q1-sf1-m10240-n1": 3,
+    "Q1-sf1-m10240-n2": 3,
+    "Q1-sf10-m10240-n1": 3,
+    "Q1-sf10-m10240-n2": 3,
+    "Q1-sf2-m10240-n1": 3,
+    "Q1-sf2-m10240-n2": 3,
+    "Q1-sf5-m10240-n1": 7,
+    "Q1-sf5-m10240-n2": 3,
+    "Q18-sf1-m10240-n1": 3,
+    "Q18-sf1-m10240-n2": 3,
+    "Q18-sf10-m10240-n1": 3,
+    "Q18-sf10-m10240-n2": 3,
+    "Q18-sf2-m10240-n1": 3,
+    "Q18-sf2-m10240-n2": 3,
+    "Q18-sf5-m10240-n1": 3,
+    "Q18-sf5-m10240-n2": 3,
+    "Q3-sf1-m10240-n1": 3,
+    "Q3-sf1-m10240-n2": 3,
+    "Q3-sf10-m10240-n1": 3,
+    "Q3-sf10-m10240-n2": 4,
+    "Q3-sf2-m10240-n1": 9,
+    "Q3-sf2-m10240-n2": 3,
+    "Q3-sf5-m10240-n1": 3,
+    "Q3-sf5-m10240-n2": 3,
+    "Q6-sf1-m10240-n1": 3,
+    "Q6-sf1-m10240-n2": 3,
+    "Q6-sf10-m10240-n1": 3,
+    "Q6-sf10-m10240-n2": 3,
+    "Q6-sf2-m10240-n1": 7,
+    "Q6-sf2-m10240-n2": 3,
+    "Q6-sf5-m10240-n1": 3,
+    "Q6-sf5-m10240-n2": 6,
+    "Q9-sf1-m10240-n1": 3,
+    "Q9-sf1-m10240-n2": 3,
+    "Q9-sf10-m10240-n1": 3,
+    "Q9-sf10-m10240-n2": 3,
+    "Q9-sf2-m10240-n1": 3,
+    "Q9-sf2-m10240-n2": 3,
+    "Q9-sf5-m10240-n1": 3,
+    "Q9-sf5-m10240-n2": 3
+  },
+  "status": "CAP_ROOT_REVIEW_AND_SEPARATE_ACTIVATION_STRICT_CONFIGURATION_PASSED_NOT_ADMITTED"
+}
