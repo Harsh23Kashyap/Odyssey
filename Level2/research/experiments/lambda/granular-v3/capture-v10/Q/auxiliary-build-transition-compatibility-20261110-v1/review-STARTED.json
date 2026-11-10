@@ -1,0 +1,6 @@
+{
+  "observed_utc": "2026-11-10T09:48:39Z",
+  "timestamp_semantics": "Clock observed immediately before exclusive creation; exact filesystem write time not asserted.",
+  "scope": "Read-only source audit of normal build/freeze and strict runtime99 successor manifest requirements for the proposed v12 controller-only source transition.",
+  "prohibited": ["source edits", "gate writes", "ledger or reserve reads", "cloud", "dispatch", "directory-wide evidence search"]
+}

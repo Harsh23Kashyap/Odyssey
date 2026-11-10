@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "inventory_version": 3,
+  "status": "ENUMERATED_CLOSED_Q_IDENTITIES_RECORDED",
+  "finished_utc": "2026-11-10T10:01:26.285613+00:00",
+  "inventory_ref": {
+    "path": "Q/continuation-artifact-identities-20261110-v3/artifact-identities.json",
+    "bytes": 26657,
+    "sha256": "db1bede52cefe4f20861efd42431a3bb493cbd5e2b0e19bfd1c99801278df938"
+  },
+  "file_count": 86,
+  "logical_bytes": 1197225,
+  "source_payload_bytes_changed": false
+}

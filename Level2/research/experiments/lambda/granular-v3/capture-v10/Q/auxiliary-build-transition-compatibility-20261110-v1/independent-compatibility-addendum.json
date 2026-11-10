@@ -1,0 +1,118 @@
+{
+  "corrected_recommendation": {
+    "emission": "Within the successful build action, emit exactly the existing gate expected object: native parent manifest copied exactly, then change only source_freeze_sha256 to the new final freeze, previous_build_manifest_sha256 to the pinned runtime99 parent manifest SHA, and controller_transition to the normalized source authority plus pinned parent build SHA. Keep all native fields, artifact paths, native package hashes, and hosted toolchain provenance unchanged. The action receipt must bind the final manifest output; no post-hoc mutation.",
+    "mode": "Add a separate explicit strict qualified-runtime99 controller-rekey build mode/flag in the normal build action. Keep existing ordinary build and --reuse-identical-worker behavior unchanged; do not represent local cross-compiler output or normal reuse as qualified runtime99 artifacts.",
+    "proof_inputs": "Consume and revalidate the existing prefreeze result of preflight_runtime99_controller_successor, including pinned native parent refs, native_artifacts, parent deployment identity, controller source parent/current refs, planned source patch map, and prior native proof refs. Bind those exact refs into the build action inputs/receipt.",
+    "rekey_conditions": "Before emission, verify the entire worker/compiler-input closure remains byte-identical to the native parent freeze, every referenced archived bootstrap/extension/launcher/package/layer artifact exists and hashes to the parent manifest, and the parent hosted toolchain/commands/profiles remain the recorded provenance. Validate the active deployment generation and configured native hashes. Reject any changed compiler input, missing archived byte, path or hash mismatch, or parent ref drift.",
+    "verification": "Add focused campaign tests that prove the rekey output is exact, all native/compiler inputs and archive bytes match, refusal cases fail closed, and output-gate digest binds final manifest. Then run final source references/verify-local/freeze and this explicit action before emitting metadata drafts. Existing --reuse-identical-worker path remains separate and unchanged."
+  },
+  "not_authorized": [
+    "Implementation",
+    "build execution",
+    "gate writes",
+    "metadata promotion",
+    "cloud calls",
+    "ledger or reserve reads"
+  ],
+  "observed_mismatch": {
+    "active_build_host_target": "x86_64-unknown-linux-gnu",
+    "active_build_manifest_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "active_command": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "/home/runner/work/_temp/native-output/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "2"
+    ],
+    "active_manifest_toolchain_equals_local_config": false,
+    "commands_equal": true,
+    "configured_tool_paths": {
+      "cargo_lambda_archive": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "cargo_lambda_executable": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "zig_executable": "tools/zig/0.14.1/ziglang/zig",
+      "zig_wheel": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl"
+    },
+    "key_result": "Both current active and native-parent manifests record the hosted x86_64-unknown-linux-gnu toolchain, cargo path under /home/runner, and -j 2 commands. Local config pins macOS arm64 tools. The ordinary campaign builder records config/build-toolchain.json into its new manifest and its default commands use -j 4.",
+    "native_parent_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "native_parent_command": [
+      "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "/home/runner/work/_temp/native-output/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "2"
+    ],
+    "native_parent_host_target": "x86_64-unknown-linux-gnu",
+    "parent_manifest_toolchain_equals_local_config": false
+  },
+  "observed_utc": "2026-11-10T09:57:35Z",
+  "pins": {
+    "active_build_manifest": {
+      "bytes": 12278,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+      "sha256_length": 64
+    },
+    "build_toolchain_config": {
+      "bytes": 2800,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/build-toolchain.json",
+      "sha256": "f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258",
+      "sha256_length": 64
+    },
+    "campaign_build_source": {
+      "bytes": 119737,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "sha256_length": 64
+    },
+    "native_runtime99_parent_build": {
+      "bytes": 12278,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "sha256_length": 64
+    },
+    "prior_review": {
+      "bytes": 8387,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-build-transition-compatibility-20261110-v1/independent-compatibility-review.json",
+      "sha256": "97bc95c6bb126b9b294ed2878d459522e056eb6630f151fb2a4744fd1ae58493",
+      "sha256_length": 64
+    },
+    "review_started": {
+      "bytes": 423,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-build-transition-compatibility-20261110-v1/addendum-STARTED.json",
+      "sha256": "18ec356d6100a11c5f3f893b59051e3521c0afc92c07b06aabb797671ef59b8b",
+      "sha256_length": 64
+    },
+    "source_transition_gate": {
+      "bytes": 81611,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "sha256_length": 64
+    }
+  },
+  "supersedes_nothing": "This addendum supplements the immutable independent-compatibility-review.json.",
+  "timestamp_semantics": "Clock observed immediately before this addendum write; exact filesystem write time not asserted."
+}

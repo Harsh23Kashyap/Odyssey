@@ -1,0 +1,91 @@
+{
+  "decision": "The normal campaign build pipeline cannot satisfy the runtime99 transition guard as-is, including with --reuse-identical-worker. The option performs strict worker-input and binary reuse checks but still emits its ordinary manifest schema/provenance, which fails the verifier exact-object rekey condition.",
+  "limitations": [
+    "No build was run or simulated.",
+    "The source-level incompatibility is established from the normal manifest construction and exact verifier comparison; no gate or metadata state was changed.",
+    "The builder-mode recommendation is a design requirement, not an implementation or approval."
+  ],
+  "minimal_defensible_approach": {
+    "recommendation": "Add a narrowly reviewed explicit controller-successor manifest-emission path inside the normal campaign build action, so the successful build gate receipt pins the final active manifest. It must keep require_verified_sources, freeze, pinned toolchain, strict worker/layer reuse checks, artifact hash checks, and all native identity checks. It must emit exactly the strict expected native-parent rekey, deriving from the pinned runtime99 parent manifest and changing only the successor freeze hash, pinned previous_build hash, and controller_transition authority/parent fields; all other native build fields and artifact references must remain exactly validated. It must validate the current pretransition build ancestry and reject any mismatched worker inputs, package/layer bytes, toolchain, commands, or deployed-generation identity, rather than accepting package hash equality alone.",
+    "scope_note": "python/campaign.py is already present in the runtime99 controller patch allowlists, but any actual change still requires exact successor source-map/authority review and ordinary verification.",
+    "test_and_sequence": "Add focused tests for exact strict-rekey emission and refusal on native mismatch, and cover the build gate output binding. Include every source/test change in final source selectors/contract before references and verify-local; run references, verify-local, freeze, then the normal build action in this explicit mode. Draft/review metadata only after that final frozen build. No post-freeze source edits.",
+    "why_not_posthoc": "Rewriting evidence/build/manifest.json after campaign.build would fail require_gate because the successful build receipt/output hash no longer matches; gate_is_current also requires current source-freeze binding."
+  },
+  "observed_manifest_comparison": {
+    "active_manifest_currently_retains_native_artifact_paths_and_package_hashes": true,
+    "active_pretransition_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "active_pretransition_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "ordinary_new_build_shape_conflict": [
+      "artifact directory/worker/layer paths derive from the new source-freeze hash, unlike exact parent-manifest copy",
+      "reuse previous_build_manifest_sha256 is digest of the current active build manifest, not the pinned runtime99 native parent manifest",
+      "ordinary manifest has build_mode/reuse fields and no controller_transition field matching the strict rekey object"
+    ],
+    "runtime99_native_parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+  },
+  "observed_utc": "2026-11-10T09:52:54Z",
+  "pins": {
+    "active_build_manifest": {
+      "bytes": 12278,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+      "sha256_length": 64
+    },
+    "archive_source": {
+      "bytes": 26384,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py",
+      "sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1",
+      "sha256_length": 64
+    },
+    "campaign_source": {
+      "bytes": 119737,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "sha256_length": 64
+    },
+    "proposal_v3": {
+      "bytes": 17655,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v3.json",
+      "sha256": "53dc68364bbb307dfbf8408b56194ec32afe4e0887b679691dc455ea023e4356",
+      "sha256_length": 64
+    },
+    "review_started": {
+      "bytes": 469,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-build-transition-compatibility-20261110-v1/review-STARTED.json",
+      "sha256": "62236e7d16feffe4e5de436393a2b090563b98ff83aed9b97235dc1dee170af7",
+      "sha256_length": 64
+    },
+    "runtime99_bridge": {
+      "bytes": 32773,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/runtime99_controller_bridge.py",
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+      "sha256_length": 64
+    },
+    "runtime99_native_parent_build": {
+      "bytes": 12278,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "sha256_length": 64
+    },
+    "source_transition_gate": {
+      "bytes": 81611,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "sha256_length": 64
+    },
+    "toolchain_config": {
+      "bytes": 2800,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/build-toolchain.json",
+      "sha256": "f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258",
+      "sha256_length": 64
+    }
+  },
+  "scope": "Read-only review of ordinary build/freeze/gate behavior and strict runtime99 source-transition and bridge manifest requirements. No writes to source, gates, ledgers, or metadata.",
+  "source_evidence": {
+    "bridge": "python/runtime99_controller_bridge.py:302-316 binds successor build package/layer hashes to native parent and requires active freeze/build file digests equal the successor refs.",
+    "campaign_build": "python/campaign.py:573-817; build calls freeze_sources, keys artifacts by source freeze digest (around 579-582), strict reuse path records reused_manifest=digest(prior active manifest) and emits REUSED_IDENTICAL_FROZEN_WORKER_BINARIES (around 650-813), then creates new manifest_record including new artifact paths and source identity (around 769-814).",
+    "freeze_sources": "python/archive.py:430-445; freezes source_identity, actual source bytes, rows, path policy, and supersedes active evidence/source/freeze.json.",
+    "gate": "python/campaign.py:215-249 require_gate validates gate/terminal/output digests and config; 272-285 gate_is_current validates current build manifest against active freeze. A post-build manifest edit invalidates the recorded build output digest.",
+    "strict_transition": "python/current_native_qualification_transition.py:1055-1074 loads successor freeze/build, validates exact changed source paths, requires previous_build_manifest_sha256 equal pinned runtime99 parent, then requires successor_build equal a dict copy of the native parent build with only source_freeze_sha256, previous_build_manifest_sha256, and controller_transition replaced."
+  },
+  "timestamp_semantics": "Clock observed immediately before writing this audit; exact filesystem write time not asserted."
+}

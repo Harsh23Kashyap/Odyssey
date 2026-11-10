@@ -1,0 +1,6 @@
+{
+  "observed_utc": "2026-11-10T09:56:06Z",
+  "timestamp_semantics": "Clock observed immediately before exclusive creation; exact filesystem write time not asserted.",
+  "scope": "Q-only correction addendum documenting active/native build manifest toolchain and command mismatch and bounded builder-mode recommendation.",
+  "prohibited": ["source edits", "build or gate writes", "cloud", "ledger reads", "reserve reads"]
+}
