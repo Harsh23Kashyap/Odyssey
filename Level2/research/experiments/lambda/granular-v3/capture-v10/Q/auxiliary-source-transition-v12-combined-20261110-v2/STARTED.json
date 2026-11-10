@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T11:27:05.530519+00:00",
+  "purpose": "Correct independently diagnosed stale historical-freeze assertion only; preserve v1 and source candidates"
+}

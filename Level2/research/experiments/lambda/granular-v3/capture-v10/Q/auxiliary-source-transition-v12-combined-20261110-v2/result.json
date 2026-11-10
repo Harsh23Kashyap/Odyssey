@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "SEVEN_CANDIDATES_WITH_REVIEWED_HISTORICAL_ASSERTION_CORRECTION_NOT_INSTALLED",
+  "finished_utc": "2026-11-10T11:27:05.537400+00:00",
+  "parent_freeze": {
+    "path": "evidence/source/freeze.json",
+    "bytes": 15148868,
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "parent_build": {
+    "path": "evidence/build/manifest.json",
+    "bytes": 12278,
+    "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+  },
+  "source_patch": [
+    {
+      "path": "python/auxiliary_roles.py",
+      "before": {
+        "path": "python/auxiliary_roles.py",
+        "bytes": 12695,
+        "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/auxiliary_roles.py",
+        "bytes": 12993,
+        "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+      },
+      "candidate_origin": {
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/auxiliary_roles.py",
+        "bytes": 12993,
+        "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/auxiliary_roles.py",
+        "bytes": 12993,
+        "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+      }
+    },
+    {
+      "path": "python/campaign.py",
+      "before": {
+        "path": "python/campaign.py",
+        "bytes": 119737,
+        "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/campaign.py",
+        "bytes": 143524,
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      },
+      "candidate_origin": {
+        "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/python/campaign.py",
+        "bytes": 143524,
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/campaign.py",
+        "bytes": 143524,
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      }
+    },
+    {
+      "path": "python/current_native_qualification_transition.py",
+      "before": {
+        "path": "python/current_native_qualification_transition.py",
+        "bytes": 81611,
+        "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/current_native_qualification_transition.py",
+        "bytes": 81611,
+        "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+      },
+      "candidate_origin": {
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/current_native_qualification_transition.py",
+        "bytes": 81611,
+        "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/current_native_qualification_transition.py",
+        "bytes": 81611,
+        "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+      }
+    },
+    {
+      "path": "python/readiness_cell_cap_extension.py",
+      "before": {
+        "path": "python/readiness_cell_cap_extension.py",
+        "bytes": 40114,
+        "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/readiness_cell_cap_extension.py",
+        "bytes": 40114,
+        "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+      },
+      "candidate_origin": {
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+        "bytes": 40114,
+        "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+        "bytes": 40114,
+        "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+      }
+    },
+    {
+      "path": "python/runtime99_controller_bridge.py",
+      "before": {
+        "path": "python/runtime99_controller_bridge.py",
+        "bytes": 32773,
+        "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/runtime99_controller_bridge.py",
+        "bytes": 32773,
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      },
+      "candidate_origin": {
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/runtime99_controller_bridge.py",
+        "bytes": 32773,
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/runtime99_controller_bridge.py",
+        "bytes": 32773,
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      }
+    },
+    {
+      "path": "tests/test_auxiliary_schema.py",
+      "before": {
+        "path": "tests/test_auxiliary_schema.py",
+        "bytes": 21642,
+        "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/tests/test_auxiliary_schema.py",
+        "bytes": 29491,
+        "sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f"
+      },
+      "candidate_origin": {
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/tests/test_auxiliary_schema.py",
+        "bytes": 29091,
+        "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/tests/test_auxiliary_schema.py",
+        "bytes": 29091,
+        "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156"
+      }
+    },
+    {
+      "path": "tests/test_campaign.py",
+      "before": {
+        "path": "tests/test_campaign.py",
+        "bytes": 84869,
+        "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+      },
+      "candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/tests/test_campaign.py",
+        "bytes": 114631,
+        "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b"
+      },
+      "candidate_origin": {
+        "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/tests/test_campaign.py",
+        "bytes": 114631,
+        "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b"
+      },
+      "previous_candidate": {
+        "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/tests/test_campaign.py",
+        "bytes": 114631,
+        "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b"
+      }
+    }
+  ],
+  "required_fixture_package": {
+    "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixture-manifest.json",
+    "bytes": 2508,
+    "sha256": "2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15"
+  },
+  "checks": {
+    "seven_frozen_preimages_matched": true,
+    "all_candidate_hashes_matched": true,
+    "syntax_compilation": true
+  },
+  "not_performed": [
+    "installed changes",
+    "full installed tests",
+    "source freeze/build",
+    "authority issuance",
+    "deployment",
+    "dispatch",
+    "reserve access"
+  ],
+  "next": [
+    "Prepare cumulative native-parent source map with these final bytes",
+    "Perform actual independent final-source review",
+    "After running action settles and pending guard passes, install and run ordinary full verification before freeze/build"
+  ],
+  "previous_package": {
+    "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/result.json",
+    "bytes": 6740,
+    "sha256": "50306c45029319dcb37e1453cd795852073ff1e8dec7ce83ee4d79a597f1b1ad"
+  },
+  "independent_diagnosis_ref": {
+    "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/independent-review-result.json",
+    "bytes": 5672,
+    "sha256": "d3136bb25773ed61c45eaa4a2988f8fae1e90aabbc6812e2efb998ba44602f07"
+  },
+  "correction_scope": "One historical test loop: exact immutable freeze pin maps to preserved snapshot plus provenance receipt; all other refs still checked directly."
+}

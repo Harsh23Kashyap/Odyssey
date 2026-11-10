@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "all_seven_current_files_match_frozen_preimages": true,
+    "all_seven_diffs_present": true,
+    "all_seven_saved_preimages_match_current_frozen_bytes": true,
+    "all_seven_staged_files_match_candidate_and_candidate_origin_bytes": true,
+    "fixture_dependency": {
+      "bytes": 2508,
+      "manifest_is_pinned_and_describes_exact_eight_files": true,
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixture-manifest.json",
+      "sha256": "2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15",
+      "staged_campaign_test_sha256_matches_manifest_dependency": true
+    },
+    "live_files_changed_by_this_review": false,
+    "native99_cumulative_map": {
+      "after_rows_match_7_candidates_plus_26_unchanged_current_files": true,
+      "before_rows_match_exact_native99_freeze": true,
+      "campaign_admission": false,
+      "deployment_authorized": false,
+      "native_parent_freeze_ref_verified": true,
+      "path": "cumulative-source-map.json",
+      "path_count": 33,
+      "path_set_matches_prior_preflight": true,
+      "prior_preflight_ref_verified": true,
+      "root_review_pending": true,
+      "sha256": "72e20c0196b50f712eee61f5713bf9e844b6afc9c00b2eddfd27749aa95e2641",
+      "status": "INERT_CUMULATIVE_SOURCE_MAP_NOT_AUTHORITY"
+    },
+    "parent_build": {
+      "bytes": 12278,
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+    },
+    "parent_freeze": {
+      "bytes": 15148868,
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    }
+  },
+  "limitations": [
+    "No source was installed and no freeze/build/test gate was run during this read-only review.",
+    "No activation-v12 review, activation, or authority was read or issued; selectors are candidate bytes only.",
+    "The cumulative 33-path map is inert source-map evidence and does not replace later native-parent validation or source closure checks.",
+    "Full installed verification, actual v12 prefreeze review and source freeze/build remain pending."
+  ],
+  "reviewed_utc": "2026-11-10T11:23:44Z",
+  "reviewer": "recorder_timeout_review",
+  "schema": "auxiliary-source-transition-v12-combined-independent-review-v1",
+  "scope": {
+    "campaign_and_test_diff_review": "The staged campaign and test byte identities exactly match the previously reviewed v3 candidate; this review checked package binding and preimage identity, not a second semantic line-by-line review of those two larger files.",
+    "combined_result_path": "result.json",
+    "combined_result_sha256": "50306c45029319dcb37e1453cd795852073ff1e8dec7ce83ee4d79a597f1b1ad",
+    "prepare_path": "prepare.py",
+    "prepare_sha256": "e1c30d9e87d547a511bc035780076636d8d8d815a35dd837cd216f3804674614",
+    "reviewed_components": 7
+  },
+  "source_deltas": [
+    {
+      "candidate_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "frozen_preimage_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "path": "python/auxiliary_roles.py",
+      "review": "Exact previously reviewed size-bearing reference validation and auxiliary-purpose generation resolver correction."
+    },
+    {
+      "candidate_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "frozen_preimage_sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "path": "python/campaign.py",
+      "review": "Exact v3 build candidate already reviewed."
+    },
+    {
+      "candidate_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "frozen_preimage_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "path": "python/current_native_qualification_transition.py",
+      "review": "Selector constants point to activation-v12 candidate/review/contract paths; embedded authority SHA matches normalized exact candidate bytes: 20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c."
+    },
+    {
+      "candidate_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "frozen_preimage_sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+      "path": "python/readiness_cell_cap_extension.py",
+      "review": "Selector paths move to v12; the TRI_EXPECTED_SOURCE_PINS entry matches bridge candidate SHA d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86 at 32773 bytes."
+    },
+    {
+      "candidate_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+      "frozen_preimage_sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+      "path": "python/runtime99_controller_bridge.py",
+      "review": "Path selectors move consistently to activation-v12 bridge and source-transition artifacts; diff contains selector changes only."
+    },
+    {
+      "candidate_sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+      "frozen_preimage_sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037",
+      "path": "tests/test_auxiliary_schema.py",
+      "review": "Exact previously reviewed bound-reference and resolver regression tests; import helper loads the production module by explicit CAP source path."
+    },
+    {
+      "candidate_sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "frozen_preimage_sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899",
+      "path": "tests/test_campaign.py",
+      "review": "Exact v3 campaign test candidate already reviewed."
+    }
+  ],
+  "status": "BOUNDED_PACKAGE_REVIEW_PASS_NO_AUTHORITY"
+}

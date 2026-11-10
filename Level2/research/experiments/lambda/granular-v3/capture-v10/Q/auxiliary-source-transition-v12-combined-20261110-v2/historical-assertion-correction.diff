@@ -1,0 +1,19 @@
+--- tests/test_auxiliary_schema.py
++++ tests/test_auxiliary_schema.py
+@@ -434,8 +434,14 @@
+         self.assertIn(self.run_root.joinpath('witness-v1.json').relative_to(self.cap).as_posix(), paths)
+         self.assertIn(t_witness.FIXED_WITNESS_REFS['verified_result']['path'], paths)
+         review = json.loads(self.review.read_bytes())
+-        for code_ref in review['pinned_files'].values():
+-            self.assertIn(code_ref['path'], paths)
++        for name, code_ref in review['pinned_files'].items():
++            if name == 'worker_source_freeze':
++                self.assertEqual(code_ref, t_witness.HISTORICAL_T01_FREEZE_PIN)
++                self.assertIn(t_witness.HISTORICAL_T01_PRESERVED_FREEZE_REF['path'], paths)
++                self.assertIn(t_witness.HISTORICAL_T01_PRESERVATION_RECEIPT_REF['path'], paths)
++                self.assertNotIn(code_ref['path'], paths)
++            else:
++                self.assertIn(code_ref['path'], paths)
+         self.assertEqual(len(paths), len(refs))
+ 
+     def test_current_t01_requires_exact_root_raw_audit_not_only_pre_run_approval(self):
