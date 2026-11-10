@@ -1,0 +1,19 @@
+{
+  "schema": "qualified-runtime99-controller-build-candidate-correction-v1",
+  "recorded_utc": "2026-11-10T10:21:22Z",
+  "preserved_pre_correction_snapshot": {
+    "campaign_sha256": "9efca7afd1b51124b40c6fc1f648c27abea237e9f5c721da110f3d14c28f00f9",
+    "tests_sha256": "2c7eb834da6631f9ba9859ce107f704ac88a4416293b7702479378968c6f22ae"
+  },
+  "corrections": [
+    "Removed a required bridge dispatch_authorized field check because it is not part of the helper return contract; the reviewed root receipt still must explicitly say dispatch_authorized=false.",
+    "Validated the parent deployment index through current_native_qualification_transition.validate_deployment using the exact runtime parent generation identity, and checked the index's nested generation object rather than nonexistent top-level freeze/build hash fields.",
+    "Removed the unsupported requirement that hosted_toolchain_manifest_ref appear directly in preflight.prior_native_proof_refs. The ref is strict-read from the parent build manifest, whose identity is tied to the validated parent native chain; Linux host target and manifest schema/status are still checked."
+  ],
+  "test_fixture_correction": "Added the launcher license file to the disposable telemetry-layer archive so the artifact test matches the production layer member set.",
+  "live_source_unchanged": {
+    "python/campaign.py": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "tests/test_campaign.py": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+  },
+  "limits": "Only focused tests with the proof-loader boundary mocked ran. The production helper/preflight loader was not invoked on the real campaign root; no normal build, cloud operation, gate, metadata publication, ledger access, or reserve access occurred."
+}

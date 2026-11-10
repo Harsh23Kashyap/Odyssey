@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "DRAFT_REVIEWED_REQUIRES_V2_TESTS_AND_STALE_FREEZE_GUARD",
+  "finished_utc": "2026-11-10T10:30:40.571719+00:00",
+  "candidate_sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+  "tests_sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3",
+  "findings": [
+    "Separate explicit mode keeps ordinary build and reuse paths intact; strict exact native-parent rekey remains required by existing gate.",
+    "Three early assumptions about bridge/index/toolchain proof shape were corrected and preserved in an earlier candidate snapshot.",
+    "Five focused tests exercise compiler input/hash refusal, archive members and native file hashes, exact rekey and publication output; proof-loader boundary remains mocked.",
+    "A supplied stale freeze digest must be rejected explicitly before writes; v2 correction is underway.",
+    "Real-schema loader tests must use actual archived parent/preflight metadata. No actual v11 prefreeze review exists at selected path; a synthetic fixture-only review in disposable root will test loader parsing while underlying qualification replay is mocked. A real v12 review remains future work.",
+    "Actual run_action/build output gate binding and tamper refusal still require focused test before integration."
+  ],
+  "normal_build_run": false,
+  "full_installed_suite_run": false,
+  "live_source_gates_ledgers_changed": false,
+  "next": "Complete v2 candidate, independently review focused refusal/real-schema tests, merge final source package before normal verification/freeze/build."
+}

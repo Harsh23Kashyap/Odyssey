@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T10:30:40.570576+00:00",
+  "purpose": "Record root source/test review of isolated build candidate; not installation or admission"
+}

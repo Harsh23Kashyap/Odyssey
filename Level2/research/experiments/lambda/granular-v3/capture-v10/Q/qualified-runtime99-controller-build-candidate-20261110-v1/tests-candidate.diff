@@ -1,0 +1,226 @@
+--- Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v1/preimages/tests/test_campaign.py	2026-11-10 15:39:30
++++ Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v1/staged/tests/test_campaign.py	2026-11-10 15:50:41
+@@ -1166,4 +1166,223 @@
+         self.assertIn("mapping = current_operator_mapping_path(root)", source)
+         self.assertNotIn("'--output', 'evidence/validation/operator-mapping.json'", source)
+         self.assertNotIn("mapping = root / 'evidence/validation/operator-mapping.json'", source)
++
++
++class QualifiedRuntime99ControllerBuildTests(unittest.TestCase):
++    PARENT = {
++        'source_freeze_sha256': '99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084',
++        'build_manifest_sha256': '2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b',
++        'deployment_index_sha256': 'ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee',
++        'worker_package_sha256': 'abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad',
++        'telemetry_layer_sha256': 'eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a',
++        'function_prefix': 'harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75',
++    }
++    AUTHORITY = 'a' * 64
++
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix='qualified-runtime99-controller-build-')
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name)
++
++    def _parent_build(self):
++        artifact_dir = 'evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d'
++        return {
++            'schema_version': 5, 'architecture': 'x86_64',
++            'source_freeze_sha256': self.PARENT['source_freeze_sha256'],
++            'previous_build_manifest_sha256': 'e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb',
++            'controller_transition': {'authority_sha256': 'f' * 64,
++                                     'parent_build_sha256': 'e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb'},
++            'package_sha256': self.PARENT['worker_package_sha256'],
++            'telemetry_layer_sha256': self.PARENT['telemetry_layer_sha256'],
++            'bootstrap_sha256': 'b' * 64, 'extension_sha256': 'c' * 64,
++            'launcher_sha256': 'd' * 64, 'launcher_source_sha256': 'e' * 64,
++            'launcher_license_sha256': 'f' * 64,
++            'worker_package_path': artifact_dir + '/worker.zip',
++            'telemetry_layer_path': artifact_dir + '/telemetry-layer.zip',
++            'lambda_dir': artifact_dir + '/lambda',
++            'build_toolchain': {'host_target': 'x86_64-unknown-linux-gnu'},
++            'hosted_toolchain_manifest_ref': {
++                'path': 'evidence/qualification/hosted-toolchain.json', 'bytes': 12, 'sha256': '1' * 64},
++        }
+ 
++    def _parent_freeze(self, source):
++        from actions import digest
++        return {'schema_version': 3, 'status': 'FROZEN', 'artifacts': [{
++            'path': 'src/worker.rs', 'bytes': source.stat().st_size, 'sha256': digest(source),
++            'archived_path': 'evidence/source/objects/' + digest(source)}]}
++
++    def test_rekey_changes_only_three_expected_fields_and_rejects_wrong_parent(self):
++        from campaign import _qualified_runtime99_rekey_manifest
++        parent = self._parent_build()
++        original = copy.deepcopy(parent)
++        result = _qualified_runtime99_rekey_manifest(parent, self.PARENT, '2' * 64, self.AUTHORITY)
++        changed = {key for key in set(parent) | set(result) if parent.get(key) != result.get(key)}
++        self.assertEqual(changed, {'source_freeze_sha256', 'previous_build_manifest_sha256', 'controller_transition'})
++        self.assertEqual(parent, original)
++        self.assertEqual(result['source_freeze_sha256'], '2' * 64)
++        self.assertEqual(result['previous_build_manifest_sha256'], self.PARENT['build_manifest_sha256'])
++        self.assertEqual(result['controller_transition'], {
++            'authority_sha256': self.AUTHORITY, 'parent_build_sha256': self.PARENT['build_manifest_sha256']})
++        wrong = dict(parent, package_sha256='0' * 64)
++        with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_REKEY_IDENTITY'):
++            _qualified_runtime99_rekey_manifest(wrong, self.PARENT, '2' * 64, self.AUTHORITY)
++
++    def test_compiler_input_closure_requires_exact_paths_sizes_and_hashes(self):
++        from actions import digest
++        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
++            root = Path(tmp)
++            source = root / 'src/worker.rs'
++            source.parent.mkdir(parents=True)
++            source.write_bytes(b'qualified native compiler input')
++            freeze = self._parent_freeze(source)
++            class Gate:
++                @staticmethod
++                def source_rows(value):
++                    return {row['path']: {'path': row['path'], 'bytes': row['bytes'], 'sha256': row['sha256']}
++                            for row in value['artifacts']}
++                @staticmethod
++                def _controller_patch_rows(before, after, patches):
++                    return sorted(path for path in set(before) | set(after) if before.get(path) != after.get(path))
++                @staticmethod
++                def verify_changed_source_bytes(*args):
++                    return None
++            preflight = {'source_patch_map': {}, 'source_patch_paths': []}
++            with patch.object(campaign, 'source_paths', return_value=[source]), \
++                 patch.object(campaign, 'requires_worker_rebuild', return_value=True):
++                inputs, patches = campaign._verify_qualified_runtime99_compiler_closure(
++                    root, Gate, preflight, freeze, freeze)
++                self.assertEqual(inputs, ['src/worker.rs'])
++                self.assertEqual(patches, [])
++                source.write_bytes(b'changed native compiler input')
++                with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_COMPILER_INPUT_CHANGED:src/worker.rs'):
++                    campaign._verify_qualified_runtime99_compiler_closure(root, Gate, preflight, freeze, freeze)
++                source.write_bytes(b'qualified native compiler input')
++                extra = root / 'vendor/new-input.rs'
++                extra.parent.mkdir(parents=True)
++                extra.write_bytes(b'new compiler input')
++                with patch.object(campaign, 'source_paths', return_value=[source, extra]):
++                    with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_COMPILER_INPUT_SET_CHANGED'):
++                        campaign._verify_qualified_runtime99_compiler_closure(root, Gate, preflight, freeze, freeze)
++
++    def test_native_artifact_guard_checks_archives_and_extracted_binaries(self):
++        import zipfile
++        from actions import digest
++        from campaign import _verify_qualified_runtime99_native_artifacts
++        root = self.root
++        artifact = root / 'evidence/build/artifacts/native/lambda'
++        (artifact / 'bootstrap').mkdir(parents=True)
++        (artifact / 'telemetry-extension').mkdir(parents=True)
++        bootstrap = artifact / 'bootstrap/bootstrap'; bootstrap.write_bytes(b'bootstrap-bytes')
++        extension = artifact / 'telemetry-extension/bootstrap'; extension.write_bytes(b'helper-bytes')
++        launcher = artifact.parent / 'telemetry-limit-launcher'; launcher.write_bytes(b'launcher-bytes')
++        worker_zip = artifact.parent / 'worker.zip'
++        with zipfile.ZipFile(worker_zip, 'w') as z:
++            z.writestr('bootstrap', b'bootstrap-bytes')
++        layer_zip = artifact.parent / 'telemetry-layer.zip'
++        with zipfile.ZipFile(layer_zip, 'w') as z:
++            z.writestr('extensions/granular-telemetry', b'launcher-bytes')
++            z.writestr('granular-telemetry/telemetry-extension', b'helper-bytes')
++            z.writestr('granular-telemetry/musl-COPYRIGHT.txt', b'license')
++        launcher_source = root / 'src/bin/telemetry_limit_launcher.c'
++        launcher_source.parent.mkdir(parents=True); launcher_source.write_bytes(b'launcher source')
++        launcher_license = root / 'src/bin/musl-COPYRIGHT.txt'; launcher_license.write_bytes(b'license')
++        parent = {
++            'worker_package_path': str(worker_zip.relative_to(root)), 'package_sha256': digest(worker_zip),
++            'telemetry_layer_path': str(layer_zip.relative_to(root)), 'telemetry_layer_sha256': digest(layer_zip),
++            'lambda_dir': str(artifact.relative_to(root)), 'bootstrap_sha256': digest(bootstrap),
++            'extension_sha256': digest(extension), 'launcher_sha256': digest(launcher),
++            'launcher_source_sha256': digest(launcher_source), 'launcher_license_sha256': digest(launcher_license),
++        }
++        freeze = {'artifacts': [
++            {'path': 'src/bin/telemetry_limit_launcher.c', 'bytes': launcher_source.stat().st_size,
++             'sha256': digest(launcher_source)},
++            {'path': 'src/bin/musl-COPYRIGHT.txt', 'bytes': launcher_license.stat().st_size,
++             'sha256': digest(launcher_license)},
++        ]}
++        verified = _verify_qualified_runtime99_native_artifacts(root, parent, freeze)
++        self.assertEqual(verified['telemetry_helper']['sha256'], digest(extension))
++        self.assertEqual(verified['telemetry_launcher']['sha256'], digest(launcher))
++        launcher.write_bytes(b'tampered launcher')
++        with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_LAUNCHER_HASH'):
++            _verify_qualified_runtime99_native_artifacts(root, parent, freeze)
++
++    def test_special_build_emits_rekey_and_proof_without_compiling(self):
++        from actions import digest
++        from campaign import build, _qualified_runtime99_rekey_manifest
++        root = self.root
++        source = root / 'src/worker.rs'; source.parent.mkdir(parents=True); source.write_bytes(b'unchanged compiler input')
++        freeze = root / 'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True)
++        freeze_doc = self._parent_freeze(source)
++        freeze.write_text(json.dumps(freeze_doc, sort_keys=True) + '\n')
++        source_freeze_sha = digest(freeze)
++        action_dir = root / 'evidence/actions/build-fixture'; action_dir.mkdir(parents=True)
++        verified = {'schema_version': 3, 'source_identity': 'fixture'}
++        parent_build = self._parent_build()
++        class Gate:
++            RUNTIME99_SOURCE_PARENT = QualifiedRuntime99ControllerBuildTests.PARENT
++            RUNTIME99_SOURCE_AUTHORITY_SHA256 = QualifiedRuntime99ControllerBuildTests.AUTHORITY
++            @staticmethod
++            def source_rows(value):
++                return {row['path']: {'path': row['path'], 'bytes': row['bytes'], 'sha256': row['sha256']}
++                        for row in value['artifacts']}
++            @staticmethod
++            def _controller_patch_rows(before, after, patches):
++                return sorted(path for path in set(before) | set(after) if before.get(path) != after.get(path))
++            @staticmethod
++            def verify_changed_source_bytes(*args):
++                return None
++            @staticmethod
++            def read_json(root, ref, cap):
++                path = Path(root) / ref['path']; raw = path.read_bytes()
++                if len(raw) != ref['bytes'] or digest(path) != ref['sha256']:
++                    raise AssertionError('strict freeze ref mismatch')
++                return json.loads(raw)
++        proof = {
++            'bridge_status': 'ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION',
++            'bridge_review_ref': {'path': 'Q/prefreeze-review.json', 'bytes': 1, 'sha256': '1' * 64},
++            'staged_manifest_ref': {'path': 'Q/staged.json', 'bytes': 1, 'sha256': '2' * 64},
++            'preflight_result_ref': {'path': 'Q/preflight.json', 'bytes': 1, 'sha256': '3' * 64},
++            'parent_refs': {'freeze': {'path': 'evidence/source/objects/' + self.PARENT['source_freeze_sha256'],
++                                       'bytes': 10, 'sha256': self.PARENT['source_freeze_sha256']},
++                            'build': {'path': 'evidence/qualification/runtime99-parent.json', 'bytes': 10,
++                                      'sha256': self.PARENT['build_manifest_sha256']},
++                            'index': {'path': 'evidence/deployment/generations/index.json', 'bytes': 10,
++                                      'sha256': self.PARENT['deployment_index_sha256']}},
++            'preflight': {'status': 'RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW',
++                          'campaign_admission': False, 'deployment_authorized': False,
++                          'scientific_qualification_reuse': False, 'root_review_pending': True,
++                          'source_patch_map': {}, 'source_patch_paths': [], 'prior_native_proof_refs': [],
++                          'native_artifacts': parent_build},
++            'parent_freeze': freeze_doc, 'parent_build': parent_build,
++            'authority_sha256': self.AUTHORITY, 'hosted_toolchain_ref': parent_build['hosted_toolchain_manifest_ref'],
++        }
++        inventory = {'worker_package': {'path': parent_build['worker_package_path'], 'sha256': parent_build['package_sha256']}}
++        with patch.object(campaign, 'require_verified_sources', return_value=verified), \
++             patch.object(campaign, 'source_identity', return_value=verified), \
++             patch.object(campaign, 'verify_sources', return_value=source_freeze_sha), \
++             patch.object(campaign, 'freeze_sources', return_value=freeze), \
++             patch.object(campaign, 'source_paths', return_value=[source]), \
++             patch.object(campaign, 'requires_worker_rebuild', return_value=True), \
++             patch.object(campaign, '_load_qualified_runtime99_controller_preflight', side_effect=[(Gate, proof), (Gate, proof)]), \
++             patch.object(campaign, '_verify_qualified_runtime99_native_artifacts', side_effect=[inventory, inventory]), \
++             patch.object(campaign, 'subprocess_checked', side_effect=AssertionError('rekey mode must not compile')):
++            result = build(root, action_dir, reuse_qualified_runtime99_controller=True)
++        manifest_path = root / 'evidence/build/manifest.json'
++        manifest = json.loads(manifest_path.read_bytes())
++        expected = _qualified_runtime99_rekey_manifest(parent_build, self.PARENT, source_freeze_sha, self.AUTHORITY)
++        self.assertEqual(manifest, expected)
++        self.assertEqual(result['status'], 'BUILT_NOT_DEPLOYED')
++        self.assertIn(manifest_path.resolve(), [Path(item).resolve() for item in result['artifact_paths']])
++        proof_path = action_dir / 'qualified-runtime99-controller-rekey-proof.json'
++        self.assertIn(proof_path.resolve(), [Path(item).resolve() for item in result['artifact_paths']])
++        proof_doc = json.loads(proof_path.read_bytes())
++        self.assertIs(proof_doc['campaign_admission'], False)
++        self.assertIs(proof_doc['deployment_authorized'], False)
++        self.assertIs(proof_doc['scientific_qualification_reuse'], False)
++
++    def test_reuse_modes_are_mutually_exclusive_before_any_campaign_io(self):
++        from campaign import build
++        with patch('campaign.require_verified_sources', side_effect=AssertionError('must reject first')):
++            with self.assertRaisesRegex(ValueError, 'BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE'):
++                build(self.root, self.root / 'action', reuse_identical_worker=True,
++                      reuse_qualified_runtime99_controller=True)

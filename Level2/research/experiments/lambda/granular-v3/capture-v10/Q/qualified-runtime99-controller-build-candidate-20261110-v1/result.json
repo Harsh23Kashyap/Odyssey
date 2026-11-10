@@ -1,0 +1,38 @@
+{
+  "schema": "qualified-runtime99-controller-build-candidate-result-v1",
+  "recorded_utc": "2026-11-10T10:21:22Z",
+  "status": "Q_ONLY_CANDIDATE_FOCUSED_TESTS_PASS",
+  "candidate": {
+    "path": "staged/python/campaign.py",
+    "sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+    "bytes": 142683
+  },
+  "tests": {
+    "path": "staged/tests/test_campaign.py",
+    "sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3",
+    "bytes": 99871
+  },
+  "diffs": {
+    "campaign_sha256": "f6a4ee1c13ed539b7b2140d1ad49cf07ef4be0226b812795280e56faf3f6fae1",
+    "tests_sha256": "eb946caf9e225680cd60e2fdc5c86630bf1acd25f3d0bf0081723f86a4f11754"
+  },
+  "runner": {
+    "path": "run_isolated_tests.py",
+    "sha256": "28d825d0d8710ffc8395fbfe6e672b558ef4231cab551c429fd618dd543f0f2e",
+    "python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "disposable_root": true,
+    "test_class": "QualifiedRuntime99ControllerBuildTests",
+    "result": "5 passed"
+  },
+  "static_compile": "PASS for staged campaign and test modules",
+  "pre_correction_snapshot": "snapshots/pre-schema-correction/",
+  "correction_record": "schema-correction-record.json",
+  "live_source_sha256": {
+    "python/campaign.py": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "tests/test_campaign.py": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+  },
+  "limitations": [
+    "The strict root proof-loader behavior is not exercised by these five tests because the installation root was not accessed; dedicated disposable-schema loader tests remain needed before integration.",
+    "No normal build or campaign gate was run, and the candidate has no installation, deployment, admission, or dispatch authority."
+  ]
+}

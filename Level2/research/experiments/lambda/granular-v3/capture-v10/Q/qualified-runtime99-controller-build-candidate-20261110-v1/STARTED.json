@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-10T10:00:29Z",
+  "timestamp_semantics": "Clock observed before exclusive creation; exact filesystem write time not asserted.",
+  "scope": "Prepare isolated Q-only build-action candidate and focused tests for a strict qualified-runtime99 controller rekey mode.",
+  "allowed_source_targets": ["python/campaign.py", "tests/test_campaign.py"],
+  "prohibited": ["live source/test edits", "normal build", "cloud", "gate or metadata publication", "ledger", "reserve", "whole suite"]
+}
