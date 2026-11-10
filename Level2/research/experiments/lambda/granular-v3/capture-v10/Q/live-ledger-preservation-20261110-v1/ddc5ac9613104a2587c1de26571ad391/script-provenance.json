@@ -1,0 +1,10 @@
+{
+  "source_script": "Q/settled-recorder-loss-56763f9a-v1/archive_live_prefix_v1.py",
+  "source_sha256": "abeaf2d8fae13b7071e0514389aef9b794880250377b1bec85d8b227c28ecbbe",
+  "derived_sha256": "d3dd5509686d4e61df67a6e2d568ed64284c285cdc7f69a0ffd13a7fefaee0f6",
+  "changes": [
+    "Exact active controller action identity",
+    "Dedicated S3 engineering namespace"
+  ],
+  "no_other_changes": true
+}

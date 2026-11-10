@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 18668963,
+  "conditional_write": "IfNoneMatch=*",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/live-ledger-preservation-20261110-v1/ledger-prefix/35b31286dcb624add371e373e76afd37d6d2a03203057ddbaf0c3567d55fb4bc/overhead-ledger-prefix.jsonl.gz",
+  "schema_version": 1,
+  "sha256": "35b31286dcb624add371e373e76afd37d6d2a03203057ddbaf0c3567d55fb4bc",
+  "source_bytes": 215197638,
+  "source_sha256": "452068d53e47ce74b66cebb6f80349fa6c1156fb9de1e0ab25d1a7bfb5416557",
+  "started_utc": "2026-11-10T01:45:21.326891+00:00"
+}

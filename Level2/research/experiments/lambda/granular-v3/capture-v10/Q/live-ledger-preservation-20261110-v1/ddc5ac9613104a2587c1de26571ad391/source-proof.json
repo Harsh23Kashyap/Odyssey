@@ -1,0 +1,17 @@
+{
+  "action_id": "ddc5ac9613104a2587c1de26571ad391",
+  "kind": "LIVE_APPEND_ONLY_PREFIX_NOT_TERMINAL_BATCH",
+  "controller_action_id": "644346d0c4bc40359b3128b8053dc86d",
+  "batch_complete": false,
+  "payload_path": "Q/live-ledger-preservation-20261110-v1/ddc5ac9613104a2587c1de26571ad391/overhead-ledger-prefix.jsonl",
+  "bytes": 215197638,
+  "sha256": "452068d53e47ce74b66cebb6f80349fa6c1156fb9de1e0ab25d1a7bfb5416557",
+  "utc": "2026-11-10T01:45:12.158874+00:00",
+  "counts": {
+    "DISPATCH": 431,
+    "OUTCOME": 430
+  },
+  "pending_attempt_ids": [
+    "95db0446-101c-4423-a0c8-8342a23ba64b"
+  ]
+}

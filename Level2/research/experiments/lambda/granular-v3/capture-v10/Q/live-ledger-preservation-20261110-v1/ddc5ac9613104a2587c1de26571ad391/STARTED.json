@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T01:45:11.198367+00:00",
+  "purpose": "Snapshot exact complete-line live overhead ledger prefix; original remains append-only and unchanged",
+  "controller_action_id": "644346d0c4bc40359b3128b8053dc86d",
+  "reserve_access": false
+}
