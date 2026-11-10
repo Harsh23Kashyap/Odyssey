@@ -1,0 +1,21 @@
+{
+  "status": "ISOLATED_EDGE_CASES_PASSED_NOT_ADMISSION",
+  "utc": "2026-11-10T00:55:37.277944+00:00",
+  "checks": [
+    "path-null",
+    "path-integer",
+    "sha-null",
+    "sha-integer",
+    "sha-short",
+    "backslash-path",
+    "duplicate-identical",
+    "duplicate-conflicting-hash",
+    "duplicate-conflicting-size"
+  ],
+  "baseline_artifact_count": 191,
+  "qualification_evidence_mutation": "In-memory candidate collector input only, after original role validation",
+  "live_source_changed": false,
+  "gate_published": false,
+  "cloud_dispatch": false,
+  "reserve_access": false
+}
