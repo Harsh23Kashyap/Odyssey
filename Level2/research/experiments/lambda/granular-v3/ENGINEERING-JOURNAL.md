@@ -633192,3 +633192,13 @@ Saved and executed verify_candidate.py with the pinned controller Python:13 focu
 ### Q18/SF10/3072MB/N2 traced conditioning settled
 
 Attempt81b2c9a1-be2b-4628-8cf9-3003e46259d5 returned query/correctness success and then completed controller reconciliation. The authoritative OUTCOME passes every qualification flag, including trace, archive, platform, identity and cleanup. It remains conditioning, not a retained sample. AWS duration103409.01ms and reported memory high-water3065MB at3072MB configuration apply to this invocation/environment scope; they do not prove general feasibility or an isolated query-only memory peak. [Exact settled record reference](capture-v10/Q/q18-sf10-3072-traced-conditioning-20261110-v1/result.json). The same ordinary overhead action continues.
+
+
+### Reviewed controller-only correction transition path
+
+Read-only independent review confirmed native99 package/layer/deployment can be reused only through existing strict identity checks. The active v11 source/bridge chain is bound to prior controller hashes and cannot be relabeled. After the live batch closes and pending work settles, finalize candidate/tests, refresh references and verify-local with exact native-test reuse, freeze source, and build with exact worker reuse. Prepare a superseding source contract and bridge review/activation; preserve v11. Then refresh stale ordinary gates and local auxiliary qualification with the T manifest before any auxiliary dispatch. No native rebuild or new Lambda qualification calls are implied if every native reuse proof passes. No transition has executed. [Recorded dependency sequence](capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/transition-preparation-review.json).
+
+
+### Q18/SF10/3072MB/N2 traced overhead repeats completed
+
+The same ordinary batch completed two conditioning successes and three retained observations for Q18-sf10-m3072-n2-on. Each authoritative outcome passes all capture qualification flags; exact raw offsets/hashes are preserved. The controller then moved to another cell. This records one completed treatment cell, not overhead-block qualification or general feasibility beyond the frozen setting. [Five exact outcomes](capture-v10/Q/q18-sf10-3072-traced-cell-complete-20261110-v1/result.json).
