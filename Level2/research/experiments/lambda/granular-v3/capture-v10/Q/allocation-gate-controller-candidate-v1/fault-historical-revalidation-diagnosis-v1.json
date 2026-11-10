@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_FAULT_VERIFIER_SCHEMA_MISMATCH",
+  "error": "FAULT_TELEMETRY_REQUEST_ID_MISMATCH",
+  "platform_index_ref": {
+    "path": "evidence/platform/faults/de5e8d8e04554643b55403f3e9a743e4/index.json",
+    "bytes": 2900862,
+    "sha256": "52e858bfacb8052a78444c0ae60131edb32180205231bbb340fdae351fa25120"
+  },
+  "binding_ref": {
+    "path": "Q/allocation-gate-controller-candidate-v1/fault-historical-revalidation-binding-v1.json",
+    "sha256": "3866424f3844634279b600981a035f9ad52eb1c998963b8f74548f9975c6671d",
+    "bytes": 25799
+  },
+  "object_count": 47,
+  "attempt_count": 16,
+  "index_rows_without_request_id": 47,
+  "objects_per_attempt_histogram": {
+    "3": 15,
+    "2": 1
+  },
+  "campaign_admission": false,
+  "gate_written": false
+}
