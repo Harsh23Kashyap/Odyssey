@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:14:02.543444+00:00",
+  "purpose": "Extract one complete direct probe span tree from already hash-verified local chunk 107; no cloud reads or dispatch",
+  "source": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/chunk-00000107.gtrace",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "reserve_access": false
+}

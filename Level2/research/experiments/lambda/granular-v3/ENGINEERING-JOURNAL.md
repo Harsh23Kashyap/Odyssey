@@ -633277,3 +633277,19 @@ Qualified overhead attempt `2d37cd04-8c0b-4faf-888e-cca79ad7e1a9` (`Q9-sf10-m102
 | Enclosing page setup elapsed duration | 17,464 ns (17.464 µs) | Includes the codec span; do not add the two |
 
 Events 1,278,541 and 1,278,547 share codec span ID 330215 and the same file/row-group/column/page identities. The codec and enclosing setup both ended successfully. Compressed bytes can slightly exceed uncompressed bytes, as they do here; compression need not reduce every page. Remote S3 reading has a separate boundary and is not included in this codec span. The selected events do not establish the codec algorithm name. The raw chunk is retained locally and on S3; only the small evidence records and extractor are committed. [Page events](capture-v10/Q/worked-parquet-page-20261110-v1/chunk-107-v1/result.json) · [checks, source hash and limitations](capture-v10/Q/worked-parquet-page-20261110-v1/page-summary.json).
+
+
+### Direct join probe and output span tree, 2026-11-10
+
+The same qualified Q9 overhead invocation provides a complete `join.probe.process_batch` span for HashJoinExec node 33, partition 0, thread 9, batch identity 826. All 6 selected spans have one BEGIN and one successful END, and their node/partition/thread/batch identities agree. The existing reader reverified the entire selected local chunk before extraction.
+
+| Direct boundary | Span ID | Parent span ID | Elapsed ns | Thread CPU ns |
+|---|---:|---:|---:|---:|
+| `join.probe.hash_table_lookup` | 330276 | 330275 | 159362 | 158239 |
+| `join.probe.equality_and_filter_indices` | 330291 | 330275 | 16238 | 14417 |
+| `join.probe.lookup` | 330275 | 330274 | 340964 | 189627 |
+| `join.indices.align` | 330293 | 330274 | 2261 | 1240 |
+| `join.output.materialize` | 330294 | 330274 | 13518 | 12415 |
+| `join.probe.process_batch` | 330274 | 330251 | 364887 | 213490 |
+
+Read the parent IDs as a containment tree: lookup contains hash-table lookup and equality/filter work, while the process-batch root also contains index alignment and output materialization. These nested durations overlap by construction and must not be summed. The native partition build metrics are retained alongside the direct events for context; they have a broader scope and do not replace direct build events. This is an illustrative batch, not an aggregate execution equation. A full direct build-to-probe walkthrough remains outstanding. [Exact event tree, native metric context and checks](capture-v10/Q/worked-join-example-20261110-v1/direct-probe-v1/result.json).
