@@ -633162,3 +633162,8 @@ The fully settled ledger was separately losslessly compressed to16,168,022 bytes
 ### First post-review ordinary capture passed
 
 New action644346d0c4bc40359b3128b8053dc86d recorded conditioning attempt 0e5d99c2-5cde-4072-ac2c-f7a400bf0d82 for Q3-sf10-m10240-n1-on. Every capture qualification flag passed, including full trace, archive, identities, correctness, platform join and cleanup. The original82ed40f0 trace remains incomplete/excluded/charged. This is one new ordinary budgeted capture, not a recovered missing trace or completed batch. [Exact outcome checkpoint](capture-v10/Q/settled-recorder-loss-82ed40f0-v1/first-post-review-capture.json).
+
+
+### Complete plan and saved correspondence reread — 2026-11-10
+
+Read all 1,179 lines of the canonical plan in four contiguous ranges and the saved Shyam/Boris thread reference to EOF. This is a distilled local correspondence reference, not fresh original-message coverage: the connected Gmail search returned zero messages. Shyam’s core requirements are Lambda execution, S3 Parquet, scale factors at most10, varying memory and separate remote read/decompression measurements. The full tracing, 64MiB whole-telemetry constraint, overhead grid, auxiliary probes, three scientific blocks and archive/replay package are the explicitly expanded approved scope. They explain substantial extra engineering and measurement time. No new instrumentation or scope change follows this read; finish ordinary overhead and admission before downstream scientific capture. [Reading identities and limitations](capture-v10/Q/plan-reread-20261110-v1/result.json).

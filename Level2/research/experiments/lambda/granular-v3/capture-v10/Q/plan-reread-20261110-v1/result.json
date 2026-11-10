@@ -1,0 +1,40 @@
+{
+  "schema": "granular-v3-reading-ledger-v1",
+  "recorded_utc": "2026-11-10T00:45:16.432496+00:00",
+  "status": "COMPLETE_LOCAL_TEXT_READ_NOT_ORIGINAL_MAILBOX",
+  "plan": {
+    "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+    "bytes": 54723,
+    "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+    "lines": 1179
+  },
+  "plan_ranges_read": [
+    [
+      1,
+      240
+    ],
+    [
+      241,
+      500
+    ],
+    [
+      501,
+      800
+    ],
+    [
+      801,
+      1179
+    ]
+  ],
+  "correspondence": {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/HANDOFF-REFERENCES/04-SHYAM-THREAD.md",
+    "bytes": 12704,
+    "sha256": "cd7a0f5bee07beccbdc0b58fb0deebf25cb6a42585adfca6451a5a1538b5833f",
+    "lines": 113
+  },
+  "correspondence_coverage": "Saved distilled thread read to EOF; not original MIME or attachment coverage",
+  "connected_mail_search": "Returned zero messages; no original mailbox reading claimed",
+  "scope_assessment": "Core mentor direction is Lambda/S3/SF<=10/memory variation/separate read and decompression. Full traces, hard telemetry envelope, overhead/auxiliary/three-block/model/archive/replay work are approved expanded scope. No scope reduction or source/config change made.",
+  "next_dependency": "Complete current overhead capture, then normal qualification/admission before auxiliary and discovery",
+  "reserve_access": false
+}
