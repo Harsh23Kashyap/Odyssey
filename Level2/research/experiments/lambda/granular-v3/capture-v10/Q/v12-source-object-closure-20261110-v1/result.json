@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ALL_CURRENT_FROZEN_SOURCE_AND_ARCHIVED_OBJECT_BYTES_VERIFIED_LOCAL_ONLY",
+  "completed_utc": "2026-11-10T17:04:04.648709+00:00",
+  "source_freeze_ref": {
+    "path": "evidence/source/freeze.json",
+    "bytes": 15148869,
+    "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "build_manifest_ref": {
+    "path": "evidence/build/manifest.json",
+    "bytes": 12278,
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "source_rows": 46015,
+  "source_logical_bytes": 1598257682,
+  "unique_source_objects": 21273,
+  "unique_object_bytes": 793885858,
+  "reviewed_patch_paths_verified": 33,
+  "prefreeze_review_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/prefreeze-source-root-review-v1.json",
+    "bytes": 22358,
+    "sha256": "81170ddefb17e69c6a49dd678e0e77efd75b50bfd6c0661849d1d1530575cb97"
+  },
+  "manifest_identity_encodes_all_verified_source_rows": true,
+  "remote_archive_closure_claimed": false,
+  "scientific_admission": false,
+  "cloud_calls": 0,
+  "reserve_payload_accessed": false,
+  "query_invoked": false,
+  "limitations": [
+    "Local source bytes only; not full campaign input/trace/log/archive closure or network-disabled scientific replay.",
+    "Source code and synthetic test fixtures may contain reserve-related names; no reserve measurement payload, log, gate or outcome was opened."
+  ]
+}

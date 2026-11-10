@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "BRIDGE_CANDIDATE_BOUND_TO_ACTUAL_SOURCE_REVIEW_PENDING_INDEPENDENT_REVIEW",
+  "completed_utc": "2026-11-10T17:35:00.292166+00:00",
+  "candidate_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+    "bytes": 12344,
+    "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+  },
+  "review_template_ref": {
+    "path": "Q/v12-bridge-finalization-20261110-v1/bridge-root-review-v12.template.json",
+    "bytes": 3461,
+    "sha256": "c7a46ab21e410a0ba4a6437dca726fdd260fe19550cb21e2f527f67d2fd783fb"
+  },
+  "activation_template_ref": {
+    "path": "Q/v12-bridge-finalization-20261110-v1/bridge-activation-v12.template.json",
+    "bytes": 3482,
+    "sha256": "b64ec31eb9d7e3aef18daebd74d84c98cb4a251f00186dce87ce8ee7311c4929"
+  },
+  "source_review_ref": {
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json",
+    "bytes": 20678,
+    "sha256": "cfdd41f7f23492068c7ff2dee8bb732892dd2c7a5b3863c7e44fb3a4394f70b0"
+  },
+  "closure_review_ref": {
+    "path": "Q/v12-source-object-closure-20261110-v1/root-review-v2.json",
+    "bytes": 1781,
+    "sha256": "f5256d9a6c3402a2f45a0ef03634f38fe1ea003a444bd25209559e2d0dec7f5c"
+  },
+  "fixed_paths_written": false,
+  "review_issued": false,
+  "activation_issued": false,
+  "query_invoked": false
+}

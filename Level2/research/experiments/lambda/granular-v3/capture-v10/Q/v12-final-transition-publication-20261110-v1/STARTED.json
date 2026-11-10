@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T17:33:01.963299+00:00",
+  "action": "Root finalization and publication of independently reviewed source contract/candidate/review only, with fresh nonoptimized full source closure proof; strict source verifier must pass; no bridge/cap activation/deploy/query"
+}

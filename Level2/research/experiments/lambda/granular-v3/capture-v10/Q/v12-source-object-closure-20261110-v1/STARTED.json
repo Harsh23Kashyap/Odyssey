@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T17:03:21.649318+00:00",
+  "action": "Full local byte audit of every current frozen source and archived source object, plus exact reviewed33-path map; no reserve payload or cloud access, approval or dispatch"
+}

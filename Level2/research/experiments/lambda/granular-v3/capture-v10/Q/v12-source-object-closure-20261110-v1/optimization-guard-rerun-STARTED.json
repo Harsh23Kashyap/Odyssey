@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T17:32:16.063836+00:00",
+  "action": "Strengthen source-object closure proof with explicit optimization refusal and recorded sys.flags.optimize; rerun complete unchanged byte audit to a new result file"
+}

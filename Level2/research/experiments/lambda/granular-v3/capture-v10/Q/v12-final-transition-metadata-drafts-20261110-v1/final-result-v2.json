@@ -1,0 +1,118 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "draft_refs": {
+    "bridge-activation-v12.draft.json": {
+      "bytes": 3691,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/bridge-activation-v12.draft.json",
+      "sha256": "9faad1ede552bd222de033bc2d65a48a7456f383853a6404377b4c8cd9bb0e46"
+    },
+    "bridge-candidate-v12.draft.json": {
+      "bytes": 12168,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/bridge-candidate-v12.draft.json",
+      "sha256": "48c91b2151d5c3607370e7bb98eaf11192ec5aefa562ae5a5f35a91f404e54f7"
+    },
+    "bridge-root-review-v12.draft.json": {
+      "bytes": 3461,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/bridge-root-review-v12.draft.json",
+      "sha256": "84d6d2024d092ae7fc8397bba1b72bf21ab537eef1da92cd861c3d3dafed0064"
+    },
+    "cap-activation-v12.draft.json": {
+      "bytes": 3752,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/cap-activation-v12.draft.json",
+      "sha256": "69b2e5503510bf133d8aefb3118b05b303ce0850b5e88f3d31d27e303d73d4c4"
+    },
+    "cap-candidate-v12.draft.json": {
+      "bytes": 9673,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/cap-candidate-v12.draft.json",
+      "sha256": "998ec83d68b151fa55ed99d826e23ae196824e0ed03f8f7be556d65f9cf9b79c"
+    },
+    "cap-root-review-v12.draft.json": {
+      "bytes": 3634,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/cap-root-review-v12.draft.json",
+      "sha256": "ed57f6f506de5a1812e6ba9b8728be7fa0109892da8e26ff6fac3c7c40f1a4fb"
+    },
+    "draft-input-lineage.json": {
+      "bytes": 9447,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/draft-input-lineage.json",
+      "sha256": "da67bacae37ae017582594b3dd752f836a24c3726969f6852c919c9cb24412ec"
+    },
+    "source-contract-candidate-v12.draft.json": {
+      "bytes": 30544,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/source-contract-candidate-v12.draft.json",
+      "sha256": "cc55252ae258920ced0f8aa9df33d3139dceab8056159dbcf3cd4cbecbd2f977"
+    },
+    "source-transition-candidate-v12.draft.json": {
+      "bytes": 24018,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/source-transition-candidate-v12.draft.json",
+      "sha256": "52ca26706538a71f09cf51dab702c08c670b4c9cf423e7f06fa96be185930b4c"
+    },
+    "source-transition-root-review-v12.draft.json": {
+      "bytes": 20458,
+      "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/source-transition-root-review-v12.draft.json",
+      "sha256": "9173b9ab426cbd9c82d5a7f3cc8b7948203c808e3720a0dbbb47c4d0fd021f79"
+    }
+  },
+  "existing_v12_bootstrap_candidate_preserved": true,
+  "fixed_selector_paths_untouched": true,
+  "non_authority": {
+    "activation_fields_pending": true,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "query_invoked": false,
+    "reserve_accessed": false,
+    "reviewer_fields_pending": true,
+    "scientific_admission": false
+  },
+  "pending": [
+    "fresh post-build source-object closure proof/review",
+    "independent source-transition review",
+    "bridge review and separately issued activation",
+    "cap review and separately issued activation",
+    "final strict source-transition \u2192 bridge \u2192 cap validation after exact refs are finalized"
+  ],
+  "recorded_utc": "2026-11-10T16:55:33+00:00",
+  "schema_version": 1,
+  "status": "Q_ONLY_V12_METADATA_DRAFTS_PREPARED_NOT_VALIDATED_NOT_AUTHORITY",
+  "strict_order": [
+    "No more source edits without rerunning affected verify-local/freeze/build.",
+    "Finalize source contract/transition only after current freeze/build and fresh source-object closure review are bound.",
+    "Review source transition; then regenerate bridge candidate against final source review hash.",
+    "Review and separately issue bridge activation; then regenerate cap candidate against exact bridge chain.",
+    "Review and separately issue cap activation; place only byte-identical finalized docs at selectors; run validators source-transition, bridge, cap."
+  ],
+  "timestamp_note": {
+    "reason": "Its completed_utc was hardcoded equal to STARTED time; use this recorded_utc for this finalized metadata-preparation record. Earlier result bytes are preserved.",
+    "superseded_result_path": "Q/v12-final-transition-metadata-drafts-20261110-v1/result.json",
+    "superseded_result_sha256": "1b571e12985a483c13c5fa51bb77307a5bbd63afffcaec8e12e7fac2acbc07b6"
+  },
+  "verified": {
+    "actual_build_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    "actual_freeze_ref": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "build_rekey_changed_only_three_fields": true,
+    "controller_preimage_delta_count": 18,
+    "normalized_gate_authority_sha256": "20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c",
+    "prefreeze_root_review_ref": {
+      "bytes": 22358,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/amended-source-plan/prefreeze-source-root-review-amended.json",
+      "sha256": "81170ddefb17e69c6a49dd678e0e77efd75b50bfd6c0661849d1d1530575cb97"
+    },
+    "reviewed_stage_ref": {
+      "bytes": 18909,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/amended-source-plan/stage-manifest.json",
+      "sha256": "30b298299592909dd15b888ac3c966b95eb10e894d246fdc5019e8581ddae7b8"
+    },
+    "source_map_matches_root_review_and_successor_freeze": true,
+    "source_patch_path_count": 33,
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  }
+}

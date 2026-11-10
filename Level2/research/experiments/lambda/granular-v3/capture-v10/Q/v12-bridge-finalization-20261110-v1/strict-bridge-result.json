@@ -1,0 +1,303 @@
+{
+  "activation_ref": {
+    "bytes": 3732,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+    "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+  },
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 12344,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+    "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+  },
+  "continuity_result_sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+  "controller_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "controller_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "current_runtime_dispatches_preserved": 37,
+  "locked_proof_stats": {
+    "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json": {
+      "bytes": 3732,
+      "device": 16777233,
+      "inode": 147968916,
+      "mode": 420,
+      "mtime_ns": 1794332398268895492
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json": {
+      "bytes": 12344,
+      "device": 16777233,
+      "inode": 147968910,
+      "mode": 420,
+      "mtime_ns": 1794332398267945564
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json": {
+      "bytes": 3508,
+      "device": 16777233,
+      "inode": 147968913,
+      "mode": 420,
+      "mtime_ns": 1794332398268493237
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json": {
+      "bytes": 24018,
+      "device": 16777233,
+      "inode": 147968356,
+      "mode": 420,
+      "mtime_ns": 1794332033513015881
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json": {
+      "bytes": 20678,
+      "device": 16777233,
+      "inode": 147968359,
+      "mode": 420,
+      "mtime_ns": 1794332033513446176
+    },
+    "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json": {
+      "bytes": 12278,
+      "device": 16777233,
+      "inode": 142953815,
+      "mode": 420,
+      "mtime_ns": 1793964664263296632
+    },
+    "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json": {
+      "bytes": 13755,
+      "device": 16777233,
+      "inode": 142863094,
+      "mode": 292,
+      "mtime_ns": 1793959946737634213
+    },
+    "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json": {
+      "bytes": 15144781,
+      "device": 16777233,
+      "inode": 142863059,
+      "mode": 384,
+      "mtime_ns": 1793959935149835544
+    },
+    "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json": {
+      "bytes": 12278,
+      "device": 16777233,
+      "inode": 142863093,
+      "mode": 292,
+      "mtime_ns": 1793959946737102751
+    },
+    "evidence/build/manifest.json": {
+      "bytes": 12278,
+      "device": 16777233,
+      "inode": 147961437,
+      "mode": 420,
+      "mtime_ns": 1794327537530338275
+    },
+    "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json": {
+      "bytes": 13755,
+      "device": 16777233,
+      "inode": 142961767,
+      "mode": 420,
+      "mtime_ns": 1793967557741942636
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json": {
+      "bytes": 3525,
+      "device": 16777233,
+      "inode": 139547052,
+      "mode": 420,
+      "mtime_ns": 1793915938946324370
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json": {
+      "bytes": 3725,
+      "device": 16777233,
+      "inode": 139675458,
+      "mode": 420,
+      "mtime_ns": 1793916397593499304
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json": {
+      "bytes": 4813,
+      "device": 16777233,
+      "inode": 139545837,
+      "mode": 420,
+      "mtime_ns": 1793915714936949333
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json": {
+      "bytes": 5293,
+      "device": 16777233,
+      "inode": 139534546,
+      "mode": 420,
+      "mtime_ns": 1793913099651650585
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json": {
+      "bytes": 13066,
+      "device": 16777233,
+      "inode": 139547051,
+      "mode": 420,
+      "mtime_ns": 1793915938945671579
+    },
+    "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py": {
+      "bytes": 7508,
+      "device": 16777233,
+      "inode": 139749534,
+      "mode": 420,
+      "mtime_ns": 1793924597480713704
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json": {
+      "bytes": 1822,
+      "device": 16777233,
+      "inode": 142843657,
+      "mode": 420,
+      "mtime_ns": 1793952750633221130
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json": {
+      "bytes": 6486,
+      "device": 16777233,
+      "inode": 140163203,
+      "mode": 420,
+      "mtime_ns": 1793936691072590270
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json": {
+      "bytes": 1024,
+      "device": 16777233,
+      "inode": 141846866,
+      "mode": 420,
+      "mtime_ns": 1793942066117334747
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json": {
+      "bytes": 3115,
+      "device": 16777233,
+      "inode": 142843660,
+      "mode": 420,
+      "mtime_ns": 1793952750633687256
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json": {
+      "bytes": 12278,
+      "device": 16777233,
+      "inode": 143000256,
+      "mode": 420,
+      "mtime_ns": 1793974252442266128
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py": {
+      "bytes": 30706,
+      "device": 16777233,
+      "inode": 143003395,
+      "mode": 420,
+      "mtime_ns": 1793976980291872452
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py": {
+      "bytes": 51223,
+      "device": 16777233,
+      "inode": 145933706,
+      "mode": 420,
+      "mtime_ns": 1794055604735433398
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json": {
+      "bytes": 1383,
+      "device": 16777233,
+      "inode": 143001683,
+      "mode": 420,
+      "mtime_ns": 1793974401169531952
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json": {
+      "bytes": 3642,
+      "device": 16777233,
+      "inode": 143000463,
+      "mode": 420,
+      "mtime_ns": 1793974282651738889
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json": {
+      "bytes": 59716,
+      "device": 16777233,
+      "inode": 143006187,
+      "mode": 420,
+      "mtime_ns": 1793977025398839265
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json": {
+      "bytes": 7090,
+      "device": 16777233,
+      "inode": 142491185,
+      "mode": 420,
+      "mtime_ns": 1793950219416766622
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py": {
+      "bytes": 32756,
+      "device": 16777233,
+      "inode": 142491141,
+      "mode": 420,
+      "mtime_ns": 1793950219410990213
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json": {
+      "bytes": 16742,
+      "device": 16777233,
+      "inode": 142491125,
+      "mode": 420,
+      "mtime_ns": 1793950219408933243
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json": {
+      "bytes": 17398,
+      "device": 16777233,
+      "inode": 142891646,
+      "mode": 420,
+      "mtime_ns": 1793964132220968308
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json": {
+      "bytes": 3693,
+      "device": 16777233,
+      "inode": 142553539,
+      "mode": 420,
+      "mtime_ns": 1793950568777254000
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json": {
+      "bytes": 3777,
+      "device": 16777233,
+      "inode": 142953821,
+      "mode": 420,
+      "mtime_ns": 1793964664291489102
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json": {
+      "bytes": 961,
+      "device": 16777233,
+      "inode": 142553542,
+      "mode": 420,
+      "mtime_ns": 1793950568777829088
+    },
+    "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json": {
+      "bytes": 1317,
+      "device": 16777233,
+      "inode": 142954001,
+      "mode": 420,
+      "mtime_ns": 1793964814111254343
+    },
+    "evidence/source/freeze.json": {
+      "bytes": 15148869,
+      "device": 16777233,
+      "inode": 147915011,
+      "mode": 420,
+      "mtime_ns": 1794327389379320100
+    },
+    "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084": {
+      "bytes": 15144781,
+      "device": 16777233,
+      "inode": 142953818,
+      "mode": 420,
+      "mtime_ns": 1793964664280815790
+    },
+    "python/readiness_budget_epoch_approval.json": {
+      "bytes": 694,
+      "device": 16777233,
+      "inode": 131692582,
+      "mode": 420,
+      "mtime_ns": 1793799619854480895
+    },
+    "python/readiness_budget_epoch_contract.json": {
+      "bytes": 8889,
+      "device": 16777233,
+      "inode": 131692581,
+      "mode": 420,
+      "mtime_ns": 1793799619854135110
+    }
+  },
+  "predecessor_551_rows_eligible": false,
+  "root_review_ref": {
+    "bytes": 3508,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+    "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+  },
+  "runtime_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "runtime_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+  "runtime_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+  "scientific_qualification_reuse": false,
+  "status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED"
+}

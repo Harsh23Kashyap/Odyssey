@@ -1,0 +1,38 @@
+{
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cap_activated": false,
+  "completed_utc": "2026-11-10T17:39:58.349100+00:00",
+  "current_runtime_identity_unchanged": true,
+  "deployment_authorized": false,
+  "independent_review_ref": {
+    "bytes": 8071,
+    "path": "Q/v12-bridge-finalization-20261110-v1/independent-review-result.json",
+    "sha256": "230dc7d215429f1ab2b542ace8709b8783774aa513f2eaa0d18653def3f1cffb"
+  },
+  "published_refs": [
+    {
+      "bytes": 12344,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+      "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+    },
+    {
+      "bytes": 3508,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+      "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+    },
+    {
+      "bytes": 3732,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+      "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+    }
+  ],
+  "query_invoked": false,
+  "schema_version": 1,
+  "status": "BRIDGE_ROOT_REVIEW_AND_SEPARATE_ACTIVATION_ISSUED_STRICT_LOADER_PASSED_NOT_ADMITTED",
+  "strict_result_ref": {
+    "bytes": 11927,
+    "path": "Q/v12-bridge-finalization-20261110-v1/strict-bridge-result.json",
+    "sha256": "fcf66faaf9014dc341fdfb540370b6ba6424ae4f13d72f960be8d9682aa7b6e2"
+  }
+}

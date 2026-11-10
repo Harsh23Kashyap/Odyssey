@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T17:35:00.291055+00:00",
+  "action": "Rebind bridge candidate/templates to actual strict-verified final source review; no root review or activation issuance/publication"
+}

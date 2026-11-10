@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ROOT_REVIEWED_LOCAL_FROZEN_SOURCE_OBJECT_CLOSURE_NOT_CAMPAIGN_ARCHIVE",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-10T17:05:41.340027+00:00",
+  "proof_ref": {
+    "path": "Q/v12-source-object-closure-20261110-v1/result.json",
+    "bytes": 1517,
+    "sha256": "181a6ecd84b55ef09b52eed0314c4f8dc71d8d40fe3af21fe642ab43287cfcad"
+  },
+  "verifier_ref": {
+    "path": "Q/v12-source-object-closure-20261110-v1/verify_closure.py",
+    "sha256": "5dbbe707d63803c1e7965ef6fe87157e5fdc94221f1a5f2bb332694ed6074111"
+  },
+  "source_freeze_ref": {
+    "path": "evidence/source/freeze.json",
+    "bytes": 15148869,
+    "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "build_manifest_ref": {
+    "path": "evidence/build/manifest.json",
+    "bytes": 12278,
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "reviewed_source_rows": 46015,
+  "reviewed_unique_source_objects": 21273,
+  "source_patch_paths_verified": 33,
+  "meaning": "All declared current source files and unique archived source objects were full-size/SHA checked by the retained local verifier; current source/build/review identities still match. This supplies fresh local source closure evidence for source-transition review only.",
+  "remote_archive_closure_claimed": false,
+  "campaign_admission": false,
+  "deployment_authorized": false,
+  "dispatch_authorized": false,
+  "query_invoked": false,
+  "reserve_payload_accessed": false
+}

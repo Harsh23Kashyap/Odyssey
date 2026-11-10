@@ -1,0 +1,142 @@
+{
+  "authority": {
+    "activation_issued": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "independent_review_only": true,
+    "live_selector_written": false,
+    "query_invoked": false,
+    "reserve_payload_accessed": false,
+    "root_review_issued": false
+  },
+  "findings": {
+    "blocking_mismatch": {
+      "actual_and_validator_expected": {
+        "bytes": 32773,
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      },
+      "candidate_source_pins": {
+        "bytes": 32773,
+        "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+      },
+      "path": "python/runtime99_controller_bridge.py",
+      "validator_predicate": "_tri_validate_candidate requires candidate.source_pins == TRI_EXPECTED_SOURCE_PINS; the installed TRI_EXPECTED_SOURCE_PINS has the actual d05e... identity. This candidate therefore fails with TRI_SOURCE_PIN_SET before review/activation processing."
+    },
+    "other_candidate_bindings_checked": {
+      "37_prior_runtime99_continuity_rows_remain_bound_without_new_qualification_claim": true,
+      "active_bridge_candidate_review_activation_refs_match_raw_current_files": true,
+      "authority_flags_false_and_review_activation_statuses_pending": true,
+      "bridge_chain_binds_final_source_transition_and_current_31016_freeze_5b5f_build": true,
+      "bridge_status_chain_is_candidate_root_reviewed_active": true,
+      "four_production_patch_rows_match_current_bytes_sizes_and_modes": true,
+      "global_attempt_ceiling_15584_unchanged": true,
+      "only_three_absolute_caps_change_by_two_each_and_total_increment_is_six": true,
+      "owner_consent_hash_and_three_cell_scope_match": true,
+      "prior_dispatches_remain_charged_and_refunds_false": true,
+      "shared_readiness_ceiling_231_unchanged": true,
+      "source_closure_result_v2_and_root_review_v2_refs_match_candidate_and_review_template": true
+    },
+    "pending_template_binding": {
+      "activation_root_review_ref_current_value": {
+        "bytes": 3634,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+        "sha256": "ed57f6f506de5a1812e6ba9b8728be7fa0109892da8e26ff6fac3c7c40f1a4fb"
+      },
+      "instruction": "Because this is a template and the actual root review is pending, activation.root_review_ref must be replaced with the raw reference to the finalized root-review document. Do not reuse the currently prefilled ed57... reference.",
+      "target_root_review_exists": false
+    }
+  },
+  "inputs": {
+    "activation_template": {
+      "bytes": 3658,
+      "path": "Q/v12-cap-finalization-20261110-v1/activation-v12.template.json",
+      "sha256": "1ddcb666393ccfc71cabc0010ceb176f045321454ef62344f8418fa331a1760c"
+    },
+    "bridge_activation": {
+      "bytes": 3732,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+      "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+    },
+    "bridge_candidate": {
+      "bytes": 12344,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+      "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+    },
+    "bridge_root_review": {
+      "bytes": 3508,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+      "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+    },
+    "bridge_validator_source": {
+      "bytes": 32773,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+    },
+    "candidate": {
+      "bytes": 10025,
+      "path": "Q/v12-cap-finalization-20261110-v1/candidate-v12.json",
+      "sha256": "915d37b8ac2c3631f488cdef7c848d5e5b911f86241f34c99d32c032187c1608"
+    },
+    "cap_validator_source": {
+      "bytes": 40114,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+    },
+    "owner_consent": {
+      "bytes": 1383,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+      "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+    },
+    "root_review_template": {
+      "bytes": 3982,
+      "path": "Q/v12-cap-finalization-20261110-v1/root-review-v12.template.json",
+      "sha256": "32b1b6f946dd0bfef9aff70c86cc81cc7ca5f4529fff05dbc1652b98f50429f5"
+    },
+    "runtime_continuity_result": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "source_closure_result_v2": {
+      "bytes": 1551,
+      "path": "Q/v12-source-object-closure-20261110-v1/result-v2.json",
+      "sha256": "a5e388603395cfda2ccbccffb5473bdc0beae88ebe8234f24dad0d48d6dddf33"
+    },
+    "source_closure_root_review_v2": {
+      "bytes": 1781,
+      "path": "Q/v12-source-object-closure-20261110-v1/root-review-v2.json",
+      "sha256": "f5256d9a6c3402a2f45a0ef03634f38fe1ea003a444bd25209559e2d0dec7f5c"
+    },
+    "source_transition_candidate": {
+      "bytes": 24018,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json",
+      "sha256": "52ca26706538a71f09cf51dab702c08c670b4c9cf423e7f06fa96be185930b4c"
+    },
+    "source_transition_review": {
+      "bytes": 20678,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json",
+      "sha256": "cfdd41f7f23492068c7ff2dee8bb732892dd2c7a5b3863c7e44fb3a4394f70b0"
+    },
+    "started_receipt": {
+      "bytes": 168,
+      "path": "Q/v12-cap-finalization-20261110-v1/STARTED.json",
+      "sha256": "2642b6f2191a268059e092a703b96772621e34903c7615acf6273b6b173a4336"
+    }
+  },
+  "limitations": [
+    "I did not execute the candidate against a live or isolated campaign root; the static mismatch is decisive from the exact validator predicate and current file hashes.",
+    "No reserve payloads, reserve outcomes or reserve logs were read.",
+    "No cap activation, campaign admission or dispatch authority is granted by this review."
+  ],
+  "recommendation": {
+    "decision": "Do not issue cap root review or activation from this candidate. Prepare a versioned successor candidate whose source_pins exactly match the installed validator, then recompute/rebind its candidate references in review and activation drafts and run the normal candidate validation before independent review.",
+    "do_not_change_installed_source_pins": true,
+    "owner_scope_rechecked": "If the successor retains the exact same three-cell scope and +6 maximum, this review found no cap-map or charge/refund change; retain the owner receipt as evidence and let the normal validator enforce exact scope."
+  },
+  "reviewed_utc": "2026-11-10T17:54:21+00:00",
+  "reviewer": "recorder_timeout_review",
+  "schema_version": 1,
+  "scope": "Read-only metadata and validator review of the v12 three-cell cap candidate, pending review/activation templates, installed cap validator, actual activated bridge chain, source transition and local closure v2. No candidate edits, live selector writes, approval or activation issuance, cloud call, dispatch or reserve access.",
+  "status": "BLOCKED_CAP_CANDIDATE_SOURCE_PIN_MISMATCH"
+}

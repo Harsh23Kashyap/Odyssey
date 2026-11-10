@@ -1,0 +1,42 @@
+{
+  "bridge_activated": false,
+  "campaign_admission": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cap_activated": false,
+  "closure_review_ref": {
+    "bytes": 1781,
+    "path": "Q/v12-source-object-closure-20261110-v1/root-review-v2.json",
+    "sha256": "f5256d9a6c3402a2f45a0ef03634f38fe1ea003a444bd25209559e2d0dec7f5c"
+  },
+  "completed_utc": "2026-11-10T17:33:55.410104+00:00",
+  "independent_review_ref": {
+    "bytes": 6322,
+    "path": "Q/v12-final-transition-metadata-drafts-20261110-v1/independent-source-review.json",
+    "sha256": "a7e4f1ce1ed5349226b821b1004eef256a5689872d71e3e76da07edfd700dc11"
+  },
+  "published_refs": [
+    {
+      "bytes": 30544,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-contract-candidate-v12.json",
+      "sha256": "cc55252ae258920ced0f8aa9df33d3139dceab8056159dbcf3cd4cbecbd2f977"
+    },
+    {
+      "bytes": 24018,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json",
+      "sha256": "52ca26706538a71f09cf51dab702c08c670b4c9cf423e7f06fa96be185930b4c"
+    },
+    {
+      "bytes": 20678,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json",
+      "sha256": "cfdd41f7f23492068c7ff2dee8bb732892dd2c7a5b3863c7e44fb3a4394f70b0"
+    }
+  ],
+  "query_invoked": false,
+  "schema_version": 1,
+  "status": "SOURCE_TRANSITION_REVIEW_PUBLISHED_STRICT_VERIFIER_PASSED_NOT_ADMITTED",
+  "strict_result_ref": {
+    "bytes": 22056,
+    "path": "Q/v12-final-transition-publication-20261110-v1/source-verifier-result.json",
+    "sha256": "d28bf9f01a4813448bf2060b395194a38eed4c402a8b750815e5a5d6098fdd89"
+  }
+}
