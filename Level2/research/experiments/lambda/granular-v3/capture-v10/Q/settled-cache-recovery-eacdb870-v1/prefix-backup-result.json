@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "CLOSED_PREFIX_BYTES_PRESERVED_AND_DECOMPRESSED_HASH_VERIFIED",
+  "finished_utc": "2026-11-10T10:56:45.799430+00:00",
+  "source_ledger_path": "evidence/raw/overhead.jsonl",
+  "closed_prefix_bytes": 361804088,
+  "closed_prefix_sha256": "20488490791287a5e3e4b542d4797800f3cb18c0e2c5fe7239fb5a519ae11efd",
+  "pairs": 710,
+  "compressed_snapshot": {
+    "path": "Q/settled-cache-recovery-eacdb870-v1/overhead-710-prefix.jsonl.gz",
+    "bytes": 32122944,
+    "sha256": "57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d",
+    "encoding": "gzip",
+    "mtime": 0
+  },
+  "decoded_bytes_verified": 361804088,
+  "decoded_sha256_verified": "20488490791287a5e3e4b542d4797800f3cb18c0e2c5fe7239fb5a519ae11efd",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "zlib": "1.2.12",
+  "remote_durability_verified": false,
+  "query_invoked": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ORDINARY_UNRESOLVED_GUARD_PASSED_HEADROOM_RESTORED",
+  "checked_utc": "2026-11-10T10:58:03.808797+00:00",
+  "guard_result": {
+    "scanned_blocks": [
+      "auxiliary",
+      "calibration",
+      "confirmation",
+      "discovery",
+      "faults",
+      "overhead",
+      "readiness",
+      "stress"
+    ],
+    "unresolved": {}
+  },
+  "free_bytes": 54148902912,
+  "query_invoked": false,
+  "source_or_gate_changed": false
+}

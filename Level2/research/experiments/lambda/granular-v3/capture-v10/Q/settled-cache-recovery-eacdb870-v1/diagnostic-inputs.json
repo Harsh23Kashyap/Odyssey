@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "CLOSED_SETTLED_PREFIX_CAPTURED",
+  "checked_utc": "2026-11-10T10:42:52.967668+00:00",
+  "ledger": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 361804088,
+    "sha256": "20488490791287a5e3e4b542d4797800f3cb18c0e2c5fe7239fb5a519ae11efd",
+    "counts": {
+      "DISPATCH": 710,
+      "OUTCOME": 710
+    }
+  },
+  "pair": {
+    "DISPATCH": {
+      "bytes": 794,
+      "sha256": "6573ba3666e2c67253e21e1fdf3e1a09f225754fcb3c0c5976f5771dd2f99287"
+    },
+    "OUTCOME": {
+      "bytes": 392448,
+      "sha256": "f0d13e271901fa21b4deb3b6a9755e5adfdcaa82f25289e69f0199c5ebd2488e"
+    }
+  },
+  "base": "evidence/attempts/overhead/Q18-sf1-m1769-n1-off/eacdb870-5d78-4874-b61e-e9e60ca6dfa0",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "free_bytes": 51648724992
+}

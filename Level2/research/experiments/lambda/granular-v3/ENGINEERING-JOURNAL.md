@@ -633338,3 +633338,10 @@ Final independent review accepted the exact seven-input assessment, all 57 objec
 ### Continuation evidence identity inventory v2, 2026-11-10
 
 Inventory v2 extends the earlier bounded external identity envelope with the exact recorder-loss recovery directory and five publication metadata files. It includes hashes of the retained raw/gzip ledger backup, while keeping raw bytes out of Git and making no remote-upload or whole-campaign closure claim. Hashing streams in 1 MiB buffers. Prior inventory and payload bytes are unchanged. [Inventory v2](capture-v10/Q/continuation-artifact-identities-20261110-v2/artifact-identities.json).
+
+
+### Settled overhead cache recovery and normal resumption — 2026-11-10T11:10:59.713445+00:00
+
+The previous action settled all 710 dispatches before pausing for local archive/cache handling. The unchanged cache manager passed on recheck. Exact phase-owned reproducible Rust compiler cache files were identity-checked and removed, recovering approximately 2.5 GB; source, evidence, qualified binaries and the closed raw ledger remained unchanged. The immutable 710-pair prefix was compressed and locally decoded/hash-verified. Remote durability is tracked separately in the archive receipt.
+
+The ordinary overhead command is running as PID 75737. A subsequent bounded ledger read verifies new activity after the checkpoint: {"DISPATCH": 716, "OUTCOME": 715}. The latest identities are recorded in the [resumption observation](capture-v10/Q/settled-cache-recovery-eacdb870-v1/resumption-observation.json). Pending dispatches are not retried. No source, admission gate or attempt limit was changed. [Recovery receipts](capture-v10/Q/settled-cache-recovery-eacdb870-v1/compiler-cache-cleanup-result.json), [local prefix proof](capture-v10/Q/settled-cache-recovery-eacdb870-v1/prefix-backup-result.json).

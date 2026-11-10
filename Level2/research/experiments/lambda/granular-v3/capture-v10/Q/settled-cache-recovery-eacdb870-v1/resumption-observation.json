@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-10T11:10:59.713445+00:00",
+  "counts": {
+    "DISPATCH": 716,
+    "OUTCOME": 715
+  },
+  "last": {
+    "DISPATCH": {
+      "attempt_id": "7d3e2a33-2003-4abc-8def-c5f617b048bc",
+      "cell_id": "Q1-sf10-m1769-n1-off"
+    },
+    "OUTCOME": {
+      "attempt_id": "0b7bbcc4-b51a-4096-a5e6-fe351782a9f5",
+      "cell_id": "Q1-sf10-m1769-n1-off"
+    }
+  },
+  "live_process_pid": 75737,
+  "process_verified_in_tool": true,
+  "scope": "overhead only; reserve not read"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-10T11:05:33.439352+00:00",
+  "command": [
+    "aws",
+    "sts",
+    "get-caller-identity",
+    "--profile",
+    "edinburgh-shyam",
+    "--region",
+    "us-west-1",
+    "--cli-connect-timeout",
+    "5",
+    "--cli-read-timeout",
+    "15"
+  ],
+  "account": "356764711652",
+  "principal": "arn:aws:iam::356764711652:user/harsh",
+  "expected_identity_matched": true
+}

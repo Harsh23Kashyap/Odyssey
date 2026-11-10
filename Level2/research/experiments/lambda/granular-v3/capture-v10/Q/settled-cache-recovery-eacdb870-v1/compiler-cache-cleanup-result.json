@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "OWNED_COMPILER_CACHE_CLEARED",
+  "finished_utc": "2026-11-10T10:52:49.024083+00:00",
+  "removed_files": 6189,
+  "removed_logical_bytes": 2518282461,
+  "free_bytes_before": 51649404928,
+  "free_bytes_after": 54177587200,
+  "plan_sha256": "4dfb6b676dbfe304e4afe3dbb70cbc9dd5dd4a198f683ae6779421b6467c3414",
+  "frozen_source_and_qualified_packages_and_closed_ledger_unchanged": true,
+  "query_invoked": false
+}

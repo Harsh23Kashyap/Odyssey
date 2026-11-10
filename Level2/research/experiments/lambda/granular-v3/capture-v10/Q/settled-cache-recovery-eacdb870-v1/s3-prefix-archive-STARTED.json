@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T11:05:11.170862+00:00",
+  "purpose": "Conditionally archive immutable compressed710-pair prefix and verify full remote bytes; no query invocation",
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "expected_account": "356764711652",
+  "maximum_payload_bytes": 67108864,
+  "maximum_concurrent_transfers": 1
+}
