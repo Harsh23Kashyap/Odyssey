@@ -1,0 +1,39 @@
+{
+  "findings": {
+    "change_scope": "Only tests/test_auxiliary_schema.py differs from combined-v1; the seven frozen preimages are unchanged and staged campaign, auxiliary_roles, gate, bridge, and cap candidates match prior identities.",
+    "cumulative_native99_map": "PASS: 33 paths retained; all before identities match v1; only after identity changed is tests/test_auxiliary_schema.py, bound to the corrected candidate bytes.",
+    "historical_mapping_test": "PASS: exact historic review pin is asserted; the preserved immutable freeze and provenance receipt must both appear in closure; the old mutable path must not appear; all other pinned code refs remain required.",
+    "live_files": "All seven live paths still match their recorded frozen before identities; no live source, gate, or config change was made during this review."
+  },
+  "limitations": [
+    "This review does not install or activate v12 selectors, issue authority, run source freeze/build, deploy, or dispatch.",
+    "The 94 tests are the two modified modules in a disposable CAP only; full installed verification and actual v12 independent prefreeze review remain required."
+  ],
+  "map": {
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "path": "cumulative-source-map.json",
+    "root_review_pending": true,
+    "sha256": "7d0dfb9b727b6a2eae7aa9aa4c8dd3eb016f28342e250002179e5b62b72511dd",
+    "status": "INERT_CUMULATIVE_SOURCE_MAP_NOT_AUTHORITY"
+  },
+  "reviewed_utc": "2026-11-10T11:29:22Z",
+  "reviewer": "recorder_timeout_review",
+  "schema": "auxiliary-source-transition-v12-combined-v2-independent-review-v1",
+  "source_inputs": {
+    "auxiliary_roles_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+    "corrected_test_sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f",
+    "historical_assertion_diff_sha256": "62d31b9d900f71a92623a39973f83428c5e07c5223a33c60df0e23ec05f57333",
+    "result_path": "result.json",
+    "result_sha256": "7fbac4dd7ee451bfd1b326d97417e7bd4311e48869beb9a61c04215169fdf5f5"
+  },
+  "status": "READY_FOR_INTEGRATION_PREPARATION_NOT_AUTHORITY",
+  "test_evidence": {
+    "result_sha256": "9d742d79a62b41f030390f78e7c2fcc510eb52552448167a10121d502be646db",
+    "scope": "Two complete modified test modules in a disposable root; this is not the full installed suite.",
+    "status": "PASS",
+    "stderr_sha256": "3bec8a1d35e56da2aa4c4076b56383f30999c64789662293ab1f823aeed69105",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests": 94
+  }
+}
