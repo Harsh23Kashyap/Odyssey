@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T12:09:27.140556+00:00",
+  "purpose": "Root review of exact final staged controller-only source plan; prepare review outside active selector namespace, without installation or publication"
+}

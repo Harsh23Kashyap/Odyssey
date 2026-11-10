@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ROOT_SOURCE_PLAN_REVIEW_PREPARED_NOT_PUBLISHED",
+  "review_ref": {
+    "path": "Q/auxiliary-v12-prefreeze-root-review-20261110-v1/prefreeze-source-root-review-v1.json",
+    "bytes": 21361,
+    "sha256": "acf786dcf80e93f67ee3b424a99b9f411674af6fd01017cd4988e9c836a75f35"
+  },
+  "active_prefreeze_selector_unchanged": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/prefreeze-source-root-review-v1.json",
+  "future_publication_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/prefreeze-source-root-review-v1.json",
+  "publication_performed": false,
+  "installed_source_changed": false,
+  "canonical_metadata_changed": false,
+  "cloud_calls": 0,
+  "finished_utc": "2026-11-10T12:10:13.540697+00:00"
+}
