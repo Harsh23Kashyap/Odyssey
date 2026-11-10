@@ -1,0 +1,395 @@
+{
+  "active_inputs": {
+    "bridge_provenance": {
+      "activation_ref": {
+        "bytes": 3872,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+        "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+      },
+      "campaign_admission": false,
+      "candidate_ref": {
+        "bytes": 12525,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+        "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+      },
+      "continuity_result_sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+      "controller_build_manifest_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+      "controller_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "current_runtime_dispatches_preserved": 37,
+      "locked_proof_stats": {
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json": {
+          "bytes": 3872,
+          "device": 16777233,
+          "inode": 147356975,
+          "mode": 420,
+          "mtime_ns": 1794244253826200904
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json": {
+          "bytes": 12525,
+          "device": 16777233,
+          "inode": 147356963,
+          "mode": 420,
+          "mtime_ns": 1794244253824323331
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json": {
+          "bytes": 3648,
+          "device": 16777233,
+          "inode": 147356969,
+          "mode": 420,
+          "mtime_ns": 1794244253825300034
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json": {
+          "bytes": 24157,
+          "device": 16777233,
+          "inode": 147356950,
+          "mode": 420,
+          "mtime_ns": 1794244253821778594
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json": {
+          "bytes": 20866,
+          "device": 16777233,
+          "inode": 147356956,
+          "mode": 420,
+          "mtime_ns": 1794244253823074712
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/build-candidate.json": {
+          "bytes": 12278,
+          "device": 16777233,
+          "inode": 147356888,
+          "mode": 420,
+          "mtime_ns": 1794244210770141862
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/freeze-candidate.json": {
+          "bytes": 15148868,
+          "device": 16777233,
+          "inode": 147356887,
+          "mode": 420,
+          "mtime_ns": 1794244210764037519
+        },
+        "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json": {
+          "bytes": 12278,
+          "device": 16777233,
+          "inode": 142953815,
+          "mode": 420,
+          "mtime_ns": 1793964664263296632
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json": {
+          "bytes": 13755,
+          "device": 16777233,
+          "inode": 142863094,
+          "mode": 292,
+          "mtime_ns": 1793959946737634213
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json": {
+          "bytes": 15144781,
+          "device": 16777233,
+          "inode": 142863059,
+          "mode": 384,
+          "mtime_ns": 1793959935149835544
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json": {
+          "bytes": 12278,
+          "device": 16777233,
+          "inode": 142863093,
+          "mode": 292,
+          "mtime_ns": 1793959946737102751
+        },
+        "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json": {
+          "bytes": 13755,
+          "device": 16777233,
+          "inode": 142961767,
+          "mode": 420,
+          "mtime_ns": 1793967557741942636
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json": {
+          "bytes": 3525,
+          "device": 16777233,
+          "inode": 139547052,
+          "mode": 420,
+          "mtime_ns": 1793915938946324370
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json": {
+          "bytes": 3725,
+          "device": 16777233,
+          "inode": 139675458,
+          "mode": 420,
+          "mtime_ns": 1793916397593499304
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json": {
+          "bytes": 4813,
+          "device": 16777233,
+          "inode": 139545837,
+          "mode": 420,
+          "mtime_ns": 1793915714936949333
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json": {
+          "bytes": 5293,
+          "device": 16777233,
+          "inode": 139534546,
+          "mode": 420,
+          "mtime_ns": 1793913099651650585
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json": {
+          "bytes": 13066,
+          "device": 16777233,
+          "inode": 139547051,
+          "mode": 420,
+          "mtime_ns": 1793915938945671579
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py": {
+          "bytes": 7508,
+          "device": 16777233,
+          "inode": 139749534,
+          "mode": 420,
+          "mtime_ns": 1793924597480713704
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json": {
+          "bytes": 1822,
+          "device": 16777233,
+          "inode": 142843657,
+          "mode": 420,
+          "mtime_ns": 1793952750633221130
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json": {
+          "bytes": 6486,
+          "device": 16777233,
+          "inode": 140163203,
+          "mode": 420,
+          "mtime_ns": 1793936691072590270
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json": {
+          "bytes": 1024,
+          "device": 16777233,
+          "inode": 141846866,
+          "mode": 420,
+          "mtime_ns": 1793942066117334747
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json": {
+          "bytes": 3115,
+          "device": 16777233,
+          "inode": 142843660,
+          "mode": 420,
+          "mtime_ns": 1793952750633687256
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json": {
+          "bytes": 12278,
+          "device": 16777233,
+          "inode": 143000256,
+          "mode": 420,
+          "mtime_ns": 1793974252442266128
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py": {
+          "bytes": 30706,
+          "device": 16777233,
+          "inode": 143003395,
+          "mode": 420,
+          "mtime_ns": 1793976980291872452
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py": {
+          "bytes": 51223,
+          "device": 16777233,
+          "inode": 145933706,
+          "mode": 420,
+          "mtime_ns": 1794055604735433398
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json": {
+          "bytes": 1383,
+          "device": 16777233,
+          "inode": 143001683,
+          "mode": 420,
+          "mtime_ns": 1793974401169531952
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json": {
+          "bytes": 3642,
+          "device": 16777233,
+          "inode": 143000463,
+          "mode": 420,
+          "mtime_ns": 1793974282651738889
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json": {
+          "bytes": 59716,
+          "device": 16777233,
+          "inode": 143006187,
+          "mode": 420,
+          "mtime_ns": 1793977025398839265
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json": {
+          "bytes": 7090,
+          "device": 16777233,
+          "inode": 142491185,
+          "mode": 420,
+          "mtime_ns": 1793950219416766622
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py": {
+          "bytes": 32756,
+          "device": 16777233,
+          "inode": 142491141,
+          "mode": 420,
+          "mtime_ns": 1793950219410990213
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json": {
+          "bytes": 16742,
+          "device": 16777233,
+          "inode": 142491125,
+          "mode": 420,
+          "mtime_ns": 1793950219408933243
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json": {
+          "bytes": 17398,
+          "device": 16777233,
+          "inode": 142891646,
+          "mode": 420,
+          "mtime_ns": 1793964132220968308
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json": {
+          "bytes": 3693,
+          "device": 16777233,
+          "inode": 142553539,
+          "mode": 420,
+          "mtime_ns": 1793950568777254000
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json": {
+          "bytes": 3777,
+          "device": 16777233,
+          "inode": 142953821,
+          "mode": 420,
+          "mtime_ns": 1793964664291489102
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json": {
+          "bytes": 961,
+          "device": 16777233,
+          "inode": 142553542,
+          "mode": 420,
+          "mtime_ns": 1793950568777829088
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json": {
+          "bytes": 1317,
+          "device": 16777233,
+          "inode": 142954001,
+          "mode": 420,
+          "mtime_ns": 1793964814111254343
+        },
+        "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084": {
+          "bytes": 15144781,
+          "device": 16777233,
+          "inode": 142953818,
+          "mode": 420,
+          "mtime_ns": 1793964664280815790
+        },
+        "python/readiness_budget_epoch_approval.json": {
+          "bytes": 694,
+          "device": 16777233,
+          "inode": 131692582,
+          "mode": 420,
+          "mtime_ns": 1793799619854480895
+        },
+        "python/readiness_budget_epoch_contract.json": {
+          "bytes": 8889,
+          "device": 16777233,
+          "inode": 131692581,
+          "mode": 420,
+          "mtime_ns": 1793799619854135110
+        }
+      },
+      "predecessor_551_rows_eligible": false,
+      "purpose": "overhead",
+      "root_review_ref": {
+        "bytes": 3648,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+        "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+      },
+      "runtime_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "runtime_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "runtime_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "scientific_qualification_reuse": false,
+      "status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED"
+    },
+    "calibration_epoch": null,
+    "cohort_identity": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "current_build_manifest_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "current_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "deployment_index_path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+    "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "overhead_cells": 320,
+    "overhead_order_sha256": "3d2004f87f413017f96d257b43ec138d7218831a9404b667e94c4bbd1d2de92a",
+    "restart_review_baseline_bytes": 4937810,
+    "restart_review_baseline_sha256": "a0b53284f79bf7cc82b38e0fbf63b1595d3f631929e197d1960a868396cf5576",
+    "restart_review_bound": "99b3805f9642114f87c95e8d746400ec96ed87431b99650f37c474acc5edb4c1",
+    "restart_review_path": "evidence/reviews/deployment-generation-restarts/overhead.json",
+    "restart_review_sha256": "99b3805f9642114f87c95e8d746400ec96ed87431b99650f37c474acc5edb4c1",
+    "runtime_generation": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "coverage": {
+    "cap_exhausted_cells": 1,
+    "cap_exhausted_feasibility_note": "Use installed terminal-state rule output; recorder/archive failures alone do not prove infeasibility.",
+    "cap_exhausted_feasibility_statuses": [
+      "CONFIRMED_INFEASIBLE_IN_CAPTURE"
+    ],
+    "carried_complete_cells": 0,
+    "cells_total": 320,
+    "complete_cells": 116,
+    "eligible_current_generation_outcomes": 625,
+    "feasibility_status_counts": {
+      "CONFIRMED_INFEASIBLE_IN_CAPTURE": 1,
+      "FEASIBLE_COMPLETE": 116,
+      "UNKNOWN": 203
+    },
+    "historical_generation_outcomes": 10,
+    "incomplete_cells": 203,
+    "pending_attempt_ids": [],
+    "pending_cells": 0,
+    "qualified_conditioning_observations": 232,
+    "qualified_retained_observations": 349,
+    "remaining_required_retained_observations": 611,
+    "remaining_retained_slots_in_cap_exhausted_cells": 3,
+    "retained_required_total": 960
+  },
+  "derivation_script": {
+    "path": "Q/overhead-coverage-635-20261110-v1/derive_snapshot.py",
+    "python_executable": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "sha256": "3cc5e197f45ee96c234a9a9ff714de113c09587b455e5de3605ad097760e1db4"
+  },
+  "derived_utc": "2026-11-10T09:08:44.500429+00:00",
+  "limitations": [
+    "The prefix is historical and immutable; resumed overhead attempts after its terminal are outside this snapshot.",
+    "A retained slot deficit counts required qualified retained observations, not attempts. Future conditioning, lifecycle resets, correctness/trace/archive failures, pending calls, or cap exhaustion can require more attempts or prevent completion.",
+    "Carried completions are reported only if installed calibration epoch semantics provide them; this overhead block has no calibration epoch view."
+  ],
+  "method": {
+    "cell_order": "controller.cells(config, \"overhead\") from the pinned campaign config and seed",
+    "cell_state": "controller.cell_terminal_states and controller.CellState with current_generation_attempt_ids; pending/caps still count all dispatches per installed semantics",
+    "cloud_calls": false,
+    "current_generation": "controller.resolve_operation_generation(..., purpose=\"overhead\") plus controller.deployment_generation_cohort(..., require_restart_review=True) evaluated in a disposable root containing only this exact overhead prefix and required local generation/restart artifacts",
+    "live_ledger_read": false,
+    "live_ledger_write": false,
+    "reserve_access": false,
+    "test_or_attempt_budget_used_as_progress": false
+  },
+  "schema_version": 1,
+  "scope": "Overhead block only; exact 635-dispatch/635-outcome closed prefix. No overall campaign progress, success rate, or reserve state.",
+  "source_prefix": {
+    "all_outcomes_follow_dispatch": true,
+    "bytes": 324903707,
+    "dispatches": 635,
+    "lines": 1270,
+    "outcomes": 635,
+    "path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+    "sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+    "unique_attempt_ids": 635
+  },
+  "status": "OVERHEAD_PREFIX_COVERAGE_DERIVED"
+}

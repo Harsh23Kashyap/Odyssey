@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T09:20:12.853485+00:00",
+  "status": "ROOT_ARITHMETIC_AND_DELTA_REVIEW_PASS",
+  "scope": "Reviewed v1-to-v2 derivation delta and hashed v2 outputs; independently summed 320 per-cell rows. Historical closed prefix only, not live coverage or full campaign completion.",
+  "snapshot_sha256": "102b9de9878af8ff3ae867e932430bf14760e3f2e0003752d6782d791ef18a0e",
+  "retained": 349,
+  "qualified_conditioning": 260,
+  "remaining_retained": 611,
+  "cap_exhausted_cell": "Q18-sf10-m1769-n1-on",
+  "decision": "Preserve memory-infeasible cell under existing cap; continue remaining overhead cells. No cap amendment or retry authority."
+}

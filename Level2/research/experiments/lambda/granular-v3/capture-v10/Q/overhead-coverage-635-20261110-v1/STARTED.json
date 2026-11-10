@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "scope": "Derive an overhead-only coverage snapshot from the exact immutable 635/635 closed ledger prefix. Use installed controller cell/cohort/epoch semantics and frozen config/order only. Never read reserve, no cloud, no source/gate/live-ledger mutation, and no dispatch.",
+  "source_bytes": 324903707,
+  "source_prefix": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+  "source_sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+  "started_utc": "2026-11-10T09:00:25+00:00"
+}

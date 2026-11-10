@@ -1,0 +1,21 @@
+{
+  "corrections": [
+    "state.conditioned was labeled as cumulative conditioning observations in provisional snapshot; v2 separates cumulative current-generation qualified conditioning outcomes from the current conditioning streak sum.",
+    "Provisional CellState cap calculation used the raw campaign base cap and did not account for the fresh-qualification policy\u2019s two named overhead cap approvals. V2 reports per-cell cap authority and refuses to call status partition exact if cap override data is required but unavailable within scope.",
+    "The provisional field eligible_current_generation_outcomes counted generation-cohort membership, not benchmark-eligible outcomes; v2 labels those counts distinctly."
+  ],
+  "no_live_campaign_mutation": true,
+  "recorded_utc": "2026-11-10T09:12:02+00:00",
+  "schema_version": 1,
+  "status": "PROVISIONAL_VERSION_SUPERSEDED_BY_V2_CORRECTION",
+  "superseded_inputs": {
+    "derive_snapshot.py": {
+      "path": "Q/overhead-coverage-635-20261110-v1/derive_snapshot.py",
+      "sha256": "3cc5e197f45ee96c234a9a9ff714de113c09587b455e5de3605ad097760e1db4"
+    },
+    "snapshot.json": {
+      "path": "Q/overhead-coverage-635-20261110-v1/snapshot.json",
+      "sha256": "114148d780f9cf6042b8f536a5996b88f0093fb4ee8dbecb9961b6a0da11973c"
+    }
+  }
+}
