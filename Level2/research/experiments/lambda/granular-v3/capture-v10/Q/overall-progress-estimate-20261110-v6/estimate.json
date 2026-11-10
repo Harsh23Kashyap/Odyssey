@@ -1,0 +1,115 @@
+{
+  "schema": "granular-v3-overall-milestone-and-runtime-estimate-v6",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-10T12:03:43.237823+00:00",
+  "status": "CONDITIONAL_PLANNING_RANGE_NOT_DEADLINE_OR_ACCEPTANCE",
+  "basis": "Subjective weighted overall milestones, explicitly not test pass counts or invocation budget consumption. Weights are an engineering planning estimate, not an owner-approved scientific success metric.",
+  "milestones": [
+    {
+      "basis": "Frozen and archived controller/native source closure, completed native qualification and local validation; final end-to-end acceptance remains pending.",
+      "earned_percent": 28,
+      "phase": "Implementation, historical recovery, instrumentation, tooling and source/build preservation",
+      "weight_percent": 30
+    },
+    {
+      "basis": "Readiness40/40 and controlledfaults16/16 pluscompletefaultplatform; stress/calibration evidence retained; overhead and ordinaryqualification closeout incomplete.",
+      "earned_percent": 7,
+      "phase": "Campaign qualification and instrumentation overhead",
+      "weight_percent": 15
+    },
+    {
+      "basis": "124-cell worker roles prepared; measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Auxiliary operator/output measurements",
+      "weight_percent": 10
+    },
+    {
+      "basis": "160-cell discovery measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Discovery measurements",
+      "weight_percent": 15
+    },
+    {
+      "basis": "Tools implemented; no granularv3 fitted/frozen model results yet.",
+      "earned_percent": 0,
+      "phase": "Model fitting, validation, selection and freeze",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Neithermeasurementblockcomplete; reservemustremainunopened.",
+      "earned_percent": 0,
+      "phase": "Confirmation and unopened reserve capture",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Finalwholecampaignacceptance incomplete; initial source closure credited only inimplementation.",
+      "earned_percent": 0,
+      "phase": "Final archive closure, offline replay, reporting and cleanup",
+      "weight_percent": 10
+    }
+  ],
+  "overall_done_percent_approx": 35,
+  "overall_left_percent_approx": 65,
+  "remaining_time_days_range": [
+    7,
+    14
+  ],
+  "planning_arithmetic": {
+    "latest_closed_action_ref": {
+      "path": "evidence/actions/25e3db559cc444748db1387a99202290/terminal.json",
+      "bytes": 19419,
+      "sha256": "dda682d41f183626028c0be02fe3b3aa67996b1be1b4a859f73902a2b77279ab"
+    },
+    "latest_action_new_attempts": 75,
+    "latest_action_elapsed_seconds": 5871.358960875,
+    "observed_seconds_per_attempt": 78.284786145,
+    "closed_coverage_ref": {
+      "path": "Q/overhead-coverage-635-20261110-v1/snapshot-v2.json",
+      "bytes": 20921,
+      "sha256": "102b9de9878af8ff3ae867e932430bf14760e3f2e0003752d6782d791ef18a0e"
+    },
+    "incomplete_overhead_cells": 203,
+    "complete_overhead_cells": 116,
+    "cap_exhausted_overhead_cells_excluded_from_future_slots": 1,
+    "nominal_remaining_design_slots": 7395,
+    "formula": "203*5 +124*5 +3*160*12",
+    "partial_cell_credits_taken": false,
+    "newer_cell_completion_credits_taken": false,
+    "nominal_capture_days": 6.70041659192448,
+    "slower_mix_factor": 1.5,
+    "slower_mix_capture_days": 10.05062488788672,
+    "additional_engineering_analysis_archive_report_cleanup_days": [
+      1,
+      3
+    ],
+    "unrounded_full_phase_days": [
+      7.70041659192448,
+      13.05062488788672
+    ],
+    "future_failed_attempts_or_reconditioning_included_in_slots": false
+  },
+  "assumptions": [
+    "Continuous cloud execution and stable AWS authentication/network access",
+    "No additional major source rebuild or admission repair",
+    "Limited current query/resource mix; interval extrapolation is a scenario, not a statistical confidence interval",
+    "All future planned measurement blocks, model fitting/freeze, confirmation, sealed-reserve integrity capture, final archive/replay/report/cleanup remain in scope",
+    "Infeasibility, extra failed attempts, transport interruptions, new defects or unavailable credentials can extend beyond the range"
+  ],
+  "limitations": [
+    "Uneven query/resource/cohort/on-off mix; startup and evidence workflow included.",
+    "Engineering cadence is not query runtime, a fitted research model, a confidence interval or a deadline.",
+    "Remaining slots use the frozen design only; reserve outcomes were not read.",
+    "Failures, authentication/network interruptions, infeasibility and repairs may extend beyond the range.",
+    "Uses only the latest closed overhead batch as a cadence scenario; it is not representative sampling of future blocks.",
+    "Does not extrapolate from the in-flight action or inspect reserve outcomes."
+  ],
+  "prior_estimate_ref": {
+    "path": "Q/overall-progress-estimate-20261110-v5/estimate.json",
+    "bytes": 6926,
+    "sha256": "c9e441a25f72968700ed54e6f12505defea45619d7b0591e165e482ff649bec2"
+  },
+  "model_fit_performed": false,
+  "model_selection_performed": false,
+  "source_changed_by_estimate": false,
+  "reserve_results_inspected": false
+}

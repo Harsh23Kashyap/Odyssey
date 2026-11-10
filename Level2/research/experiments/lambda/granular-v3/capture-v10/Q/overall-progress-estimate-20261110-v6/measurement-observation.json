@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-10T12:04:19.788536+00:00",
+  "scope": "Overhead ledger only; live process independently polled",
+  "counts": {
+    "DISPATCH": 747,
+    "OUTCOME": 746
+  },
+  "overall_percentage_derived_from_counts": false
+}

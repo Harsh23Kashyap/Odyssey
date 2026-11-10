@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T12:01:30+00:00",
+  "reviewer": "recorder_timeout_review",
+  "scope": "Read-only independent verification of Q-only v12 real staged preflight package: prepare_and_check.py, result and exact refs, all 33 staged rows/modes, cumulative map from reviewed combined-v2, v11 current-source baseline, and parent-native proof references.",
+  "verdict": "BOUNDED_PREFLIGHT_PACKAGE_REVIEW_PASS_NOT_ADMISSION",
+  "inputs": {
+    "prepare_and_check.py": {
+      "sha256": "ee1ba6801b66af6f441aeeac0971fafb55decc0fd30eb13ecc9efe6b72a6e949",
+      "bytes": 3066
+    },
+    "result.json": {
+      "sha256": "081b930437a9d65b53008c3601fb2aaaf95cf9f9c3c060cc5a7062e92342f934",
+      "bytes": 1142
+    },
+    "stage-manifest-v12.json": {
+      "sha256": "bb6532db430cf377ad96161364b694b431fbd2d2814d4c99d19355d154ef6c2b",
+      "bytes": 18671
+    },
+    "strict-preflight-result-v12.json": {
+      "sha256": "3abb09cd1d409ac538729373d21a6dea87d1fdb8f5d5a8ba45037f449abe7f3d",
+      "bytes": 36893
+    },
+    "combined_v2_cumulative_source_map": {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/cumulative-source-map.json",
+      "sha256": "7d0dfb9b727b6a2eae7aa9aa4c8dd3eb016f28342e250002179e5b62b72511dd"
+    }
+  },
+  "checks": {
+    "real_unmodified_preflight_pass_recorded": true,
+    "exact_stage_map_and_33_paths": true,
+    "parent_runtime_identity": {
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75"
+    },
+    "authority_false": {
+      "campaign_admission": false,
+      "deployment_authorized": false,
+      "scientific_qualification_reuse": false,
+      "root_review_pending": true
+    },
+    "refs_verified": 29,
+    "reserve_path_refs_skipped": 0,
+    "stage_files_checked": 33,
+    "mode_bytes_sha_and_v2_map_all_match": true,
+    "v11_immediate_controller_source_refs_preserved": true,
+    "cloud_calls_recorded": 0,
+    "reserve_results_requested": false
+  },
+  "findings": [
+    "The prepared stage is copied from the v11 source-stage manifest, retains its immediate_controller_source_refs, and contains 33 staged rows. Each staged file hash, byte length, and mode matched its row and the reviewed v2 cumulative source map after identity.",
+    "The real preflight result carries the same 33-path source patch map as the reviewed v2 map. Its runtime parent identifies the native99 freeze/build, and all 29 explicit parent/prior-proof references checked by path, size, and SHA matched local files. No reference path was skipped for reserve wording.",
+    "Preflight status is pending root review. Campaign admission, deployment authorization, and scientific qualification reuse are false. The result records zero cloud calls and no reserve results requested."
+  ],
+  "limitations": [
+    "This review did not rerun the preflight or tests. It verified the saved preflight result and its bound staged inputs and referenced local evidence.",
+    "This is not the required independent root prefreeze source-plan approval, source installation, gate refresh, build/freeze completion, deployment, admission, or dispatch authorization.",
+    "No claim is made about evidence outside the explicitly bound v12 stage and parent/prior-proof references."
+  ],
+  "review_started_receipt_sha256": "e1dd0f5a57042326b6274a031ca5f36a36fbdf53f852d056a6c1e697a1a4add8"
+}

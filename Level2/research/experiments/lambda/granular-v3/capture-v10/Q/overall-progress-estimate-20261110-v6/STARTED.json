@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:03:43.165719+00:00",
+  "purpose": "Refresh planning range from last closed75-attempt cadence and verified635-prefix cell coverage; preserve older estimates"
+}

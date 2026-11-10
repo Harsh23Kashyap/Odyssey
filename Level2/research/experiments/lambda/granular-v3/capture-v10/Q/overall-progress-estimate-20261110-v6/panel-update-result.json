@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "TOP_STATUS_PANEL_UPDATED_HISTORY_PRESERVED",
+  "finished_utc": "2026-11-10T12:06:18.601626+00:00",
+  "previous_panel_sha256": "a93b867dd1444705da992868056131de3892ffcba5599484f8527ecb92952e74",
+  "new_panel_sha256": "1b5405974051b93b68e302b685a626a880a8e759fb4969a6b885e0f2400fe524",
+  "method": "First status panel only, with start-offset guard; historical recorded marker strings unchanged"
+}

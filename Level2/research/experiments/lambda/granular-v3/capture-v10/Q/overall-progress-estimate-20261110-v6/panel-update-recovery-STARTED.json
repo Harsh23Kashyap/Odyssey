@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:05:54.420566+00:00",
+  "previous_failure": "Whole-document marker-count assertion failed because old recorded command text contains the same marker strings; canonical file was not written.",
+  "recovery": "Update only the first top-of-file status panel, preserving recorded history verbatim."
+}
