@@ -613,8 +613,19 @@ def load_fault_capture_inputs(root: Path, binding_path: str = BINDING_PATH) -> d
              row.get("schema_version") == 3, "FAULT_OUTCOME_SCHEMA_OR_BLOCK")
         receipt_proofs.append(_verify_attempt_receipt(root, row, dispatch_info[aid], receipt_by_attempt[aid]))
 
+    semantic_outcomes = []
+    for row in outcomes:
+        observation = row["observation"]
+        fault_case = observation.get("fault_case")
+        expected_case = dispatch_info[row["attempt_id"]]["request"]["fault_case"]
+        need(fault_case == expected_case and row.get("fault_case", fault_case) == fault_case,
+             "FAULT_CASE_PLAN_MISMATCH")
+        eligible = row.get("qualification", {}).get("benchmark_eligible")
+        need(eligible is False and row.get("benchmark_eligible", eligible) is False,
+             "FAULT_CANNOT_BE_BENCHMARK_SAMPLE")
+        semantic_outcomes.append({**row, "fault_case": fault_case, "benchmark_eligible": eligible})
     v2 = _load_v2_accounting(root)
-    result = v2.audit_fault_accounting(config, order, outcomes, joins, root)
+    result = v2.audit_fault_accounting(config, order, semantic_outcomes, joins, root)
     consumed_refs = [static_refs["config_ref"], static_refs["order_ref"], static_refs["controller_ref"],
                      static_refs["child_module_ref"],
                      {"path": binding_path, "bytes": len(manifest_bytes), "sha256": sha_bytes(manifest_bytes)},
