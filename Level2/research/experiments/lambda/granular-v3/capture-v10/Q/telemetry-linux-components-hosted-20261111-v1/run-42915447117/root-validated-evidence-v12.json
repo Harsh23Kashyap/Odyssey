@@ -1,0 +1,50 @@
+{
+  "active_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "active_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "attempt": "1",
+  "bundle_archive": {
+    "bytes": 8321,
+    "member_count": 22,
+    "remote_full_get_verified": true,
+    "sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee"
+  },
+  "campaign_admission": false,
+  "components": {
+    "helper_rust_global_alloc": "PASS",
+    "launcher_rlimit_as_native_malloc_and_mmap": "PASS",
+    "worker_fixed_heap": "PASS"
+  },
+  "deployment_authorized": false,
+  "lambda_invoked": false,
+  "limitations": [
+    "The first two failed hosted runs are preserved; run 42915447117 completed the component checks and its uploaded archive passed full remote GET verification.",
+    "The hosted component probes test a worker allocator, helper Rust allocator and launcher RLIMIT_AS with controlled payloads, not the production helper under cap exhaustion.",
+    "Historical hosted pressure remains bound to original freeze/build and is reused only after byte/source compatibility checks.",
+    "No recorder-loss review, Lambda invocation, deployment, campaign admission, or physical RSS cap is implied.",
+    "Historical pressure probe used the supplemental remote-trace-probe binary, not the Lambda bootstrap ELF. Only the production helper and exact launcher were executed; do not attribute that probe process high-water to bootstrap execution.",
+    "The current deployed recorder-loss reviews are separate inputs and must pass the installed per-attempt strict loader."
+  ],
+  "native_pressure_compatibility": {
+    "active_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "active_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+    "compatibility_audit_sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c",
+    "execution_scope": {
+      "description": "Historical native pressure executed the production helper+launcher with remote-trace-probe; not the Lambda bootstrap ELF.",
+      "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+      "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+      "supplemental_probe_sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+      "worker_bootstrap_executed": false
+    },
+    "historical_report_is_not_relabelled": true,
+    "historical_report_sha256": "4ffb7a89b7c9fbf914fda5e9a356244033666e46d3aab7ea2cb42a1f21dd6d94",
+    "native_probe_source_rows_compatible": 27,
+    "original_build_manifest_sha256": "4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17",
+    "original_freeze_sha256": "7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d",
+    "trace_remains_incomplete": true
+  },
+  "physical_rss_hard_cap": false,
+  "recorder_loss_acknowledgements": "NOT_VALIDATED_HERE; use installed strict per-attempt review protocol separately",
+  "run_id": "42915447117",
+  "schema": "telemetry-64m-addendum-archive-validation-v2",
+  "status": "ARCHIVED_LINUX_COMPONENTS_AND_NATIVE_COMPATIBILITY_VALIDATED_NOT_CAMPAIGN_ADMISSION"
+}

@@ -1,0 +1,164 @@
+{
+  "active_source_build": {
+    "build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    "parent_native_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    }
+  },
+  "archive_closure_schema": {
+    "fields": [
+      "uploaded_archive_ref",
+      "full_get_proof_ref",
+      "upload_locator_ref",
+      "current_github_run_metadata_ref",
+      "current_github_job_log_ref",
+      "put_receipt_ref"
+    ],
+    "preserve_prior_failures": true,
+    "proof_expected": [
+      "put_performed=true",
+      "bucket/key match locator",
+      "full_get.bytes/sha256 match downloaded archive"
+    ],
+    "required_status": "FULL_GET_VERIFIED_NOT_ADMISSION",
+    "schema": "telemetry-linux-component-archive-closure-v1"
+  },
+  "created_utc": "2026-11-10T22:33:34.174552+00:00",
+  "failed_runs": [
+    {
+      "expected_status": "COMPONENT_EXECUTION_STEP_PASSED_ARCHIVE_UPLOAD_FAILED",
+      "jobs": {
+        "bytes": 1715,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/first-run-jobs.json",
+        "sha256": "1dc6b5b68add0cd4afcf733c4b266d6b9e92aa473cdb548c4078b7aea6c63e81"
+      },
+      "kind": "github_artifact_quota",
+      "logs": {
+        "bytes": 2779,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/first-run-artifact-failure.log",
+        "sha256": "e3be6aaa17ec27605523af0a123a3691a70b1f8b454b166b239da905c80d4f3e"
+      },
+      "receipt": {
+        "bytes": 505,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/first-run-artifact-quota-failure.json",
+        "sha256": "5d383b2dfd3816e0aebb5a5b2d9c84af9254004174dccfc2ad529f964bcf1a24"
+      },
+      "run_id": 42913927454
+    },
+    {
+      "expected_error": "InvalidRequest",
+      "expected_http_code": 400,
+      "jobs": {
+        "bytes": 1715,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/second-run-jobs.json",
+        "sha256": "835122b6afff89a90f531b70f1d4cb13392d318a89755b14401e41c9283a5295"
+      },
+      "kind": "s3_conditional_put_signature_v2",
+      "logs": {
+        "bytes": 8273,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/second-run-upload-failure.log",
+        "sha256": "b77068c89fbafeeaac78caf2664783929352c46861bd28dea3f823ec086c7cb6"
+      },
+      "preflight_correction": {
+        "bytes": 625,
+        "path": "Q/telemetry-linux-components-hosted-20261111-v1/signature-v4-preflight-result.json",
+        "sha256": "568399f37d67484038c282532918d79ac2db8ab22a2c23f426a927e57843e6de"
+      },
+      "run_id": 42914554319
+    }
+  ],
+  "historical_checker": {
+    "bytes": 11995,
+    "contract": {
+      "bytes": 3449,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/qualification-contract-v2.json",
+      "sha256": "c78469ede6092da31d1d233f20aca3a8d1fce44423464f6b6370f9627eb211c4"
+    },
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/validate_addendum_v2.py",
+    "sha256": "9f65a85c8e88302b00718a33126c6ba5516b3d7beeafd86246a5c43faa7d1f8e"
+  },
+  "historical_pressure_compatibility": {
+    "bytes": 21905,
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-compatibility-audit-v1.json",
+    "sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c"
+  },
+  "historical_pressure_scope_correction": {
+    "bytes": 1951,
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-scope-correction-v1.json",
+    "sha256": "17c0c458e28337b9e631d0ac4a31e3eb173583c850faf9d5b7762d4f9eec811e"
+  },
+  "hosted_run": {
+    "input_pins_ref": {
+      "bytes": 2024,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/input-pins.json",
+      "sha256": "14e0a93e9f6a0eb696cd71dfcf9c02af094c14e068b51dcd5179ec7663eae7d4"
+    },
+    "original_execution_review_ref": {
+      "bytes": 1777,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/root-execution-review-v2.json",
+      "sha256": "a1023f914594f3089085a0d16e1794ad393b0e4d04208c6d7f129dea5e51e86d"
+    },
+    "result_locator_ref": {
+      "bytes": 518,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/result-upload-locator-v2.json",
+      "sha256": "2aea76f0ac4e3e4d9564ff95f15379fe9fa33c5dada734b5f509c85430fcbe82"
+    },
+    "result_schema": "linux-telemetry-components-result-v1",
+    "runner_ref": {
+      "bytes": 9155,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py",
+      "sha256": "8d0ff09da47a7775a3b92d31bf66b87afaa56d1618ea0acbfc3e048339f03743"
+    },
+    "signature_v4_correction_review_ref": {
+      "bytes": 900,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/root-execution-review-v3.json",
+      "sha256": "f9f095d360fc17875d078d9d7652ad66be18721dfe84841bd903e1fd9bcea827"
+    },
+    "signature_v4_preflight_ref": {
+      "bytes": 625,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/signature-v4-preflight-result.json",
+      "sha256": "568399f37d67484038c282532918d79ac2db8ab22a2c23f426a927e57843e6de"
+    },
+    "signature_v4_stager_ref": {
+      "bytes": 1603,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/stage_result_upload_secret.py",
+      "sha256": "1b55a3dfc6b15000a785eb6bc35f9107d82ac3815c56c52e6684a5b110753dee"
+    },
+    "workflow_ref": {
+      "bytes": 2411,
+      "sha256": "c6c665ce03e6ca6e314e0c9f8b37d9b55a1e7b7481a4c4f9c0566aab40e4fd77",
+      "workspace_relative_path": ".github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml"
+    }
+  },
+  "limitations": [
+    "The first two failed hosted runs are preserved; run 42915447117 completed the component checks and its uploaded archive passed full remote GET verification.",
+    "The hosted component probes test a worker allocator, helper Rust allocator and launcher RLIMIT_AS with controlled payloads, not the production helper under cap exhaustion.",
+    "Historical hosted pressure remains bound to original freeze/build and is reused only after byte/source compatibility checks.",
+    "No recorder-loss review, Lambda invocation, deployment, campaign admission, or physical RSS cap is implied.",
+    "Historical pressure probe used the supplemental remote-trace-probe binary, not the Lambda bootstrap ELF. Only the production helper and exact launcher were executed; do not attribute that probe process high-water to bootstrap execution.",
+    "The current deployed recorder-loss reviews are separate inputs and must pass the installed per-attempt strict loader."
+  ],
+  "native": {
+    "accounted_envelope_bytes": 58720256,
+    "architecture": "x86_64",
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "headroom_bytes": 8388608,
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "physical_rss_hard_cap": false,
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "schema": "telemetry-64m-addendum-contract-v5",
+  "status": "STAGED_SIGNATURE_V4_RETRY_ARCHIVE_VALIDATOR_NOT_QUALIFICATION"
+}

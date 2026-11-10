@@ -1,0 +1,29 @@
+{
+  "schema": "telemetry-64m-started-identity-correction-v1",
+  "created_utc": "2026-11-10T22:06:40.340106+00:00",
+  "status": "CORRECTION_SIDECAR_DO_NOT_OVERWRITE_START",
+  "started_file": {
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/STARTED.json",
+    "bytes": 1148,
+    "sha256": "83322cf723ec0badce6c02a26720096fe17076ae3805bb6bfabd6debef12b1db"
+  },
+  "correction": {
+    "native99_parent_freeze_sha256": {
+      "value": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "source": "Root-provided exact current native99 parent freeze identity; the older v3 qualification receipt below references an earlier 7b freeze and must not be used as current parent freeze."
+    },
+    "telemetry_layer_sha256": {
+      "value": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "source": {
+        "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json",
+        "bytes": 13066,
+        "sha256": "a1085f6c7305b9940563537bfc9e019b6943f4a5bd0b392dc63a5ebab2a7d699"
+      }
+    },
+    "errors_in_started": [
+      "native99_parent_freeze transcription omitted one 8 before the final b084; preserved STARTED value is not valid identity.",
+      "telemetry_layer transcription contains an extra 3 and omitted c; corrected value is copied from exact native qualification receipt."
+    ]
+  },
+  "limits": "This sidecar corrects metadata only. It does not prove the v3 receipt is the current native99 parent; use the current native-generation identity refs before any run."
+}

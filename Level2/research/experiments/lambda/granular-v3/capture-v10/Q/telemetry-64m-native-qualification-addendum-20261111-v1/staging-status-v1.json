@@ -1,0 +1,116 @@
+{
+  "checks_completed": [
+    "current build manifest and freeze identities pinned to local raw files",
+    "historical native pressure report kept at original freeze/build identities",
+    "27 native source probe rows match active freeze and current bytes",
+    "three supplemental probe sources match exact bytes",
+    "worker/helper/launcher package/layer hashes match current build manifest",
+    "old host/run/root-review refs and mocked TLS simultaneous-pressure metrics checked",
+    "helper allocator runner binds exact production allocator source and enforces offline Cargo target/runtime"
+  ],
+  "created_utc": "2026-11-10T22:26:16.347308+00:00",
+  "files": [
+    {
+      "bytes": 1148,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/STARTED.json",
+      "sha256": "83322cf723ec0badce6c02a26720096fe17076ae3805bb6bfabd6debef12b1db"
+    },
+    {
+      "bytes": 1647,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/identity-correction-v1.json",
+      "sha256": "aa488f945a22188a1ab7e9c01338aae30521f4a73ec2d7418329c831dce51aa4"
+    },
+    {
+      "bytes": 4113,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/ownership-callgraph-audit-v1.json",
+      "sha256": "732bcbd0019dc5afe4901c19b682dc4805040dcd95512948c88b1c23397606c8"
+    },
+    {
+      "bytes": 21905,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-compatibility-audit-v1.json",
+      "sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c"
+    },
+    {
+      "bytes": 3803,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/qualification-contract-v3.json",
+      "sha256": "2a2e1d7109712efc2f7f84084f21f7491d3ce5cab99b92e84ddc0ad6cced4459"
+    },
+    {
+      "bytes": 8422,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/validate_addendum_v3.py",
+      "sha256": "ef407bdb63fbe05257344e7fc48371ab65583124d62d34d021e29b53226bf790"
+    },
+    {
+      "bytes": 1548,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/helper-rust-allocator-probe.rs",
+      "sha256": "5235fbd010ed3855b8ea540ac8a169a726002027772e591e3cf58473dc46ccb8"
+    },
+    {
+      "bytes": 5228,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/run_helper_allocator_component.py",
+      "sha256": "8080748899bef3400185e3c22d5c5cc270dbecef483415b7d1d4b8e89607ccce"
+    },
+    {
+      "bytes": 2992,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/bind_current_pressure_result.py",
+      "sha256": "5e590371538e3ba37466104793360b98350f6438e837035ee084e1d2e13c9b33"
+    },
+    {
+      "bytes": 1817,
+      "path": "Q/telemetry-worker16-component-probe-20261111-v1/manifest.json",
+      "sha256": "e995036e6d208df76459f2e2130fadc0103e98ec524fb879cbacd833a67d684d"
+    },
+    {
+      "bytes": 9155,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py",
+      "sha256": "8d0ff09da47a7775a3b92d31bf66b87afaa56d1618ea0acbfc3e048339f03743"
+    },
+    {
+      "bytes": 2024,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/input-pins.json",
+      "sha256": "14e0a93e9f6a0eb696cd71dfcf9c02af094c14e068b51dcd5179ec7663eae7d4"
+    },
+    {
+      "bytes": 2179,
+      "path": "Q/telemetry-native-as-probe-20261111-v1/probe-manifest.json",
+      "sha256": "538117c50ff6f89daea605e403e84be29fd35e969ac4918397a5d968b8905e18"
+    },
+    {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    }
+  ],
+  "known_constraint": "The existing hosted pressure report is still bound to original 7b316.../4dcfc... identity. Current active 31016.../5b5f... identity is connected only by the exact source/binary compatibility audit. A fresh hosted component result remains pending.",
+  "not_authority": {
+    "aws_calls": false,
+    "campaign_admission": false,
+    "deployment": false,
+    "lambda_invocation": false,
+    "physical_rss_hard_cap": false,
+    "reserve_access": false
+  },
+  "not_completed": [
+    "Linux workflow dispatch/result inspection",
+    "helper component execution",
+    "root review of staged validators",
+    "recorder-loss strict review: remains separate and must use installed per-attempt loader"
+  ],
+  "schema": "telemetry-64m-addendum-staging-status-v1",
+  "scope": [
+    "exact active native99 current build and historical hosted report compatibility",
+    "standalone helper Rust allocation-cap component source/runner",
+    "cross-component validation candidate"
+  ],
+  "status": "Q_ONLY_STAGED_VALIDATOR_READY_HOSTED_COMPONENT_RUN_PENDING_RESULT_REVIEW",
+  "superseded_or_unvalidated": [
+    "worker-fixed-heap-probe.rs in this package duplicates root dedicated worker probe; do not use as workflow input.",
+    "helper-address-space-child.c in this package duplicates root dedicated AS payload; do not use as workflow input.",
+    "validate_addendum_v1.py and bind_current_pressure_result.py were superseded by compatibility-aware v3 validator; do not use as admission evidence."
+  ]
+}

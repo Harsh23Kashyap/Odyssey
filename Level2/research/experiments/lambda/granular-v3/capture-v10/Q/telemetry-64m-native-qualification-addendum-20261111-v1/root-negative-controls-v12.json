@@ -1,0 +1,52 @@
+{
+  "schema": "root-validator-v12-negative-controls-v1",
+  "utc": "2026-11-10T22:44:12.819786+00:00",
+  "validator_sha256": "33c6394e1647b43fe94f4f4076c98e19373fb4162956ae915d835eb8f3af288f",
+  "actual_verified_archive_positive_control": true,
+  "negative_controls": [
+    {
+      "name": "duplicate_JSON_keys",
+      "rejected": true,
+      "error": "Reject:DUPLICATE_JSON_KEY:x"
+    },
+    {
+      "name": "nonfinite_JSON",
+      "rejected": true,
+      "error": "Reject:NONFINITE_JSON"
+    },
+    {
+      "name": "reference_hash_mismatch",
+      "rejected": true,
+      "error": "Reject:REF_HASH_SIZE"
+    },
+    {
+      "name": "reference_traversal",
+      "rejected": true,
+      "error": "Reject:REF_UNSAFE_PATH"
+    },
+    {
+      "name": "symlink_reference",
+      "rejected": true,
+      "error": "Reject:REF_SYMLINK_COMPONENT"
+    },
+    {
+      "name": "tampered_report_member_without_index_update",
+      "rejected": true,
+      "error": "Reject:ZIP_MEMBER_HASH_SIZE:result.json"
+    },
+    {
+      "name": "traversal_zip_entry",
+      "rejected": true,
+      "error": "Reject:ZIP_PATH_OR_DUPLICATE"
+    },
+    {
+      "name": "missing_required_report_index_identity",
+      "rejected": true,
+      "error": "Reject:ZIP_MEMBER_SET"
+    }
+  ],
+  "temporary_fixture_removed": true,
+  "cloud_calls": false,
+  "campaign_admission": false,
+  "reserve_access": false
+}

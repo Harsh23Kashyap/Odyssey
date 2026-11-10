@@ -1,0 +1,102 @@
+{
+  "completed": [
+    "Historical local TLS pressure evidence stays pinned to original 7b316.../4dcfc...; 27 probe rows and native package/layer checked against current 31016.../5b5f... identities.",
+    "Linux component runner and source pins match root execution review v2.",
+    "Helper allocator component runner uses exact production allocator source, private target directory, offline build, pinned libc 0.2.189 lock requirement.",
+    "Archive validator checks raw GitHub run/log, conditional PUT receipt, full GET proof, ZIP member hashes, input pins, three component results and original pressure compatibility."
+  ],
+  "created_utc": "2026-11-10T22:30:46.852679+00:00",
+  "inputs": [
+    {
+      "bytes": 1647,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/identity-correction-v1.json",
+      "sha256": "aa488f945a22188a1ab7e9c01338aae30521f4a73ec2d7418329c831dce51aa4"
+    },
+    {
+      "bytes": 4113,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/ownership-callgraph-audit-v1.json",
+      "sha256": "732bcbd0019dc5afe4901c19b682dc4805040dcd95512948c88b1c23397606c8"
+    },
+    {
+      "bytes": 21905,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-compatibility-audit-v1.json",
+      "sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c"
+    },
+    {
+      "bytes": 4925,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/qualification-contract-v4.json",
+      "sha256": "15a8cc270a133cf06cacaf4ed7ca3c715000b97fea80771859d383faf5dc846f"
+    },
+    {
+      "bytes": 10988,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/validate_addendum_v4.py",
+      "sha256": "47231270503ad52bea22fee465e01a4e0795d56e9a187e9efd541e90700cffb7"
+    },
+    {
+      "bytes": 1548,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/helper-rust-allocator-probe.rs",
+      "sha256": "5235fbd010ed3855b8ea540ac8a169a726002027772e591e3cf58473dc46ccb8"
+    },
+    {
+      "bytes": 5228,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/run_helper_allocator_component.py",
+      "sha256": "8080748899bef3400185e3c22d5c5cc270dbecef483415b7d1d4b8e89607ccce"
+    },
+    {
+      "bytes": 3449,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/qualification-contract-v2.json",
+      "sha256": "c78469ede6092da31d1d233f20aca3a8d1fce44423464f6b6370f9627eb211c4"
+    },
+    {
+      "bytes": 11995,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/validate_addendum_v2.py",
+      "sha256": "9f65a85c8e88302b00718a33126c6ba5516b3d7beeafd86246a5c43faa7d1f8e"
+    },
+    {
+      "bytes": 9155,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py",
+      "sha256": "8d0ff09da47a7775a3b92d31bf66b87afaa56d1618ea0acbfc3e048339f03743"
+    },
+    {
+      "bytes": 2024,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/input-pins.json",
+      "sha256": "14e0a93e9f6a0eb696cd71dfcf9c02af094c14e068b51dcd5179ec7663eae7d4"
+    },
+    {
+      "bytes": 1777,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/root-execution-review-v2.json",
+      "sha256": "a1023f914594f3089085a0d16e1794ad393b0e4d04208c6d7f129dea5e51e86d"
+    },
+    {
+      "bytes": 2342,
+      "path": ".github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml",
+      "sha256": "a9f60134ae58f44130ee2f22e5a3ce64e492dcaa1619b8e30474595e893aeaf4"
+    },
+    {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    }
+  ],
+  "pending": [
+    "Fresh Linux run report and its conditionally uploaded archive; prior run42913927454 archive upload failed quota and had no recovered component reports.",
+    "Exact current S3 full-GET proof, successful-run job metadata, raw job log, PUT receipt and downloaded ZIP closure refs.",
+    "Independent root review of final raw outputs.",
+    "Strict recorder-loss receipt protocol remains separate and is not validated by this addendum."
+  ],
+  "schema": "telemetry-64m-staging-status-v2",
+  "scope_limits": {
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "lambda_invoked_by_subagent": false,
+    "physical_rss_hard_cap": false,
+    "reserve_read": false,
+    "source_or_gate_modified": false
+  },
+  "status": "ARCHIVE_BOUND_VALIDATOR_STAGED_AWAITING_CURRENT_RUN_FULL_GET_AND_INDEPENDENT_REVIEW"
+}

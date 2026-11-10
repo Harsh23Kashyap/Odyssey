@@ -1,0 +1,70 @@
+{
+  "active_source_build": {
+    "build_manifest_ref": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "parent_native_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "source_freeze_ref": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "compatibility_audit": {
+    "bytes": 21905,
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-compatibility-audit-v1.json",
+    "sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c"
+  },
+  "component_sources": {
+    "helper_allocator": {
+      "bytes": 18297,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    "helper_probe": {
+      "bytes": 1548,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/helper-rust-allocator-probe.rs",
+      "sha256": "5235fbd010ed3855b8ea540ac8a169a726002027772e591e3cf58473dc46ccb8"
+    },
+    "helper_runner": {
+      "bytes": 5228,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/run_helper_allocator_component.py",
+      "sha256": "8080748899bef3400185e3c22d5c5cc270dbecef483415b7d1d4b8e89607ccce"
+    }
+  },
+  "created_utc": "2026-11-10T22:22:08.956915+00:00",
+  "limitations": [
+    "A hosted pressure report is reused only after an explicit byte/source compatibility check; its historical freeze/build fields remain historical.",
+    "This mechanical validator does not verify or issue recorder-loss acknowledgements; those require the installed strict per-attempt review protocol and are handled separately.",
+    "Component probes do not replace actual native runtime measurement or campaign gates.",
+    "No Lambda invocation, deployment, campaign admission, or physical RSS cap is implied."
+  ],
+  "native": {
+    "accounted_envelope_bytes": 58720256,
+    "architecture": "x86_64",
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "rss_hard_cap": false,
+    "shared_ring_mapping_nested_bytes": 1052672,
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "unassigned_headroom_bytes": 8388608,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "worker_producer_arena_nested_bytes": 4194304
+  },
+  "outcome_status": "TECHNICAL_EVIDENCE_SET_PASS_NOT_CAMPAIGN_ADMISSION",
+  "required_bundle_files": [
+    "worker-fixed-heap-probe.json",
+    "helper-rust-allocator-probe.json",
+    "helper-address-space-probe.json"
+  ],
+  "schema": "telemetry-64m-addendum-contract-v2",
+  "status": "STAGED_LOCAL_VALIDATOR_CONTRACT_NOT_QUALIFICATION"
+}

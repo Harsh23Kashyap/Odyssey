@@ -1,0 +1,25 @@
+{
+  "active_build_manifest": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "created_utc": "2026-11-10T22:12:07.848877+00:00",
+  "helper_allocator_source": {
+    "bytes": 18297,
+    "path": "src/bin/telemetry_extension_allocator.rs",
+    "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+  },
+  "old_driver_limitation": "Old hosted driver/report pins freeze 7b316c7d... and build 4dcfc75...; do not reuse its previous result as current native99 evidence. The successor must validate active source/build identity and regenerate a new report using the exact archived binary/package hashes in the active manifest.",
+  "old_hosted_driver": {
+    "bytes": 17519,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run_hosted_pressure.py",
+    "sha256": "19f6676477c0ac6c717554d0810c635099f9bcc1156d6a1263bf3285aa6fca6d"
+  },
+  "old_matrix_runner": {
+    "bytes": 14582,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/run_matrix.py",
+    "sha256": "fcb7f9ff0b696028d11597c1eaf0c145b26857e7440c500fc0c086e07c779048"
+  },
+  "schema": "telemetry-64m-addendum-input-closure-v1"
+}

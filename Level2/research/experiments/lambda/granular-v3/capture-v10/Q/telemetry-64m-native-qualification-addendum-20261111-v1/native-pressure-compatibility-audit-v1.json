@@ -1,0 +1,528 @@
+{
+  "checks": {
+    "active_package_and_layer_bytes_match_current_manifest": true,
+    "all_27_native_probe_source_rows_match_current_frozen_source": true,
+    "all_3_supplemental_probe_source_rows_match": true,
+    "held_put_overlapped_worker_pressure": true,
+    "helper_launcher_limit_and_rust_cap_recorded": true,
+    "intentional_trace_cap_failure_kept_incomplete": true,
+    "old_execution_was_no_network_mock_tls": true,
+    "old_host_receipt_binds_same_historical_identity": true,
+    "old_hosted_run_passed": true,
+    "old_report_remains_bound_to_original_freeze_build": true,
+    "old_review_files_match_or_are_the_two_expected_historical_identity_files": true,
+    "old_root_approval_is_not_campaign_admission": true,
+    "runtime_telemetry_and_tls_puts_observed": true,
+    "worker_trace_load_near_fixed_heap_cap": true
+  },
+  "created_utc": "2026-11-10T22:18:56.007485+00:00",
+  "current_freeze_ref": {
+    "bytes": 15148869,
+    "path": "evidence/source/freeze.json",
+    "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "current_manifest_ref": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "current_native_artifacts": {
+    "telemetry_layer": {
+      "bytes": 5855993,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "worker_package": {
+      "bytes": 29822158,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "important_identity_note": "Historical report source_freeze_sha256/build_manifest_sha256 remain 7b316c7d.../4dcfc75e... . They were not relabeled. Reuse is limited to the exact native binaries and all 27 relevant current-probe source rows matching the active 31016... freeze and 5b5f... manifest package/layer bytes.",
+  "limitations": [
+    "This is a local static compatibility audit, not a fresh hosted run, not a deployed AWS SDK/S3 call, and not full campaign admission.",
+    "The historical hosted fixture exercised the real helper SDK against a local TLS mock with network-disabled container and held PUT overlap; it does not prove production AWS reachability.",
+    "It does not establish the worker/helper allocator failure boundaries; separate exact-source component probes are required.",
+    "The trace-cap case is intentionally incomplete and retained as failure evidence; no promotion to a complete trace is implied.",
+    "Physical RSS remains unbounded; the 64 MiB statement is the specified accounting envelope plus headroom, not an RSS hard cap."
+  ],
+  "native_probe_source_rows": [
+    {
+      "bytes": 2473,
+      "matches_current_active_freeze": true,
+      "path": "Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "bytes": 119755,
+      "matches_current_active_freeze": true,
+      "path": "Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 34507,
+      "matches_current_active_freeze": true,
+      "path": "python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 10285,
+      "matches_current_active_freeze": true,
+      "path": "python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 49916,
+      "matches_current_active_freeze": true,
+      "path": "python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 20914,
+      "matches_current_active_freeze": true,
+      "path": "python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 17402,
+      "matches_current_active_freeze": true,
+      "path": "python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 68783,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 41773,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 61388,
+      "matches_current_active_freeze": true,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "bytes": 93515,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    },
+    {
+      "bytes": 33507,
+      "matches_current_active_freeze": true,
+      "path": "src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "bytes": 39849,
+      "matches_current_active_freeze": true,
+      "path": "src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 74431,
+      "matches_current_active_freeze": true,
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "bytes": 55719,
+      "matches_current_active_freeze": true,
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 1343,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 6780,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 10341,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "bytes": 18297,
+      "matches_current_active_freeze": true,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 29191,
+      "matches_current_active_freeze": true,
+      "path": "src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "bytes": 1176,
+      "matches_current_active_freeze": true,
+      "path": "src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 521,
+      "matches_current_active_freeze": true,
+      "path": "crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "bytes": 182263,
+      "matches_current_active_freeze": true,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 109,
+      "matches_current_active_freeze": true,
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "bytes": 36732,
+      "matches_current_active_freeze": true,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 147,
+      "matches_current_active_freeze": true,
+      "path": "crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "bytes": 35967,
+      "matches_current_active_freeze": true,
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    }
+  ],
+  "old_binding_plan_ref": {
+    "bytes": 10416,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/binding-plan-v1.json",
+    "sha256": "ad061a4d4bf4420251e23a0dd4d4fc417acd3c4384054e8f4f2f281bb3e8d130"
+  },
+  "old_host_binding_ref": {
+    "bytes": 2452,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run-42106583159/selected-metadata/failure-trace_cap/host-binding.json",
+    "sha256": "8e075c1f8b04d7363cc857b035f5675f0ba91467426c5ed6ef7fbff01f622a40"
+  },
+  "old_report_ref": {
+    "bytes": 89863,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run-42106583159/selected-metadata/failure-trace_cap/report.json",
+    "sha256": "4ffb7a89b7c9fbf914fda5e9a356244033666e46d3aab7ea2cb42a1f21dd6d94"
+  },
+  "old_review_input_rows": [
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "Cargo.lock"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "Cargo.toml"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/granular-trace/Cargo.toml"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/granular-trace/src/lib.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/telemetry-fixed-heap/Cargo.toml"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/telemetry-shared-ring/Cargo.toml"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "crates/telemetry-shared-ring/src/lib.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": true,
+      "path": "evidence/build/manifest.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/setup_read_secrets.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/stage_source_bundle.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-extractor-proof-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/download-inputs.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/download_inputs.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/rich-probe-archive-layout-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/rich_probe_archive.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run_hosted_pressure.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/setup_read_secrets.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/binding-plan-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/pressure_fixture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/run_matrix.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.lock"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.toml"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/src/remote_trace_probe.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/derivation-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/independent-derivation-review-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/remote_trace_probe.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/rich-pressure-probe-build-v1/run-42102905403/s3-full-readback-proof-v1.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": true,
+      "path": "evidence/source/freeze.json"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "python/actions.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "python/exporter_memory_fixture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "python/helper_capture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "python/remote_trace_protocol_fixture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "python/telemetry_memory_fixture.py"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/remote_trace_session.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/telemetry_extension.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/telemetry_extension_allocator.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/telemetry_extension_main.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/telemetry_limit_launcher.c"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/telemetry_process_limit.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/bin/worker_remote_trace.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/collector_s3.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/lib.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/resources.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/resources/target_process.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/s3.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/telemetry_allocations.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "src/worker_chunk_ipc.rs"
+    },
+    {
+      "matches_original_root_review": true,
+      "old_identity_ref_retained": false,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/actual-ca-bundle-image-proof-v1.json"
+    }
+  ],
+  "old_root_review_ref": {
+    "bytes": 12896,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/root-execution-review-v1.json",
+    "sha256": "6c6db6d87e564b23a9eab477389a7a33285e85d724d4c296d2db8665de1cece8"
+  },
+  "old_runner_receipt_ref": {
+    "bytes": 97315,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-hosted-launch-v2/run-42106583159/selected-metadata/failure-trace_cap/runner-receipt.json",
+    "sha256": "22d78ee932acfd3e8f066f4a3e44884ad84b381fe01c3f8d8bd65c359c73d891"
+  },
+  "schema": "current-native-pressure-compatibility-audit-v1",
+  "scope": "Independent identity and source compatibility check for previously hosted native-pressure fixture; all old source/build identities remain unmodified in original raw report.",
+  "status": "HISTORICAL_PRESSURE_PROOF_COMPATIBLE_WITH_ACTIVE_NATIVE_BYTES_NOT_ADMISSION",
+  "supplemental_probe_source_rows": [
+    {
+      "bytes": 2473,
+      "matches_current_workspace": true,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "bytes": 119755,
+      "matches_current_workspace": true,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 7008,
+      "matches_current_workspace": true,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/src/remote_trace_probe.rs",
+      "sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "historical_pressure_scope": {
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "production_helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "report_kept_on_original_freeze_and_build": true,
+    "supplemental_remote_trace_probe_sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+    "trace_remains_incomplete": true,
+    "worker_bootstrap_executed": false
+  },
+  "inputs": [
+    {
+      "bytes": 17018,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-64m-native-qualification-addendum-20261111-v1/validate_addendum_v11.py",
+      "sha256": "355ff83751bedf58664552971853fa0bd1f8f764db472b16fc276a7ccf6e6743"
+    },
+    {
+      "bytes": 7660,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-64m-native-qualification-addendum-20261111-v1/qualification-contract-v6.json",
+      "sha256": "bb8ee9f5f84fb5c184694397921c5872285c250dae6f72d2aa549baa2527c095"
+    },
+    {
+      "bytes": 3163,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/validated-evidence-v2.json",
+      "sha256": "a5057412fdd76286e046915f30a9e828d602ecd43eca01330e0da69a618e4e05"
+    },
+    {
+      "bytes": 2243,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/archive-closure.json",
+      "sha256": "98b000bbe4ed5e3be203db491ec11854605a261358d2c136d9494fb99121cea9"
+    },
+    {
+      "bytes": 874,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/full-get-proof.json",
+      "sha256": "253c2de2274f192371e5235c51d8beb5ae7d51a922b0e9eddc0edca0ac4f57ee"
+    },
+    {
+      "bytes": 251,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/put-receipt.json",
+      "sha256": "fa882fc3c48690b425e872ccebc4cc5c6d47f9966c3f5b244b1dcbc82c6a04b6"
+    },
+    {
+      "bytes": 8321,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/results.zip",
+      "sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee"
+    },
+    {
+      "bytes": 1951,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-scope-correction-v1.json",
+      "sha256": "17c0c458e28337b9e631d0ac4a31e3eb173583c850faf9d5b7762d4f9eec811e"
+    },
+    {
+      "bytes": 1715,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/github-run.json",
+      "sha256": "4bb586bc64a348bad8db1a08dfcc834ea8c4d84a9ea958c681fb3a0b8e5f9da1"
+    },
+    {
+      "bytes": 27925,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/github-run.log",
+      "sha256": "0e4a78888055338add01c9c7ee4fe14511ed03513fcb874c161028a4893b7f97"
+    }
+  ],
+  "limitations": [
+    "The first two failed hosted runs are preserved; run 42915447117 completed the component checks and its uploaded archive passed full remote GET verification.",
+    "The hosted component probes test a worker allocator, helper Rust allocator and launcher RLIMIT_AS with controlled payloads, not the production helper under cap exhaustion.",
+    "Historical hosted pressure remains bound to original freeze/build and is reused only after byte/source compatibility checks.",
+    "No recorder-loss review, Lambda invocation, deployment, campaign admission, or physical RSS cap is implied.",
+    "Historical pressure probe used the supplemental remote-trace-probe binary, not the Lambda bootstrap ELF. Only the production helper and exact launcher were executed; do not attribute that probe process high-water to bootstrap execution.",
+    "The current deployed recorder-loss reviews are separate inputs and must pass the installed per-attempt strict loader."
+  ],
+  "no_campaign_state_changes": true,
+  "no_cloud_calls_or_reserve_reads_by_reviewer": true,
+  "preserved_validator_findings": [
+    {
+      "detail": "Expected AWS InvalidRequest/SigV4 detail in the GitHub log; actual log has HTTP 400 and the pinned preflight receipt has exact code/message.",
+      "status": "FAIL_CLOSED_EXPECTED_TEXT_SOURCED_FROM_WRONG_RECORD",
+      "version": "v5"
+    },
+    {
+      "detail": "Corrected sequentially for preflight provenance, proof schema, initialization order, hash helper and nested historical-checker reference; outputs were not overwritten.",
+      "status": "FAIL_CLOSED_SCHEMA_OR_IMPLEMENTATION_MISMATCHES",
+      "versions": "v6-v9"
+    },
+    {
+      "detail": "Checks passed; corrected by v11 contract/validator so successful archive no longer described as pending.",
+      "status": "PASS_WITH_STALE_PENDING_LIMITATION_TEXT",
+      "version": "v10"
+    }
+  ],
+  "reviewed_utc": "2026-11-10T22:43:13+00:00",
+  "schema": "telemetry-64m-addendum-independent-validation-receipt-v1",
+  "status": "LOCAL_ARCHIVED_COMPONENT_EVIDENCE_VALIDATED_NOT_CAMPAIGN_ADMISSION",
+  "validation_summary": {
+    "active_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "active_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+    "archive_bytes": 8321,
+    "archive_members": 22,
+    "archive_sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee",
+    "attempt": "1",
+    "campaign_admission": false,
+    "component_results": {
+      "helper_rust_global_alloc": "PASS",
+      "launcher_rlimit_as_native_malloc_and_mmap": "PASS",
+      "worker_fixed_heap": "PASS"
+    },
+    "deployment_authorized": false,
+    "lambda_invoked": false,
+    "physical_rss_hard_cap": false,
+    "remote_full_get_verified": true,
+    "run_id": "42915447117"
+  },
+  "validator_command": "python3 validate_addendum_v11.py --closure-dir <run-42915447117> --output validated-evidence-v2.json",
+  "validator_exit_status": 0
+}

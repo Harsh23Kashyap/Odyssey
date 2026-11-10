@@ -1,0 +1,21 @@
+{
+  "status": "ROOT_REVIEWED_EXACT_ARCHIVE_AND_COMPATIBILITY_VALIDATOR_SUCCESSOR",
+  "utc": "2026-11-10T22:43:31.326489+00:00",
+  "predecessor": {
+    "path": "validate_addendum_v11.py",
+    "sha256": "355ff83751bedf58664552971853fa0bd1f8f764db472b16fc276a7ccf6e6743"
+  },
+  "successor": {
+    "path": "validate_addendum_v12.py",
+    "sha256": "33c6394e1647b43fe94f4f4076c98e19373fb4162956ae915d835eb8f3af288f"
+  },
+  "change": "Correct output identity labels: old helper returned audit SHA under historical_report_sha256. Preserve audit digest explicitly and emit actual verified old report digest under report label. All verification predicates and fixed proof/source pins unchanged.",
+  "review_scope": [
+    "v11 read to EOF and historical checker full function reviewed.",
+    "Root independently rehashed all30native/probe source rows and7critical provenance references; raw pressure overlap/allocator/limit observations reviewed.",
+    "Linux resultZIP fullGET andeverymember verified byroot, GHAhead matchesexpectedcommit.",
+    "Actualbootstrap is not the pressure probe; no full allocation admission is granted by this validator."
+  ],
+  "campaign_admission": false,
+  "reserve_access": false
+}

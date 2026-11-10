@@ -1,0 +1,26 @@
+{
+  "compatibility_interpretation": "Old fixture remains valid evidence for exact helper/launcher behavior and the probe code/source closure only. Its source_freeze_sha256/build_manifest_sha256 remain original. Do not characterize the old near-cap producer observation as bootstrap binary execution. Current deployed recorder-loss evidence is separate and must be validated per attempt.",
+  "correction": {
+    "executed_helper_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "executed_launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "executed_supplemental_probe_sha256": "23692c3619d89c72dd0413a8aedf801c338bd60f0b62fd2e3a9f65a6b86984ee",
+    "executed_worker_bootstrap": false,
+    "executed_worker_bootstrap_sha256": null,
+    "misleading_check_key": "worker_trace_load_near_fixed_heap_cap",
+    "native_pressure_activity": "Actual helper ELF + exact launcher were executed in a network-disabled container using local TLS mock S3. The concurrently pressure-tested producer was the supplemental remote-trace-probe fixture, not Lambda bootstrap ELF.",
+    "proper_name": "remote_trace_probe_pressure_process_near_16_mib_fixed_heap_cap",
+    "supplemental_probe_source_ref": {
+      "bytes": 7008,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/supplemental/src/remote_trace_probe.rs",
+      "sha256": "4d68d99634ed75ec9be889a3d6f23ca084349ccfc9c0c05e6210e8bfc9f6edc7"
+    }
+  },
+  "created_utc": "2026-11-10T22:37:11.391404+00:00",
+  "original_audit_ref": {
+    "bytes": 21905,
+    "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/native-pressure-compatibility-audit-v1.json",
+    "sha256": "7679164bf749a88ef6c34698bc62c998a33820beab3e8b2835fdb0e8eac9486c"
+  },
+  "schema": "native-pressure-worker-scope-correction-v1",
+  "status": "SCOPE_CORRECTION_RECORDED"
+}

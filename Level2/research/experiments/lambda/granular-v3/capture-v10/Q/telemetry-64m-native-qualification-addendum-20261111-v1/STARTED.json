@@ -1,0 +1,21 @@
+{
+  "schema": "telemetry-64m-no-rebuild-addendum-start-v1",
+  "status": "STAGED_WORK_IN_PROGRESS_NOT_AUTHORITY",
+  "started_utc": "2026-11-10T22:02:01+00:00",
+  "scope": "Prepare a Q-only executable qualification addendum using existing hosted Linux x86 pressure driver and exact native99 worker/helper/launcher bytes; no execution/dispatch.",
+  "prohibitions": [
+    "no installed source/config/gate changes",
+    "no Lambda query/deploy",
+    "no hosted workflow dispatch",
+    "no reserve reads"
+  ],
+  "identity": {
+    "native99_parent_freeze": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f007b084",
+    "native99_parent_build": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "worker": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "helper": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "worker_package": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer": "eba0ae73fd2ec7a82d466fab5e705ae3a3e6ac94d5fdda2e679349fffe00224a"
+  }
+}
