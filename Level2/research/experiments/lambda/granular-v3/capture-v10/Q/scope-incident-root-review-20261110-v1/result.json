@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "RECORDED_WITH_UNRESOLVED_SEARCH_SCOPE",
+  "started_utc": "2026-11-10T09:17:54.746565+00:00",
+  "purpose": "Review already recorded search-scope incident without accessing reserve or repeating search",
+  "finished_utc": "2026-11-10T09:17:54.746944+00:00",
+  "incident_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-coverage-635-20261110-v1/scope-incident.json",
+  "incident_sha256": "b52d82e376e8681a7a4c31426271beedade5a770d8b33d46a9deff7633cdc0e4",
+  "review_scope": "Entire incident JSON only; no reserve inspection, traversal, or repeated search",
+  "finding": "Broad evidence-tree search may have traversed reserve paths. Visible snippets did not show explicit reserve outcomes; truncated output prevents stronger conclusions.",
+  "decision": "Preserve uncertainty; restrict follow-up to enumerated overhead inputs. Do not claim freshly verified unopened reserve. No model selection or reserve analysis authorized by this review.",
+  "live_capture_changed": false
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T09:17:54.746565+00:00",
+  "purpose": "Review already recorded search-scope incident without accessing reserve or repeating search"
+}

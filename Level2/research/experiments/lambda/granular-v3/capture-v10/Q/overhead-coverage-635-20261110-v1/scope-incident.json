@@ -1,0 +1,20 @@
+{
+  "cloud_calls": false,
+  "dispatch": false,
+  "exact_command": "rg -n 'approved_cell_caps|cap.*Q9-sf5|Q9-sf5-m10240-n1-on|CONFIRMED_INFEASIBLE' Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json Level2/research/experiments/lambda/granular-v3/capture-v10/evidence Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/cap | head -80",
+  "follow_up_boundary": "No further evidence-tree search or reserve access will be used. Continue only with the exact closed overhead prefix and already enumerated overhead config/order/current-generation/restart inputs.",
+  "incident": "A broad ripgrep command used during the cap-policy investigation included the campaign evidence directory. The command may have traversed paths outside the explicitly intended overhead prefix. It will not be repeated.",
+  "recorded_utc": "2026-11-10T09:11:44+00:00",
+  "reserve_content_returned_to_context_based_on_visible_output": "No explicit reserve outcome content appears in the visible returned snippets. Because the output was truncated and the search scope was broad, I cannot make a stronger assertion about omitted output.",
+  "schema_version": 1,
+  "source_gate_ledger_changes": false,
+  "status": "SCOPE_INCIDENT_RECORDED_NO_RESEARCH_REPEATED",
+  "uncertainty": "The tool output was truncated, and the search root was the full campaign evidence tree. I cannot establish which files ripgrep traversed or whether omitted output would have shown additional path names. No reserve path or reserve result was deliberately opened or requested, but I am not claiming a fresh verification that reserve data was unopened.",
+  "visible_returned_path_names_only": [
+    "evidence/source-base/r9/tests/test_campaign.py",
+    "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+    "evidence/remote-cache/attempts/60f66a34-2ccd-401d-bcc1-03a794e488a4/manifest.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/*"
+  ],
+  "visible_snippet_description": "The displayed output included matching test assertions and paths/keys for cached Q9-sf5-m6144 artifacts; it did not display reserve outcome rows or reserve payload content."
+}
