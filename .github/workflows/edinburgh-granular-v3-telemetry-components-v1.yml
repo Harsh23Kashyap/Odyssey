@@ -43,3 +43,5 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
           compression-level: 0
+
+# Result capability uses Signature V4 for the conditional S3 write.

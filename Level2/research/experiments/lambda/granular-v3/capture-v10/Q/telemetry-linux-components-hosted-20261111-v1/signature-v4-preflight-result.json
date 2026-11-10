@@ -1,0 +1,14 @@
+{
+  "status": "SIGNATURE_V4_CONDITIONAL_PUT_AND_FULL_GET_PREFLIGHT_PASSED",
+  "utc": "2026-11-10T22:30:58.863388+00:00",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/telemetry-components-results/capability-preflight-5fe0f0c5-a898-4988-9d32-c3c3dc17e046",
+  "bytes": 37,
+  "sha256": "ad4b1ddec4c8039651dbcfdec0c57ae6d1303217818bd10a36df7c2c684eafdb",
+  "predecessor_failure": {
+    "http_status": 400,
+    "code": "InvalidRequest",
+    "message": "Requests specifying conditional writes require AWS Signature Version 4."
+  },
+  "capability_recorded": false
+}

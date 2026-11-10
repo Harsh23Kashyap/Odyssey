@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_REVIEWED_SIGNATURE_V4_STAGING_CORRECTION",
+  "utc": "2026-11-10T22:31:37.620772+00:00",
+  "runner_unchanged_from": "root-execution-review-v2.json",
+  "second_run_id": 42914554319,
+  "failure_scope": "All three component checks passed; evidence upload failed HTTP400. Root preflight proved SignatureV4 requirement; corrected preflight conditionalPUT+fullGET passed.",
+  "files": [
+    {
+      "path": ".github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml",
+      "bytes": 2411,
+      "sha256": "c6c665ce03e6ca6e314e0c9f8b37d9b55a1e7b7481a4c4f9c0566aab40e4fd77"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/stage_result_upload_secret.py",
+      "bytes": 1603,
+      "sha256": "1b55a3dfc6b15000a785eb6bc35f9107d82ac3815c56c52e6684a5b110753dee"
+    }
+  ],
+  "admission": false
+}
