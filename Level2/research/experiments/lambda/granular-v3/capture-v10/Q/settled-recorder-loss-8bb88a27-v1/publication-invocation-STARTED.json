@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "utc": "2026-11-10T08:57:07.110588+00:00",
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "Q/settled-recorder-loss-8bb88a27-v1/publish_review_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "candidate_sha256": "6f0a510c22494fe4e4df8e3a16f37c1d9a29067dabb58a09b97f3ac2b360c8d3",
+  "isolated_loader_result_sha256": "482c6892b755e6cf815b44d318f4751de24482a086cb6a519c7d6a2e3e352e25",
+  "ordering_addendum_sha256": "015312b03c52e7be3643f396fdb8409aacb2e4cdb78d5dbcd48f9b6efee72461",
+  "query_invoked": false
+}

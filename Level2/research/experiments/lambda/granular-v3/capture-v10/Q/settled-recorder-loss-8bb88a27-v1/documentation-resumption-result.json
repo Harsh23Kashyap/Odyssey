@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "PUBLICATION_AND_RESUMPTION_DOCUMENTED",
+  "utc": "2026-11-10T09:01:18.238226+00:00",
+  "journal_sha256": "ccb20444ffe883afcaefb6e337cd8ded68ed2a1cbc7153273577162adfce2e34",
+  "study_sha256": "808ef38ee8973cf2498033e5a3a0fa89194050b85298642deb9e6f89bb4df6ff",
+  "html_parser": "PASS",
+  "visual_render": "NOT_VERIFIED",
+  "source_changed": false,
+  "query_invoked_by_documentation": false
+}

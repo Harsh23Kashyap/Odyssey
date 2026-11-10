@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "utc": "2026-11-10T08:56:42.312903+00:00",
+  "proposal_sha256": "d38eed0bb2df30c8340ec6d5aa7de5a5acc877fdbc18e6f6325ab861c1b789c3",
+  "independent_review_sha256": "8763b8d2e8cd5efc02fde132400ab4878d696d3d455fe64979a58d73224e3b6a",
+  "ordering_addendum_sha256": "015312b03c52e7be3643f396fdb8409aacb2e4cdb78d5dbcd48f9b6efee72461",
+  "allowed_changed_fields": [
+    "status",
+    "reviewed_utc",
+    "reviewed_by"
+  ],
+  "mandatory_next_dependency": "Exact-byte isolated loader pass before guarded publication",
+  "query_invoked": false
+}

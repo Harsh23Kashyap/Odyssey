@@ -1,0 +1,136 @@
+{
+  "active_pins": {
+    "all_match_live_local_files": true,
+    "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "allowed_finalization_fields": {
+    "reviewed_by": "At least two unique nonempty reviewer strings; root and recorder_timeout_review are the recorded reviewers for this review.",
+    "reviewed_utc": "Actual UTC timestamp recorded after this independent review; timezone-aware ISO 8601.",
+    "status": {
+      "from": "DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW",
+      "to": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS"
+    }
+  },
+  "attempt_id": "8bb88a27-e892-4867-bedc-722d0058fcfa",
+  "block": "overhead",
+  "blockers_or_limits": [
+    "The final candidate-final.json has not yet been materialized. After this review, compare it bytewise/canonically with the pinned proposal and confirm only status, reviewed_utc, and reviewed_by changed; use an actual post-review timestamp and at least two unique reviewer names.",
+    "The disposable-root loader candidate has not yet been run in this folder. Run its exact-byte preflight after the final candidate exists, before guarded publication; the publisher also executes the installed strict loader before creating the receipt.",
+    "No fresh remote GET was made during this review. Remote proof claims are taken from root-created archived result records and independently matched against their complete local inventories.",
+    "Unversioned object preservation proves the bytes at the verification time; any later restore should reverify the object hashes.",
+    "This is a one-attempt acknowledgement review only. It does not make the partial trace complete or eligible, repair missing events, refund the failed attempt, expand caps, mark the cell infeasible, or authorize a dispatch."
+  ],
+  "cell_id": "Q9-sf5-m10240-n1-on",
+  "checks": {
+    "all_57_proof_entries_report_full_get_sha": true,
+    "assessment_and_proposal_bind_same_7_raw_hashes": true,
+    "current_ledger_sha256_equals_closed_prefix_sha256": true,
+    "dispatch_precedes_outcome_and_pair_matches_snapshots": true,
+    "full_declared_inventory_exactly_matches_57_proof_objects": true,
+    "publisher_code_delta_limited_to_attempt_uuid_and_settled_count": true,
+    "publisher_preserves_fail_closed_gate_checks_and_review_loader": true,
+    "settled_ledger_has_635_unique_dispatches_and_635_unique_outcomes_with_same_attempt_ids": true,
+    "strict_assessor_reproduced_from_exact_local_raw_inputs": true
+  },
+  "decision": "The draft may be finalized by changing only status, reviewed_utc, and reviewed_by. All other bytes/fields should remain exactly as in the pinned proposal. Finalization is an explicit engineering acknowledgement for one settled attempt, allowing only later ordinary-budgeted attempts under unchanged caps; it does not admit or repair this attempt.",
+  "ledger_archive": {
+    "archive_source_guard_change": "The Q-only archive script raises its source read ceiling from 256 MiB to 512 MiB for the exact 324903707-byte ledger; its streaming buffer remains 1 MiB and the provenance says no campaign telemetry or attempt limits changed.",
+    "compressed_bytes": 28785882,
+    "compressed_sha256": "7608731aa4b0126e4fa11ffd3e4cc7933c3cc66844eb639271913e4573b8fd68",
+    "local_gzip_decode_matches_source": true,
+    "remote_get_performed_by_this_review": false,
+    "remote_result_reports_full_get_sha_verification": true,
+    "result_path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/result.json",
+    "result_sha256": "fe8053cb0150077f8ad155504e6d2021fe8be7758f8ce047a0a4f3c8c70fcf7e",
+    "source_proof_sha256": "af033068e5dce67d3eae43acb017a256cb69a3aeade3f6ba1ded77c850148cf3"
+  },
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "fresh_remote_get": false,
+    "publication": false,
+    "reserve_access": false,
+    "source_gate_ledger_mutation": false
+  },
+  "partial_preservation": {
+    "benchmark_eligible": false,
+    "declared_objects": 57,
+    "every_proof_verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "expected_and_actual_inventory_key_hash_size_tuples_equal": true,
+    "path": "Q/settled-recorder-loss-8bb88a27-v1/archive-check-result.json",
+    "proof_objects": 57,
+    "query_invoked": false,
+    "remote_get_proof_provenance": "The result records a completed remote full-GET/SHA verifier. I inspected and independently reconciled the local result, inventory, hashes, sizes, and totals; I did not make a fresh remote GET.",
+    "status": "DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE",
+    "total_bytes": 81692362,
+    "trace_chunks": 44,
+    "trace_complete": false
+  },
+  "pinned_inputs": {
+    "assessment": {
+      "bytes": 1123,
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/assessment.json",
+      "sha256": "b9a799bcb1e7bc286c3bd75a3fbf7a17b7643e003d884bddd21c0689ea9fde30"
+    },
+    "independent_shape_review": {
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/independent-shape-review-v1.json",
+      "sha256": "dbc6c183fd4c08fc8a353a686dc3256e27f38d56b26f4b278b5cd76dfc2e893a"
+    },
+    "isolation_candidate": {
+      "bytes": 2640,
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/validate_in_isolation.py",
+      "sha256": "9e34197ae4f73aac4acc98f3e3bae46ff4c5c08c80ce6e5d622629bb6486da07"
+    },
+    "proposal": {
+      "bytes": 2986,
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/proposal.json",
+      "sha256": "d38eed0bb2df30c8340ec6d5aa7de5a5acc877fdbc18e6f6325ab861c1b789c3"
+    },
+    "publisher": {
+      "bytes": 3089,
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/publish_review_v1.py",
+      "sha256": "c96aed23e517691d1f9131a58da3099891d59ce7b84bbaadae2fcbb3b0e9393e"
+    },
+    "recovery_candidates_provenance": {
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/recovery-candidates-provenance.json",
+      "sha256": "9c8a8439f34d0651eb6911cbe04b23a15c9ef7e58663d4210effd8bba85587d1"
+    }
+  },
+  "publisher_review": {
+    "candidate_final_exists_now": false,
+    "comparison": "Against previously reviewed b7d90a34 publisher; the only code changes are exact attempt UUID and settlement counts 522 to 635 at the ledger guard/result. Locking, launch preconditions, deploy-gate requirement, strict loader invocation, ledger before/after hash, action inputs, and no-query behavior are retained.",
+    "future_loader_gate": "Publisher refuses optimized Python, acquires campaign lock, reruns launch_preconditions and deploy-gate checks, verifies active config/freeze/controller pins, checks 635/635 settled ledger with target excluded, and invokes reviewed_recorder_capacity_loss. Receipt publication remains separate from this review.",
+    "live_ack_exists_now": false,
+    "path_root": "CAP resolves via __file__.parents[2], correct for this Q/<attempt>/publisher.py location.",
+    "protected_outcomes": "Original attempt stays excluded/ineligible; no trace promotion, budget refund, cap change, infeasibility classification, or automatic future recovery. New ordinary attempts remain separately budgeted and charged."
+  },
+  "raw_evidence_hashes": {
+    "artifact_index": "4d904ea32d4a517d664b973931041caf4f5467dd9cc32593b5a11de966807021",
+    "auditor": "cc1c22b5c67b1ccfe49b60b4b41425c5760a54206a76c5dc74bf8127e2a75b59",
+    "dispatch": "267265b8addd439d616e82729d4e0ca1c62030af0baaefce5a0358e2cc2337df",
+    "helper": "e1bc9025318dab473239d544364dacb6bef1ec6f2a4ac02bfdd65edf9b08a7c6",
+    "outcome": "54da425b95058007ec1e977f4a0f1b4a94a1d0ae896dd9ac24ebcc8a4101d09d",
+    "preservation": "b6a8f571c69b4146f140586b317d8b00444aee314569e0e37269b9a89b8022ac",
+    "request": "77fc38cd9e249677aa73d3bdc0d058f0c6c7f8d0bcad784f9ee7a37aa0f39d68"
+  },
+  "reviewed_utc": "2026-11-10T08:52:38+00:00",
+  "schema_version": 1,
+  "scope": "Read-only final exact-attempt review of the draft acknowledgement, strict assessor inputs, declared partial-object preservation proof, closed overhead ledger prefix, and guarded publisher candidate. No source/gate/ledger/receipt mutation, fresh remote GET, cloud call, dispatch, or reserve access.",
+  "settled_ledger": {
+    "action_id": "e7aef140c74c44b58906f952dec51f76",
+    "bytes": 324903707,
+    "current_ledger_same_bytes_and_sha": true,
+    "dispatches": 635,
+    "line_count": 1270,
+    "outcomes": 635,
+    "sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+    "source_path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+    "target_dispatch_line": 1269,
+    "target_outcome_line": 1270,
+    "target_rows_match_raw_snapshots": true,
+    "unique_attempt_pairs": 635
+  },
+  "status": "INDEPENDENT_FINAL_REVIEW_PASS_DRAFT_MAY_BE_FINALIZED_EXACT_FIELDS_ONLY"
+}

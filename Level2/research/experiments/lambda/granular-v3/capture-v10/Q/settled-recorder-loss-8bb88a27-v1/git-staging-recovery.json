@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "utc": "2026-11-10T09:03:02.185063+00:00",
+  "initial_stage_exit_code": 1,
+  "reason": "Default evidence ignore rule excluded five explicitly selected small publication metadata files; Q/doc paths were staged.",
+  "recovery": "Force-add only exact live acknowledgement and four action metadata JSON paths; do not add bulk snapshots, raw ledgers or traces."
+}

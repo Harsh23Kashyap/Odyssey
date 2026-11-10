@@ -1,0 +1,26 @@
+{
+  "correction": "The publisher body calls atomic_create_json(path, doc) before controller.reviewed_recorder_capacity_loss(...). Therefore the publisher does not validate the just-written receipt before creating it. The exact-byte disposable-root loader preflight is mandatory before invoking the publisher; do not infer a rollback if the in-body check later fails.",
+  "decision": "The original decision remains valid only conditional on a successful prepublication isolated-loader check against the exact final candidate bytes, with config/freeze/controller/evidence refs copied byte-for-byte and live receipt absent. Finalize the draft by changing only status, reviewed_utc, and reviewed_by; then verify no other field changed, run the isolated-loader preflight successfully, and only then may the separately guarded publisher be considered.",
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "publisher_invoked": false,
+    "receipt_created": false,
+    "reserve_access": false,
+    "source_gate_ledger_changes": false
+  },
+  "pins": {
+    "independent_final_review": {
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/independent-final-review.json",
+      "sha256": "8763b8d2e8cd5efc02fde132400ab4878d696d3d455fe64979a58d73224e3b6a"
+    },
+    "publisher": {
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/publish_review_v1.py",
+      "sha256": "c96aed23e517691d1f9131a58da3099891d59ce7b84bbaadae2fcbb3b0e9393e"
+    }
+  },
+  "recorded_utc": "2026-11-10T08:55:20+00:00",
+  "schema_version": 1,
+  "scope": "Narrow correction to the publisher-versus-isolated-loader ordering in the pinned independent final review. The original review bytes are preserved unchanged.",
+  "status": "ORDERING_CORRECTION_ADDENDUM"
+}
