@@ -1,0 +1,53 @@
+--- a/python/campaign.py
++++ b/python/campaign.py
+@@ -1566,9 +1566,28 @@
+         'platform_gate_written': False,
+     }
+
++
++def qualification_allocation_evidence(root):
++    """Require combined allocation proof at the scientific admission boundary."""
++    from combined_allocation_qualification import qualify_controller_successor
+
++    require_gate(root, 'freeze-source')
++    require_gate(root, 'build')
++    verify_sources(root)
++    manifest = Path(root) / 'evidence/build/manifest.json'
++    build = json.loads(manifest.read_text())
++    transition = build.get('controller_transition', {})
++    review = transition.get('combined_allocation_review_ref')
++    if not isinstance(review, dict):
++        raise ValueError('COMBINED_ALLOCATION_PREFREEZE_REVIEW_REQUIRED')
++    return qualify_controller_successor(root, review)
++
++
+ def qualify_capture(root, config):
+     """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
++    allocation_evidence = None
++    if config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
++        allocation_evidence = qualification_allocation_evidence(root)
+     platform_evidence = qualification_platform_evidence(root)
+     require_gate(root, 'operator-mapping')
+     from controller import deployment_generation_cohort, scientific_attempt_ids
+@@ -1666,6 +1685,7 @@
+                                         'current_attempt_count': len(cohort['current_attempt_ids']),
+                                     } if cohort else None) for block, cohort in generation_cohorts.items()},
+                                     telemetry_resource_admission={'contract': resource_contract,
++                                        'combined_allocation_evidence': allocation_evidence,
+                                         'observed_remote_trace_limits': [
+                                             {'producer_arena_bytes': arena,
+                                              'shared_ring_mapping_bytes': ring,
+@@ -1688,6 +1708,13 @@
+     from qualification import write_admission_supplement
+     supplement = write_admission_supplement(root, config)
+     accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
++    if allocation_evidence is not None:
++        accounting_artifacts.extend(Path(root) / path for path in (
++            'evidence/source/freeze.json', 'evidence/build/manifest.json',
++            allocation_evidence['prefreeze_review_ref']['path'],
++            allocation_evidence['allocation_pins_ref']['path'],
++            allocation_evidence['allocation_parent_ref']['path'],
++        ))
+     artifact_paths = []
+     seen_paths = set()
+     for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
