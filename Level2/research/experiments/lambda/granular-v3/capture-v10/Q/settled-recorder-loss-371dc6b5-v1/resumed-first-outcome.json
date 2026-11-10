@@ -1,0 +1,24 @@
+{
+  "status": "FRESH_POST_ACKNOWLEDGEMENT_QUALIFIED_OUTCOME_OBSERVED",
+  "observed_utc": "2026-11-10T20:33:54.768227+00:00",
+  "counts": {
+    "DISPATCH": 856,
+    "OUTCOME": 855
+  },
+  "attempt_id": "53799f4d-2aaf-4bca-af0b-e142647362d4",
+  "cell_id": "Q3-sf10-m10240-n2-on",
+  "cohort": "conditioning",
+  "checks": {
+    "benchmark_eligible": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "cleanup_success": true,
+    "query_correct": true,
+    "identity_complete": true,
+    "platform_join_complete": true
+  },
+  "qualification_errors": [],
+  "query_success": true,
+  "prior_failed_attempt_remains_excluded": true,
+  "exec_session": 93407
+}
