@@ -1,0 +1,15 @@
+{
+  "reviewed_utc": "2026-11-10T19:32:55.933702+00:00",
+  "prepared_script_sha256": "b5713fffab90128706f5e009835c91ccd86930c837452bf754649b1353097412",
+  "reviewed_script_sha256": "ef9be6d2c681fa0ba5e42e8fbb0fd228dbf6a4a23f1f7882e4ea147fab6c2801",
+  "exact_normalization_projection_compared_to": "python/historical.py:64-99",
+  "changes": [
+    "Count uncompressed output bytes for safe restoration planning",
+    "Remove the same-inode temporary name after successful final receipt creation",
+    "Label completed generation separately from pending gzip readback"
+  ],
+  "historical_outcome_schema_check": {
+    "str": 4222
+  },
+  "scope": "Copied historical v2 ledgers only; no live capture, source/index mutation, new timer inference, network or reserve access"
+}

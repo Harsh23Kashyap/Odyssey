@@ -1,0 +1,18 @@
+{
+  "bytes": 764802755,
+  "cloud_calls": false,
+  "completed_utc": "2026-11-10T19:38:15.574902+00:00",
+  "compressed_source_sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+  "free_bytes_after": 52319584256,
+  "free_bytes_before": 53084356608,
+  "gzip_full_readback_passed": true,
+  "historical_timers_inferred": false,
+  "index_bytes_unchanged": true,
+  "metric_rows": 1251536,
+  "query_invoked": false,
+  "raw_ledgers_changed": false,
+  "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+  "source_reproducibility_status": "PARTIAL",
+  "status": "INDEXED_HISTORICAL_NORMALIZED_FILE_RESTORED_EXACTLY",
+  "target_path": "evidence/historical/v2/operator-metrics.jsonl"
+}

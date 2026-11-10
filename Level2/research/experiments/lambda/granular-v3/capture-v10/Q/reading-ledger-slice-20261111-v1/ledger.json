@@ -1,0 +1,211 @@
+{
+  "recorded_utc": "2026-11-10T19:52:23.240602+00:00",
+  "status": "INCREMENTAL_HONEST_READING_LEDGER_NOT_WHOLE_PROJECT_CLOSEOUT",
+  "entries": [
+    {
+      "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+      "bytes": 54723,
+      "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+      "line_count": 1179,
+      "category": "SELECTED_TEXT_RANGES_RECHECKED",
+      "coverage": "Lines65-122,565-594,1010-1064 in this continuation; broader earlier reading is not asserted by this slice",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/project-progression-frontmatter-20261111-v1/baseline-HANDOFF.md",
+      "bytes": 14160,
+      "sha256": "ac6614e3da06cbf2acca2a68d25bea7a34b504699d5eb76fbd702d3e59342b20",
+      "line_count": 141,
+      "category": "SELECTED_TEXT_RANGES",
+      "coverage": "Original handoff lines1-78 read; full141-line file copied and hashed, not claimed fully semantically read",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/project-progression-frontmatter-20261111-v1/baseline-TECHNICAL-REPORT.md",
+      "bytes": 2874,
+      "sha256": "28221e87154c40a4197124d7671e20b81887a4afe6cff79e68b4ba4aef56ed37",
+      "line_count": 48,
+      "category": "FULL_TEXT_READ",
+      "coverage": "Read through EOF via lines1-62; actual file48lines",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/historical.py",
+      "bytes": 8355,
+      "sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa",
+      "line_count": 147,
+      "category": "FULL_TEXT_READ",
+      "coverage": "Read through EOF via lines1-155; actual file146lines",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "line_count": 2246,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "186-240;1181-1218;1225-1268;1488-1520;1840-1895;2138-2175",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+      "line_count": 3409,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "978-995;998-1022;1042-1068;1310-1342;1414-1458;2770-2837;3242-3258;3304-3406",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "line_count": 1128,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "655-763",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/readiness_budget_epoch_admission.py",
+      "bytes": 68149,
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82",
+      "line_count": 1101,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "490-602;905-945",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/readiness_cell_cap_extension.py",
+      "bytes": 40114,
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "line_count": 498,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "234-263;293-355;365-410;461-510",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py",
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "line_count": 1526,
+      "category": "SELECTED_SOURCE_RANGES",
+      "coverage": "584-613;925-970",
+      "proof": null
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/index.json",
+      "bytes": 23215,
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344",
+      "line_count": 376,
+      "category": "STRUCTURED_JSON_PARSED",
+      "coverage": "All index JSON parsed; six ledger references and34source-recovery records evaluated. This is not semantic reading of the source bodies.",
+      "proof": "Q/historical-normalized-recovery-20261111-v1/historical-source-preservation-check.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/calibration.jsonl",
+      "bytes": 1115848,
+      "sha256": "d44c22a87f3decbe25efba701011fc9770210073f6da99439b92e70b84273ade",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 480,
+        "observations": 240,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/confirmation.jsonl",
+      "bytes": 109229365,
+      "sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 3943,
+        "observations": 1968,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/coverage.jsonl",
+      "bytes": 1580957,
+      "sha256": "4b594df9bcfd3b280266491a8766591e327b3349c6321d5fccb03474a5411107",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 1447,
+        "observations": 0,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/discovery.jsonl",
+      "bytes": 109173460,
+      "sha256": "95ca824fae9639c00841e7342864a107ef3d08969470d14e85894c2975f016cd",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 3952,
+        "observations": 1974,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/readiness-coverage.jsonl",
+      "bytes": 7316,
+      "sha256": "d199cfd3834fc108087e94f5eb17c77237b8fe4585fa67d357e22aa7fa6ccccd",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 80,
+        "observations": 0,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/raw/readiness.jsonl",
+      "bytes": 251688,
+      "sha256": "60718fd12bff7b54f960a0824d0e3c1678d81461b7645b1585c3a5747a6fb313",
+      "category": "JSONL_PARSED_THROUGH_EVERY_RECORD",
+      "coverage": {
+        "rows": 80,
+        "observations": 40,
+        "scope": "Every record parsed for exact projection and counts; not every field semantically interpreted"
+      },
+      "proof": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-normalized-recovery-20261111-v1/regenerate.py",
+      "bytes": 13262,
+      "sha256": "ef9be6d2c681fa0ba5e42e8fbb0fd228dbf6a4a23f1f7882e4ea147fab6c2801",
+      "line_count": 268,
+      "category": "FULL_TEXT_READ_AND_ROOT_AMENDED_BEFORE_RUN",
+      "coverage": "Prepared 264-line utility read through EOF (requested ranges1-260 and260-280), then root amendments recorded in root-review.json; actual corpus hash matched indexed output",
+      "proof": null
+    }
+  ],
+  "byte_verification_not_semantic_reading": [
+    {
+      "scope": "Current source archive21,275members including21,273unique source objects",
+      "proof": "Q/v12-source-bundle-preparation-20261111-v1/readback.result.json",
+      "claim": "Full member byte/size/hash and gzip decode verification; no claim all source text was read semantically"
+    },
+    {
+      "scope": "Historical normalized metric stream1,251,536rows",
+      "proof": "Q/historical-normalized-recovery-20261111-v1/restoration.result.json",
+      "claim": "Exact reconstruction and full decoded byte/hash/line verification; not manual reading of every metric row"
+    }
+  ],
+  "unread_or_unavailable": [
+    {
+      "scope": "Fresh original research mentor mail chain",
+      "status": "NOT_READ_IN_THIS_RECHECK",
+      "proof": "Q/project-progression-frontmatter-20261111-v1/mentor-mail-access-check.json"
+    }
+  ],
+  "limits": [
+    "This incremental ledger is not the final whole-project reading audit.",
+    "Hashing, record parsing, selected-range reading and full text reading are distinct categories.",
+    "No protected reserve payload, outcome, log or gate was read by the actions represented in this incremental ledger; this does not resolve earlier search-scope uncertainty.",
+    "Requested source line ranges are clipped at EOF where applicable."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-11-10T19:54:12.109790+00:00",
+  "counts": {
+    "nonempty_operator_payload": 3834,
+    "with_nodes_outcome_SUCCESS": 3834,
+    "with_nodes_full_artifact_verified_True": 3834
+  },
+  "scope": "Explicit cross-check of successful/nonempty/full-verification payload meanings; no timer inference or model fitting"
+}

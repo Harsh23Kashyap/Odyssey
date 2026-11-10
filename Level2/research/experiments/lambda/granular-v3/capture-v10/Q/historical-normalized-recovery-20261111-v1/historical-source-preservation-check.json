@@ -1,0 +1,286 @@
+{
+  "checked_utc": "2026-11-10T19:43:25.734358+00:00",
+  "current_source_snapshots_verified": 34,
+  "recovered_original_sources_verified": 32,
+  "unrecovered_original_source_paths": [
+    "python/controller.py",
+    "src/lib.rs"
+  ],
+  "source_reproducibility_status_unchanged": "PARTIAL",
+  "rows": [
+    {
+      "path": "Cargo.lock",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "5be421d9d8c376ec98cf3161abe69e32f76ff9d85f18ec38cef3891c3acddd53",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "Cargo.toml",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "cf4baddc566a4cd0c32c22d515f188db242987aea218682a147120635ac59fad",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/analyze.py",
+      "recorded_status": "DRIFT_PRESERVED",
+      "preserved_current_sha256": "e3ef8003241a348cc5480bf8b1b186e59a9fddcba1b84c9fe25f9840dd87d49f",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/archive.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "6932fc3f70618562bcdb21d09fe8e8aa085024353776a4d9347be9a12137f802",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/audit_campaign.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "73477513e9d3704abea24cd0972cd54c5a1ed21ba5931aca924ba777b91d2f45",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/audit_evidence.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "f076442b68457976f68eefd7024d042a87c0cadb29346a54198dab2252232951",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/benchmark.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "401a480e1e89eea2d7e726feb2c6f4682d5c992702fb87551e47bc1858e97098",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/campaign.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "1ecb3ffa40e91d731b2539aeec71e537a77de9b05e76628451cfdf3786ded767",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/check_partitions.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "2488881f4d0b97497dae2f860805cb6a3eb6dbf05e69f96fce28d1285c4d13e3",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/cloud.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "372d764ec0865c6575841b0d8602efe69530b912f3bcf29af62dbf919b35942c",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/completion.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "148b15ddb273e86082982fad17928cb8d5fd5dbad114091df36a5a1f86556653",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/controller.py",
+      "recorded_status": "DRIFT_PRESERVED",
+      "preserved_current_sha256": "d545a0b31e008255e79eb57db373961f3e1370e7961e55a78ec8713078669883",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": false,
+      "original_recovered_bytes_verified": false
+    },
+    {
+      "path": "python/costs.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "ccd835892a62af9e499f0fc3813450630a22244c0f92c39a6e450e0dae8862d6",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/development_report.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "9a6fe24fa3d093439aebbec8b7462f57b313be9b1868d537e9022a408c322974",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/formula_b.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "8501ca14477d398b19b2a566db8085831d5d43f1643aeab57bc7d682febf5c41",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/inference_contract.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/local_audit.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "e8fdbac5c27c6c63ffedb4c69149c1ebb991dc81821ffc4493075b081dade0ab",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/mentor_brief.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "5fc7ef7b79611ff6a7e3caee56adb7078d45259ff45d9a8bd3ad229cdc6239b4",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/models.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "be4441a689c3f617dedd7409c800277b0d8465338c32672ff54dfbbd7c2e2fd7",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/preexecution.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "47c468eca1a6b972379d906c0d38ce0856278bf5c3dac919421a9e7233cadbab",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/preflight.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "3ae4c2bb1082e17b00fa0ccac3768f50bf07a84ff158cddfaefe8f305e61c15b",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/readiness.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "89dc30e67aba3dff848a20540e272a17ca2353cda268b220c51fe0028b063c20",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/reconcile.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "0e623dc3817996b45beed0d43738104c527ade07366190e8c3ec98f8f657c052",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/references.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "7a04888709d8606bbf4de5b8b08fb0ac60cc856bb93353b0253a456583bec9ba",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/report.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "e7cf12750398f69b2cb1c1f412108663e641ba0b20ac51d620412308499a2842",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/resources.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "35934b6fad28f1cb2ffd41c5015ab04daea3814fd8667fd2749f6ac31be9d75d",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/sampling.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "9b2fb96df11ee36e4910052d00f66c0be38b698aec2630c7a4622ba4a2c6cd75",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/source_checkpoint.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "c81af3ffa5522ffa54b25e0ee891f66a7ca7bc20f3cb3b2a48856c60aa668b78",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "python/usage.py",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "2814520a43fd32519c17abdacc3ceec662004962b8938f2c9e8bbbb10999a862",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "src/bin/bootstrap.rs",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "91b20cb2f5fbbf31683c6b10e287fb4a418a3fe41693c9e29f9ec34394a89f04",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "src/bin/local_reference.rs",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "a36e80f9472574f5aa9f7e2df6f635d24b9efdc832004e0829e240dc26bc3f8e",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "src/bin/model_predict.rs",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "ddc3cbffd5b2d399ece976c309b6d0ed65798b9395e3773bf5d54e1c96fe2252",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "src/inference.rs",
+      "recorded_status": "MATCH",
+      "preserved_current_sha256": "cfa096ae02cde82b1befcec3b00483f37c4688b1eace51861a720915bca5e597",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": true,
+      "original_recovered_bytes_verified": true
+    },
+    {
+      "path": "src/lib.rs",
+      "recorded_status": "DRIFT_PRESERVED",
+      "preserved_current_sha256": "9eaad684052dcec180cad743c99212d2011ad1d9e2f3029cfdbe77b0c1a1c1c6",
+      "preserved_current_bytes_verified": true,
+      "original_recovered": false,
+      "original_recovered_bytes_verified": false
+    }
+  ],
+  "original_mutable_source_tree_read": false,
+  "query_invoked": false
+}
