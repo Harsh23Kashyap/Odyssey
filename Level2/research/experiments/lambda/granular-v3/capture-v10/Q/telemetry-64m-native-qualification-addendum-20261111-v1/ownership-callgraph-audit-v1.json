@@ -1,0 +1,91 @@
+{
+  "schema": "telemetry-current-native-ownership-callgraph-audit-v1",
+  "created_utc": "2026-11-10T22:06:40.340106+00:00",
+  "status": "SOURCE_CALLPATH_REVIEW_ONLY_NOT_FORMAL_WHOLE_PROGRAM_PROOF",
+  "source_files": [
+    {
+      "path": "src/bin/bootstrap.rs",
+      "bytes": 76366,
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "path": "src/bin/telemetry_extension.rs",
+      "bytes": 68783,
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "bytes": 10341,
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "bytes": 18297,
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/bin/heap_qualify.rs",
+      "bytes": 8502,
+      "sha256": "94fbc519d79845e00742bd79877ce683155e812bb79c96d2333b03c5b055afda"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Worker telemetry artifact export is routed through bounded local IPC, not worker-owned S3 SDK put_object.",
+      "evidence": [
+        "src/bin/bootstrap.rs:348-382 validates regular-file/cap/hash then calls worker_chunk_ipc::upload_artifact",
+        "src/bin/bootstrap.rs:1012-1014 documents helper ownership of trace chunks/index and worker consumption of bounded local index",
+        "src/bin/bootstrap.rs:1195 uploads completion artifact via same upload_telemetry_artifact path"
+      ]
+    },
+    {
+      "claim": "Worker application input download/reference retrieval uses S3 GET and is not telemetry export.",
+      "evidence": [
+        "src/bin/bootstrap.rs:819 s3::download for declared input objects",
+        "src/bin/bootstrap.rs:823 optional S3 get_object for bounded reference JSON"
+      ]
+    },
+    {
+      "claim": "Helper owns AWS S3 SDK uploader and is started behind the static address-space launcher.",
+      "evidence": [
+        "src/bin/telemetry_extension.rs:1377-1405 creates AWS S3 client and processes artifact/chunk upload requests",
+        "src/bin/telemetry_extension.rs:1654 starts WorkerChunkServer in helper process",
+        "src/bin/telemetry_limit_launcher.c installs/readbacks RLIMIT_AS=40MiB before execve of helper path"
+      ]
+    },
+    {
+      "claim": "The helper Rust allocator cap is 31MiB and is accounting for Rust GlobalAlloc requests, not RSS or native mappings.",
+      "evidence": [
+        "src/bin/telemetry_extension_allocator.rs:1-13 explicitly scopes cap semantics",
+        "src/bin/telemetry_extension_allocator.rs:275+ implements GlobalAlloc accounting and denial"
+      ]
+    },
+    {
+      "claim": "Legacy Sampler/TargetSampler and WorkerChunkServer should not be counted as worker-process escape paths based on declarations alone; reviewed compiled call path places WorkerChunkServer in helper.",
+      "evidence": [
+        "src/bin/telemetry_extension.rs:1654-1659 helper instantiation",
+        "no Sampler:: or TargetSampler:: call in bootstrap.rs observed during bounded source search; this is not a whole-program proof"
+      ]
+    }
+  ],
+  "memory_envelope": {
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_nested_bytes": 4194304,
+    "helper_rust_cap_nested_bytes": 32505856,
+    "helper_rlimit_as_bytes": 41943040,
+    "shared_ring_mapping_nested_bytes": 1052672,
+    "accounted_total_bytes": 58720256,
+    "headroom_bytes": 8388608,
+    "physical_rss_hard_cap": false
+  },
+  "limitations": [
+    "Static bounded source call-path review; not a formal whole-program or vendor-library proof.",
+    "Application S3 GET allocations are excluded from telemetry-export allocation ownership, while AWS SDK/TLS used by helper telemetry S3 uploads is in scope.",
+    "No claim that root-level VmRSS is hard-capped at 64 MiB."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+    "verify-local"
+  ],
+  "campaign_entrypoint_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+  "candidate_test_report": "Q/model-confirmation-prefreeze-candidate3-tests-20261111-v2/result.json",
+  "execution_prerequisites": [
+    "Live capture action has reached terminal state and no overhead dispatch remains pending.",
+    "Candidate3 source bytes have been reviewed and installed through the normal source transition; source freeze/build are not stale.",
+    "No campaign action currently holds the campaign lock.",
+    "Required 20 independent references and offline Cargo toolchain/dependencies are present.",
+    "Available local disk headroom is sufficient for the full Python/Rust test run and fixture outputs."
+  ],
+  "expected_local_work": [
+    "Run full `python -m unittest discover -s tests -v`.",
+    "Run offline locked workspace Cargo tests with lambda feature and four jobs.",
+    "Run explicit telemetry-fixed-heap, telemetry-shared-ring, and granular-trace Cargo suites.",
+    "Validate auxiliary schema compatibility and all 20 Q1/Q3/Q6/Q9/Q18 by SF1/SF2/SF5/SF10 independent references.",
+    "Verify source identity did not change during execution; emit local verification artifacts and mark the verify-local gate."
+  ],
+  "important_effect": "This command writes evidence and a verify-local gate after successful checks. It was not run in this isolated candidate test task.",
+  "network_and_cloud": "The command is a local verification action; run with AWS credential environment removed, empty AWS config and credentials files, and AWS_EC2_METADATA_DISABLED=true. No Lambda dispatch or worker/auditor invocation is part of this command.",
+  "prepared_utc": "2026-11-10T21:31:36.208903+00:00",
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "Full installed local prefreeze verification after candidate3 source review and installation; before any discovery fitting or model freeze.",
+  "status": "PREPARED_NOT_EXECUTED",
+  "working_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+}

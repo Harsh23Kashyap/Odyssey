@@ -1,0 +1,13 @@
+test_binding_operation_requires_frozen_confirmation_gates_before_source_check (test_confirmation_population.ConfirmationClosureContractTests.test_binding_operation_requires_frozen_confirmation_gates_before_source_check) ... ok
+test_confirmation_paths_require_explicit_opt_in_and_still_reject_reserve (test_confirmation_population.ConfirmationClosureContractTests.test_confirmation_paths_require_explicit_opt_in_and_still_reject_reserve) ... ok
+test_current_ledger_must_be_exact_confirmation_source (test_confirmation_population.ConfirmationClosureContractTests.test_current_ledger_must_be_exact_confirmation_source) ... ok
+test_current_manifest_preserves_confirmation_rows_and_all_attempts (test_confirmation_population.ConfirmationClosureContractTests.test_current_manifest_preserves_confirmation_rows_and_all_attempts) ... ok
+test_current_manifest_requires_explicit_scope_opt_in (test_confirmation_population.ConfirmationClosureContractTests.test_current_manifest_requires_explicit_scope_opt_in) ... ok
+test_protected_output_namespaces_fail_before_export_or_directory_creation (test_confirmation_population.ConfirmationClosureContractTests.test_protected_output_namespaces_fail_before_export_or_directory_creation) ... ok
+test_records_cannot_be_relabelled_to_current_block (test_confirmation_population.ConfirmationClosureContractTests.test_records_cannot_be_relabelled_to_current_block) ... ok
+test_standalone_api_cannot_bypass_confirmation_campaign_gates (test_confirmation_population.ConfirmationClosureContractTests.test_standalone_api_cannot_bypass_confirmation_campaign_gates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.049s
+
+OK

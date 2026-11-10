@@ -1,0 +1,139 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_confirmation_population.py",
+    "-v"
+  ],
+  "aws_safety": {
+    "cloud_calls": 0,
+    "config_file_empty": true,
+    "credential_environment_empty": true,
+    "credentials_file_empty": true,
+    "ec2_metadata_disabled": true
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "candidate_files": [
+    {
+      "bytes": 5011,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    {
+      "bytes": 8047,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3/python/model_production_adapter/population_assembler.py",
+      "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+    },
+    {
+      "bytes": 689,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3/python/model_production_adapter/issuer-pins.json",
+      "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+    }
+  ],
+  "candidate_issuer_pin_checks": [
+    {
+      "actual_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "expected_sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+      "match": true,
+      "path": "python/actions.py"
+    },
+    {
+      "actual_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+      "expected_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+      "match": true,
+      "path": "python/application_timing.py"
+    },
+    {
+      "actual_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "expected_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+      "match": true,
+      "path": "python/archive_auditor_session.py"
+    },
+    {
+      "actual_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "expected_sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "match": true,
+      "path": "python/plan_diff.py"
+    },
+    {
+      "actual_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "expected_sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+      "match": true,
+      "path": "python/presend_resolution.py"
+    },
+    {
+      "actual_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "expected_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+      "match": true,
+      "path": "python/qualification.py"
+    },
+    {
+      "actual_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "expected_sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "match": true,
+      "path": "python/rust_debug.py"
+    }
+  ],
+  "evidence_tree_copied": false,
+  "finished_utc": "2026-11-10T21:30:45.721860+00:00",
+  "import_origin_probe_exit_code": 0,
+  "import_origin_probe_stdout": "{\"package_origin\": \"/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/model-candidate3-source-only-g4lmyzhh/python/model_production_adapter\", \"module_origins\": {\"population\": \"/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/model-candidate3-source-only-g4lmyzhh/python/model_production_adapter/population.py\", \"population_assembler\": \"/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/model-candidate3-source-only-g4lmyzhh/python/model_production_adapter/population_assembler.py\", \"native_issuer\": \"/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/model-candidate3-source-only-g4lmyzhh/python/model_production_adapter/native_issuer.py\"}, \"issuer_pins_sha256\": \"3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829\", \"issuer_pin_entries\": 7}",
+  "limitations": [
+    "This source-only synthetic contract suite is not full installed verify-local or full prefreeze validation.",
+    "No realistic native issuer fixture exists in candidate review; do not infer native issuer integration or source closure from these tests.",
+    "Run the installed verify-local command after the live capture settles and the pending-call guard is clear, before fitting or freezing any model."
+  ],
+  "live_source_changed": false,
+  "overlay_root_ephemeral": true,
+  "reserve_access": false,
+  "runner_script": {
+    "bytes": 9231,
+    "path": "Q/model-confirmation-prefreeze-candidate3-tests-20261111-v2/run_isolated_tests.py",
+    "sha256": "defe4d11c31220fbd08cbdb82a261abcabef68bd602cf5a71c7c0b878c794c08"
+  },
+  "schema_version": 1,
+  "source_preimages": [
+    {
+      "bytes": 4249,
+      "path": "python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    {
+      "bytes": 6851,
+      "path": "python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    {
+      "bytes": 689,
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    }
+  ],
+  "started_utc": "2026-11-10T21:30:45.629813+00:00",
+  "status": "CANDIDATE_CONTRACT_TESTS_PASS",
+  "test_exit_code": 0,
+  "test_output_refs": {
+    "stderr": {
+      "bytes": 1690,
+      "path": "Q/model-confirmation-prefreeze-candidate3-tests-20261111-v2/tests.stderr.log",
+      "sha256": "b60ce069641f199145bf544e589afeb3d73b98abb67de8ec5859d0f681adebc5"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "Q/model-confirmation-prefreeze-candidate3-tests-20261111-v2/tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test_scope": "The complete candidate-v3 synthetic test_confirmation_population.py module; no discovery fitting, native evidence issuer, worker, auditor, gate, or campaign action invoked.",
+  "test_source": {
+    "bytes": 15659,
+    "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3/tests/test_confirmation_population.py",
+    "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+  },
+  "working_directory": "temporary_source_only_root"
+}

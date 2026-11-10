@@ -1,0 +1,23 @@
+{
+  "schema": "root-ownership-audit-review-v1",
+  "utc": "2026-11-10T22:07:30.679625+00:00",
+  "status": "SOURCE_IDENTITIES_CHECKED_NOT_ALLOCATION_ADMISSION",
+  "audit_sha256": "732bcbd0019dc5afe4901c19b682dc4805040dcd95512948c88b1c23397606c8",
+  "exact_source_files_checked": [
+    "src/bin/bootstrap.rs",
+    "src/bin/telemetry_extension.rs",
+    "src/bin/telemetry_limit_launcher.c",
+    "src/bin/telemetry_extension_allocator.rs",
+    "crates/telemetry-fixed-heap/src/lib.rs",
+    "crates/telemetry-fixed-heap/src/bin/heap_qualify.rs"
+  ],
+  "root_review": [
+    "Read current static C launcher in full: stack-bounded pre-exec setup, stricter inherited AS preserved, effective/hard limit readback, then hardcoded exporter execve. This is the deployed launcher path; Rust telemetry_process_limit.rs alone must not be substituted as its identity.",
+    "Reviewed bootstrap telemetry upload callsite and helper uploader ownership. Application input/reference S3 GET is distinct from telemetry-export allocations.",
+    "Physical RSS is not a hard-cap claim. Shared mapping is nested in helper AS budget and producer arena in worker heap.",
+    "The static callpath review is useful evidence but not yet complete exhaustion/simultaneous-allocation qualification."
+  ],
+  "admission_promoted": false,
+  "native_rebuild_performed": false,
+  "reserve_access": false
+}

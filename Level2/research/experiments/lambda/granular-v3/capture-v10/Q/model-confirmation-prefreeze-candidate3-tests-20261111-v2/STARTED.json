@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T21:30:45.536637+00:00",
+  "scope": "Source-only candidate-v3 model contract tests; no evidence/raw/gate tree, no cloud, no worker or auditor invocation"
+}

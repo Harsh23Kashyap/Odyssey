@@ -1,0 +1,101 @@
+{
+  "candidate_manifest": {
+    "bytes": 1829,
+    "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-manifest-v3.json",
+    "sha256": "98529e79816f9fcc4adea10b0b72b2ff8927b1ea0230d9bd5b739e69ac9b4c97"
+  },
+  "current_entrypoint": {
+    "bytes": 143524,
+    "path": "python/campaign.py",
+    "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+  },
+  "disk_note": "Do not evict candidate/source/native intermediates for this runbook; recheck available headroom at the future execution point. The strict reuse verifier enforces its own floor plus margin.",
+  "do_not_require_before_verify_local": [
+    "A current source freeze for the candidate bytes",
+    "A current build for the candidate bytes"
+  ],
+  "normal_fresh_rust_fallback": {
+    "argv": [
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "verify-local"
+    ],
+    "local_work": [
+      "Runs full Python unittest discovery fresh.",
+      "Runs offline locked Cargo workspace tests with lambda feature and four jobs.",
+      "Runs telemetry-fixed-heap, telemetry-shared-ring, and granular-trace suites.",
+      "Checks auxiliary schema compatibility and all 20 independent references.",
+      "Writes successful local verification artifacts and marks verify-local gate."
+    ],
+    "use_when": "Default with current verifier/candidate state; required if strict reuse is rejected. Do not bypass or retry a rejected proof with relaxed checks."
+  },
+  "preferred_conditional_reuse": {
+    "argv": [
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "verify-local",
+      "--reuse-identical-native-tests"
+    ],
+    "candidate_paths_outside_allowlist": [
+      "python/model_production_adapter/population.py",
+      "python/model_production_adapter/population_assembler.py",
+      "python/model_production_adapter/issuer-pins.json"
+    ],
+    "current_expected_result": "NOT_ELIGIBLE_WITH_CURRENT_CODE: reuse hardcodes parent action 0bae2434f593412eb0c8f083a42fe3b0, not later successful action 15e448f2924348718e8616cb647fc746; moreover the 3 candidate files are outside the current CONTROLLER_ALLOWLIST and strict _source_diff rejects non-controller changes.",
+    "latest_observed_local_parent_candidate": {
+      "local_checks": {
+        "bytes": 3112,
+        "path": "evidence/actions/15e448f2924348718e8616cb647fc746/local-checks.json",
+        "sha256": "2f30cb0d62a6eaa798742696a02749a4f7d4e9ce25b06396e8d2732a1592cf91"
+      },
+      "native_test_execution": "FRESH_RUST_TESTS_EXECUTED",
+      "reuse_parent_qualification": "Not assumed; current reuse module still pins the older action above.",
+      "terminal": {
+        "bytes": 32914,
+        "path": "evidence/actions/15e448f2924348718e8616cb647fc746/terminal.json",
+        "sha256": "6879fe892e313642861a32bc64d9491bfe88d42ffeff5a2b54936a30a5451965"
+      },
+      "terminal_status": "SUCCEEDED / VERIFIED_LOCAL_ONLY"
+    },
+    "only_if": [
+      "The exact prior native test proof/archive and actual native/toolchain identity are verified for the candidate successor.",
+      "The current strict local native reuse verifier accepts the complete source diff and floor check.",
+      "A successful result is explicitly labeled RUST_TESTS_REUSED_FROM_VERIFIED_PARENT_NOT_FRESH; Python tests and references still run fresh."
+    ],
+    "strict_reuse_floor": "native_test_evidence_reuse.check_floor requires free bytes >= 51,539,607,552 + 64 MiB at execution time."
+  },
+  "prepared_utc": "2026-11-10T22:06:15.586723+00:00",
+  "reuse_source_diff_classifier": {
+    "bytes": 32273,
+    "path": "python/local_native_qualification_compatibility.py",
+    "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+  },
+  "reuse_verifier": {
+    "bytes": 17811,
+    "path": "python/native_test_evidence_reuse.py",
+    "sha256": "00f99a674d0115e0faf2d988e2cdc99ee5d12ef2e17c499c08444c6f8991e1ab"
+  },
+  "safety": {
+    "capture_unchanged": true,
+    "command_not_executed": true,
+    "no_native_artifacts_copied": true,
+    "reserve_access": false,
+    "source_or_gate_changes": false
+  },
+  "schema_version": 2,
+  "scope": "Full installed local prefreeze verification after candidate3 review and source installation; before model fitting/freezing.",
+  "status": "PREPARED_NOT_EXECUTED",
+  "transition_order": [
+    "references gate",
+    "verify-local action and gate",
+    "freeze-source action (requires successful current verify-local identity)",
+    "build action (also requires verified source identity / freeze-source)"
+  ],
+  "verify_local_requires_before_start": [
+    "Current references gate (campaign dispatch calls require_gate(root, references)).",
+    "Live capture action terminal and no pending overhead dispatch; no overlapping campaign lock.",
+    "Candidate source bytes reviewed and installed; verify-local will measure current source identity itself.",
+    "Adequate disk headroom for all Python/Rust tests and fixtures."
+  ],
+  "working_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+}
