@@ -54,3 +54,38 @@ def validated_runtime_baseline(root, config, worker, layer, allocation_evidence)
 def validate_successor_runtime(root, config, worker, layer, review_ref):
     evidence = qualify_controller_successor(root, review_ref)
     return validated_runtime_baseline(root, config, worker, layer, evidence)
+
+
+def locked_runtime_provenance(root, allocation_evidence):
+    """Bind the existing locked checker to successor and inherited proof files."""
+    from runtime99_controller_bridge import _stat_identity
+
+    root = Path(root).resolve()
+    baseline = read_ref(root, BASELINE_REF)
+    old = baseline["bridge_provenance"]
+    freeze = file_ref(root, "evidence/source/freeze.json")
+    build = file_ref(root, "evidence/build/manifest.json")
+    require(freeze["sha256"] == allocation_evidence["source_freeze_sha256"]
+            and build["sha256"] == allocation_evidence["build_manifest_sha256"],
+            "active controller files differ from allocation evidence")
+    references = [
+        BASELINE_REF, freeze, build, baseline["deployment_index"],
+        *(old[key] for key in ("candidate_ref", "root_review_ref", "activation_ref")),
+        *allocation_evidence["consumed_refs"],
+    ]
+    stats = {}
+    for ref in references:
+        path = root / ref["path"]
+        before = _stat_identity(path)
+        require(file_ref(root, ref["path"]) == ref and _stat_identity(path) == before,
+                "locked runtime proof changed: " + ref["path"])
+        stats[ref["path"]] = before
+    return {
+        **old,
+        "status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED",
+        "controller_source_freeze_sha256": freeze["sha256"],
+        "controller_build_manifest_sha256": build["sha256"],
+        "locked_proof_stats": stats,
+        "campaign_admission": False,
+        "scientific_qualification_reuse": False,
+    }
