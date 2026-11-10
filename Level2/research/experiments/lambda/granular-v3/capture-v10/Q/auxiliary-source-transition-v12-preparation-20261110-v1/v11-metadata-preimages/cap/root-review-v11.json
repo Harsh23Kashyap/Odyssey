@@ -1,0 +1,95 @@
+{
+  "campaign_admission": false,
+  "candidate_ref": {
+    "bytes": 10119,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
+    "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+  },
+  "deployment_authorized": false,
+  "issuer_input_manifest_ref": {
+    "bytes": 36969,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+    "sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923"
+  },
+  "owner_approval_call_id": "call_7e8d392c10c74b90a29625fd1042e55e",
+  "owner_consent_ref": {
+    "bytes": 1383,
+    "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json",
+    "sha256": "108ef096a82761318484006ab09373f22a603780c4d4a22b9d1822c716c2dc85"
+  },
+  "production_patch": [
+    {
+      "bytes": 81611,
+      "mode": 420,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "bytes": 40114,
+      "mode": 384,
+      "path": "python/readiness_cell_cap_extension.py",
+      "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+    },
+    {
+      "bytes": 32773,
+      "mode": 420,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+    },
+    {
+      "bytes": 30706,
+      "mode": 420,
+      "path": "python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  ],
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-09T17:10:34.177424+00:00",
+  "runtime99_bridge_refs": {
+    "activation_ref": {
+      "bytes": 3872,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+      "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+    },
+    "candidate_ref": {
+      "bytes": 12525,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+      "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+    },
+    "root_review_ref": {
+      "bytes": 3648,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+      "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+    }
+  },
+  "runtime_continuity": {
+    "contract_ref": {
+      "bytes": 3642,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json",
+      "sha256": "5dc30b8c3103a95ee06ddf44038e6f45e33eff54dd7c1364aca39362f3294f5f"
+    },
+    "result_ref": {
+      "bytes": 59716,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json",
+      "sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2"
+    },
+    "verifier_ref": {
+      "bytes": 30706,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    }
+  },
+  "schema": "readiness-cell-cap-extension-three-cell-root-review-v6",
+  "scope_sha256": "cdab929a9a6bae442dc2810c43e08a5de0d6de640b1f97d91a1e75c46943037b",
+  "source_package_closure_ref": {
+    "bytes": 709,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/object-audit-result.json",
+    "sha256": "d46181b7a0776673a53048bec0542538684148c40fd0374f5fc48926dd3c4be7"
+  },
+  "source_package_closure_review_ref": {
+    "bytes": 817,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/source-object-closure-review.json",
+    "sha256": "53cddc13935b31c51e7fd2940cfc968d1406ec8fd1d11c5c60dc859ec96e59b5"
+  },
+  "status": "ROOT_REVIEWED_READINESS_THREE_CELL_CAP_EXTENSION_V6"
+}

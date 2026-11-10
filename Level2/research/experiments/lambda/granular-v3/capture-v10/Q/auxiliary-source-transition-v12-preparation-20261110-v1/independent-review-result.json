@@ -1,0 +1,286 @@
+{
+  "decision": "Bounded PASS for the staged edits and bootstrap selector behavior. Preparation remains Q-only and is not installed or admitted.",
+  "independent_checks": {
+    "authority_reads": "Selection harness stubs _present and _read; it stops on the first _read call, so no candidate/authority file is read. No real gate, ledger, or reserve read was made by the harness.",
+    "auxiliary_fix_diff": "Only bound reference exact-fields acceptance adds optional bytes with exact nonnegative integer and file-size equality; T evidence deduplication allows the same optional bytes field; qualification_artifacts uses resolve_operation_generation(..., purpose=auxiliary).",
+    "bootstrap_selector_cases": [
+      {
+        "case": "bootstrap_present_no_review_or_activation",
+        "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json",
+        "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json",
+        "passed": true,
+        "present_calls": [
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json",
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+        ],
+        "read_calls": [
+          {
+            "limit": 262144,
+            "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+          }
+        ]
+      },
+      {
+        "case": "bootstrap_absent_no_review_or_activation",
+        "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "passed": true,
+        "present_calls": [
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json",
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+        ],
+        "read_calls": [
+          {
+            "limit": 262144,
+            "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+          }
+        ]
+      },
+      {
+        "case": "review_present",
+        "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "passed": true,
+        "present_calls": [
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json"
+        ],
+        "read_calls": [
+          {
+            "limit": 262144,
+            "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+          }
+        ]
+      },
+      {
+        "case": "activation_present",
+        "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+        "passed": true,
+        "present_calls": [
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+          "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json"
+        ],
+        "read_calls": [
+          {
+            "limit": 262144,
+            "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+          }
+        ]
+      }
+    ],
+    "bridge_pin": "Staged bridge bytes/SHA exactly match staged cap TRI_EXPECTED_SOURCE_PINS.",
+    "live_source_or_metadata_changed": false,
+    "normalized_gate": "Ran the actual normalized_runtime99_gate_sha256 function body extracted from staged gate against staged gate bytes; digest matches preparation result.",
+    "selector_diffs": "Transition gate points its three source-transition selectors at v12 and carries the v12 normalized authority digest; bridge selector constants point only to v12 documents; cap selectors point to v12 and its bridge pin is updated to staged bridge bytes/SHA.",
+    "test_diff": "Two explicit imports, exact CAP/python auxiliary_roles loader helper, five reviewed bound tests, and v3 resolver method; staged test SHA matches prior merged candidate."
+  },
+  "limitations": [
+    "No verify-local, freeze/build, activation, or full test suite was run; these remain outstanding preparation gates.",
+    "Root reports an additional downstream concern: ordinary campaign.build output may not satisfy the strict runtime99 native-successor manifest checks in the gate/bridge. I did not re-audit that separate build/verifier interaction; it remains unresolved before any activation.",
+    "The underlying candidate _read was deliberately not exercised; this only verifies which path selection reaches the read boundary."
+  ],
+  "not_authorized": [
+    "installation",
+    "canonical metadata promotion",
+    "review/activation issuance",
+    "cloud calls",
+    "dispatch",
+    "reserve access"
+  ],
+  "observed_utc": "2026-11-10T09:47:08Z",
+  "pins": {
+    "bootstrap_result": {
+      "bytes": 3683,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/bootstrap-selection-result.json",
+      "sha256": "dc5ea47fd38632d3dcbb3929e16a9f57829352ce5ff8e2badbc0f90036f9eb74",
+      "sha256_length": 64
+    },
+    "bootstrap_runner": {
+      "bytes": 4372,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/review_bootstrap_selection.py",
+      "sha256": "366550036f6fc5217006074caec217cd237cb1c43283e501c0c2fb8cd40bbb98",
+      "sha256_length": 64
+    },
+    "diff_auxiliary_roles": {
+      "bytes": 2862,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/diffs/python/auxiliary_roles.py.diff",
+      "sha256": "624f3e3191527495a2595433860a766ae9f4c33fa9883c05e7c619da75f02ca4",
+      "sha256_length": 64
+    },
+    "diff_bridge": {
+      "bytes": 1710,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/diffs/python/runtime99_controller_bridge.py.diff",
+      "sha256": "742553b1d955f693e4528d8e7797421eb4286d4db1e8eb8035aac13769b43396",
+      "sha256_length": 64
+    },
+    "diff_cap": {
+      "bytes": 3071,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/diffs/python/readiness_cell_cap_extension.py.diff",
+      "sha256": "77058bf1719141f8a68944bd5637650bc2b1af0fb898c0921f1dc829ed25bd79",
+      "sha256_length": 64
+    },
+    "diff_tests": {
+      "bytes": 8117,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/diffs/tests/test_auxiliary_schema.py.diff",
+      "sha256": "65a8e979bbd04f9bfbdb66693be47e5b0796517ed4c58bf332caf9253cb414df",
+      "sha256_length": 64
+    },
+    "diff_transition_gate": {
+      "bytes": 1882,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/diffs/python/current_native_qualification_transition.py.diff",
+      "sha256": "45f5288412594152b8d0e65597dbb0dba65000132b6002ed2ab39ad0ca9da5ea",
+      "sha256_length": 64
+    },
+    "preparation_result": {
+      "bytes": 8096,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/result.json",
+      "sha256": "ea77ec169fb08e9552bdcd359337635d32c1fd2a6018223b2a80f44ef92769bc",
+      "sha256_length": 64
+    },
+    "preparation_script": {
+      "bytes": 9151,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/prepare_source.py",
+      "sha256": "051f569fa1ceb27d0be7b9993aa86c4df61ca38b35e4fcb414a3b8b28336448f",
+      "sha256_length": 64
+    },
+    "review_started": {
+      "bytes": 469,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/review-STARTED.json",
+      "sha256": "c2a00ac4d5e02dd3b1f86fc1f2837251ca9d01b74a6379aaa262c1511c0b9b5e",
+      "sha256_length": 64
+    },
+    "staged_auxiliary_roles": {
+      "bytes": 12993,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "sha256_length": 64
+    },
+    "staged_bridge": {
+      "bytes": 32773,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/runtime99_controller_bridge.py",
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+      "sha256_length": 64
+    },
+    "staged_cap": {
+      "bytes": 40114,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "sha256_length": 64
+    },
+    "staged_tests": {
+      "bytes": 29091,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/tests/test_auxiliary_schema.py",
+      "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+      "sha256_length": 64
+    },
+    "staged_transition_gate": {
+      "bytes": 81611,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/current_native_qualification_transition.py",
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "sha256_length": 64
+    }
+  },
+  "preparation_identity": {
+    "controller_parent_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "controller_parent_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "expected_normalized_authority_sha256": "20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c",
+    "preparation_checks": {
+      "bridge_source_pin_matches_final_candidate": true,
+      "live_preimages_unchanged": true,
+      "selector_module_ast_changes_confined_to_named_assignments": true,
+      "syntax_compilation": true
+    },
+    "selector_names_changed": {
+      "python/current_native_qualification_transition.py": [
+        "RUNTIME99_SOURCE_CANDIDATE_PATH",
+        "RUNTIME99_SOURCE_REVIEW_PATH",
+        "RUNTIME99_SOURCE_CONTRACT_PATH"
+      ],
+      "python/readiness_cell_cap_extension.py": [
+        "TRI_CANDIDATE_REL",
+        "TRI_BOOTSTRAP_CANDIDATE_REL",
+        "TRI_REVIEW_REL",
+        "TRI_ACTIVATION_REL",
+        "TRI_BRIDGE_DIR",
+        "TRI_BRIDGE_CANDIDATE_REL",
+        "TRI_BRIDGE_REVIEW_REL",
+        "TRI_BRIDGE_ACTIVATION_REL"
+      ],
+      "python/runtime99_controller_bridge.py": [
+        "DIR",
+        "CANDIDATE_REL",
+        "REVIEW_REL",
+        "ACTIVATION_REL",
+        "SOURCE_TRANSITION_CANDIDATE_REL",
+        "SOURCE_TRANSITION_REVIEW_REL"
+      ]
+    },
+    "source_patch": [
+      {
+        "after": {
+          "bytes": 12993,
+          "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/auxiliary_roles.py",
+          "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        "before": {
+          "bytes": 12695,
+          "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+        },
+        "path": "python/auxiliary_roles.py"
+      },
+      {
+        "after": {
+          "bytes": 81611,
+          "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/current_native_qualification_transition.py",
+          "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        "before": {
+          "bytes": 81611,
+          "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+        },
+        "path": "python/current_native_qualification_transition.py"
+      },
+      {
+        "after": {
+          "bytes": 32773,
+          "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/runtime99_controller_bridge.py",
+          "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        },
+        "before": {
+          "bytes": 32773,
+          "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+        },
+        "path": "python/runtime99_controller_bridge.py"
+      },
+      {
+        "after": {
+          "bytes": 40114,
+          "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+          "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        "before": {
+          "bytes": 40114,
+          "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+        },
+        "path": "python/readiness_cell_cap_extension.py"
+      },
+      {
+        "after": {
+          "bytes": 29091,
+          "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/tests/test_auxiliary_schema.py",
+          "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156"
+        },
+        "before": {
+          "bytes": 21642,
+          "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+        },
+        "path": "tests/test_auxiliary_schema.py"
+      }
+    ],
+    "status": "Q_ONLY_V12_SOURCE_CANDIDATES_PREPARED_NOT_INSTALLED_OR_ADMITTED"
+  },
+  "scope": "Bounded Q-only review of v12 source preparation, five path diffs, source pins, normalized gate authority digest, and bootstrap candidate path selection.",
+  "timestamp_semantics": "Clock observed immediately before writing this independent review; exact filesystem write time not asserted."
+}

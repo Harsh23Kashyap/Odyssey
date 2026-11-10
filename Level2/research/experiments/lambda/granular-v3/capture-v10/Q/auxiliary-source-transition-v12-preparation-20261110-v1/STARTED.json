@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T09:43:48.919790+00:00",
+  "purpose": "Prepare Q-only auxiliary source and v12 selector candidates from pinned live preimages; no installed changes, reviews, activation, freeze, build or admission"
+}

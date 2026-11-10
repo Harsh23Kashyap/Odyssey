@@ -1,0 +1,85 @@
+{
+  "authority_reads": "Only _read was invoked after replacing it with a sentinel; no underlying file access occurred. _present was also stubbed.",
+  "bridge": {
+    "bytes": 32773,
+    "cap_expected_pin": {
+      "bytes": 32773,
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+    },
+    "matches": true,
+    "staged_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+  },
+  "cases": [
+    {
+      "case": "bootstrap_present_no_review_or_activation",
+      "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json",
+      "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json",
+      "passed": true,
+      "present_calls": [
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json",
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+      ],
+      "read_calls": [
+        {
+          "limit": 262144,
+          "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+        }
+      ]
+    },
+    {
+      "case": "bootstrap_absent_no_review_or_activation",
+      "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "passed": true,
+      "present_calls": [
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json",
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json"
+      ],
+      "read_calls": [
+        {
+          "limit": 262144,
+          "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+        }
+      ]
+    },
+    {
+      "case": "review_present",
+      "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "passed": true,
+      "present_calls": [
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json"
+      ],
+      "read_calls": [
+        {
+          "limit": 262144,
+          "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+        }
+      ]
+    },
+    {
+      "case": "activation_present",
+      "expected_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "observed_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "passed": true,
+      "present_calls": [
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json"
+      ],
+      "read_calls": [
+        {
+          "limit": 262144,
+          "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json"
+        }
+      ]
+    }
+  ],
+  "normalized_gate": {
+    "actual_staged_method_sha256": "20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c",
+    "matches": true,
+    "result_expected_sha256": "20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c"
+  },
+  "status": "PASS_STAGED_BOOTSTRAP_SELECTOR_AND_SOURCE_PIN_CHECKS"
+}

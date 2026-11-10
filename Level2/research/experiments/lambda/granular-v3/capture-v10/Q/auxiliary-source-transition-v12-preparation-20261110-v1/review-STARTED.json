@@ -1,0 +1,6 @@
+{
+  "observed_utc": "2026-11-10T09:44:28Z",
+  "timestamp_semantics": "Clock observed immediately before this exclusive-create attempt; exact filesystem write time not asserted.",
+  "scope": "Bounded Q-only review of v12 staged source-transition preparation and in-memory bootstrap candidate selection with authority reads stubbed.",
+  "prohibited": ["live source/test/selector/metadata edits", "cloud", "ledger reads", "reserve reads", "gate writes", "installation"]
+}

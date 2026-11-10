@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "CANDIDATE_REVIEW_PASS_INSTALLATION_HELD_FOR_BUILD_PROTOCOL_COMPATIBILITY",
+  "recorded_utc": "2026-11-10T09:49:01.415203+00:00",
+  "independent_review_ref": {
+    "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/independent-review-result.json",
+    "sha256": "33840f09f8b0907acdf354b7d6da4f430da7c1047bd2bd811a09d2f641d89c48"
+  },
+  "source_evidence": [
+    {
+      "path": "python/campaign.py",
+      "ranges": "573-825",
+      "finding": "Ordinary build creates new keyed artifact paths, full manifest fields and previous_build_manifest_sha256 from current controller manifest; freeze/build supersede canonical metadata with history."
+    },
+    {
+      "path": "python/current_native_qualification_transition.py",
+      "ranges": "1066-1077",
+      "finding": "Runtime99 controller successor currently requires exact native-parent build rekey, with previous_build fixed to native parent and controller_transition metadata."
+    },
+    {
+      "path": "python/runtime99_controller_bridge.py",
+      "ranges": "310-316",
+      "finding": "Canonical active freeze/build bytes must equal successor refs; a separate unselected normal build manifest does not solve this mismatch."
+    }
+  ],
+  "decision": "Do not execute proposal-v3 unchanged. Preserve source candidates; resolve the normal-build/exact-rekey contract with reviewed explicit provenance before source installation or metadata issuance. Continue live overhead without changes.",
+  "scope": "Read-only source inspection plus Q-only candidate review. No source, selector, gate, canonical metadata or budget changed."
+}

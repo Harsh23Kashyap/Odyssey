@@ -1,0 +1,191 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checks": {
+    "bridge_source_pin_matches_final_candidate": true,
+    "live_preimages_unchanged": true,
+    "selector_module_ast_changes_confined_to_named_assignments": true,
+    "syntax_compilation": true
+  },
+  "controller_parent_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+  "controller_parent_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "finished_utc": "2026-11-10T09:43:49.178981+00:00",
+  "normalized_authority_candidate_sha256": "20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c",
+  "not_performed": [
+    "installed source/test edits",
+    "ordinary verify-local",
+    "new freeze/build",
+    "review or activation issuance",
+    "canonical metadata promotion",
+    "cloud calls",
+    "dispatch",
+    "reserve access"
+  ],
+  "remaining": [
+    "Independent source review and focused selector/bootstrap checks",
+    "Finalize all installed source/test bytes after active action closes and pending guard passes",
+    "Ordinary references/verify-local/freeze/build, strict worker reuse, actual metadata reviews and admission"
+  ],
+  "schema_version": 1,
+  "selector_names_changed": {
+    "python/current_native_qualification_transition.py": [
+      "RUNTIME99_SOURCE_CANDIDATE_PATH",
+      "RUNTIME99_SOURCE_REVIEW_PATH",
+      "RUNTIME99_SOURCE_CONTRACT_PATH"
+    ],
+    "python/readiness_cell_cap_extension.py": [
+      "TRI_CANDIDATE_REL",
+      "TRI_BOOTSTRAP_CANDIDATE_REL",
+      "TRI_REVIEW_REL",
+      "TRI_ACTIVATION_REL",
+      "TRI_BRIDGE_DIR",
+      "TRI_BRIDGE_CANDIDATE_REL",
+      "TRI_BRIDGE_REVIEW_REL",
+      "TRI_BRIDGE_ACTIVATION_REL"
+    ],
+    "python/runtime99_controller_bridge.py": [
+      "DIR",
+      "CANDIDATE_REL",
+      "REVIEW_REL",
+      "ACTIVATION_REL",
+      "SOURCE_TRANSITION_CANDIDATE_REL",
+      "SOURCE_TRANSITION_REVIEW_REL"
+    ]
+  },
+  "source_patch": [
+    {
+      "after": {
+        "bytes": 12993,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/auxiliary_roles.py",
+        "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+      },
+      "before": {
+        "bytes": 12695,
+        "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+      },
+      "path": "python/auxiliary_roles.py"
+    },
+    {
+      "after": {
+        "bytes": 81611,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/current_native_qualification_transition.py",
+        "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+      },
+      "before": {
+        "bytes": 81611,
+        "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+      },
+      "path": "python/current_native_qualification_transition.py"
+    },
+    {
+      "after": {
+        "bytes": 32773,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/runtime99_controller_bridge.py",
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      },
+      "before": {
+        "bytes": 32773,
+        "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+      },
+      "path": "python/runtime99_controller_bridge.py"
+    },
+    {
+      "after": {
+        "bytes": 40114,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+        "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+      },
+      "before": {
+        "bytes": 40114,
+        "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+      },
+      "path": "python/readiness_cell_cap_extension.py"
+    },
+    {
+      "after": {
+        "bytes": 29091,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/staged/tests/test_auxiliary_schema.py",
+        "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156"
+      },
+      "before": {
+        "bytes": 21642,
+        "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+      },
+      "path": "tests/test_auxiliary_schema.py"
+    }
+  ],
+  "status": "Q_ONLY_V12_SOURCE_CANDIDATES_PREPARED_NOT_INSTALLED_OR_ADMITTED",
+  "v11_metadata_preserved": [
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json",
+      "preserved_copy": {
+        "bytes": 30441,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-contract-candidate-v11.json",
+        "sha256": "93174b3d43ff80beda18bf8e9788f45b12aaf1c12a418e47193920c995222a35"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
+      "preserved_copy": {
+        "bytes": 24157,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-transition-candidate-v11.json",
+        "sha256": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json",
+      "preserved_copy": {
+        "bytes": 20866,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-transition-root-review-v11.json",
+        "sha256": "1bcf61319918323edd094a90d87093e44efa9ef4f836d622b6a706fad8d966b9"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+      "preserved_copy": {
+        "bytes": 12525,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-candidate-v11.json",
+        "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+      "preserved_copy": {
+        "bytes": 3648,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-root-review-v11.json",
+        "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+      "preserved_copy": {
+        "bytes": 3872,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-activation-v11.json",
+        "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
+      "preserved_copy": {
+        "bytes": 10119,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/candidate-v11.json",
+        "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json",
+      "preserved_copy": {
+        "bytes": 4130,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/root-review-v11.json",
+        "sha256": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32"
+      }
+    },
+    {
+      "original_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json",
+      "preserved_copy": {
+        "bytes": 3787,
+        "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/activation-v11.json",
+        "sha256": "5f88a773630d7a4ea08dbccec1771378b65ecd9290df18effd9634da37afe05a"
+      }
+    }
+  ]
+}
