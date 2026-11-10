@@ -1,0 +1,16 @@
+{
+  "status": "EXACT_ALLOCATION_PARENT_IDENTITIES_PRESERVED",
+  "campaign_admission": false,
+  "references": {
+    "evidence/source/freeze.json": {
+      "path": "Q/combined-telemetry-allocation-20261111-v1/parent/31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b.json",
+      "bytes": 15148869,
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "evidence/build/manifest.json": {
+      "path": "Q/combined-telemetry-allocation-20261111-v1/parent/5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472.json",
+      "bytes": 12278,
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    }
+  }
+}
