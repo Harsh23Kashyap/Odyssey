@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-10T11:58:46.403179+00:00",
+  "full_staged_diff_check": "WARN: exact unchanged test_readiness_budget_epoch_admission.py and test_readiness_budget_epoch_policy.py retain their pre-existing final blank line",
+  "source_bytes_normalized": false,
+  "scientific_effect": false
+}

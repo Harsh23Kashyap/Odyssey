@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T11:56:11.002069+00:00",
+  "purpose": "Prepare exact33 staged files and execute existing candidate preflight against real immutable native-parent proof chain; no installation, review issuance or admission"
+}

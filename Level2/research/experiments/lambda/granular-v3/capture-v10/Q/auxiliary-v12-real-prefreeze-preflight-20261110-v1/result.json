@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "stage_manifest_ref": {
+    "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/stage-manifest-v12.json",
+    "bytes": 18671,
+    "sha256": "bb6532db430cf377ad96161364b694b431fbd2d2814d4c99d19355d154ef6c2b"
+  },
+  "gate_source_ref": {
+    "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/current_native_qualification_transition.py",
+    "bytes": 81611,
+    "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+  },
+  "scope": "Existing unmodified preflight function, actual preserved native-parent proof chain and exact33 staged files; no installed-v12 bridge replay or root approval",
+  "cloud_calls": 0,
+  "reserve_results_requested": false,
+  "status": "REAL_STAGED_PREFLIGHT_PASSED_NOT_REVIEWED_OR_ADMITTED",
+  "preflight_result_ref": {
+    "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/strict-preflight-result-v12.json",
+    "bytes": 36893,
+    "sha256": "3abb09cd1d409ac538729373d21a6dea87d1fdb8f5d5a8ba45037f449abe7f3d"
+  },
+  "finished_utc": "2026-11-10T11:56:42.053775+00:00"
+}
