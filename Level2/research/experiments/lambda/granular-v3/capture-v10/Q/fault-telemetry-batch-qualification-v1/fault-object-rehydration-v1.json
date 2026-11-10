@@ -1,0 +1,181 @@
+{
+  "status": "EXACT_COMPRESSED_CACHE_OBJECTS_REHYDRATED",
+  "objects": [
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/objects/d63323a0da959a4a0d8713cde00467694b09faced2894ba243cebe95e8ec3a36.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 937208,
+        "etag": "\"36fc0512a0a622c76bc557a7d59a63d5\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/trace/chunk-00000000.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "d63323a0da959a4a0d8713cde00467694b09faced2894ba243cebe95e8ec3a36",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 80736,
+        "compressed_sha256": "28bb1c3fae136be98b2b3c108c8d5e696d85d042a3a4cf3dedc3cea192eff277",
+        "decoded_bytes": 937208,
+        "decoded_sha256": "d63323a0da959a4a0d8713cde00467694b09faced2894ba243cebe95e8ec3a36",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/objects/685a49ae04f82d5a3bcf162b78af2d5120b9fb532415b32f0d51a00903f79aa8.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 885112,
+        "etag": "\"4dc1e6ac646b9af752b5f54b05069a72\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/trace/chunk-00000001.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "685a49ae04f82d5a3bcf162b78af2d5120b9fb532415b32f0d51a00903f79aa8",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 76507,
+        "compressed_sha256": "565f6e15ab0e892d6526725356fdf2c31ff24d215f602d448d2a3b77f5d6ab1f",
+        "decoded_bytes": 885112,
+        "decoded_sha256": "685a49ae04f82d5a3bcf162b78af2d5120b9fb532415b32f0d51a00903f79aa8",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/objects/4e4ec8813c05a3453ba936ad53e4e0e8b8ff717cc3259a95f1d8506dc98536d8.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 442824,
+        "etag": "\"1074063db9b559eb409a492f88b37737\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/trace/chunk-00000002.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "4e4ec8813c05a3453ba936ad53e4e0e8b8ff717cc3259a95f1d8506dc98536d8",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 38526,
+        "compressed_sha256": "18f9790ee24d83ce071087ca81c43693767dc1ecf8b72a281e20990e814722cc",
+        "decoded_bytes": 442824,
+        "decoded_sha256": "4e4ec8813c05a3453ba936ad53e4e0e8b8ff717cc3259a95f1d8506dc98536d8",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/objects/aa3e179c7dfeeb6d85c8bd3812a23b9aec6f4fbaf726822985ec3650e34f7bca.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 47528,
+        "etag": "\"e95fdfbc2bcecc713a1fa8407f741348\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/trace/chunk-00000003.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "aa3e179c7dfeeb6d85c8bd3812a23b9aec6f4fbaf726822985ec3650e34f7bca",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 4239,
+        "compressed_sha256": "cf8e4208111f69999fa7a25be19fbd7f39224755fdd9e05b32acf920dd47a529",
+        "decoded_bytes": 47528,
+        "decoded_sha256": "aa3e179c7dfeeb6d85c8bd3812a23b9aec6f4fbaf726822985ec3650e34f7bca",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/objects/6d8fd3f2fb96046e1534eedbe9323d9907e28116b44777bf7d4cac8d91e85696.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 802392,
+        "etag": "\"417730369985b1e92ea37580cf6f6061\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/trace/chunk-00000000.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "6d8fd3f2fb96046e1534eedbe9323d9907e28116b44777bf7d4cac8d91e85696",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 69951,
+        "compressed_sha256": "1d61884f891b9f1d3cd50590e2066a41d6a0c09c8a846db56f7d23c4750676f3",
+        "decoded_bytes": 802392,
+        "decoded_sha256": "6d8fd3f2fb96046e1534eedbe9323d9907e28116b44777bf7d4cac8d91e85696",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/objects/b89918ec0ddc7f208421b90c2a78dc1cc57117f45ef88d85f11bb4f54670d6a9.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 924536,
+        "etag": "\"93f0f86775d6d9039bc2dd62c0739b7f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/trace/chunk-00000001.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "b89918ec0ddc7f208421b90c2a78dc1cc57117f45ef88d85f11bb4f54670d6a9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 80702,
+        "compressed_sha256": "6e464656e9bc7a0c014759beabb977a352f5135736a4b508fbf4df18c17f6c89",
+        "decoded_bytes": 924536,
+        "decoded_sha256": "b89918ec0ddc7f208421b90c2a78dc1cc57117f45ef88d85f11bb4f54670d6a9",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/objects/20e86b7cda97c31211d3004ac458596f8e3a6372b9d973f16158c45b661cb37b.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 692392,
+        "etag": "\"3b29fddf41eb9e12c467215199007194\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/trace/chunk-00000002.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "20e86b7cda97c31211d3004ac458596f8e3a6372b9d973f16158c45b661cb37b",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 60377,
+        "compressed_sha256": "95b22ea6484e6ae0e9afd937c30d9913a9e1cf7f5a906f4947d536d30a427a19",
+        "decoded_bytes": 692392,
+        "decoded_sha256": "20e86b7cda97c31211d3004ac458596f8e3a6372b9d973f16158c45b661cb37b",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    },
+    {
+      "path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/objects/a9a03efe7bf21435719189148d8c85355fdf1c4b33734dd25af8479191f67284.gz",
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 87656,
+        "etag": "\"cd6f4c845c4ac4c1b1bb9c14064869e6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/faults/FAULT-reference_hash_mismatch-n1/02a7d2fa-7ae5-4da7-a958-456e76083381/trace/chunk-00000003.gtrace",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "a9a03efe7bf21435719189148d8c85355fdf1c4b33734dd25af8479191f67284",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "compression": {
+        "compressed_bytes": 7578,
+        "compressed_sha256": "089419b7276842435d2d0dd6bfea35ba7a818cf6a768f64148b5a0e2489bb88d",
+        "decoded_bytes": 87656,
+        "decoded_sha256": "a9a03efe7bf21435719189148d8c85355fdf1c4b33734dd25af8479191f67284",
+        "format": "gzip",
+        "timing_scope": "Controller offline after independent trace audit; not worker runtime compression."
+      }
+    }
+  ]
+}

@@ -473,7 +473,26 @@ def _verify_attempt_receipt(root: Path, outcome: dict, dispatch_info: dict,
         expected_prefix = base.relative_to(root).as_posix() + "/objects/"
         need(relative.startswith(expected_prefix), "FAULT_ARTIFACT_OUTSIDE_ATTEMPT")
         path = safe_path(root, relative, allowed_prefix=expected_prefix)
-        size, digest = sha_file(path, entry.get("bytes"), MAX_RECEIPT_BYTES)
+        compression = entry.get("compression")
+        if compression is None:
+            size, digest = sha_file(path, entry.get("bytes"), MAX_RECEIPT_BYTES)
+            local_ref = {"path": relative, "bytes": size, "sha256": digest}
+        else:
+            from archive import verify_compressed
+
+            need(isinstance(compression, dict) and compression.get("format") == "gzip"
+                 and type(compression.get("decoded_bytes")) is int
+                 and 0 <= compression["decoded_bytes"] <= MAX_RECEIPT_BYTES
+                 and compression["decoded_bytes"] == entry.get("bytes")
+                 and compression.get("decoded_sha256") == entry.get("sha256"),
+                 "FAULT_ARTIFACT_COMPRESSION_BINDING_MISMATCH")
+            compressed_size, compressed_digest = sha_file(
+                path, compression.get("compressed_bytes"), MAX_RECEIPT_BYTES)
+            need(compressed_digest == compression.get("compressed_sha256"),
+                 "FAULT_ARTIFACT_COMPRESSED_HASH_MISMATCH")
+            verify_compressed(path, compression)
+            size, digest = compression["decoded_bytes"], compression["decoded_sha256"]
+            local_ref = {"path": relative, "bytes": compressed_size, "sha256": compressed_digest}
         need(digest == entry.get("sha256"), "FAULT_ARTIFACT_BODY_HASH_MISMATCH")
         for proof_name in ("remote_verification", "source"):
             proof = entry.get(proof_name)
@@ -483,7 +502,7 @@ def _verify_attempt_receipt(root: Path, outcome: dict, dispatch_info: dict,
                 if proof.get("bytes") is not None:
                     need(proof.get("bytes") == size, "FAULT_ARTIFACT_REMOTE_RECEIPT_LENGTH_MISMATCH")
         total += size
-        verified.append({"path": relative, "bytes": size, "sha256": digest})
+        verified.append(local_ref)
     need(total <= MAX_RECEIPTS_TOTAL, "FAULT_ARTIFACT_RECEIPT_TOTAL_CAP")
     timing_files = _verify_timing_receipts(root, binding_row, dispatch_info["timing_path"])
     return {"attempt_id": attempt_id,

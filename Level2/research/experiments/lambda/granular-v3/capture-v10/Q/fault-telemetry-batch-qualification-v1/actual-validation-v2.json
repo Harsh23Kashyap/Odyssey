@@ -1,0 +1,6 @@
+{
+  "status": "PLATFORM_AND_ARTIFACT_BYTE_VALIDATION_PASSED_FAULT_CASE_RULE_PENDING",
+  "next_error": "FAULT_CASE_PLAN_MISMATCH",
+  "candidate_sha256": "009e7095b4e2c18f1e39020192de193da414c829914e317b539fdb34e7b1e7f1",
+  "campaign_admission": false
+}
