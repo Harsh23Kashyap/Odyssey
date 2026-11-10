@@ -633436,3 +633436,8 @@ The combined v2 package passed independent bounded review at 2026-11-10T11:29:22
 ### Bounded direct-build example search
 
 Read and full-object hash-verified only chunks 1, 2 and 3 from the already saved Q9/SF10 invocation used for the join/probe example. These chunks contain no join.build events, so this bounded search did not produce a direct build-span example. No new query ran and no whole-trace reverification is claimed. The native build metrics and previously extracted probe/page examples remain available; a direct build example is still outstanding. [Bounded result](capture-v10/Q/worked-join-example-20261110-v1/direct-build-v1/result.json).
+
+
+### Original mentor-mail access check
+
+Read-only connected Gmail searches by the two exact mentor addresses, with and without a date bound, and by Shyam/Odyssey returned no message IDs or next pages. No original email was read. This does not establish absence of the chain or confirm the intended mailbox connection; the saved distilled chain remains the available source. The earlier scope conclusions are based on that explicitly identified saved source, not fresh original-mail coverage. [Search outcome and limitation](capture-v10/Q/mentor-original-mail-access-20261110-v1/result.json). The live overhead sweep was polled and remained running.

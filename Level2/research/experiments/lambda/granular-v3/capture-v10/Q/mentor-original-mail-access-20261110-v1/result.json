@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_after_search_utc": "2026-11-10T11:35:14.889432+00:00",
+  "scope": "Connected Gmail read-only search for original mentor chain",
+  "queries": [
+    {
+      "query": "(from:shyam.jesalpura@ed.ac.uk OR to:shyam.jesalpura@ed.ac.uk OR from:boris.grot@ed.ac.uk OR to:boris.grot@ed.ac.uk) after:2026/05/01",
+      "message_ids": [],
+      "next_page_token": null
+    },
+    {
+      "query": "\"shyam.jesalpura@ed.ac.uk\" OR \"boris.grot@ed.ac.uk\"",
+      "message_ids": [],
+      "next_page_token": null
+    },
+    {
+      "query": "Shyam Odyssey",
+      "message_ids": [],
+      "next_page_token": null
+    }
+  ],
+  "status": "NO_ORIGINAL_MESSAGES_FOUND_IN_CONNECTED_SEARCH",
+  "original_mails_read": false,
+  "limitations": [
+    "Zero search matches do not prove no such mail exists or that the intended mailbox is connected.",
+    "The 113-line saved distilled chain was reread earlier; this is not fresh original-email coverage.",
+    "No separate STARTED receipt was recorded before these searches; timestamps were not reconstructed."
+  ],
+  "external_write": false,
+  "reserve_access": false
+}
