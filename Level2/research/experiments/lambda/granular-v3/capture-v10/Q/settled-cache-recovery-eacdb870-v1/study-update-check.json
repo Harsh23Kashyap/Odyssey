@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-10T11:13:35.587415+00:00",
+  "status": "STRUCTURAL_AND_LINK_CHECKS_PASSED",
+  "html_sha256": "e3daa84733055c6b5b170a3a302895d53ca3c43105238a731c82b1f5a173003e",
+  "paragraph_count": 1,
+  "links_checked": [
+    "../../research/experiments/lambda/granular-v3/capture-v10/Q/settled-cache-recovery-eacdb870-v1/resumption-observation.json",
+    "../../research/experiments/lambda/granular-v3/capture-v10/Q/settled-cache-recovery-eacdb870-v1/s3-prefix-archive-result.json"
+  ],
+  "visual_render_verified": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/closed-prefixes/57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d/overhead-710-prefix.jsonl.gz",
+  "sha256": "57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d",
+  "bytes": 32122944,
+  "started_utc": "2026-11-10T11:10:31.789677+00:00",
+  "lambda_invocations": 0,
+  "put": {
+    "exit_code": 0,
+    "stdout": "{\n    \"ETag\": \"\\\"60d5a22b4099e3072f10b56d88dc846f\\\"\",\n    \"ChecksumCRC64NVME\": \"YpLtpkiWjbA=\",\n    \"ChecksumType\": \"FULL_OBJECT\",\n    \"ServerSideEncryption\": \"AES256\"\n}\n",
+    "stderr": ""
+  },
+  "get": {
+    "exit_code": 0,
+    "stdout": "{\n    \"AcceptRanges\": \"bytes\",\n    \"LastModified\": \"2026-11-10T11:10:33+00:00\",\n    \"ContentLength\": 32122944,\n    \"ETag\": \"\\\"60d5a22b4099e3072f10b56d88dc846f\\\"\",\n    \"ChecksumCRC64NVME\": \"YpLtpkiWjbA=\",\n    \"ChecksumType\": \"FULL_OBJECT\",\n    \"ContentType\": \"binary/octet-stream\",\n    \"ServerSideEncryption\": \"AES256\",\n    \"Metadata\": {\n        \"sha256\": \"57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d\"\n    }\n}\n",
+    "stderr": ""
+  },
+  "remote_sha256": "57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d",
+  "remote_bytes": 32122944,
+  "status": "FULL_REMOTE_BYTES_VERIFIED",
+  "finished_utc": "2026-11-10T11:12:42.449490+00:00"
+}
