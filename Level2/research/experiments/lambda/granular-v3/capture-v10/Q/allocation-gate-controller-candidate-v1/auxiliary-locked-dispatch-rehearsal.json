@@ -1,0 +1,14 @@
+{
+  "status": "REAL_ROLE_SELECTION_AND_LOCKED_VALIDATION_REHEARSED",
+  "role_counts": {
+    "auxiliary_t": 112,
+    "output": 12
+  },
+  "validated_cells": {
+    "output": "Wipc-100000-m10240",
+    "auxiliary_t": "T01-sf1-m10240-n1"
+  },
+  "wrong_role_rejected": true,
+  "qualification_gate_simulated": true,
+  "campaign_admission": false
+}
