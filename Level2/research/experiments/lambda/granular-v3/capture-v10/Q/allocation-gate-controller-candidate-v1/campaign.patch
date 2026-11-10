@@ -30,6 +30,15 @@
      artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
      artifact_dir_abs = root / artifact_dir
      lambda_dir = artifact_dir / 'lambda'
+@@ -1336,7 +1350,7 @@
+
+
+ EXPECTED_STRESS_ACCOUNTING_SHA256 = 'bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9'
+-EXPECTED_FAULT_ACCOUNTING_SHA256 = '2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13'
++EXPECTED_FAULT_ACCOUNTING_SHA256 = '3f169b9ab413ca067f299dc1a7e94cfc49a98a629b156d9a938a508b8d92a160'
+ EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
+ HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
+ HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
 @@ -1567,7 +1581,23 @@
      }
 

@@ -320,6 +320,7 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
                 raw_events[event["eventId"]] = event.get("message", "")
         object_refs.append({"path": relative, "sha256": digest, "bytes": size})
     telemetry_attempts = set()
+    telemetry_reports = set()
     for kind, rows in (("global", global_objects), ("telemetry", telemetry_objects)):
         for row in rows:
             need(isinstance(row, dict), "FAULT_PLATFORM_OBJECT_ROW")
@@ -359,17 +360,21 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
                         need(record["requestId"] == expected_request,
                              "FAULT_TELEMETRY_REQUEST_ID_MISMATCH")
                         bound_event = True
+                        if event_type == "platform.report":
+                            telemetry_reports.add(attempt_id)
                 need(bound_event, "FAULT_TELEMETRY_BATCH_NOT_BOUND_TO_REQUEST")
                 need(set(row.get("event_types", [])) <= observed_types, "FAULT_TELEMETRY_EVENT_TYPE_MISMATCH")
                 telemetry_attempts.add(attempt_id)
             object_refs.append({"path": relative, "sha256": digest, "bytes": size})
     need(total_bytes <= MAX_PLATFORM_BYTES_TOTAL, "FAULT_PLATFORM_TOTAL_BYTES_CAP")
     need(telemetry_attempts == set(expected_attempts), "FAULT_TELEMETRY_COVERAGE_MISMATCH")
-    for expected in expected_attempts.values():
+    for attempt_id, expected in expected_attempts.items():
         join = expected["join"]
         referenced = join.get("event_ids")
         need(isinstance(referenced, list) and referenced, "FAULT_JOIN_EVENT_IDS_MISSING")
         need(set(referenced) <= raw_events.keys(), "FAULT_JOIN_RAW_PLATFORM_EVENTS_MISMATCH")
+        if attempt_id in telemetry_reports:
+            continue
         report = (join.get("platform") or {}).get("raw_report")
         prefix = "REPORT RequestId: " + expected["request_id"] + "\t"
         need(isinstance(report, str) and report.startswith(prefix)
@@ -616,11 +621,11 @@ def load_fault_capture_inputs(root: Path, binding_path: str = BINDING_PATH) -> d
     semantic_outcomes = []
     for row in outcomes:
         observation = row["observation"]
-        fault_case = observation.get("fault_case")
+        fault_case = observation.get("fault_case", row.get("fault_case"))
         expected_case = dispatch_info[row["attempt_id"]]["request"]["fault_case"]
         need(fault_case == expected_case and row.get("fault_case", fault_case) == fault_case,
              "FAULT_CASE_PLAN_MISMATCH")
-        eligible = row.get("qualification", {}).get("benchmark_eligible")
+        eligible = row.get("qualification", {}).get("benchmark_eligible", row.get("benchmark_eligible"))
         need(eligible is False and row.get("benchmark_eligible", eligible) is False,
              "FAULT_CANNOT_BE_BENCHMARK_SAMPLE")
         semantic_outcomes.append({**row, "fault_case": fault_case, "benchmark_eligible": eligible})
