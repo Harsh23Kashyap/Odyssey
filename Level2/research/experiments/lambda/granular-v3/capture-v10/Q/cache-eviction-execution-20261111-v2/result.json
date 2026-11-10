@@ -1,0 +1,21 @@
+{
+  "status": "SUCCEEDED",
+  "removed": [
+    {
+      "path": "Q/settled-recorder-loss-82ed40f0-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+      "bytes": 187270283
+    },
+    {
+      "path": "Q/settled-recorder-loss-fcad928b-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+      "bytes": 223487637
+    },
+    {
+      "path": "Q/settled-recorder-loss-b7d90a34-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+      "bytes": 262214630
+    }
+  ],
+  "available_before": 51658108928,
+  "available_after": 52331302912,
+  "evicted_bytes": 672972550,
+  "live_ledger_mutated": false
+}
