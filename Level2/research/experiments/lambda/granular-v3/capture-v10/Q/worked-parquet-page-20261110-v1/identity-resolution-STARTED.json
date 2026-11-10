@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:45:40.339976+00:00",
+  "source_path": "Q/worked-join-example-20261110-v1/outcome.raw.json",
+  "source_sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5",
+  "operation": "Resolve exact file and column metadata keys from recorded page identities; no cloud requests"
+}

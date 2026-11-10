@@ -633293,3 +633293,8 @@ The same qualified Q9 overhead invocation provides a complete `join.probe.proces
 | `join.probe.process_batch` | 330274 | 330251 | 364887 | 213490 |
 
 Read the parent IDs as a containment tree: lookup contains hash-table lookup and equality/filter work, while the process-batch root also contains index alignment and output materialization. These nested durations overlap by construction and must not be summed. The native partition build metrics are retained alongside the direct events for context; they have a broader scope and do not replace direct build events. This is an illustrative batch, not an aggregate execution equation. A full direct build-to-probe walkthrough remains outstanding. [Exact event tree, native metric context and checks](capture-v10/Q/worked-join-example-20261110-v1/direct-probe-v1/result.json).
+
+
+### Resolving the worked page identities, 2026-11-10
+
+The saved metadata registry resolves page `330213`'s exact file and column identities to the invocation-local `lineitem.parquet`, column `l_suppkey`, physical type `INT64`. The corresponding file/column registry entry declares codec `SNAPPY`. This supplements the earlier page-event example: the algorithm label is supported by the registry, not inferred from compressed size or timing. The numeric row-group identity remains an identity, without assuming it is a row-group ordinal. The same raw outcome-row hash binds the event and registry evidence. No cloud request was needed. [Exact keys, values and source hash](capture-v10/Q/worked-parquet-page-20261110-v1/identity-resolution-result.json).
