@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T11:41:58.176264+00:00",
+  "purpose": "Account overhead worker requests and report-derived GB-seconds from exact preserved710-attempt prefix; no pricing estimate, no reserve or auditor data"
+}

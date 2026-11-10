@@ -633441,3 +633441,8 @@ Read and full-object hash-verified only chunks 1, 2 and 3 from the already saved
 ### Original mentor-mail access check
 
 Read-only connected Gmail searches by the two exact mentor addresses, with and without a date bound, and by Shyam/Odyssey returned no message IDs or next pages. No original email was read. This does not establish absence of the chain or confirm the intended mailbox connection; the saved distilled chain remains the available source. The earlier scope conclusions are based on that explicitly identified saved source, not fresh original-mail coverage. [Search outcome and limitation](capture-v10/Q/mentor-original-mail-access-20261110-v1/result.json). The live overhead sweep was polled and remained running.
+
+
+### Worker usage at the preserved 710-attempt checkpoint
+
+All 710 settled overhead worker outcomes have complete joined billing reports. Their reported configured memory and billed duration total 118,458.9074628906250 GB-seconds, computed exactly with decimal arithmetic as billed milliseconds / 1000 × configured memory / 1024. This is overhead-worker usage at a historical checkpoint, not a dollar cost or account bill; auditor invocations, S3 storage/requests/transfer and qualification hosts are outside this table. All attempts, including failures, remain charged. Both compressed and decompressed prefix identities were verified before deriving these totals. [Usage receipt](capture-v10/Q/overhead-710-worker-usage-20261110-v1/result.json), [reproduction script](capture-v10/Q/overhead-710-worker-usage-20261110-v1/derive.py).

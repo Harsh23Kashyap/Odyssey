@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "CLOSED_PREFIX_WORKER_USAGE_ACCOUNTED_WITH_EXPLICIT_GAPS",
+  "finished_utc": "2026-11-10T11:42:26.292907+00:00",
+  "source": {
+    "path": "Q/settled-cache-recovery-eacdb870-v1/overhead-710-prefix.jsonl.gz",
+    "sha256": "57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d",
+    "raw_sha256": "20488490791287a5e3e4b542d4797800f3cb18c0e2c5fe7239fb5a519ae11efd",
+    "raw_bytes": 361804088
+  },
+  "worker_dispatches": 710,
+  "settled_outcomes": 710,
+  "complete_billing_reports": 710,
+  "unknown_billing": [],
+  "known_worker_gb_seconds": "118458.9074628906250",
+  "by_memory": {
+    "10240.0": {
+      "reports": 177,
+      "billed_duration_ms": "5470020.0",
+      "gb_seconds": "54700.2000"
+    },
+    "1769.0": {
+      "reports": 173,
+      "billed_duration_ms": "6813386.0",
+      "gb_seconds": "11770.3904628906250"
+    },
+    "3072.0": {
+      "reports": 180,
+      "billed_duration_ms": "6660879.0",
+      "gb_seconds": "19982.6370"
+    },
+    "6144.0": {
+      "reports": 180,
+      "billed_duration_ms": "5334280.0",
+      "gb_seconds": "32005.6800"
+    }
+  },
+  "formula": "billed_duration_ms /1000 * configured_memory_mb /1024; no missing report is imputed",
+  "limitations": [
+    "Worker usage only, not global campaign usage, actual account bill, or a dollar cost.",
+    "Archive auditor invocations, S3 requests/storage/transfer and local qualification hosts are outside this table.",
+    "Every710 dispatch remains charged in the attempt ledger, including failures; missing billing evidence is not a refund.",
+    "This is a historical closed-prefix observation, not a live total."
+  ],
+  "cloud_calls": 0,
+  "reserve_access": false
+}
