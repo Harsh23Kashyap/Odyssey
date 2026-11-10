@@ -1,0 +1,12 @@
+{
+  "reviewed_utc": "2026-11-10T18:41:00.475299+00:00",
+  "original_script_sha256": "f77434c42007901cfafcd7742d788fa9b8acb44f020bb2859adff04c3656f354",
+  "reviewed_script_sha256": "490769a8eaf64de7249a6b135ed23514da0f02eff3f29e2735e0e266e7ff910e",
+  "changes": [
+    "Atomic-create receipts and archive final path; never overwrite prior bytes",
+    "Require exact int object sizes",
+    "Distinguish source-verified build from pending archive readback"
+  ],
+  "scope": "Local source code evidence only; frozen source/build unchanged. No network, query, reserve payload or gate changes.",
+  "next": "Run at nice +10, then independently stream archive members and verify exact membership and all sizes/hashes before remote upload."
+}

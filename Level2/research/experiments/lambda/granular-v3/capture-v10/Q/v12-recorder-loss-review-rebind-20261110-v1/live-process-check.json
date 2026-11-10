@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-10T18:35:00.598195+00:00",
+  "exec_session": 31472,
+  "pid": 30353,
+  "last_ps_elapsed": "04:58",
+  "last_ps_cpu_percent": 99.6,
+  "last_ps_state": "Rs",
+  "sample_scope": "One-second macOS native CPU stack sample; no process mutation or query.",
+  "sample_file": "overhead-process-sample.txt",
+  "sample_bytes": 94716,
+  "sample_sha256": "f5b2a9d44b030968edad8f297199290fbb90ae3f4ece5d541dbe1bd3c72b88a4",
+  "observation": "62 of 84 main-thread samples include Python JSON scanner frames; this supports CPU-side JSON processing during pre-dispatch validation, not a terminal or missing process.",
+  "overhead_dispatches_at_last_ledger_check": 800,
+  "overhead_outcomes_at_last_ledger_check": 800,
+  "restart_authorized_by_timeout": false
+}

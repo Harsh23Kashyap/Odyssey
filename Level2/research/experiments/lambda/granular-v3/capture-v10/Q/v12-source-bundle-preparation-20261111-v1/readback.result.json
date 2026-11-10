@@ -1,0 +1,19 @@
+{
+  "all_member_sha256_and_sizes_verified": true,
+  "archive_bytes": 271415126,
+  "archive_sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+  "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "campaign_admission": false,
+  "cloud_upload_performed": false,
+  "exact_membership_verified": true,
+  "extraction_performed": false,
+  "finished_utc": "2026-11-10T18:43:04.241441+00:00",
+  "gzip_complete_decode_passed": true,
+  "query_invoked": false,
+  "source_artifact_rows": 46015,
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "status": "LOCAL_SOURCE_BUNDLE_FULL_READBACK_VERIFIED",
+  "unique_source_objects": 21273,
+  "verified_member_bytes": 809047005,
+  "verified_members": 21275
+}

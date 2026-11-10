@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-11-10T18:32:33.423273+00:00",
+  "status": "PROPOSED_POST_OVERHEAD_ORDINARY_QUALIFICATION_SEQUENCE_NOT_EXECUTED",
+  "prerequisite": "Overhead must reach valid terminal completion; all commands keep installed gates and budgets. Inspect actual terminal evidence before executing.",
+  "required_raw_gates": [
+    "readiness",
+    "stress",
+    "calibration",
+    "overhead",
+    "faults"
+  ],
+  "required_current_platform_gates": [
+    "platform-readiness",
+    "platform-calibration",
+    "platform-overhead",
+    "platform-faults"
+  ],
+  "historical_stress_exception": "Use only the exact pinned historical platform-stress accounting route; do not replace or promote its incomplete historical gate.",
+  "ordinary_refresh_sequence": [
+    "Validate raw readiness/stress/calibration gates; refresh through ordinary commands only if needed",
+    "platform --block readiness",
+    "Validate exact historical platform-stress accounting using the documented existing alias, without claiming a fresh full gate",
+    "platform --block calibration",
+    "platform --block overhead",
+    "Validate faults gate; if stale use ordinary faults command with existing budget/caps",
+    "platform --block faults",
+    "qualification",
+    "operator-mapping"
+  ],
+  "later_model_boundary": "Auxiliary/discovery require passed qualification and their exact approved role manifests/protocol. Use approved schema-four pinned runbook operations for model fitting/freezing; do not substitute the legacy plain freeze path.",
+  "basis": "Root inspected campaign.py qualification_platform_evidence 1492-1504; corrected bounded Luna audit. Existing stale-input gate inventory preserved separately.",
+  "query_invoked": false,
+  "limits_changed": false
+}

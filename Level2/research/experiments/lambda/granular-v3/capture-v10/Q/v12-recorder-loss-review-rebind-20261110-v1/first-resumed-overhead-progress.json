@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-11-10T18:44:13.657997+00:00",
+  "exec_session": 31472,
+  "counts": {
+    "DISPATCH": 803,
+    "OUTCOME": 802
+  },
+  "latest_records": [
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "2c482a2d-8e15-4a8a-9ad8-e66bb65fadbf",
+      "cell_id": "Q3-sf10-m6144-n2-on",
+      "cohort": "conditioning",
+      "query_success": true,
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "addbed3b-d716-498c-ba02-6cb66fd20b3e",
+      "cell_id": "Q3-sf10-m6144-n2-on",
+      "cohort": null,
+      "query_success": null,
+      "benchmark_eligible": null,
+      "qualification_errors": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "addbed3b-d716-498c-ba02-6cb66fd20b3e",
+      "cell_id": "Q3-sf10-m6144-n2-on",
+      "cohort": "conditioning",
+      "query_success": true,
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "183b59bc-d126-47a0-b2b6-2453d7ce2804",
+      "cell_id": "Q3-sf10-m6144-n2-on",
+      "cohort": null,
+      "query_success": null,
+      "benchmark_eligible": null,
+      "qualification_errors": null
+    }
+  ],
+  "ledger_bytes": 430742566,
+  "query_invoked_by_monitor": false
+}

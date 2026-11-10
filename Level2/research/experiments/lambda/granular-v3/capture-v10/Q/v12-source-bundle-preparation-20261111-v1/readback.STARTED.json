@@ -1,0 +1,5 @@
+{
+  "archive_sha256_expected": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+  "scope": "No extraction, source/build/archive bytes only; no cloud or campaign mutation",
+  "started_utc": "2026-11-10T18:43:02.887990+00:00"
+}

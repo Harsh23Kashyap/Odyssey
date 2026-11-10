@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-10T18:29:37.389573+00:00",
+  "scope": "Known ordinary non-reserve gate pointers only; no dispatch",
+  "gates": {
+    "platform-calibration": {
+      "status": "REQUIRES_CHECK_OR_REFRESH",
+      "error": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "faults": {
+      "status": "REQUIRES_CHECK_OR_REFRESH",
+      "error": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py"
+    },
+    "operator-mapping": {
+      "status": "REQUIRES_CHECK_OR_REFRESH",
+      "error": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py"
+    },
+    "qualification": {
+      "status": "REQUIRES_CHECK_OR_REFRESH",
+      "error": "REQUIRED_GATE_MISSING:qualification"
+    }
+  }
+}
