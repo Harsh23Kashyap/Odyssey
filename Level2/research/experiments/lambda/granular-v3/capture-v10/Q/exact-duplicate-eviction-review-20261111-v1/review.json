@@ -1,0 +1,161 @@
+{
+  "cache_policy": {
+    "approval_path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+    "approval_scope_note": "Exact Q archive candidates are outside evidence/remote-cache registered managed payload paths; existing approval explicitly says historical_local_deletion_authorized=false.",
+    "approval_sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569",
+    "approved_by": "PROJECT_OWNER",
+    "campaign_id_in_approval": "lambda-granular-v3-capture-r8",
+    "config_path": "config/campaign.json",
+    "current_campaign_id": "lambda-granular-v3-capture-r10",
+    "historical_local_deletion_authorized": false,
+    "max_bytes": 17179869184,
+    "min_free_bytes": 51539607552,
+    "mode": "s3_durable_bounded",
+    "owner_approved": true,
+    "raw_evidence_authority": "S3_FULL_SHA256_VERIFIED",
+    "raw_restoration": "EXPLICIT_HASH_VERIFIED_REHYDRATION_REQUIRES_NETWORK_AND_SPACE",
+    "remote_deletion_authorized": false
+  },
+  "candidate_groups": [
+    {
+      "group": "source-tar",
+      "paths": [
+        {
+          "bytes": 271415126,
+          "device": 16777233,
+          "inode": 147979424,
+          "link_count": 1,
+          "mtime_ns": 1794336083701822966,
+          "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+          "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd"
+        }
+      ],
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 271415126,
+        "etag": "\"5ffa20497365129f9c73e962e381810e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+        "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "remote_receipt_path": "Q/related-archive-preservation-20261111-v1/item-01-result.json",
+      "restoration_locator": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+        "verification_required": "Repeat full GET SHA-256 and byte-count check; object is currently unversioned.",
+        "version_id": null
+      },
+      "scope_effect": "Removing this Q tar does not remove evidence/source/objects or native build binaries.",
+      "unique_bytes": 271415126
+    },
+    {
+      "alias_proof": "same device+inode, nlink=2; deleting only one pathname would reclaim zero bytes; both names must be removed to reclaim the inode.",
+      "group": "retry-prefix-hardlink-aliases",
+      "paths": [
+        {
+          "bytes": 40378723,
+          "device": 16777233,
+          "inode": 147990835,
+          "link_count": 2,
+          "mtime_ns": 1794341659357179405,
+          "path": "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz",
+          "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7"
+        },
+        {
+          "bytes": 40378723,
+          "device": 16777233,
+          "inode": 147990835,
+          "link_count": 2,
+          "mtime_ns": 1794341659357179405,
+          "path": "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz.tmp",
+          "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7"
+        }
+      ],
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 40378723,
+        "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "remote_receipt_path": "Q/overhead-prefix-archive-20261111-v1-retry1/result.json",
+      "restoration_locator": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "verification_required": "Repeat full GET SHA-256 and byte-count check; object is currently unversioned.",
+        "version_id": null
+      },
+      "scope_effect": "Only compressed ledger-prefix archive aliases; canonical evidence/raw/overhead.jsonl not selected.",
+      "unique_bytes": 40378723
+    },
+    {
+      "group": "initial-failed-run-prefix-temp",
+      "identity_basis": "This separately hashed inode independently matches the exact SHA-256/size of the retry archive that has a verified S3 full-GET receipt.",
+      "paths": [
+        {
+          "bytes": 40378723,
+          "device": 16777233,
+          "inode": 147990786,
+          "link_count": 1,
+          "mtime_ns": 1794341606103137350,
+          "path": "Q/overhead-prefix-archive-20261111-v1/overhead-ledger-prefix.jsonl.gz.tmp",
+          "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7"
+        }
+      ],
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 40378723,
+        "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "remote_receipt_path": "Q/overhead-prefix-archive-20261111-v1-retry1/result.json",
+      "restoration_locator": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "verification_required": "Repeat full GET SHA-256 and byte-count check; object is currently unversioned.",
+        "version_id": null
+      },
+      "unique_bytes": 40378723
+    }
+  ],
+  "current_enforcement": {
+    "free_bytes": 52076281856,
+    "free_margin_bytes": 536674304,
+    "ledger_unchanged": true,
+    "managed_local_bytes": 729104392,
+    "minimum_free_bytes": 51539607552,
+    "pinned_trace_bytes": 729104392,
+    "query_invoked": false,
+    "receipt_path": "Q/cache-predispatch-recovery-20261111-v1/result.json",
+    "source_modified": false,
+    "status": "EXISTING_CACHE_ENFORCEMENT_PASSED"
+  },
+  "decision_blocker": "Identity, duplicate relationship, current S3 restoration locator and current free-floor pass are verified. The listed Q archives are not registered managed cache entries, and the actual approval records historical_local_deletion_authorized=false. This review does not authorize deleting these local files; preserve them unless owner authorization explicitly covers these exact Q archive paths.",
+  "deletion_performed": false,
+  "explicit_exclusions": [
+    "evidence/raw/overhead.jsonl canonical ledger",
+    "all evidence/source/objects content-addressed source bytes",
+    "all native build binaries and worker artifacts",
+    "all trace payload/chunk objects",
+    "all reserve paths and records"
+  ],
+  "open_process_check": {
+    "method": "lsof on the exact four candidate pathnames",
+    "observed": "No open file descriptors returned at review time."
+  },
+  "potential_unique_bytes_reclaimed": 352172572,
+  "reserve_access": false,
+  "restore_performed": false,
+  "reviewed_utc": "2026-11-10T20:48:22.478540+00:00",
+  "s3_requests_made": false,
+  "schema_version": 1,
+  "scope": "Exact local duplicates with current full-GET S3 restorability receipts; no deletion, restore, S3 call, source/gate/ledger mutation, or reserve access.",
+  "source_or_ledger_modified": false,
+  "status": "REVIEW_ONLY_COMPLETE_NO_DELETION"
+}

@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-11-10T20:53:24.733197+00:00",
+  "status": "SOURCE_TAR_LOCAL_PACK_COPY_EVICTED_REMOTE_HASH_VERIFIED_SOURCE_OBJECTS_RETAINED",
+  "eviction_result": "Q/exact-duplicate-eviction-review-20261111-v1/eviction-result.json",
+  "restoration_locators": "Q/related-archive-preservation-20261111-v1/restoration-locators.json",
+  "bundle_local_readback_proof_retained": true,
+  "source_objects_retained": true
+}

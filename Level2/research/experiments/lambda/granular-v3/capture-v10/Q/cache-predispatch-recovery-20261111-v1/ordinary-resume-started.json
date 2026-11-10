@@ -1,0 +1,17 @@
+{
+  "status": "ORDINARY_OVERHEAD_RESTARTED_AFTER_PASSING_EXISTING_CACHE_POLICY_AND_DUPLICATE_CLEANUP",
+  "started_utc": "2026-11-10T20:53:24.637908+00:00",
+  "exec_session": 77675,
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/campaign.py",
+    "overhead"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "artificial_batch_limit": null,
+  "source_changed": false,
+  "thresholds_changed": false,
+  "prior_attempts_retried": false,
+  "prior_settled_pairs": 857,
+  "limits": "The prior predispatch exception was not preserved as text; present normal cache enforcement passes. Ordinary admission and future guards remain authoritative."
+}

@@ -1,0 +1,81 @@
+{
+  "additional_potential_reclaim_bytes": 346830295,
+  "candidate": {
+    "bytes": 346830295,
+    "device": 16777233,
+    "inode": 147356238,
+    "link_count": 1,
+    "manifest_ref": {
+      "bytes": 4450126,
+      "manifest_remote_full_get_verified": true,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/members.json",
+      "sha256": "aed52bf8f3405343902d9e8a1b2416ef1cdee74c5938d97cf6a1338c4dc50a74"
+    },
+    "package_summary": {
+      "campaign_admission": false,
+      "members_verified": 21280,
+      "native_artifact_copies": 5,
+      "query_invoked": false,
+      "reserve_access": false,
+      "source_entries": 46015
+    },
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+    "remote": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 346830295,
+      "etag": "\"2e8f516ed1394dd70a1dbe46adf0629e-42\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b/source-native.tar.gz",
+      "local_ref": {
+        "bytes": 346830295,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+        "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b"
+      },
+      "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b",
+      "verification": "FULL_GET_SHA256",
+      "version_id": null
+    },
+    "remote_receipt_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+    "restoration_locator": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b/source-native.tar.gz",
+      "verification_required": "Repeat full GET SHA-256 and byte-count check; S3 object is currently unversioned.",
+      "version_id": null
+    },
+    "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b"
+  },
+  "combined_potential_margin_bytes_if_authorized": 1235677171,
+  "combined_potential_reclaim_bytes_with_first_review": 699002867,
+  "current_enforcement": {
+    "free_bytes": 52076281856,
+    "free_margin_bytes": 536674304,
+    "minimum_free_bytes": 51539607552,
+    "status": "EXISTING_CACHE_ENFORCEMENT_PASSED"
+  },
+  "deletion_performed": false,
+  "explicit_exclusions": [
+    "extracted/qualified native ELF binaries and native parent artifacts",
+    "evidence/source/objects",
+    "canonical overhead ledger",
+    "all raw trace payloads",
+    "reserve paths and records"
+  ],
+  "open_process_check": {
+    "method": "lsof on exact source-native.tar.gz",
+    "observed": "No open file descriptors returned at review time."
+  },
+  "policy_blocker": {
+    "approval_path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+    "approval_sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569",
+    "historical_local_deletion_authorized": false,
+    "note": "This Q archive is outside registered managed cache paths; actual approval does not authorize historical local deletion. This review is not deletion authorization.",
+    "owner_approved": true
+  },
+  "reserve_access": false,
+  "restore_performed": false,
+  "reviewed_utc": "2026-11-10T20:49:54.471659+00:00",
+  "s3_requests_made": false,
+  "schema_version": 1,
+  "scope": "One additional exact local archive candidate in the specifically authorized closed-source-package-v1 directory; no archive extraction or package-member payload reads.",
+  "source_or_ledger_modified": false,
+  "status": "REVIEW_ONLY_COMPLETE_NO_DELETION"
+}

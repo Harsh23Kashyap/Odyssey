@@ -1,0 +1,12 @@
+{
+  "prohibited": [
+    "live campaign ledger or confirmation data",
+    "reserve data",
+    "cloud calls",
+    "installed source/freeze/gate changes",
+    "campaign admission claims"
+  ],
+  "schema": "SYNTHETIC_NATIVE_INTEGRATION_PROBE_STARTED_V1",
+  "scope": "Temporary-root only; real candidate-v2 assembler and installed native issuer, excluded issuer and pipeline verifier APIs; synthetic evidence explicitly not campaign admission.",
+  "started_utc": "2026-11-10T20:52:39Z"
+}

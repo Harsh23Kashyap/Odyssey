@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_CURRENT_SESSION_DUPLICATE_ARCHIVES_EVICTED_S3_RESTORABLE",
+  "finished_utc": "2026-11-10T20:49:23.335245+00:00",
+  "paths_removed": [
+    "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz",
+    "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz.tmp",
+    "Q/overhead-prefix-archive-20261111-v1/overhead-ledger-prefix.jsonl.gz.tmp",
+    "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz"
+  ],
+  "unique_logical_bytes": 352172572,
+  "free_bytes_before": 52075061248,
+  "free_bytes_after": 52427231232,
+  "ledger_unchanged": true,
+  "query_invoked": false,
+  "historical_normalized_plaintext_retained": true,
+  "historical_normalized_gzip_retained": true,
+  "actual_source_objects_and_native_binaries_selected": false,
+  "limits": "Only exact locally redundant packaging copies removed; recorded free-space delta may reflect concurrent OS activity."
+}

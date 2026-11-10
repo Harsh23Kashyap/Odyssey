@@ -1,0 +1,25 @@
+{
+  "status": "ROOT_V2_PROTECTED_OUTPUT_FIX_AND_EIGHT_SYNTHETIC_TESTS_PASS_INTEGRATION_PENDING",
+  "utc": "2026-11-10T20:55:48.044118+00:00",
+  "review_scope": "Both v1 module diffs and v1-to-v2 assembler delta; synthetic fixture setup and test inventory; actual isolated eight-test execution.",
+  "test_argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/tests",
+    "-p",
+    "test_confirmation_population.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 8,
+  "candidate_assembler_sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d",
+  "root_v1_finding_fixed": true,
+  "source_pin_timing": "production_source_pins includes both population modules, so installation/validation must precede discovery fitting and model freeze. Do not defer this integration until confirmation results exist.",
+  "remaining": "Unmocked native issuer and authority-verifier integration, full affected suite, source closure and ordinary admission before installation.",
+  "installed_source_changed": false,
+  "scientific_admission_proven": false,
+  "held_out_data_used": false
+}

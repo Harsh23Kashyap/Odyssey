@@ -1,0 +1,65 @@
+{
+  "status": "ROOT_AUTHORIZED_CURRENT_SESSION_DUPLICATE_CACHE_EVICTION",
+  "utc": "2026-11-10T20:49:23.127923+00:00",
+  "review_sha256": "c2959cdfeafb295f2d7deed9be078d397528555edab6353ba87446f0de3c6975",
+  "authorization_basis": "Owner approved S3-primary bounded caching and instructed autonomous end-to-end completion. These four files are newly generated current-phase packaging copies, not original historical experiment files. The saved historical_local_deletion_authorized=false restriction is preserved; no historical v2 originals, source objects, qualified binaries, canonical ledgers or trace payloads are selected. Exact-path owner approval is not separately required for this reversible duplicate-cache cleanup.",
+  "selected_paths": [
+    "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz",
+    "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz.tmp",
+    "Q/overhead-prefix-archive-20261111-v1/overhead-ledger-prefix.jsonl.gz.tmp",
+    "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz"
+  ],
+  "restoration_locators": [
+    {
+      "local_path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 271415126,
+        "etag": "\"5ffa20497365129f9c73e962e381810e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+        "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "local_path": "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 40378723,
+        "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "local_path": "Q/overhead-prefix-archive-20261111-v1-retry1/overhead-ledger-prefix.jsonl.gz.tmp",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 40378723,
+        "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "local_path": "Q/overhead-prefix-archive-20261111-v1/overhead-ledger-prefix.jsonl.gz.tmp",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 40378723,
+        "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    }
+  ],
+  "restoration_rule": "Full GET exact S3 key, verify byte count and SHA before restoration; retain local gzip mtime/bytes exactly. Remote version ids are null.",
+  "query_invoked": false,
+  "source_or_ledger_mutated": false
+}

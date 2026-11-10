@@ -1,0 +1,79 @@
+{
+  "candidate_findings": [
+    "No ready-to-use current-confirmation closure builder exists: the installed public model-input operation accepts discovery and auxiliary only. The existing gated model-inputs4 binding operation is the narrow reusable emitter route, and the staged candidate extends it for confirmation_current.",
+    "The staged contract keeps manifest block confirmation_current while exported records, requests, native issuer calls, and raw ledger block remain confirmation. It requires the canonical evidence/raw/confirmation.jsonl ledger, full closed dispatch/terminal set, per-attempt original bindings, and the existing native/excluded issuer and pipeline authority verifier.",
+    "The staged binding operation checks freeze-source, build, qualification, operator-mapping, freeze, confirmation, and platform-confirmation gates before source verification and closure assembly. Standalone native_assemble is explicitly refused for confirmation_current in this staged revision.",
+    "Output path stays outside confirmation/reserve/sealed path namespaces; no fitting or discovery-freeze path is altered. Confirmation evaluation and offline replay remain downstream gated operations."
+  ],
+  "checks": {
+    "canonical_confirmation_ledger_path_required": true,
+    "exact_dispatch_terminal_and_all_attempt_closure_checked": true,
+    "existing_os_network_denial_local_probe_qualification_reused": true,
+    "explicit_confirmation_scope_opt_in_and_reserve_sealed_traversal_protections_retained": true,
+    "live_source_freeze_build_gate_campaign_and_protected_records_untouched": true,
+    "native_sidecars_and_pipeline_authority_verification_remain_required": true,
+    "ordinary_binding_operation_requires_freeze_confirmation_and_platform_confirmation_gates": true,
+    "standalone_native_assemble_confirmation_bypass_blocked_in_staged_candidate": true,
+    "synthetic_closure_preserves_manifest_current_confirmation_and_record_native_confirmation": true
+  },
+  "inputs": {
+    "candidate_assembler": {
+      "bytes": 7894,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population_assembler.py",
+      "sha256": "96f5c3f3285d6036fcf11b6f18be1c4def818b4aeb0fa0ecc6c42666c39865ee"
+    },
+    "candidate_population": {
+      "bytes": 5011,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    "installed_assembler_preimage": {
+      "bytes": 6851,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    "installed_population_preimage": {
+      "bytes": 4249,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    "os_network_denial_qualification": {
+      "bytes": 4020,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/result.json",
+      "sha256": "5f867e3cdbfa27be8efa078abf9591a78d04b47a3619068f0b1b69e30427b745"
+    },
+    "test_file": {
+      "bytes": 14673,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/tests/test_confirmation_population.py",
+      "sha256": "55881c0cd41b1e4b11e65de2e1e9802306d5d980b0d9f4f591c09b8e09a8e285"
+    }
+  },
+  "not_authorized_or_proven": [
+    "Candidate is not installed or frozen and carries no admission, source transition, root approval, gate result, or activation authority.",
+    "No confirmation_current manifest was built from live/native campaign data.",
+    "No model evaluation, fit/refit, or network-denied end-to-end replay was run.",
+    "A later integration review must verify candidate source closure, source freeze refresh, operation hooks, actual issuer bindings and all required report/replay artifacts before any model work."
+  ],
+  "reuse": {
+    "meaning": "Reuse the existing local OS denial qualification for a later replay command; final analysis still must run under that profile and reproduce the declared artifacts.",
+    "os_network_denial_result": {
+      "bytes": 4020,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/result.json",
+      "sha256": "5f867e3cdbfa27be8efa078abf9591a78d04b47a3619068f0b1b69e30427b745"
+    }
+  },
+  "reviewed_utc": "2026-11-10T20:49:14Z",
+  "schema": "INDEPENDENT_MODEL_CONFIRMATION_CLOSURE_CANDIDATE_REVIEW_V1",
+  "scope": {
+    "campaign_root": "Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "prohibited_scope_observed": "No reserve contents, campaign outcome/log/gate/private artifacts, network calls, dispatch, model fit, source freeze, or installed source mutation.",
+    "read_scope": "Installed model_production_adapter pipeline/issuer/operations hook and staged candidate files/tests only; known OS network-denial qualification receipt reused."
+  },
+  "status": "Q_ONLY_CANDIDATE_REVIEWED_SYNTHETIC_CONTRACT_TESTS_PASS_PENDING_ROOT_REVIEW",
+  "test_execution": {
+    "command": "python3 -m unittest discover -s <candidate-v1>/tests -p test_confirmation_population.py -v",
+    "coverage": "Synthetic temp-root closure contract only: block identity separation, explicit scope opt-in, canonical ledger pin, sealed/reserve path refusal, required operation gate sequence, and standalone bypass refusal.",
+    "limitations": "The tests use synthetic records and callback issuers/verifier. They do not prove native qualification, real campaign artifact closure, actual operation-hook execution, OS-denied full replay, report reproducibility, or scientific admission.",
+    "result": "7 tests passed"
+  }
+}

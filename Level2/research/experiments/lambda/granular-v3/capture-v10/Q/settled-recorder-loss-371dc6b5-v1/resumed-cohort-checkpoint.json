@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-11-10T20:40:06.502195+00:00",
+  "exec_session": 93407,
+  "counts": {
+    "DISPATCH": 857,
+    "OUTCOME": 857
+  },
+  "post_review_outcomes": [
+    {
+      "attempt_id": "53799f4d-2aaf-4bca-af0b-e142647362d4",
+      "cell_id": "Q3-sf10-m10240-n2-on",
+      "cohort": "conditioning",
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    },
+    {
+      "attempt_id": "0412bdbb-650f-4b5a-8b0d-c13425a3fc1d",
+      "cell_id": "Q3-sf10-m10240-n2-on",
+      "cohort": "conditioning",
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    },
+    {
+      "attempt_id": "7e51c3a2-42bd-4eb9-87ab-b145ab1b52b7",
+      "cell_id": "Q3-sf10-m10240-n2-on",
+      "cohort": "retained",
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    }
+  ],
+  "overall_completion_estimate_changed": false,
+  "scope": "Dated overhead-only snapshot; command terminal state is independently polled, not inferred from balanced row counts."
+}

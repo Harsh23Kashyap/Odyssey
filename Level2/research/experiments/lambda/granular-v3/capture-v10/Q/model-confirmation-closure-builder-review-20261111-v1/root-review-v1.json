@@ -1,0 +1,21 @@
+{
+  "status": "ROOT_V1_REVIEW_BLOCKED_PENDING_PROTECTED_OUTPUT_GUARD",
+  "reviewed_utc": "2026-11-10T20:51:56.287665+00:00",
+  "review_scope": "Exact diffs of two staged candidate-v1 modules against installed source; no live campaign or held-out data read.",
+  "source_pins": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population_assembler.py",
+      "sha256": "96f5c3f3285d6036fcf11b6f18be1c4def818b4aeb0fa0ecc6c42666c39865ee"
+    }
+  ],
+  "finding": "assemble validates output containment and symlinks before exporter, but not reserve/sealed/confirmation namespace components. A later read/reference check can reject only after exporter has already written the forbidden output location. Input confirmation opt-in must not implicitly permit protected output namespaces.",
+  "required_correction": "Reject protected output namespace before exporter or any creation; test callback never called and parent absent for each forbidden namespace. Preserve v1; review v2 separately.",
+  "validation_limit": "Current seven synthetic mocked-callback tests do not demonstrate unmocked native issuer/verifier integration.",
+  "installed_source_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

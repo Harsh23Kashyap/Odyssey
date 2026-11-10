@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "confirmation_output_rejected_without_export_or_parent_creation": true,
+    "installed_source_unchanged_by_this_task": true,
+    "output_namespace_guard_precedes_exporter_and_creation": true,
+    "real_native_issuer_pipeline_fixture_available": false,
+    "reserve_output_rejected_without_export_or_parent_creation": true,
+    "sealed_output_rejected_without_export_or_parent_creation": true,
+    "v1_review_and_candidate_preserved": true
+  },
+  "findings": [
+    "V2 adds a lexical output-path check for any path component containing reserve, sealed, or confirmation. It runs after containment and traversal checks but before output-parent checks and before exporter invocation, so protected output trees are not created by the exporter.",
+    "Three negative subcases cover reserve, sealed, and confirmation output namespaces. Each asserts PROTECTED_OUTPUT, zero exporter calls, and no output parent creation.",
+    "The positive confirmation contract tests remain intact: current manifest block vs native confirmation record/ledger block, canonical confirmation ledger, explicit confirmation opt-in, gate sequence, closed attempt set, and standalone API bypass refusal.",
+    "A targeted source/test scan found no reusable positive fixture exercising the installed native issuer plus pipeline.verify_authority end to end. Existing model tests cover synthetic model records; available fixtures are unrelated recorder, application timing, and plan-parity artifacts. Creating a realistic issuer fixture would require substantially more native evidence setup, so this Q candidate does not claim that integration coverage."
+  ],
+  "inputs": {
+    "candidate_v1_assembler": {
+      "bytes": 7894,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population_assembler.py",
+      "sha256": "96f5c3f3285d6036fcf11b6f18be1c4def818b4aeb0fa0ecc6c42666c39865ee"
+    },
+    "candidate_v1_population": {
+      "bytes": 5011,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    "candidate_v1_tests": {
+      "bytes": 14673,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v1/tests/test_confirmation_population.py",
+      "sha256": "55881c0cd41b1e4b11e65de2e1e9802306d5d980b0d9f4f591c09b8e09a8e285"
+    },
+    "candidate_v2_assembler": {
+      "bytes": 8047,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/python/model_production_adapter/population_assembler.py",
+      "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+    },
+    "candidate_v2_population": {
+      "bytes": 5011,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    "candidate_v2_tests": {
+      "bytes": 15659,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/tests/test_confirmation_population.py",
+      "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+    },
+    "prior_review_v1": {
+      "bytes": 6173,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-review-v1.json",
+      "sha256": "e1826f74f45fcbb5831e1d68918a077cf4f0c1cdd8440b0d0f1a1f5ac6397c52"
+    },
+    "prior_started": {
+      "bytes": 352,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/STARTED.json",
+      "sha256": "a28c8fd402a89939f60e20e613f7e472d87987da95b9e93dfd200ac415687a18"
+    }
+  },
+  "limitations": [
+    "Candidate is not installed or frozen and conveys no scientific admission, source transition, gate, or activation authority.",
+    "No native issuer or full pipeline authority positive integration test was run because no reusable genuine fixture exists in the inspected tests.",
+    "No actual campaign confirmation closure, report, evaluation, fit/refit, or network-denied full replay was executed.",
+    "The existing OS network-denial probe qualifies the local mechanism only; full analysis must later run under it and reproduce required outputs."
+  ],
+  "reviewed_utc": "2026-11-10T20:52:39Z",
+  "schema": "MODEL_CONFIRMATION_CLOSURE_CANDIDATE_REVIEW_V2",
+  "scope": "Bounded review of candidate-v2 delta, focused synthetic tests, and available source/test fixture inventory for real issuer/verifier reuse. Existing v1 and its review are preserved unchanged.",
+  "status": "Q_ONLY_V2_OUTPUT_GUARD_REVIEW_PASS_PENDING_ROOT_REVIEW",
+  "test_execution": {
+    "command": "python3 -m unittest discover -s <candidate-v2>/tests -p test_confirmation_population.py -v",
+    "result": "8 tests passed",
+    "tests": "Synthetic temp-root tests only; includes three protected output subcases and no live campaign/evidence access."
+  }
+}

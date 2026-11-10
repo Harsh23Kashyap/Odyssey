@@ -1,0 +1,13 @@
+{
+  "preserve": "candidate-v1 and candidate-review-v1.json remain unchanged.",
+  "prohibited": [
+    "installed source or tests",
+    "source freeze or gate changes",
+    "campaign operations",
+    "cloud/network calls",
+    "reserve/protected evidence reads"
+  ],
+  "schema": "MODEL_CONFIRMATION_CLOSURE_CANDIDATE_V2_STARTED",
+  "scope": "Q-only candidate-v2 output namespace protection and focused synthetic negative tests; assess existing reusable issuer/verifier fixtures from tests only.",
+  "started_utc": "2026-11-10T20:49:14Z"
+}
