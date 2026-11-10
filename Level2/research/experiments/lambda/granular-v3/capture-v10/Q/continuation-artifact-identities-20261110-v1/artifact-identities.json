@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "BOUNDED_CONTINUATION_ARTIFACT_IDENTITIES_RECORDED",
+  "utc": "2026-11-10T08:42:20.884260+00:00",
+  "files": [
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/replay-frontdoor-audit-20261110-v1/STARTED.json",
+      "sha256": "950aa4a5ed1aff57cd96aee02f70b350995472447d9a6f7eed5c63e12d0cc06a",
+      "bytes": 295,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/replay-frontdoor-audit-20261110-v1/result.json",
+      "sha256": "2e1227c326ac5744bec2aeb4a2f72ae4654226c4e59a499c95adbd1b377afe70",
+      "bytes": 2316,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/STARTED.json",
+      "sha256": "ac59f2c719c2f3744c33941a3341400ce45d6f71d9fa79b4cececb83dd6218cb",
+      "bytes": 336,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/final-worker-proof-candidate.json",
+      "sha256": "962a70077a8b4f221b81f78954fdc641a77e719777d2398b884a75479ad33091",
+      "bytes": 94,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/journal-panel-update-STARTED.json",
+      "sha256": "52c7ea8881f7b416de27e7a8c4f117ce074c82ed0e0175f3903211e1550db811",
+      "bytes": 1253,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/journal-panel-update-result.json",
+      "sha256": "dfbd8f7f21fda0d540feeba969096036e9f1e3522b65e972b35641e335bb690d",
+      "bytes": 252,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation-fetch-STARTED.json",
+      "sha256": "b13d3820ccbca3916b05ee1fc86cb9522ff9a9e27d9d43ffe067111bc3debd25",
+      "bytes": 303,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation-fetch-result.json",
+      "sha256": "cd8d2bf744b5dc7eba57a5afd98e5f77439907cfa497921f9b2bb34bd102e5a6",
+      "bytes": 924,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation.raw.json",
+      "sha256": "86939530543646e94189c7435fe6e36f1996da257336bf2cd94609feab0b763e",
+      "bytes": 327406,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/original-action-result.json",
+      "sha256": "09c36bbc6ebbf570425c7fde6977f060fcdb90e5a291eb2293defa1cd30b9ffd",
+      "bytes": 983,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/reconciliation-STARTED.json",
+      "sha256": "450787a00d6069ac0bb4f59f38adb088ed9c8f1d70f10a1d6c56378e5c8b2907",
+      "bytes": 1157,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/reconciliation-result.json",
+      "sha256": "3e34871e0725c05bcc402821d7264f1f3a78bbe34c2ab36cf6940332d89ce0e4",
+      "bytes": 1061,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/recovery-preparation.json",
+      "sha256": "fcf7f94148260a463bdc02e8a11df5c7239a4dadfee345f65a5a549bc1ae5856",
+      "bytes": 957,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/result.json",
+      "sha256": "c73a73022a73aa1791dd1398a5ec17d21f195b5ac18c31856ce020643bd6a006",
+      "bytes": 33389,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/resumption-STARTED.json",
+      "sha256": "e90ff734af12f3e793c38c6db5e2682bc748a51bd09fb4df0aa3bd8580d06142",
+      "bytes": 696,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/study-update-STARTED.json",
+      "sha256": "4a0d2a5446e0c8d416c157abe4808d215c2b8c117a26c0e04bf8eebba90858d5",
+      "bytes": 1159,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/study-update-result.json",
+      "sha256": "61ec4fa0ff4ff9a8e229befc5550888cc061a6b21f6c072792248d98cf4562f4",
+      "bytes": 306,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/STARTED.json",
+      "sha256": "11e1abec833d8ccb249c5e07185cf3f8c770e1caa366d889a137216b58943ad1",
+      "bytes": 430,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/direct-probe-v1/STARTED.json",
+      "sha256": "499d3519a8b2c12af7d763e6a6f6c08b3cb3e9fb1f53c0bb73186a4c8a8956e2",
+      "bytes": 369,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/direct-probe-v1/result.json",
+      "sha256": "263e8c0873712b3f1b7137e554bc5c1c4210c4cf14bac57e915eaf47ed545fe5",
+      "bytes": 11705,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/node-9-native-metrics.json",
+      "sha256": "b23eb4e1e772ec3cd8f2e771a899ad139689f96150aa93f134da5183fbc76ee8",
+      "bytes": 8341,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/outcome.raw.json",
+      "sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5",
+      "bytes": 1477831,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/result.json",
+      "sha256": "620d0698a9fbace1b12e72e88c650cc69842048ec0315353859e038f9f5fd2e2",
+      "bytes": 2230,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/STARTED.json",
+      "sha256": "16bbd5b8369eb42eaa6b0fb198a08143d05ba4975451b5915b820390cb1cd98b",
+      "bytes": 509,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-00000000.gtrace",
+      "sha256": "9f92e0b17d2e2bb631d33b48ff1ed288caeb48108b22f0fd8109a9f232b7bee7",
+      "bytes": 1521352,
+      "payload_kind": "granular_binary_trace_v3",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/STARTED.json",
+      "sha256": "0488305f0416bf33eca7b3253ca506cd7edb8352275017a01901afcc035ad5ab",
+      "bytes": 345,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/chunk-00000107.gtrace",
+      "sha256": "3caa1ba3588b533078fd186e295a00f41475c48d0a6aee1414b58c6d851adde0",
+      "bytes": 4194264,
+      "payload_kind": "granular_binary_trace_v3",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/first-launch-result.json",
+      "sha256": "15ca5c8cfb44e92c84f68826cc5525e61b2781472c7ac47e01eda814f05e4fa3",
+      "bytes": 464,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/result.json",
+      "sha256": "7ac955c78379e19dbc5e473ce209364095c127f05b797f1f2f59892fcbaec72b",
+      "bytes": 7587,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/retry-STARTED.json",
+      "sha256": "733b57e5237d9f7a49a71c9239158931eda8284cd9257dee80112c859296a903",
+      "bytes": 632,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/trace-index-subset.json",
+      "sha256": "976feb3a6f9a90d2009ce768541b7bb90a7e2d8f917c4dab0a4fb653a1ba6c61",
+      "bytes": 453435,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/fetch_middle.py",
+      "sha256": "bd52c951e6148eb64a273303535c7d8826e0b46eb37882a481784b6a187a38bf",
+      "bytes": 3028,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-provenance-STARTED.json",
+      "sha256": "74e73cb9c178e817277a5805fb556696c552dc18bdb54adc417e5cc3ddb0b9ad",
+      "bytes": 241,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-provenance-result.json",
+      "sha256": "73e0e44c9b7129163383ef1bd8702333c68501468e211100fbe5c5589d90bb14",
+      "bytes": 1459,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-resolution-STARTED.json",
+      "sha256": "394a7d114c1441bb9b4ed123b46e5eee3bdf63517fbd4a5449b5155d88486df7",
+      "bytes": 340,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-resolution-result.json",
+      "sha256": "5cf747919183bd5fde90bb9635d06c1c9132e27ea5274862585f168da9bebf08",
+      "bytes": 1024,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/page-summary.json",
+      "sha256": "00ff8ce0106176582d54a1dc1f19822a8ed9521047bcac0e30b922b3c6891bf4",
+      "bytes": 1913,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/result.json",
+      "sha256": "dcbe2ffe3a517ff0abea198dec605b73fb76ad7e42b3bccf3f587e7bb10adc57",
+      "bytes": 1675,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/trace-index-subset.json",
+      "sha256": "2bc40d7da33d3fc29b1fdcafb250265866047107d7782975de5084ce6bc8ef98",
+      "bytes": 453423,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-examples-independent-review-20261110-v1/STARTED.json",
+      "sha256": "2adf89076ef3694528110ff6fde5b179474ed5f9e2eff462b688d5953d94b50c",
+      "bytes": 242,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-examples-independent-review-20261110-v1/independent-review.json",
+      "sha256": "d4bbb071a4dff7ebfeb6f7bab2cf32903947d228d6750e735ab7761b1fad1024",
+      "bytes": 7579,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/STARTED.json",
+      "sha256": "b8fa05bad62e32bc87c7009e442a05f64b737e20645d856a1bfb0d032ede2491",
+      "bytes": 296,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v2.json",
+      "sha256": "c6e8c1fbb93a725320c04a27444b00efd7d9faa721275227f6ad1057b5619c71",
+      "bytes": 16436,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 2,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v3.json",
+      "sha256": "53dc68364bbb307dfbf8408b56194ec32afe4e0887b679691dc455ea023e4356",
+      "bytes": 17655,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 2,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal.json",
+      "sha256": "6da67837ce53d196044d6e9a4c4e274dae0d09c365c019b1694f25857e94ef4b",
+      "bytes": 21719,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/root-preparation-review-STARTED.json",
+      "sha256": "482466dcfea766cd97dd0944696c057a1df70cddf4d15c866da5aa0d8cfe408a",
+      "bytes": 226,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/root-preparation-review.json",
+      "sha256": "7eb3835c1098d42d3449d90ce04f023f9fa3469527b97fbc672102bfcaf6eb56",
+      "bytes": 3352,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/STARTED.json",
+      "sha256": "ac01c2894e6107430cb179c1fbb452484a86ab90ea2676cc6c7e6c2cbd81e794",
+      "bytes": 476,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/first-check-failure.json",
+      "sha256": "a3f8a56846c936e2d93a7234faa5787bd20ee3dd87fd2566026aafd2290de365",
+      "bytes": 292,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/STARTED.json",
+      "sha256": "e818dfd45bfa4618f96b717713eef558bc79fe27f1c90fcd24cee914bfca9d75",
+      "bytes": 1040,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/result.json",
+      "sha256": "a1e08da340f5a79ae2fda94aea0c0f56138928c018cbc85cd76b87281944da0c",
+      "bytes": 157,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/visual-inspection-result.json",
+      "sha256": "196605917d4463ba906a27729524c21e43a1f59dfc2b4658f65db1125819d213",
+      "bytes": 443,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/worked-examples.png",
+      "sha256": "97d6351d8153d07bae050c6b695374f372a947dd37b9e27d774ceda5c44767ed",
+      "bytes": 11616,
+      "payload_kind": "png_image",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/result.json",
+      "sha256": "d2926133d7d17f4949cd6f6d7d17f3a916e7ba804859387d09b05bbd0e35e0fa",
+      "bytes": 643,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null,
+      "identity_scope": "External identity envelope; original payload bytes are unchanged."
+    }
+  ],
+  "file_count": 54,
+  "logical_bytes": 8597656,
+  "scope": "Seven explicit engineering-evidence directories only, not whole campaign archive closure. Raw local evidence is included in identities but not implicitly uploaded or committed.",
+  "unversioned_payload_policy": "A null payload_declared_schema_version means the original payload did not declare it. Version1 applies to this external identity envelope, not a retroactive claim about its internal schema.",
+  "reserve_access": false,
+  "cloud_requests": 0,
+  "query_dispatch": false
+}

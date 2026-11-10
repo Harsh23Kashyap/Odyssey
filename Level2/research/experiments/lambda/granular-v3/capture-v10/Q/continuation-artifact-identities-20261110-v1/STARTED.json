@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "utc": "2026-11-10T08:42:20.860060+00:00",
+  "operation": "Versioned external artifact identity envelope for seven bounded Q directories; preserve original bytes and payload declarations",
+  "directories": [
+    "Q/replay-frontdoor-audit-20261110-v1",
+    "Q/pending-invocation-f6017d62-v1",
+    "Q/worked-join-example-20261110-v1",
+    "Q/worked-parquet-page-20261110-v1",
+    "Q/worked-examples-independent-review-20261110-v1",
+    "Q/auxiliary-transition-execution-preparation-20261110-v1",
+    "Q/study-worked-examples-20261110-v1"
+  ],
+  "cloud_requests": 0,
+  "query_dispatch": false,
+  "reserve_access": false
+}

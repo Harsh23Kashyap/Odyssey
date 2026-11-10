@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "RECOVERY_CANDIDATES_PREPARED_NOT_EXECUTED",
+  "utc": "2026-11-10T08:49:17.883246+00:00",
+  "candidates": [
+    {
+      "file": "publish_review_v1.py",
+      "source_sha256": "b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f",
+      "candidate_sha256": "c96aed23e517691d1f9131a58da3099891d59ce7b84bbaadae2fcbb3b0e9393e",
+      "changes": [
+        "Exact attempt UUID",
+        "Exact settled count522 to635"
+      ]
+    },
+    {
+      "file": "validate_in_isolation.py",
+      "source_sha256": "85d631cef6847766cefebd9d065ca9b4a5f906fc8d73e27a8f9b2c0b6a7672b0",
+      "candidate_sha256": "9e34197ae4f73aac4acc98f3e3bae46ff4c5c08c80ce6e5d622629bb6486da07",
+      "changes": [
+        "Exact attempt UUID",
+        "Disposable temp-root name only"
+      ]
+    }
+  ],
+  "proposal_sha256": "d38eed0bb2df30c8340ec6d5aa7de5a5acc877fdbc18e6f6325ab861c1b789c3",
+  "preservation_sha256": "b6a8f571c69b4146f140586b317d8b00444aee314569e0e37269b9a89b8022ac",
+  "ledger_archive_result_sha256": "fe8053cb0150077f8ad155504e6d2021fe8be7758f8ce047a0a4f3c8c70fcf7e",
+  "no_final_candidate_yet": true,
+  "no_live_ack_yet": true,
+  "query_invoked": false
+}

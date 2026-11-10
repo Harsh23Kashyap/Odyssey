@@ -1,0 +1,120 @@
+{
+  "attempt_id": "8bb88a27-e892-4867-bedc-722d0058fcfa",
+  "block": "overhead",
+  "cell_id": "Q9-sf5-m10240-n1-on",
+  "checks": {
+    "dispatch_request_path_and_raw_hash_bind": true,
+    "exact_bounded_recorder_reason_set_wait_and_balanced_counters": true,
+    "partial_capture_helper_and_not_run_auditor_shape": true,
+    "query_identity_platform_and_only_archive_qualification_failure": true,
+    "request_observation_identity_and_build_bind": true
+  },
+  "evidence_hashes": {
+    "artifact-index.json": {
+      "bytes": 22585,
+      "sha256": "4d904ea32d4a517d664b973931041caf4f5467dd9cc32593b5a11de966807021"
+    },
+    "controller.py": {
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "dispatch.raw.json": {
+      "bytes": 792,
+      "sha256": "267265b8addd439d616e82729d4e0ca1c62030af0baaefce5a0358e2cc2337df"
+    },
+    "helper-capture-join.json": {
+      "bytes": 1221,
+      "sha256": "e1bc9025318dab473239d544364dacb6bef1ec6f2a4ac02bfdd65edf9b08a7c6"
+    },
+    "outcome.raw.json": {
+      "bytes": 717626,
+      "sha256": "54da425b95058007ec1e977f4a0f1b4a94a1d0ae896dd9ac24ebcc8a4101d09d"
+    },
+    "preservation-inputs.json": {
+      "bytes": 978,
+      "sha256": "492906407ecb41c20b5d6a05e0acb8aef59aec3bb2619eaec9cc8676cdfe690c"
+    },
+    "request.json": {
+      "bytes": 160889,
+      "sha256": "77fc38cd9e249677aa73d3bdc0d058f0c6c7f8d0bcad784f9ee7a37aa0f39d68"
+    },
+    "trace-audit.json": {
+      "bytes": 363,
+      "sha256": "d9400804ec3dc6bfb28cf4432f5b4807970cba9eac4c613bcd16339572f89507"
+    },
+    "trace-auditor-receipt.json": {
+      "bytes": 3621,
+      "sha256": "cc1c22b5c67b1ccfe49b60b4b41425c5760a54206a76c5dc74bf8127e2a75b59"
+    }
+  },
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "receipt_creation_or_publication": false,
+    "reserve_access": false,
+    "source_gate_ledger_changes": false
+  },
+  "observed": {
+    "archive_complete": false,
+    "attempted_equals_written_plus_rejected": true,
+    "attempted_events": 481485,
+    "benchmark_eligible": false,
+    "cleanup_errors": [],
+    "cleanup_success": false,
+    "cohort": "excluded",
+    "collector_s3_capture_complete": true,
+    "configured_producer_wait_ms": 100,
+    "correctness_success": true,
+    "failure": null,
+    "final_workspace_cleanup": false,
+    "helper_archive_complete": true,
+    "helper_declared_resources_complete": true,
+    "helper_resource_identity_audit_complete": true,
+    "helper_resource_identity_sample_count": 397,
+    "helper_resources_complete": true,
+    "helper_retention_chunk_count": 44,
+    "helper_retention_integrity_complete": true,
+    "helper_status": "INCOMPLETE",
+    "helper_worker_prefix_unchanged": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "producer_max_wait_ns": 100041250,
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_correct": true,
+    "query_success": true,
+    "recorder_failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "rejected_events": 35971,
+    "terminal_settlement_reported_by_preservation_inputs": {
+      "dispatch_count": 635,
+      "outcome_count": 635
+    },
+    "trace_audit_status": "NOT_RUN",
+    "trace_auditor_byte_verification_complete": false,
+    "trace_auditor_status": "NOT_RUN",
+    "trace_chunk_count": 44,
+    "trace_complete": false,
+    "written_events": 445514
+  },
+  "pending_blockers": [
+    "The full declared-object GET/SHA preservation verifier is still running; this review does not attest its result or full inventory closure.",
+    "The 635/635 dispatch/outcome settlement count is from preservation-inputs.json and parent-provided status; I did not independently recompute the campaign ledger prefix in this bounded initial shape review.",
+    "No final candidate or independent acknowledgement review has been performed. Any eventual acknowledgement must remain individually attempt-bound; this attempt remains excluded, charged, incomplete, and non-dispatchable unless separately reviewed under the strict protocol."
+  ],
+  "review_findings": [
+    "Dispatch request_path resolves to this exact attempt request.json; dispatch request_sha256 equals the local raw request SHA-256. Dispatch/outcome/request/helper/preservation identities, block and cell align.",
+    "Request expected identities equal observation identities and original_identities; expected build equals the dispatched package SHA-256. Query and correctness are true. Platform request ID matches observation and helper AWS request ID.",
+    "The trace index reports exactly the three reviewed recorder reasons, configured wait 100 ms, 481485 attempted = 445514 written + 35971 rejected, and positive written/rejected counts.",
+    "The helper reports INCOMPLETE with archive/resources/declarations and both audits complete, no audit errors, and 44 retained chunks matching the 44 declared chunks. Cleanup is intentionally false with no cleanup errors. The auditor did not run; byte verification is false. This remains an incomplete excluded attempt.",
+    "Installed strict assessor source is pinned by the local controller.py hash shown above. The local evidence shape matches its five major semantic groups, conditional on independent full preservation proof and strict loader validation."
+  ],
+  "reviewed_utc": "2026-11-10T08:44:30+00:00",
+  "schema_version": 1,
+  "scope": "Initial independent local-only review of the exact preserved attempt pair and local request/artifact/helper/auditor evidence. This is not an acknowledgement, receipt, retry permission, cap change, cohort promotion, or dispatch authority.",
+  "status": "LOCAL_SHAPE_MATCH_PENDING_PRESERVATION_AND_FINAL_REVIEW"
+}

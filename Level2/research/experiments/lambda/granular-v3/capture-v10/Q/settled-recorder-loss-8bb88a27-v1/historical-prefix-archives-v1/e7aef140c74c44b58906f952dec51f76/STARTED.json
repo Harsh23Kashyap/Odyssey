@@ -1,0 +1,8 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "operation": "Compress, conditionally archive and full-GET verify immutable ledger prefix",
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema_version": 1,
+  "started_utc": "2026-11-10T08:46:07.245393+00:00"
+}

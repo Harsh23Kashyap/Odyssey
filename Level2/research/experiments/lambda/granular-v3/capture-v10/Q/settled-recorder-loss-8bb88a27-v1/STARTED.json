@@ -1,0 +1,8 @@
+{
+  "cloud_calls": false,
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "Initial local-only shape review of exact preserved recorder-failure attempt 8bb88a27-e892-4867-bedc-722d0058fcfa. Not an acknowledgement, retry permission, or dispatch authority.",
+  "source_gate_ledger_changes": false,
+  "started_utc": "2026-11-10T08:44:30+00:00"
+}

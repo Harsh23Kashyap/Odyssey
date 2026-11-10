@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "utc": "2026-11-10T08:46:05.490393+00:00",
+  "operation": "Copy and hash exact settled635/635 ledger before conditional S3 backup",
+  "source_bytes": 324903707,
+  "free_bytes_before": 52536188928,
+  "bounded_buffer_bytes": 1048576,
+  "query_invoked": false
+}

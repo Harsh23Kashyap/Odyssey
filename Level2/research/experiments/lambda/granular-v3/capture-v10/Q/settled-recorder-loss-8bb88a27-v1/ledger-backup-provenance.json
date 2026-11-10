@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "utc": "2026-11-10T08:46:07.071599+00:00",
+  "original_script_sha256": "1e23d2e157c1e78626429361eba38284c5316ee4ba7a52dde52bb5f9a6380edd",
+  "new_script_sha256": "52d349ea44f069cc52c11ab02b4195c59a5b0a363c3514ab5183144ff1aee224",
+  "changes": [
+    "Exact new S3 namespace",
+    "Source file guard256MiB to512MiB because actual settled source324903707bytes; streaming buffer remains1MiB; free disk exceeds2GiB"
+  ],
+  "source_proof": {
+    "schema_version": 1,
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "action_id": "e7aef140c74c44b58906f952dec51f76",
+    "payload_path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+    "bytes": 324903707,
+    "sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+    "counts": {
+      "DISPATCH": 635,
+      "OUTCOME": 635
+    }
+  },
+  "query_invoked": false,
+  "telemetry_or_attempt_limits_changed": false
+}

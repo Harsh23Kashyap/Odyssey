@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "PRESERVATION_INPUTS_PREPARED",
+  "utc": "2026-11-10T08:44:08.502251+00:00",
+  "attempt_id": "8bb88a27-e892-4867-bedc-722d0058fcfa",
+  "counts": {
+    "DISPATCH": 635,
+    "OUTCOME": 635
+  },
+  "previous_verifier": {
+    "path": "Q/settled-recorder-loss-b7d90a34-v1/verify_partial_archive.py",
+    "sha256": "c4637e0fe642dd21a73a8b8fe7b098fefb006167c1839ea7355c53e320bed137"
+  },
+  "new_verifier": {
+    "path": "Q/settled-recorder-loss-8bb88a27-v1/verify_partial_archive.py",
+    "sha256": "9bdaf4650e603a28e0b2a580a3c0fbb34a90855daaf05df838da1d3419e6f176"
+  },
+  "delta": "Exact attempt UUID only; verifier semantics unchanged",
+  "raw_pair": {
+    "dispatch.raw.json": "267265b8addd439d616e82729d4e0ca1c62030af0baaefce5a0358e2cc2337df",
+    "outcome.raw.json": "54da425b95058007ec1e977f4a0f1b4a94a1d0ae896dd9ac24ebcc8a4101d09d"
+  },
+  "query_invoked": false,
+  "trace_promoted": false
+}

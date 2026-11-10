@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "utc": "2026-11-10T08:48:16.873523+00:00",
+  "script_sha256": "426b1bee81047aa345ac1ed0cc43a6e8bbb420f827913ea4e9d74bca11716d13",
+  "source_script_sha256": "8dfce379c0e4efa92759b9bd124bd1f19d1e2fed3821e00d908be3694e76cd35",
+  "delta": "Exact attempt UUID only",
+  "scope": "Run installed strict assessor and prepare DRAFT only; no acknowledgement publication, ledger mutation or query"
+}

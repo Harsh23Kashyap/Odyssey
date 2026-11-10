@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "IDENTITY_MANIFEST_WRITTEN",
+  "utc": "2026-11-10T08:42:20.884510+00:00",
+  "manifest": {
+    "path": "Q/continuation-artifact-identities-20261110-v1/artifact-identities.json",
+    "sha256": "51846ca15c996c844d6162d68fdedee6e1acdf5af6f5d806ad5e15851d91ffc2",
+    "bytes": 25888
+  },
+  "file_count": 54,
+  "logical_bytes": 8597656,
+  "payloads_rewritten": false,
+  "archive_closure_claimed": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "PAUSED_STATE_DOCUMENTED",
+  "utc": "2026-11-10T08:50:41.145245+00:00",
+  "journal_sha256": "923d8b1a6934ab73d3f4993b38273754e2c60b939d633e07f642787d518628f5",
+  "study_sha256": "0f55e2a97a49057e8bfee600a9612c327e81fd53c68c88b3d88d4fcadcb4e5d1",
+  "html_parser": "PASS",
+  "visual_render": "NOT_VERIFIED",
+  "chronological_history_preserved": true,
+  "query_invoked": false,
+  "source_changed": false
+}

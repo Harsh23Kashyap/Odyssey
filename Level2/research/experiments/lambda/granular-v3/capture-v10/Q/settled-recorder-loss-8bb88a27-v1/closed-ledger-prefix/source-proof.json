@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "action_id": "e7aef140c74c44b58906f952dec51f76",
+  "payload_path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+  "bytes": 324903707,
+  "sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+  "counts": {
+    "DISPATCH": 635,
+    "OUTCOME": 635
+  }
+}
