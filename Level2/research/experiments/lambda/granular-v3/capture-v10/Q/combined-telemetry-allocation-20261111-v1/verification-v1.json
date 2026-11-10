@@ -1,0 +1,43 @@
+{
+  "status": "LOCAL_COMBINED_ALLOCATION_EVIDENCE_VERIFIED",
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "accounting_envelope_bytes": 58720256,
+  "headroom_bytes": 8388608,
+  "physical_rss_hard_cap": false,
+  "campaign_admission": false,
+  "verifier_ref": {
+    "path": "Q/combined-telemetry-allocation-20261111-v1/verify_allocation.py",
+    "bytes": 11046,
+    "sha256": "b86297a17d850b28abb224984e996f9f9868be1a11f581a0b7e5fb96ed9e9ca7"
+  },
+  "pins_ref": {
+    "path": "Q/combined-telemetry-allocation-20261111-v1/evidence-pins.json",
+    "bytes": 10900,
+    "sha256": "48e527ebd6c6a9605f7d86d3e72cae45741f484520363039b07fb7636ff4e469"
+  },
+  "rejection_checks": [
+    {
+      "case": "observation hash drift",
+      "reason": "allocation evidence identity changed: Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/observation.json"
+    },
+    {
+      "case": "ownership source omitted",
+      "reason": "allocation ownership contains an unbound source"
+    },
+    {
+      "case": "native mmap denial missing",
+      "reason": "kernel enforcement through the exact launcher is unproven"
+    },
+    {
+      "case": "helper address space over cap",
+      "reason": "helper exceeded its address-space cap"
+    },
+    {
+      "case": "promotion of incomplete trace",
+      "reason": "production trace-cap failure did not preserve a correct result and incomplete trace"
+    }
+  ]
+}
