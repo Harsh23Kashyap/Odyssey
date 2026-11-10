@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-10T23:02:26.022727+00:00",
+  "items": [
+    {
+      "name": "BOOTSTRAP_PRESSURE_READ_0",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_READ_1",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_READ_2",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_READ_3",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_READ_4",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_EXPIRY_UTC",
+      "deleted": true
+    },
+    {
+      "name": "BOOTSTRAP_PRESSURE_RESULT_WRITE",
+      "deleted": true
+    }
+  ]
+}

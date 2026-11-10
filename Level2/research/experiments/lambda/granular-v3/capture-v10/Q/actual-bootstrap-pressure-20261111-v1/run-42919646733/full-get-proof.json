@@ -1,0 +1,177 @@
+{
+  "schema": "actual-bootstrap-pressure-full-get-v1",
+  "run_id": 42919646733,
+  "github_sha": "33774bdd59271c6e82d2c5fd719d6530d6d3233f",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/bootstrap-pressure/7771fd7c-5b4f-416a-8543-a4b9040075db/result.tar.gz",
+  "bytes": 317002,
+  "sha256": "1bed343b5ba964d3ca72b76063944428004b98a6c6c35d9271e37553fbb96b63",
+  "members": {
+    "container-command.json": {
+      "bytes": 2168,
+      "sha256": "278193dc720f91961f30d00a2d3e76197c30f72700427fbf631ceb7a498f257c"
+    },
+    "container.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "container.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "download-proof.json": {
+      "bytes": 2131,
+      "sha256": "8d569f614944de1fccb2a5404176f14b599c41521a324dc46c8ba8b8986c11f2"
+    },
+    "execution.json": {
+      "bytes": 276,
+      "sha256": "42f766be18560ae93657c39a82ffab347345ac82eba8747f76229156ca06f008"
+    },
+    "extension.stderr.log": {
+      "bytes": 1864,
+      "sha256": "732b13ac2df0895d340d95822a6f033ad3af9817c46e34d996eeeee462eb20b9"
+    },
+    "fixture-plan.json": {
+      "bytes": 20685,
+      "sha256": "c593208e25fbd0055ccaee8d6f4715a935afa745af10ad603acbfa3e9118908d"
+    },
+    "fixture-status.json": {
+      "bytes": 16847,
+      "sha256": "1f71b40c484e2c9c2bcd4674c8e3db8d9eb7c36236f2985847bd74f77b7c45d5"
+    },
+    "helper-capture-receipt.json": {
+      "bytes": 9621,
+      "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6"
+    },
+    "image-load.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "image-load.stdout.log": {
+      "bytes": 89,
+      "sha256": "04f75759e7c9809f8c502309a2f9c916b442eeb3f3e341f4e332a55df6342ef4"
+    },
+    "observation.json": {
+      "bytes": 209704,
+      "sha256": "3ed79a588e04e5fce5427b3f6e4836da4d2a190f4271e3364ad9077d0a6dd8f5"
+    },
+    "private-material-scan.json": {
+      "bytes": 244,
+      "sha256": "a9f9e77f27b7298834d0ccc841676663a133b75bc0220dc86c43d87b8bb730e9"
+    },
+    "runtime-response.json": {
+      "bytes": 24154,
+      "sha256": "81b58268a63176a49f2520b6aa3c97e3c521d25119260323bdfd18e42583a79d"
+    },
+    "s3-events.json": {
+      "bytes": 9385,
+      "sha256": "fbc6745ce46006a94678d7b1838d1e48ffbe8934bffa3169f25fdc0c7a5462c5"
+    },
+    "s3-objects/object-0001.bin": {
+      "bytes": 735,
+      "sha256": "a8f2fac07cd265a24bd906d2d5ae987ae6086b7dfec9635478f2e1f322025183"
+    },
+    "s3-objects/object-0002.bin": {
+      "bytes": 4194264,
+      "sha256": "c728aa25fb489d8e783ff38705e0331d522599b5fa200c283580688f46d52b40"
+    },
+    "s3-objects/object-0003.bin": {
+      "bytes": 18090,
+      "sha256": "3ff1d9a3b77b1a01ea3e919943f233a7b4993b0fa2c16eb0cf576cd48a5ffc79"
+    },
+    "s3-objects/object-0004.bin": {
+      "bytes": 55256,
+      "sha256": "a4d448b930d2d95cc918a53fab4ca7eeb47004489ae1131763a54eb4d0981fff"
+    },
+    "s3-objects/object-0005.bin": {
+      "bytes": 69427,
+      "sha256": "439544932ab033985f4ec33c4e160a584195b15f3ecccd2002ca31488da3c545"
+    },
+    "s3-objects/object-0006.bin": {
+      "bytes": 197,
+      "sha256": "2f771b9ad0d8e34f87c868dd45ecffd2b020b328058c0ab5478ebf4a69a1ccb8"
+    },
+    "s3-objects/object-0007.bin": {
+      "bytes": 861,
+      "sha256": "b327021460f8d92a6bb491f841ef297b4b526f0ff8c76308b3c38dda3c0295e9"
+    },
+    "s3-objects/object-0008.bin": {
+      "bytes": 1307,
+      "sha256": "4dd69ede232b676ca646b6e1d31e1ce5329b7b0a9aa0810eb34edd2478405045"
+    },
+    "s3-objects/object-0009.bin": {
+      "bytes": 879,
+      "sha256": "56af62eff368c3e56c3f6f3eb66ffa143efe998e02c91581ac889f5fcaad6577"
+    },
+    "s3-objects/object-0010.bin": {
+      "bytes": 4813,
+      "sha256": "1dfbd7056fd2d6bbe68b15856b16fafb9fa47db039a123c1a866e36c2987d760"
+    },
+    "s3-objects/object-0011.bin": {
+      "bytes": 6266,
+      "sha256": "f8c33ae17cd4a73f13b21895849d963281badb6ba7148db720e13cca165c998d"
+    },
+    "s3-objects/object-0012.bin": {
+      "bytes": 209704,
+      "sha256": "3ed79a588e04e5fce5427b3f6e4836da4d2a190f4271e3364ad9077d0a6dd8f5"
+    },
+    "s3-objects/object-0013.bin": {
+      "bytes": 10405,
+      "sha256": "da50662bd0955f856a40968465e398a238c40f4774892b418df3af9fb742cd58"
+    },
+    "s3-objects/object-0014.bin": {
+      "bytes": 739,
+      "sha256": "97f772c3cf74420aae535f9c60900b153347cbca7cc2d5217776de680cbf7c1d"
+    },
+    "s3-objects/object-0015.bin": {
+      "bytes": 202,
+      "sha256": "8e060d0a77bc460e23fdb99ff4c87afb14ef59771d12a8ee876089e7c212d233"
+    },
+    "s3-objects/object-0016.bin": {
+      "bytes": 585,
+      "sha256": "9605893ab99fb821eb4a0fa7a41f55e5f207b41106ed8110fd18a7bc05e31090"
+    },
+    "s3-objects/object-0017.bin": {
+      "bytes": 131513,
+      "sha256": "adaa92d56c0a9a20e454999c246c55f4d5ebb3519856f59536dbc5903e4d20de"
+    },
+    "s3-objects/object-0018.bin": {
+      "bytes": 9621,
+      "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6"
+    },
+    "s3-objects/object-0019.bin": {
+      "bytes": 1188,
+      "sha256": "58c37f216196d7d2cc33fbc999723221c25f90cf95ba73baa0698e14ef08fbd0"
+    },
+    "s3-objects/object-0020.bin": {
+      "bytes": 1186,
+      "sha256": "960672192b01b86cf21c0afe8d39c191c05708021b6701d150fc12db3ac68d8d"
+    },
+    "telemetry-envelope.json": {
+      "bytes": 202,
+      "sha256": "8e060d0a77bc460e23fdb99ff4c87afb14ef59771d12a8ee876089e7c212d233"
+    },
+    "telemetry-events.json": {
+      "bytes": 266,
+      "sha256": "15364d24ba1fb9e965b9348e4e8c261a5e7fe8497e3f82fd3d06471d907a091f"
+    },
+    "tls-generation.stderr.log": {
+      "bytes": 1335,
+      "sha256": "622c5bbd2e593857657d8e687c5a5cf94a28d01c3db73efeac6a3038c8e29753"
+    },
+    "tls-generation.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verified-s3-artifacts.json": {
+      "bytes": 2508,
+      "sha256": "d5ef4e58ecc7751501bb14aa1185560aa8e8d377c3acebe30c3eab5955f2e486"
+    },
+    "worker.stderr.log": {
+      "bytes": 205,
+      "sha256": "e7913eda07d156e48df094640f6623f7a48415f9c7314aff0e7b95748c16490a"
+    }
+  },
+  "execution_status": "ACTUAL_BOOTSTRAP_TRACE_CAP_PRESSURE_VERIFIED",
+  "campaign_admission": false
+}

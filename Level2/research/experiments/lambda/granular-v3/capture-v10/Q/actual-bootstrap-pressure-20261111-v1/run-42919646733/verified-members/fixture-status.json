@@ -1,0 +1,425 @@
+{
+  "actual_aws_credentials": false,
+  "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1",
+  "attempt_id": "fixture-actual-bootstrap-trace-cap-v1",
+  "container_memory_limit_bytes": 805306368,
+  "extension_exit_code": 0,
+  "helper_receipt": {
+    "archive_complete": true,
+    "bytes": 9621,
+    "final_workspace_cleanup": false,
+    "path": "/tmp/granular-correlations/fixture-actual-bootstrap-trace-cap-request-v1.helper-capture.json",
+    "resources_complete": true,
+    "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6",
+    "status": "INCOMPLETE",
+    "trace_complete": false
+  },
+  "mock_s3_max_put_object_bytes": 16777216,
+  "mock_s3_max_put_objects": 4096,
+  "mock_s3_total_put_bytes_cap": 536870912,
+  "network_mode": "none",
+  "pressure_window": {
+    "put_key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/chunk-00000000.gtrace",
+    "response_hold_ns": 502798109,
+    "samples": [
+      {
+        "helper": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "monotonic_ns": 445525608851,
+          "nspid_hierarchy": [
+            9
+          ],
+          "pid": 9,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44537,
+          "threads": 11,
+          "vmrss_kib": 26036,
+          "vmsize_kib": 37164
+        },
+        "worker": {
+          "exe": "/input/bootstrap",
+          "monotonic_ns": 445525495107,
+          "nspid_hierarchy": [
+            19
+          ],
+          "pid": 19,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44542,
+          "threads": 3,
+          "vmrss_kib": 30632,
+          "vmsize_kib": 110012
+        }
+      },
+      {
+        "helper": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "monotonic_ns": 445626100128,
+          "nspid_hierarchy": [
+            9
+          ],
+          "pid": 9,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44537,
+          "threads": 11,
+          "vmrss_kib": 26036,
+          "vmsize_kib": 37164
+        },
+        "worker": {
+          "exe": "/input/bootstrap",
+          "monotonic_ns": 445625969411,
+          "nspid_hierarchy": [
+            19
+          ],
+          "pid": 19,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44542,
+          "threads": 3,
+          "vmrss_kib": 30636,
+          "vmsize_kib": 110012
+        }
+      },
+      {
+        "helper": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "monotonic_ns": 445726496855,
+          "nspid_hierarchy": [
+            9
+          ],
+          "pid": 9,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44537,
+          "threads": 11,
+          "vmrss_kib": 26040,
+          "vmsize_kib": 37164
+        },
+        "worker": {
+          "exe": "/input/bootstrap",
+          "monotonic_ns": 445726397319,
+          "nspid_hierarchy": [
+            19
+          ],
+          "pid": 19,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44542,
+          "threads": 3,
+          "vmrss_kib": 30636,
+          "vmsize_kib": 110012
+        }
+      },
+      {
+        "helper": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "monotonic_ns": 445826988946,
+          "nspid_hierarchy": [
+            9
+          ],
+          "pid": 9,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44537,
+          "threads": 11,
+          "vmrss_kib": 26048,
+          "vmsize_kib": 37164
+        },
+        "worker": {
+          "exe": "/input/bootstrap",
+          "monotonic_ns": 445826886790,
+          "nspid_hierarchy": [
+            19
+          ],
+          "pid": 19,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44542,
+          "threads": 3,
+          "vmrss_kib": 30636,
+          "vmsize_kib": 110012
+        }
+      },
+      {
+        "helper": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "monotonic_ns": 445927433982,
+          "nspid_hierarchy": [
+            9
+          ],
+          "pid": 9,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44537,
+          "threads": 11,
+          "vmrss_kib": 26052,
+          "vmsize_kib": 37164
+        },
+        "worker": {
+          "exe": "/input/bootstrap",
+          "monotonic_ns": 445927337774,
+          "nspid_hierarchy": [
+            19
+          ],
+          "pid": 19,
+          "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+          "start_ticks": 44542,
+          "threads": 3,
+          "vmrss_kib": 30636,
+          "vmsize_kib": 110012
+        }
+      }
+    ],
+    "scope": "Live worker and helper process samples during the held local TLS trace PUT"
+  },
+  "request_id": "fixture-actual-bootstrap-trace-cap-request-v1",
+  "request_sha256": "16acbc1e45fc3e074e9f9b05cb892bc5c83ac3af9d3a81c508244bc9054a3338",
+  "runtime_response": {
+    "body_path": "/output/runtime-response.json",
+    "bytes": 24154,
+    "correctness_success": true,
+    "function_error_type": null,
+    "path": "/2018-06-01/runtime/invocation/fixture-actual-bootstrap-trace-cap-request-v1/response",
+    "query_success": true,
+    "sha256": "81b58268a63176a49f2520b6aa3c97e3c521d25119260323bdfd18e42583a79d"
+  },
+  "s3_events": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 735,
+      "etag": "\"6cc5ccbc276a288c4c9ef840e2a9049a\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/4b1d4122-47ba-4fb2-8f63-c66149cfa52f/77f850a3-ccd5-4105-a93b-d9a64375a80b.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0001.bin",
+      "sha256": "a8f2fac07cd265a24bd906d2d5ae987ae6086b7dfec9635478f2e1f322025183",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 4194264,
+      "etag": "\"af139baf710e90c11b592f9c11d2935f\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/chunk-00000000.gtrace",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0002.bin",
+      "sha256": "c728aa25fb489d8e783ff38705e0331d522599b5fa200c283580688f46d52b40",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 231669547,
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "method": "GET",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "status": 200,
+      "stream_chunk_bytes": 65536
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 18090,
+      "etag": "\"faf2b2d80ae82e4682836b1d5f286bc2\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/pre-collection.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0003.bin",
+      "sha256": "3ff1d9a3b77b1a01ea3e919943f233a7b4993b0fa2c16eb0cf576cd48a5ffc79",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 55256,
+      "etag": "\"2922e1057ea7a16bae2567a2f493592d\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/finalization.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0004.bin",
+      "sha256": "a4d448b930d2d95cc918a53fab4ca7eeb47004489ae1131763a54eb4d0981fff",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 69427,
+      "etag": "\"f934a8f48d2cdd69b18681a3204b7beb\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/trace-index.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0005.bin",
+      "sha256": "439544932ab033985f4ec33c4e160a584195b15f3ecccd2002ca31488da3c545",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 197,
+      "etag": "\"e5eb0bce6d64799cab4f2b13354380c7\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/chunks.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0006.bin",
+      "sha256": "2f771b9ad0d8e34f87c868dd45ecffd2b020b328058c0ab5478ebf4a69a1ccb8",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 861,
+      "etag": "\"67fdc948e929cb771c32730b3b82b761\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/uploads.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0007.bin",
+      "sha256": "b327021460f8d92a6bb491f841ef297b4b526f0ff8c76308b3c38dda3c0295e9",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 1307,
+      "etag": "\"9720f7a21864c34f8b59cf23ea8dd450\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/collector-s3.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0008.bin",
+      "sha256": "4dd69ede232b676ca646b6e1d31e1ce5329b7b0a9aa0810eb34edd2478405045",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 879,
+      "etag": "\"deefde8c572f3fc414f1ced063e5d413\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/retained-chunks.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0009.bin",
+      "sha256": "56af62eff368c3e56c3f6f3eb66ffa143efe998e02c91581ac889f5fcaad6577",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 4813,
+      "etag": "\"cd512210533caa8ab20ae61afad38293\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/helper-trace-artifacts.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0010.bin",
+      "sha256": "1dfbd7056fd2d6bbe68b15856b16fafb9fa47db039a123c1a866e36c2987d760",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 6266,
+      "etag": "\"3f91d8ee0fdc062647eb9b86c116e3cb\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/extension-artifact-acks.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0011.bin",
+      "sha256": "f8c33ae17cd4a73f13b21895849d963281badb6ba7148db720e13cca165c998d",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 209704,
+      "etag": "\"750045bfc6b17e4de60cf64bfcdd3477\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/observation.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0012.bin",
+      "sha256": "3ed79a588e04e5fce5427b3f6e4836da4d2a190f4271e3364ad9077d0a6dd8f5",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 10405,
+      "etag": "\"d9b7eb0b1c30dc7c8f69b3d3195b2ce3\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/application-completion/fixture-actual-bootstrap-trace-cap-request-v1.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0013.bin",
+      "sha256": "da50662bd0955f856a40968465e398a238c40f4774892b418df3af9fb742cd58",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 739,
+      "etag": "\"2f7b9f8a5187d0f459c992188daf6daf\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/4b1d4122-47ba-4fb2-8f63-c66149cfa52f/b1ea837d-0bf4-4151-8e98-727fd9de3a16.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0014.bin",
+      "sha256": "97f772c3cf74420aae535f9c60900b153347cbca7cc2d5217776de680cbf7c1d",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 202,
+      "etag": "\"061984acac5a4745da7e422349d947a6\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/4b1d4122-47ba-4fb2-8f63-c66149cfa52f/7913f670-66c8-4895-9a08-993f2b0f7119.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0015.bin",
+      "sha256": "8e060d0a77bc460e23fdb99ff4c87afb14ef59771d12a8ee876089e7c212d233",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 585,
+      "etag": "\"19175fbad995db3557b425499b3a1418\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/platform/7913f670-66c8-4895-9a08-993f2b0f7119-fixture-actual-bootstrap-trace-cap-request-v1.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0016.bin",
+      "sha256": "9605893ab99fb821eb4a0fa7a41f55e5f207b41106ed8110fd18a7bc05e31090",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 131513,
+      "etag": "\"09837658063f8c0fc199b7944e536924\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/target-process.jsonl",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0017.bin",
+      "sha256": "adaa92d56c0a9a20e454999c246c55f4d5ebb3519856f59536dbc5903e4d20de",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 9621,
+      "etag": "\"fe539934ce6a4d1d833d4e427bd46811\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/faults/Q6-sf1-m1769-n2/fixture-actual-bootstrap-trace-cap-v1/trace/helper-capture-receipt.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0018.bin",
+      "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 1188,
+      "etag": "\"63835cb6e7d532f1b5e9a23f4e67dcc7\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/4b1d4122-47ba-4fb2-8f63-c66149cfa52f/cdefd384-3d54-497e-90ae-cfcaa3db4c11.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0019.bin",
+      "sha256": "58c37f216196d7d2cc33fbc999723221c25f90cf95ba73baa0698e14ef08fbd0",
+      "status": 200
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 1186,
+      "etag": "\"4a041deba69fb9d4c08b6c7cc8e8810a\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/4b1d4122-47ba-4fb2-8f63-c66149cfa52f/1b0cbdc2-8c12-450d-afa7-f48d30c07e52.json",
+      "method": "PUT",
+      "path": "/output/s3-objects/object-0020.bin",
+      "sha256": "960672192b01b86cf21c0afe8d39c191c05708021b6701d150fc12db3ac68d8d",
+      "status": 200
+    }
+  ],
+  "schema_version": 1,
+  "scope": "HOST_ONLY_ACTUAL_BOOTSTRAP",
+  "status": "SUCCEEDED",
+  "telemetry_batches": [
+    {
+      "ack": true,
+      "ack_body": "OK",
+      "bytes": 202,
+      "sha256": "8e060d0a77bc460e23fdb99ff4c87afb14ef59771d12a8ee876089e7c212d233"
+    }
+  ],
+  "telemetry_sink": "actual_helper_listener",
+  "trace_failure_reasons": [
+    "TRACE_STORAGE_CAP_EXCEEDED",
+    "TRACE_WRITE_FAILED",
+    "REMOTE_PRODUCER_INCOMPLETE",
+    "TRACE_WRITER_FAILED",
+    "EVENT_COUNT_MISMATCH"
+  ],
+  "verified_artifact_count": 8,
+  "worker_exit_code_after_response": -6,
+  "worker_telemetry_heap_after_trace_finalization": {
+    "allocatable_bytes": 16777160,
+    "capacity_bytes": 16777216,
+    "charged_live_bytes": 1606640,
+    "charged_peak_bytes": 5556336,
+    "denied_allocations": 0,
+    "fixed_metadata_bytes": 56,
+    "live_values_are_per_query": false,
+    "measurement_scope": "WORKER_PROCESS_LIFETIME_CUMULATIVE",
+    "peak_scope": "PROCESS_LIFETIME_NOT_QUERY",
+    "requested_live_bytes": 832623,
+    "requested_peak_bytes": 5402124,
+    "snapshot_boundary": "AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD"
+  }
+}

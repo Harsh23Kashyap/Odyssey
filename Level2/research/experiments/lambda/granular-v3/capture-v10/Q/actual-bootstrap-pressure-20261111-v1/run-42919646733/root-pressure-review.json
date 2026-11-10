@@ -1,0 +1,64 @@
+{
+  "schema": "actual-bootstrap-helper-pressure-root-review-v1",
+  "utc": "2026-11-10T23:03:24.507755+00:00",
+  "run_id": 42919646733,
+  "status": "PRODUCTION_BINARIES_TRACE_CAP_FAIL_CLOSED_VERIFIED",
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "build_ref": {
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/active-build-manifest.json",
+    "bytes": 12278,
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "archive_proof_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/full-get-proof.json",
+    "bytes": 6449,
+    "sha256": "ce4cb3df764f57b9483c5aa6fe68314d283f201556bd8eba9f0e6ac6de03ac46"
+  },
+  "download_proof_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/download-proof.json",
+    "bytes": 2131,
+    "sha256": "8d569f614944de1fccb2a5404176f14b599c41521a324dc46c8ba8b8986c11f2"
+  },
+  "fixture_status_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/fixture-status.json",
+    "bytes": 16847,
+    "sha256": "1f71b40c484e2c9c2bcd4674c8e3db8d9eb7c36236f2985847bd74f77b7c45d5"
+  },
+  "observation_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/observation.json",
+    "bytes": 209704,
+    "sha256": "3ed79a588e04e5fce5427b3f6e4836da4d2a190f4271e3364ad9077d0a6dd8f5"
+  },
+  "helper_receipt_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/helper-capture-receipt.json",
+    "bytes": 9621,
+    "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6"
+  },
+  "helper_stderr_ref": {
+    "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/extension.stderr.log",
+    "bytes": 1864,
+    "sha256": "732b13ac2df0895d340d95822a6f033ad3af9817c46e34d996eeeee462eb20b9"
+  },
+  "held_tls_put_ns": 502798109,
+  "held_put_sample_pairs": 5,
+  "helper_max_vmsize_kib_during_hold": 37164,
+  "helper_rust_high_water_bytes": 11633593,
+  "helper_rust_denied_allocations": 0,
+  "worker_fixed_heap_charged_peak_bytes": 5556336,
+  "worker_fixed_heap_denied_allocations": 0,
+  "verified_helper_artifacts": 8,
+  "trace_failure_reasons": [
+    "TRACE_STORAGE_CAP_EXCEEDED",
+    "TRACE_WRITE_FAILED",
+    "REMOTE_PRODUCER_INCOMPLETE",
+    "TRACE_WRITER_FAILED",
+    "EVENT_COUNT_MISMATCH"
+  ],
+  "trace_complete": false,
+  "query_correctness_success": true,
+  "helper_final_workspace_cleanup": false,
+  "scope": "Actual bootstrap and helper under a bounded local TLS trace PUT hold with the built-in trace storage cap fault. Worker heap peak is process-lifetime. Allocator exhaustion is covered by separate component probes.",
+  "lambda_invoked": false,
+  "campaign_admission": false
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "actual-bootstrap-pressure-upload-v1",
+  "run_id": "42919646733",
+  "bytes": 317002,
+  "sha256": "1bed343b5ba964d3ca72b76063944428004b98a6c6c35d9271e37553fbb96b63",
+  "execution_status": "ACTUAL_BOOTSTRAP_TRACE_CAP_PRESSURE_VERIFIED"
+}
