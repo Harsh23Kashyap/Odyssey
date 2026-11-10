@@ -1,0 +1,26 @@
+{
+  "status": "SETTLED_ELIGIBLE_CONDITIONING_NOT_RETAINED",
+  "utc": "2026-11-10T01:00:29.462706+00:00",
+  "attempt_id": "81b2c9a1-be2b-4628-8cf9-3003e46259d5",
+  "cell_id": "Q18-sf10-m3072-n2-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "offset": 194822061,
+    "bytes": 1181642,
+    "sha256": "c6d20b6a9b7b7d0754f4b33267a057aa9bdc1eaf1e651fb904a46c6729e1d631"
+  },
+  "scope": "One successful conditioning observation; does not prove all repeated attempts feasible",
+  "reserve_access": false
+}
