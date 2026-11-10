@@ -16,7 +16,7 @@ Native source/build remain99a0fdc0/2731cf75; controller freeze/build remainb53ad
 
 An isolated auxiliary correction fixes stale generation selection and evidence-reference schema handling. It passed22 focused checks and191 artifact references; live source is unchanged. A reviewed controller-only source/bridge transition is prepared in outline, not activated; native reuse requires exact existing checks.
 
-Approximately35% of the full approved plan is done and65% remains. The documented conditional remaining-time range is7–13days, assuming stable access/no major repair; new failures can extend it. This is a subjective milestone/runtime estimate, not budget consumption or a deadline. Finish overhead, platform evidence/operator mapping and qualification before auxiliary/discovery. No granularv3 fitted/frozen model exists yet. Confirmation, unopened reserve integrity capture, full archive/replay/report and reviewed cleanup remain incomplete. Reserve outcomes remain unopened. Cleanup ownership/permissions and study-guide visual verification remain unresolved.
+Approximately35% of the full approved plan is done and65% remains. The documented conditional remaining-time range is7–14days, assuming stable access/no major repair; new failures can extend it. This is a subjective milestone/runtime estimate, not budget consumption or a deadline. Finish overhead, platform evidence/operator mapping and qualification before auxiliary/discovery. No granularv3 fitted/frozen model exists yet. Confirmation, unopened reserve integrity capture, full archive/replay/report and reviewed cleanup remain incomplete. Reserve outcomes remain unopened. Cleanup ownership/permissions and study-guide visual verification remain unresolved.
 
 <!-- CURRENT ENGINEERING STATE END -->
 
@@ -633229,3 +633229,8 @@ Independent read-only review found that run_block loads the ledger once, while r
 ### First ordinary post-fcad-review capture passed
 
 New budgeted attempt d6410a20-8047-4ddd-9f60-440c7fe3b478 for Q3-sf10-m1769-n1-on settled as conditioning with all capture qualification flags true. The failed fcad928b trace remains incomplete/excluded/charged. The same action8d2f25f0dd624a4e9e90cd405ddc8ace continues under unchanged limits. [Exact outcome](capture-v10/Q/settled-recorder-loss-fcad928b-v1/first-post-review-capture.json).
+
+
+### Conditional full-scope estimate refreshed from five closed batches
+
+Added the65-attempt closed ordinary batch to the prior four same-controller batches. Independent review verified all receipt hashes/counts/elapsed values and recomputed336 total attempts,76.078560328seconds per attempt, conservative7675 remaining design slots and6.758136 nominal capture days. With1.5x slower-mix scenario and1–3engineering/analysis/archive/report/cleanup days, rounded range is7–14days. This supersedes7–13days, not a deadline or confidence interval; future failures/reconditioning/access interruptions can extend it. Overall35%done/65%left remains the separate subjective milestone estimate; no new model was fitted and reserve data was not read. [Derivation](capture-v10/Q/overall-progress-estimate-20261110-v5/estimate.json) and [independent review](capture-v10/Q/overall-progress-estimate-20261110-v5/independent-arithmetic-review.json).

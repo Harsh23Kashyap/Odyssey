@@ -1,0 +1,13 @@
+{
+  "status": "CURRENT_ESTIMATE_AND_STUDY_PARAGRAPH_UPDATED",
+  "utc": "2026-11-10T02:38:05.007301+00:00",
+  "range_days": [
+    7,
+    14
+  ],
+  "journal_outside_panel_preserved_before_append": true,
+  "study_paragraph_updated": true,
+  "html_parser_passed": true,
+  "visual_verification": false,
+  "reserve_access": false
+}

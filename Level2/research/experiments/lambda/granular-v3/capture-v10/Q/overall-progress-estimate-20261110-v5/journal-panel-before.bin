@@ -1,0 +1,19 @@
+<!-- CURRENT ENGINEERING STATE BEGIN -->
+
+## Current status (2026-11-10T02:20:23.115022+00:00)
+
+**ACTIVE full goal; the exact settled recorder loss is reviewed and acknowledged, and ordinary overhead capture has resumed.**
+
+Ordinary overhead action `644346d0c4bc40359b3128b8053dc86d` ended PAUSED_RECORDER_FAILURE after65 new attempts:26 conditioning,38 retained and one excluded. Sixty-four new outcomes are capture eligible. The cumulative ledger is fully settled at445 dispatches/445 outcomes. The full overhead block is incomplete.
+
+Exact failed attempt `fcad928b-9cfb-41ca-ad0b-42a646d647f5`, Q3/SF10/1769MB/N1/tracing-on, completed the query correctly but wrote264364 of342578 attempted events and rejected78214. Reasons are REMOTE_PRODUCER_INCOMPLETE, PRODUCER_BACKPRESSURE_TIMEOUT and EVENT_COUNT_MISMATCH. Trace/archive/cleanup flags are false; identity, correctness and platform joins passed. It remains excluded and charged. No retry, trace promotion, automatic acknowledgement or budget change is authorized by this failure. All 83 declared partial objects (51,573,143 bytes) passed independent full-GET/SHA verification. Final independent review and the installed isolated loader passed; guarded publication action70004c4a447c4aaca3d892fc490f9b65 succeeded with the445/445 ledger unchanged. New ordinary overhead action8d2f25f0dd624a4e9e90cd405ddc8ace is live under --limit500; it is not complete.
+
+Earlier exact acknowledgements cover2f495869,56763f9a and82ed40f0. The fourth acknowledgement covers onlyfcad928b; no receipt covers future failures. The previous closed ledger and newer431-dispatch/430-outcome live prefix are remotely preserved and full-GET/hash verified; the live prefix explicitly keeps one pending attempt at its snapshot and is not batch closure.
+
+Native source/build remain99a0fdc0/2731cf75; controller freeze/build remainb53adbfc/ac937530. Readiness40/40, local validation and prior stress/calibration evidence remain preserved. Q18/SF10/3072MB/N2/on completed two conditioning plus three retained full-capture observations in the same process. Resource failures and incomplete captures stay visible.
+
+An isolated auxiliary correction fixes stale generation selection and evidence-reference schema handling. It passed22 focused checks and191 artifact references; live source is unchanged. A reviewed controller-only source/bridge transition is prepared in outline, not activated; native reuse requires exact existing checks.
+
+Approximately35% of the full approved plan is done and65% remains. The documented conditional remaining-time range is7–13days, assuming stable access/no major repair; new failures can extend it. This is a subjective milestone/runtime estimate, not budget consumption or a deadline. Finish overhead, platform evidence/operator mapping and qualification before auxiliary/discovery. No granularv3 fitted/frozen model exists yet. Confirmation, unopened reserve integrity capture, full archive/replay/report and reviewed cleanup remain incomplete. Reserve outcomes remain unopened. Cleanup ownership/permissions and study-guide visual verification remain unresolved.
+
+<!-- CURRENT ENGINEERING STATE END -->
