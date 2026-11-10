@@ -294,5 +294,18 @@ def qualify_controller_successor(root, reviewed_patch_ref):
     root = Path(root).resolve()
     pins, parent, review = reviewed_inputs(root, reviewed_patch_ref)
     evidence = verify_successor(root, pins, parent, review["source_patch"])
+    documents = dict(pins["documents"])
+    documents["active_build"] = parent["evidence/build/manifest.json"]
+    fixture = read_ref(root, documents["production_review"])
+    references = [reviewed_patch_ref, PINS_REF, PARENT_INDEX_REF, *parent.values(),
+                  *documents.values(), *pins["ownership_sources"],
+                  *(fixture[key] for key in ("archive_proof_ref", "download_proof_ref",
+                                              "fixture_status_ref", "observation_ref",
+                                              "helper_receipt_ref", "helper_stderr_ref"))]
+    verified = {}
+    for reference in references:
+        require(file_ref(root, reference["path"]) == reference,
+                "allocation receipt dependency changed: " + reference["path"])
+        verified[reference["path"]] = reference
     return {**evidence, "prefreeze_review_ref": reviewed_patch_ref,
-            "allocation_pins_ref": PINS_REF, "allocation_parent_ref": PARENT_INDEX_REF}
+            "consumed_refs": [verified[path] for path in sorted(verified)]}
