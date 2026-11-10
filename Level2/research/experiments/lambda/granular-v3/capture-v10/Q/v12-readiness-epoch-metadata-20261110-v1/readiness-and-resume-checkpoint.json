@@ -1,0 +1,13 @@
+{
+  "updated_utc": "2026-11-10T18:19:52.714015+00:00",
+  "status": "READINESS_REFRESH_COMPLETE_OVERHEAD_COMMAND_STARTED",
+  "readiness_action_id": "0c3cc2c0103c448392351b89113a5416",
+  "readiness_cells_complete": 40,
+  "readiness_new_attempts": 0,
+  "readiness_archive_audit_state": "CLOSED",
+  "overhead_exec_session": 21898,
+  "overhead_limit": 100,
+  "overhead_dispatches_at_start": 800,
+  "new_overhead_dispatch_observed": false,
+  "goal_remains_active": true
+}
