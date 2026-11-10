@@ -1,0 +1,1 @@
+At 18:44 UTC, capture has resumed with 803 dispatches and 802 outcomes, including two new correct, eligible conditioning observations and one invocation in flight. Conditioning observations are not retained comparison samples.
