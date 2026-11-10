@@ -633505,3 +633505,8 @@ Meeting questions now answerable from these examples: “Why are native and dire
 
 
 The complete invocation-accounting example passed independent bounded review: original outcome/completion hashes, all 15 prefix stages, the 16-component full model partition, exact monotonic deltas, qualification flags, and displayed study values match. The reviewer did not rerun whole-trace archive verification or browser rendering. [Review](capture-v10/Q/worked-invocation-20261110-v1/independent-review-result.json).
+
+
+### Continuation artifact identities v4
+
+Added an external campaign/schema envelope for 250 files (90,798,969 logical bytes) across 18 explicitly enumerated closed continuation roots plus the preserved pre-consolidation journal snapshot. This covers settled-cache recovery, isolated source/build candidates and tests, actual preflight/reviews, usage/forecast receipts and worked invocation/build examples. Ten reproducible Python cache files are excluded. Payload bytes and absent internal schema metadata are unchanged. Live ledgers/journal/study and the active forward-budget audit are excluded. This is local identity evidence, not remote durability, cumulative archive closure or campaign acceptance. Large fixtures, gzip and trace duplicates were identified rather than added to Git. [Inventory](capture-v10/Q/continuation-artifact-identities-20261110-v4/artifact-identities.json), [result](capture-v10/Q/continuation-artifact-identities-20261110-v4/result.json).

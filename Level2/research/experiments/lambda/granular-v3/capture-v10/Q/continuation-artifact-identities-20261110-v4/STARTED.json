@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T12:51:22.946177+00:00",
+  "purpose": "Hash explicitly enumerated closed continuation packages; external campaign/schema envelope; no recursive reference traversal, reserve or active audit access"
+}

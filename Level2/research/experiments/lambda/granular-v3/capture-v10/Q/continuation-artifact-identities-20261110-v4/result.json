@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "LOCAL_CLOSED_PACKAGE_IDENTITIES_VERIFIED_NOT_ARCHIVE_CLOSURE",
+  "finished_utc": "2026-11-10T12:51:57.839992+00:00",
+  "root_count": 18,
+  "file_count": 250,
+  "logical_bytes": 90798969,
+  "manifest_sha256": "c8e52aa072f05b48a810b675aa4b1cb0d0ed751b66ae7e458222e5bc668559a9",
+  "manifest_bytes": 95849,
+  "excluded_python_cache_files": 10,
+  "payloads_changed": false
+}

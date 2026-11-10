@@ -1,0 +1,2313 @@
+{
+  "schema": "granular-v3-continuation-artifact-identities-v4",
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-10T12:51:57.838662+00:00",
+  "scope": "Explicit closed continuation roots only; payload refs not followed; not cumulative campaign closure",
+  "closed_roots": [
+    "Q/settled-cache-recovery-eacdb870-v1",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v1",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v2",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v3",
+    "Q/qualified-runtime99-v3-fixture-root-audit-v1",
+    "Q/canonical-journal-consolidation-20261110-v1",
+    "Q/auxiliary-source-transition-v12-combined-20261110-v1",
+    "Q/auxiliary-source-transition-v12-combined-20261110-v2",
+    "Q/qualified-runtime99-real-artifact-preflight-20261110-v1",
+    "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1",
+    "Q/overall-progress-estimate-20261110-v6",
+    "Q/mentor-original-mail-access-20261110-v1",
+    "Q/auxiliary-v12-prefreeze-root-review-20261110-v1",
+    "Q/worked-invocation-20261110-v1",
+    "Q/worked-join-example-20261110-v1/direct-build-v2",
+    "Q/worked-join-example-20261110-v1/direct-build-v3",
+    "Q/worked-join-example-20261110-v1/direct-build-paired-v1",
+    "Q/overhead-710-worker-usage-20261110-v1"
+  ],
+  "extra_history_files": [
+    "evidence/documentation/history/capture-local-journal-before-consolidation-54d0c16dc79be59c6d948123605fd79d198bd1c87f61868e06e9f5604ea34112.md"
+  ],
+  "prior_inventory_ref": {
+    "path": "Q/continuation-artifact-identities-20261110-v3/artifact-identities.json",
+    "bytes": 26657,
+    "sha256": "db1bede52cefe4f20861efd42431a3bb493cbd5e2b0e19bfd1c99801278df938"
+  },
+  "generator_ref": {
+    "path": "Q/continuation-artifact-identities-20261110-v4/derive.py",
+    "bytes": 4706,
+    "sha256": "bdaa3dd1c588a8aed3ac45ed055b7fb6cd13ca0caf3bbd1ca54fd1e7e1ee37f5"
+  },
+  "excluded_reproducible_python_cache_files": [
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v1/staged/python/__pycache__/campaign.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v1/staged/tests/__pycache__/test_campaign.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v2/staged/python/__pycache__/campaign.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v2/staged/tests/__pycache__/test_campaign.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v3/__pycache__/materialize_fixture.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v3/__pycache__/run_isolated_tests.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/python/__pycache__/campaign.cpython-314.pyc",
+    "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/tests/__pycache__/test_campaign.cpython-314.pyc",
+    "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/__pycache__/campaign.cpython-314.pyc",
+    "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/__pycache__/current_native_qualification_transition.cpython-314.pyc"
+  ],
+  "external_envelope_rule": "Every listed artifact is identified under this campaign and inventory schema; absent internal metadata stays null and source/raw bytes are unchanged.",
+  "files": [
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/STARTED.json",
+      "bytes": 257,
+      "sha256": "2a7a6a8bb27047e19c64458d054910644bf083ae4842327aee524e8ccea53549",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/baseline-historical-closure-test-STARTED.json",
+      "bytes": 186,
+      "sha256": "0fb05521fbab3cc039200bb2f58172c7112909999ae102d68cde3210186f2777",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/baseline-historical-closure-test-result.json",
+      "bytes": 445,
+      "sha256": "1a9fb4f06e141c761ecaf78cfce880c0d0eeccb92c3b630b2288a097656eaa97",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/baseline-historical-closure-test.stderr.log",
+      "bytes": 4197,
+      "sha256": "3b249844515fedfaa48ea6103c34a2066000ee70f0de1b3102d94f77f2c28ddf",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/baseline-historical-closure-test.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-STARTED.json",
+      "bytes": 186,
+      "sha256": "f66b94814ea0acbfe0ea20f1255518438b259aa7f8b36ee38918dae52b344c65",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-result.json",
+      "bytes": 461,
+      "sha256": "bd439c36c0cdff33cca1d041b851b681921d00cc5c4841e0f49a7f436ff165f3",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v2-STARTED.json",
+      "bytes": 186,
+      "sha256": "feb1fa6762cc671fafd64af358bfa6e48217c984024bbf128cef2e56a37bc622",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v2-result.json",
+      "bytes": 461,
+      "sha256": "9caf0f534abd1d43706e87f1c428ce92f71d8ce4535e35d0a5e4f82e74a88b8a",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v2.stderr.log",
+      "bytes": 20818,
+      "sha256": "9e12829e42eb74a08656d92e503975b0732cd20b2ce64ad562c895afab4f4d82",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v2.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v3-STARTED.json",
+      "bytes": 186,
+      "sha256": "d29b806cb8d2631beb0347aa65e3cee980f59951e0065c20812ad8a4a857dcda",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v3-result.json",
+      "bytes": 461,
+      "sha256": "8b72623e0c3c223a5a3bba6a7c52687184f300d37b35d129deda5c9323904403",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v3.stderr.log",
+      "bytes": 19518,
+      "sha256": "ba3d720ed2038cf909f4dfa718679560241e75573b70b90acece30586b5c4b2e",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests-v3.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests.stderr.log",
+      "bytes": 16671,
+      "sha256": "8adc3edbfc19f209602399751945262131fa494e4bfc54edc342b2ec756d3309",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/combined-tests.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/cumulative-map-STARTED.json",
+      "bytes": 204,
+      "sha256": "c875e8d3935f33cc2644a6cddd3c0a9165e684f193c592f3ca6517bb16e84f24",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/cumulative-source-map.json",
+      "bytes": 11877,
+      "sha256": "72e20c0196b50f712eee61f5713bf9e844b6afc9c00b2eddfd27749aa95e2641",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/python__auxiliary_roles.py.diff",
+      "bytes": 2858,
+      "sha256": "6d33805aaf980891c0dd52ba07eff45f5afe42979278600a4f23ad8c77321e32",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/python__campaign.py.diff",
+      "bytes": 26757,
+      "sha256": "a36971f3ee8f8eaff7288b28bad88c0fd01ced66d553c9c423d9408365c5b292",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/python__current_native_qualification_transition.py.diff",
+      "bytes": 1878,
+      "sha256": "4d8aebd704b25c58227eb07183e47771852a73bb6ccfe4a9221f2c22efd5663d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/python__readiness_cell_cap_extension.py.diff",
+      "bytes": 3067,
+      "sha256": "0aa15939318da25d2857ee7afd980996b907dc1a971b59c8fb3ebe1c835b928a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/python__runtime99_controller_bridge.py.diff",
+      "bytes": 1706,
+      "sha256": "384d4a2c36a8cab932eaf84c1b5d8ba4f52ae240915ac7be1587c9484ff6190d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/tests__test_auxiliary_schema.py.diff",
+      "bytes": 8113,
+      "sha256": "bf9aa8fb754d320fee426396c403bf9c100cb69e4696d9e5243cd1a9b9f9d3d3",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/diffs/tests__test_campaign.py.diff",
+      "bytes": 30470,
+      "sha256": "d9abbcc0e9e75b14eee893804201ea56bd1ba0f6214f5fc3129f4c06205e30f9",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/independent-review-STARTED.json",
+      "bytes": 137,
+      "sha256": "e1dd0f5a57042326b6274a031ca5f36a36fbdf53f852d056a6c1e697a1a4add8",
+      "internal_schema": "auxiliary-source-transition-v12-combined-independent-review-started-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/independent-review-result.json",
+      "bytes": 5672,
+      "sha256": "d3136bb25773ed61c45eaa4a2988f8fae1e90aabbc6812e2efb998ba44602f07",
+      "internal_schema": "auxiliary-source-transition-v12-combined-independent-review-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/python/auxiliary_roles.py",
+      "bytes": 12695,
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/python/campaign.py",
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/python/readiness_cell_cap_extension.py",
+      "bytes": 40114,
+      "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/python/runtime99_controller_bridge.py",
+      "bytes": 32773,
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/tests/test_auxiliary_schema.py",
+      "bytes": 21642,
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/preimages/tests/test_campaign.py",
+      "bytes": 84869,
+      "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/prepare.py",
+      "bytes": 2901,
+      "sha256": "e1c30d9e87d547a511bc035780076636d8d8d815a35dd837cd216f3804674614",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/publication-checks.json",
+      "bytes": 388,
+      "sha256": "fbc5441c364fc1de2e0dd14ccc57b106fb3e95a25ed2d01cc61e58e9c9867037",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/result.json",
+      "bytes": 6740,
+      "sha256": "50306c45029319dcb37e1453cd795852073ff1e8dec7ce83ee4d79a597f1b1ad",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/auxiliary_roles.py",
+      "bytes": 12993,
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+      "bytes": 40114,
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/python/runtime99_controller_bridge.py",
+      "bytes": 32773,
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/tests/test_auxiliary_schema.py",
+      "bytes": 29091,
+      "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/staged/tests/test_campaign.py",
+      "bytes": 114631,
+      "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/test_baseline_historical_closure.py",
+      "bytes": 3013,
+      "sha256": "3952caff1105bd435ee62b1884a4c89f48d8dc4fef6ddb519a2ae46cb0df9358",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/test_combined.py",
+      "bytes": 2091,
+      "sha256": "35371316170826050c11c30bc2f41a149564f1158a368987693ce41324306ae8",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/test_combined_v2.py",
+      "bytes": 2340,
+      "sha256": "83c3c6123c3535dd27235d8ff0118e3137713cecaef83445ee96a35312677462",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v1/test_combined_v3.py",
+      "bytes": 2792,
+      "sha256": "9b56b5877cb3beb518ba755b7e916118e407655aca33d242811afc8415a478fa",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/STARTED.json",
+      "bytes": 200,
+      "sha256": "c8ff773d8b06187c844d157c580f443b40bb8c4a8b52e1d7c84870aaffb063dd",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/combined-tests-STARTED.json",
+      "bytes": 186,
+      "sha256": "6497db9144544b41c2b10e84df823afce8ca25a09894273beb45a553183ec857",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/combined-tests-result.json",
+      "bytes": 459,
+      "sha256": "9d742d79a62b41f030390f78e7c2fcc510eb52552448167a10121d502be646db",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/combined-tests.stderr.log",
+      "bytes": 15627,
+      "sha256": "3bec8a1d35e56da2aa4c4076b56383f30999c64789662293ab1f823aeed69105",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/combined-tests.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/cumulative-source-map.json",
+      "bytes": 12105,
+      "sha256": "7d0dfb9b727b6a2eae7aa9aa4c8dd3eb016f28342e250002179e5b62b72511dd",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/historical-assertion-correction.diff",
+      "bytes": 1105,
+      "sha256": "62d31b9d900f71a92623a39973f83428c5e07c5223a33c60df0e23ec05f57333",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/independent-review-STARTED.json",
+      "bytes": 128,
+      "sha256": "6da5b394ced38da4025773ed20fd3be9fa61a4ad02c1acedaff31ecba087a662",
+      "internal_schema": "auxiliary-source-transition-v12-combined-v2-review-started-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/independent-review-result.json",
+      "bytes": 2578,
+      "sha256": "3553b77206ba168a60ab884032623de4b68f320310c371b6f7028425d2574b54",
+      "internal_schema": "auxiliary-source-transition-v12-combined-v2-independent-review-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/result.json",
+      "bytes": 9220,
+      "sha256": "7fbac4dd7ee451bfd1b326d97417e7bd4311e48869beb9a61c04215169fdf5f5",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/auxiliary_roles.py",
+      "bytes": 12993,
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/readiness_cell_cap_extension.py",
+      "bytes": 40114,
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/runtime99_controller_bridge.py",
+      "bytes": 32773,
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/tests/test_auxiliary_schema.py",
+      "bytes": 29491,
+      "sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/tests/test_campaign.py",
+      "bytes": 114631,
+      "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/test_combined.py",
+      "bytes": 2780,
+      "sha256": "074675ecfbf66810e849792e65a67d5d9462f992596d2b333bf5e5e190dd73f9",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-prefreeze-root-review-20261110-v1/STARTED.json",
+      "bytes": 294,
+      "sha256": "f1501a48abd2b5c149d1e923d354987a41d595050f4353a9bf42242dcebd9cc3",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-prefreeze-root-review-20261110-v1/prefreeze-source-root-review-v1.json",
+      "bytes": 21361,
+      "sha256": "acf786dcf80e93f67ee3b424a99b9f411674af6fd01017cd4988e9c836a75f35",
+      "internal_schema": "runtime99-controller-prefreeze-source-plan-root-review-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-prefreeze-root-review-20261110-v1/prepare_review.py",
+      "bytes": 5613,
+      "sha256": "b9b3d88ab9c9e99739cc6d4bf3be53084b38d10bfd20bb1bcf51ad162c71e1e1",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-prefreeze-root-review-20261110-v1/result.json",
+      "bytes": 850,
+      "sha256": "cdcaa22d09aa78f0c85fc7a63ab4b89eea862aecf53ffd432f55993aec5bf216",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/STARTED.json",
+      "bytes": 311,
+      "sha256": "7d2a0d174b9659a21b8b120557c4d0da1f4265dcbd4cfa9f8e4144cad51e5171",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/independent-review-STARTED.json",
+      "bytes": 125,
+      "sha256": "8047b779db7371a3387b94fd98cd46c1f76ae411268417c4633f4d42c3f47d48",
+      "internal_schema": "auxiliary-v12-real-prefreeze-independent-review-started-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/independent-review-result.json",
+      "bytes": 3853,
+      "sha256": "bc1eae9b3cd2f11b7a6f4c7392b11f9b57dfdb2b894779cddc1a46dee6b00e7a",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/prepare_and_check.py",
+      "bytes": 3066,
+      "sha256": "ee1ba6801b66af6f441aeeac0971fafb55decc0fd30eb13ecc9efe6b72a6e949",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/publication-checks.json",
+      "bytes": 323,
+      "sha256": "08bd5f4f2cfcdd670f581e9f11d45082b8494c7232334f2e49dd5d95307a5c47",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/result.json",
+      "bytes": 1142,
+      "sha256": "081b930437a9d65b53008c3601fb2aaaf95cf9f9c3c060cc5a7062e92342f934",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/stage-manifest-v12.json",
+      "bytes": 18671,
+      "sha256": "bb6532db430cf377ad96161364b694b431fbd2d2814d4c99d19355d154ef6c2b",
+      "internal_schema": "runtime99-source-stage-manifest-v11",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/application_timing.py",
+      "bytes": 21259,
+      "sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/auxiliary_roles.py",
+      "bytes": 12993,
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/controller.py",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/current-stress-policy-v2.json",
+      "bytes": 8454,
+      "sha256": "fd5613b9136b1c61cbfe906d57666f6ee0cbf6744e12d96fdf601aaa51be9d0e",
+      "internal_schema": "expected-failure-accounting-policy-v2",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/current_generation_archive_auditor.py",
+      "bytes": 41801,
+      "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/expected_failure_accounting.py",
+      "bytes": 37364,
+      "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/expected_fault_accounting.py",
+      "bytes": 34621,
+      "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/fault_capture_binding_producer_v3.py",
+      "bytes": 17876,
+      "sha256": "dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "bytes": 24400,
+      "sha256": "fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/platform_logs.py",
+      "bytes": 35607,
+      "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/readiness_budget_epoch_admission.py",
+      "bytes": 68149,
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/readiness_cell_cap_extension.py",
+      "bytes": 40114,
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/runtime99_controller_bridge.py",
+      "bytes": 32773,
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/runtime99_readiness_continuity.py",
+      "bytes": 30706,
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/python/t_witness.py",
+      "bytes": 31805,
+      "sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/fixtures/recorder-capacity-loss-v1.json",
+      "bytes": 555323,
+      "sha256": "e3382b25e46fca7979a36b62f5832a0784b9bff40045657baa994f0fc71ea9b3",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_accounting_source_pins.py",
+      "bytes": 4190,
+      "sha256": "2e7a9250c6df50e93a67b8168d2e78e84c3205b5f1a3a1552d173826712ce219",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_auxiliary_schema.py",
+      "bytes": 29491,
+      "sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_campaign.py",
+      "bytes": 114631,
+      "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_controller_current_generation_auditor.py",
+      "bytes": 28953,
+      "sha256": "9c44a9a4cb7eb2b32754922ff54c531905242282ad93c61bcd450c86cfa31890",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_expected_failure_qualification_integration.py",
+      "bytes": 7916,
+      "sha256": "a51fc179fa4fdfb33774756efc5711bbc701ac0cfc63ab3ad936805f36816eca",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_fault_capture_binding_producer_v3.py",
+      "bytes": 22784,
+      "sha256": "c0ef8b3ce729b6b06ea538b3183e2248eb0eee819bb054cf785bfde0beb7d27e",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_model_source_pin.py",
+      "bytes": 10394,
+      "sha256": "2a676f7d9e63dcbc3a299b444acd0ef22b39b470c39858989a385fa2d07e3f31",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_operations.py",
+      "bytes": 24272,
+      "sha256": "3116ded9b8672c96fb7a856796692a60e44d3ce608d796b5ded5d343bac10d87",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_platform_scope.py",
+      "bytes": 9731,
+      "sha256": "92986e1cb2c852f287ef298973b4f7ecfd8c207dee7d8f2562e0f21dffc890f4",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_qualification_stress_alias.py",
+      "bytes": 10459,
+      "sha256": "750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_readiness_budget_epoch_admission.py",
+      "bytes": 65655,
+      "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_readiness_budget_epoch_policy.py",
+      "bytes": 42511,
+      "sha256": "ac029eea1f46080ea169a9f0e87171a4dfaf638fee4982b92956daec07a92e83",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_recorder_capacity_review.py",
+      "bytes": 20323,
+      "sha256": "c2973eb02fc2f9efe26ba5f083c38ff6eb25a4cd55dce76370e9ff84857efe4a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_runtime99_controller_bridge.py",
+      "bytes": 54384,
+      "sha256": "7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/staged/tests/test_supplemental_archive_index.py",
+      "bytes": 11277,
+      "sha256": "475bb2ec0f203d3b20ddce6d1394e91bd099941cd7cf504439763659c29940df",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/auxiliary-v12-real-prefreeze-preflight-20261110-v1/strict-preflight-result-v12.json",
+      "bytes": 36893,
+      "sha256": "3abb09cd1d409ac538729373d21a6dea87d1fdb8f5d5a8ba45037f449abe7f3d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/canonical-journal-consolidation-20261110-v1/STARTED.json",
+      "bytes": 214,
+      "sha256": "049b246f5f818318a870b65a728b1eb04789ce21a92c0f4af5908cae2a12d542",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/canonical-journal-consolidation-20261110-v1/result.json",
+      "bytes": 794,
+      "sha256": "01df56d7e8415e82f644dbac87e79f583aa666961730796e851a4d00c5c33d34",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/mentor-original-mail-access-20261110-v1/result.json",
+      "bytes": 1182,
+      "sha256": "95f8055994c0213289ca6e48c8c60e36b533155f18bdab5c580c6c84e55f8cc5",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/STARTED.json",
+      "bytes": 215,
+      "sha256": "bc49b363377fe5bdeae03456c07998e78ec5d895f787a2423ed4c2db61faa2bf",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/derive.py",
+      "bytes": 2937,
+      "sha256": "1624a89dc423a4f53ea93a750a0f709542ac4acd07d6b8b92d12cf67d22e7687",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/estimate.json",
+      "bytes": 5204,
+      "sha256": "81479e50e97041a9559338911ddc889709e2839d1a1f38a20dc4680eede9f094",
+      "internal_schema": "granular-v3-overall-milestone-and-runtime-estimate-v6",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/measurement-observation.json",
+      "bytes": 258,
+      "sha256": "4313e1d046407e338b3f2ba8a5e13a17453fa2bd33e502f4afe9b1b8709e9d8d",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/panel-update-recovery-STARTED.json",
+      "bytes": 351,
+      "sha256": "3175734463657c5d368f85597471072c9b4f93921101361b357540bc88f6d8be",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overall-progress-estimate-20261110-v6/panel-update-result.json",
+      "bytes": 432,
+      "sha256": "b7e6bb545091fa36eaa25af84ca006e7871a191249ff9daa00aac51ace2edf52",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overhead-710-worker-usage-20261110-v1/STARTED.json",
+      "bytes": 296,
+      "sha256": "ab5e39a252898d15e85ed8ad3f07d46b3342bb3018ddcc36c9ff58a4a41d8bc5",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/overhead-710-worker-usage-20261110-v1/derive.py",
+      "bytes": 3238,
+      "sha256": "c393ead79a12c60c0debcc01efd6ba162f18ad706e58cc26f0e0a76457cd6d28",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/overhead-710-worker-usage-20261110-v1/result.json",
+      "bytes": 1751,
+      "sha256": "2bdecbc776a9584a9f76b90a5f473c724203d4f01a1c7c25b4e444eafd87614c",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/STARTED.json",
+      "bytes": 507,
+      "sha256": "5928d70a868d31db1903ad2ee2cbf2e84ebd32a781d6af86e25fcbf7bcf7d853",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/candidate.diff",
+      "bytes": 26196,
+      "sha256": "f6a4ee1c13ed539b7b2140d1ad49cf07ef4be0226b812795280e56faf3f6fae1",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/preimages/python/campaign.py",
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/preimages/tests/test_campaign.py",
+      "bytes": 84869,
+      "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/publication-checks.json",
+      "bytes": 553,
+      "sha256": "f95051dd3b2c1257b1ec15aebb14add17e214f77db15dd7447c16a084cbd078f",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/result.json",
+      "bytes": 1814,
+      "sha256": "ce1886f44c130472b50f6b0af44a111ab62b95f7e0b748a27f59dea06fc1286b",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-result-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/root-review-STARTED.json",
+      "bytes": 259,
+      "sha256": "bbe7687f0c7c32515b6bad1cb46cde82f72c7d798df6651a988222510d65de94",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/root-review.json",
+      "bytes": 1655,
+      "sha256": "e80ac42ff854e29e3dcb7f802516eb558c5e869f04e5def63f077e4801a03f47",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/run_isolated_tests.py",
+      "bytes": 1630,
+      "sha256": "28d825d0d8710ffc8395fbfe6e672b558ef4231cab551c429fd618dd543f0f2e",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/schema-correction-record.json",
+      "bytes": 1809,
+      "sha256": "65cd736da6143c20bac7b45cb6f366e232ea6cde26e1a8c146faaf180b1a7356",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-correction-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/snapshots/pre-schema-correction/campaign.py",
+      "bytes": 142094,
+      "sha256": "9efca7afd1b51124b40c6fc1f648c27abea237e9f5c721da110f3d14c28f00f9",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/snapshots/pre-schema-correction/test_campaign.py",
+      "bytes": 99705,
+      "sha256": "2c7eb834da6631f9ba9859ce107f704ac88a4416293b7702479378968c6f22ae",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/staged/python/campaign.py",
+      "bytes": 142683,
+      "sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/staged/tests/test_campaign.py",
+      "bytes": 99871,
+      "sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v1/tests-candidate.diff",
+      "bytes": 15869,
+      "sha256": "eb946caf9e225680cd60e2fdc5c86630bf1acd25f3d0bf0081723f86a4f11754",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/STARTED.json",
+      "bytes": 127,
+      "sha256": "db96d43f8cff14d25f18ab9aeeb8eca02bd506d5e568e591e1a8a49506c7b500",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-v2-started-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/candidate.diff",
+      "bytes": 1599,
+      "sha256": "9d0d34d218995f25246666347d1ad520a21689fd358f5d46ff9273722232fd5c",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixture-manifest.json",
+      "bytes": 2275,
+      "sha256": "7a3713a9683a590ddd517eee28b3d63ff2e2b4d88fdbdaf213f4f3ef2c6072e8",
+      "internal_schema": "qualified-runtime99-real-schema-fixture-manifest-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+      "bytes": 36969,
+      "sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/Q/recorder-backpressure-review-20261109-v1/stage-manifest-v11-v3.json",
+      "bytes": 17940,
+      "sha256": "eecfbe85971a688468001084c49db2b5fa09795adde227c3be5f834401787216",
+      "internal_schema": "runtime99-source-stage-manifest-v11",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "bytes": 13755,
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+      "bytes": 3769,
+      "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+      "internal_schema": "hosted-native-build-linux-toolchain-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "bytes": 12278,
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "internal_schema": null,
+      "internal_schema_version": 5,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "bytes": 15144781,
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/fixtures/source-layout/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "bytes": 24400,
+      "sha256": "fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/focused-tests.log",
+      "bytes": 1770,
+      "sha256": "5a30b3b1181cae1c14f9a568a0d6398d51d566b35d173d429f4eac4294d51e11",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/preimages/campaign.py",
+      "bytes": 142683,
+      "sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/preimages/test_campaign.py",
+      "bytes": 99871,
+      "sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/prepare_schema_fixture.py",
+      "bytes": 2254,
+      "sha256": "7ca1c60de663db5134b2529c62fae712c46752544393e518e912cf66eb937085",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/result.json",
+      "bytes": 3866,
+      "sha256": "51781f77b8b50fba2f32fe1a38b2f8dc4ff0d405f70aebbf85ba116c19528597",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-result-v2",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/run_isolated_tests.py",
+      "bytes": 1633,
+      "sha256": "6442e9b564bd19f6800c060ff197a7d7454cdb0bd992669e94942d44d8c2bf44",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/staged/python/campaign.py",
+      "bytes": 143439,
+      "sha256": "85864bbc77df3abf4dfd8f870b124ecd14b171c9327ea747bd2767cd0842a1d4",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/staged/tests/test_campaign.py",
+      "bytes": 108217,
+      "sha256": "108c082aa780a3a8c89d1e087f2fd8fd7185fd922d672cc954e280823981f67b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v2/tests-candidate.diff",
+      "bytes": 12734,
+      "sha256": "50267d633a205c5ecaf6e4307c4c12f304210cb7f9e2ba5f1d3d4e8ca6737cc8",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/STARTED.json",
+      "bytes": 127,
+      "sha256": "9b509876e97ec75272676cc8f1c296ca685e379116b63acbc4f2a923ee47939b",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-v3-started-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/candidate.diff",
+      "bytes": 1419,
+      "sha256": "84430a48e2b08add5620f2b017b2478e9bac91dd01f5b1b405bc25996bc434ad",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixture-manifest.json",
+      "bytes": 2508,
+      "sha256": "2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15",
+      "internal_schema": "qualified-runtime99-real-schema-fixture-manifest-v2",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixture-rehydration.md",
+      "bytes": 1609,
+      "sha256": "8dc902c5fafee1f8f67c0b1db2dbd148f7dc80a9c36d94a9242a3f41d895cb6d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+      "bytes": 36969,
+      "sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/Q/recorder-backpressure-review-20261109-v1/stage-manifest-v11-v3.json",
+      "bytes": 17940,
+      "sha256": "eecfbe85971a688468001084c49db2b5fa09795adde227c3be5f834401787216",
+      "internal_schema": "runtime99-source-stage-manifest-v11",
+      "internal_schema_version": null,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "bytes": 13755,
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+      "bytes": 3769,
+      "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9",
+      "internal_schema": "hosted-native-build-linux-toolchain-v1",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "bytes": 12278,
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "internal_schema": null,
+      "internal_schema_version": 5,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "bytes": 15144781,
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixtures/source-layout/python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "bytes": 24400,
+      "sha256": "fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/focused-tests.log",
+      "bytes": 1864,
+      "sha256": "4a77ef593e60bd4d8df7c21dbe307b0e420af9f4d11b42e6b7e8c0c100a9c73c",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/materialize_fixture.py",
+      "bytes": 3686,
+      "sha256": "0a9f499e5dec4d42fd9c8315974860fe349e0a773d3f78ec6bdbad16cd2db442",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/preimages/campaign.py",
+      "bytes": 143439,
+      "sha256": "85864bbc77df3abf4dfd8f870b124ecd14b171c9327ea747bd2767cd0842a1d4",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/preimages/test_campaign.py",
+      "bytes": 108217,
+      "sha256": "108c082aa780a3a8c89d1e087f2fd8fd7185fd922d672cc954e280823981f67b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/result.json",
+      "bytes": 3689,
+      "sha256": "8993b3a35ab9b1b9ab8d51c11c33ee9fd98af96adaf0d27477cc0b1cbc00b8e4",
+      "internal_schema": "qualified-runtime99-controller-build-candidate-result-v3",
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/run_isolated_tests.py",
+      "bytes": 1814,
+      "sha256": "c560724ed10a6235a26689cf597d3cfecc329dd31a14e5a7ca31074c16a3fb96",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/tests/test_campaign.py",
+      "bytes": 114631,
+      "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-controller-build-candidate-20261110-v3/tests-candidate.diff",
+      "bytes": 8406,
+      "sha256": "4b7cdf0f0251857407b53a4db2a367dff10868a486072b079766fa535714a2a5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/STARTED.json",
+      "bytes": 266,
+      "sha256": "9a499f420c69e40eb0d935000fa3d295c054f58796d6d94f829577b90bc63866",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/check.py",
+      "bytes": 1857,
+      "sha256": "235a0204efd6a68295c500adb92b0e01b045574c9524c75ecb89c9265d1ef690",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/check_compiler_closure.py",
+      "bytes": 2361,
+      "sha256": "5973cb49e0a3f9ae1956db76a1727e3acf3d4ad56dd6ec8cfa50b6393c784bad",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/compiler-closure-STARTED.json",
+      "bytes": 269,
+      "sha256": "d97ef37e66e626d98d3a9fce92ebbad646a49a0638f940f675e8be92a7ce0735",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/compiler-closure-result.json",
+      "bytes": 2430,
+      "sha256": "cbc509e9708c17800e928a1a8e9da38a5a6db8d696ac0e3608d9c2c3f43de11f",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/input-identities.json",
+      "bytes": 1224,
+      "sha256": "dd67f2866208bd329f86717391144c4257e03fe010fef5bae3ed048cb2c6b7fe",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-real-artifact-preflight-20261110-v1/result.json",
+      "bytes": 2420,
+      "sha256": "f178599c93a94800565d24a092b395aebe9994fab0f46feb20d09595f9a88949",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-v3-fixture-root-audit-v1/STARTED.json",
+      "bytes": 185,
+      "sha256": "bfb8fd67b9842769ab184550153f6176911c7cfbdcd5d518e05521a195e18bc5",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-v3-fixture-root-audit-v1/first-probe-failure.json",
+      "bytes": 207,
+      "sha256": "a0951eb98465277247bf20380cebd9253338cf0450826697ebd315ab99f607f5",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-v3-fixture-root-audit-v1/focused-test-result.json",
+      "bytes": 1921,
+      "sha256": "087abb439bb11e9ffae5bfa92f94554303b39b186e211b135e9c6f7d2843b53c",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/qualified-runtime99-v3-fixture-root-audit-v1/result.json",
+      "bytes": 2294,
+      "sha256": "86fa23e5741c3c4788562aa6f890c93b8e243c8a4f3ffacf3d30966641aadbde",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/STARTED.json",
+      "bytes": 399,
+      "sha256": "dc6f03dc1bc263881b94a91558cdc9cbc17183eb7a88d7d4903a8212af58825e",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/archive_prefix.py",
+      "bytes": 1927,
+      "sha256": "7179a458a362430405df47a85a8fbed55c69df840f9f0b856a176256c59a580d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/cache-enforcement-STARTED.json",
+      "bytes": 304,
+      "sha256": "9e21fec727ce7e4b480864dcb45ede97ec4189b6e106a91eb730c632f1fb129b",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/cache-enforcement-result.json",
+      "bytes": 808,
+      "sha256": "231159341dad137a13087448ecfaf452d04a29a92faa343f5ae2810174e15082",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/clear_compiler_cache.py",
+      "bytes": 6779,
+      "sha256": "029cc1a8e71f5a7c2d9d155be3f9d44ac9bf4dfbab80535a24df62fea9302856",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/compiler-cache-cleanup-STARTED.json",
+      "bytes": 197,
+      "sha256": "e24f6fe0199b82d86a61021c8b429c7484036ed0095f509e953345e0f9eb1ed2",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/compiler-cache-cleanup-result.json",
+      "bytes": 497,
+      "sha256": "d7d0ab65dbac0f598ae2e10b837057c2c7b92a713646fd910e194220f86c0989",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/compiler-cache-plan-STARTED.json",
+      "bytes": 182,
+      "sha256": "3da214f42f0aeb2897ba2279beaf8b3778446f06ee8318f75ec0d6a1507bd028",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/compiler-cache-plan.json",
+      "bytes": 1989917,
+      "sha256": "4dfb6b676dbfe304e4afe3dbb70cbc9dd5dd4a198f683ae6779421b6467c3414",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/diagnostic-inputs.json",
+      "bytes": 1124,
+      "sha256": "eeff0efab9ac4765ccd44c39078e01392ac3fc65c4178d92e2cc6e0b84a05114",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/dispatch.raw.json",
+      "bytes": 794,
+      "sha256": "6573ba3666e2c67253e21e1fdf3e1a09f225754fcb3c0c5976f5771dd2f99287",
+      "internal_schema": null,
+      "internal_schema_version": 3,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/enforce_existing_cache.py",
+      "bytes": 1943,
+      "sha256": "e6abc2607220671201744eeec7698ee42500eb455c9bd8d5ef1611ccf7fe9460",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/outcome.raw.json",
+      "bytes": 392448,
+      "sha256": "f0d13e271901fa21b4deb3b6a9755e5adfdcaa82f25289e69f0199c5ebd2488e",
+      "internal_schema": null,
+      "internal_schema_version": 3,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/overhead-710-prefix.jsonl.gz",
+      "bytes": 32122944,
+      "sha256": "57164b92d4ca694951b8cfe06ea7fd0bd22765732d406273188129eaefd59d4d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/prefix-backup-STARTED.json",
+      "bytes": 249,
+      "sha256": "57f801570b3d85d405f6c07cf9d0437d6c1dd3dc63985a60325e0cebc227bcb0",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/prefix-backup-result.json",
+      "bytes": 974,
+      "sha256": "4a179ba88b581bc653fa237f42d72267ad4b2566fe3333001021af915a8f317b",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/resume-launch-STARTED.json",
+      "bytes": 696,
+      "sha256": "a21a312f35ac079b148ab69c75e5b6d2833637cbaf8cdccdac6d7cad4416f627",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/resume-preflight.json",
+      "bytes": 512,
+      "sha256": "3e6b368c39fed086dee8000556943838c6a7c88c200af8335eee055930014a38",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/resumption-observation.json",
+      "bytes": 564,
+      "sha256": "838e1482b1cb24e9ebda1867ca4810c390b17bd5b74433d0d428b75dcd2497ec",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/s3-account-preflight.json",
+      "bytes": 466,
+      "sha256": "8826235dcc1fe7f8c8210f8bdb416c9ad1df7d3c4160389ef6f4ec00f9a49815",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/s3-prefix-archive-STARTED.json",
+      "bytes": 446,
+      "sha256": "523e5cd363c93cc448d508f72a149aabb42876733d4ff1ce7cf2ca15d4b5d06b",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/s3-prefix-archive-result.json",
+      "bytes": 1512,
+      "sha256": "4b0028696e10850148dc17c6850d74e52855212545ad79a00215ca7317570377",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/settled-cache-recovery-eacdb870-v1/study-update-check.json",
+      "bytes": 609,
+      "sha256": "b6a19991785a1e1e0730a52a49f4b55268bba135d5fd15d7d3551bc4e8059522",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/STARTED.json",
+      "bytes": 299,
+      "sha256": "0a657c9cad3e7a043f14bedc95e36679361ea1df839e695ccf4dc483926ebd7c",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/derive.py",
+      "bytes": 5251,
+      "sha256": "2c998cc4aaf05cb262b6d12d2c7b840edb06332b1f56ef413a7df0efcea11264",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/independent-review-STARTED.json",
+      "bytes": 248,
+      "sha256": "4f290ee66f5b1aa1947958abbb4e33bc5fb2057c149cdfa3b4ae24a9dd594a59",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/independent-review-result.json",
+      "bytes": 5791,
+      "sha256": "bba37a040b5676c69c8d8023fb8398457d8c424530305bb70cabc2680122544b",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/result.json",
+      "bytes": 5937,
+      "sha256": "d41e84864c3e7995f60985d1568c4f608760383809179e481d7f975460ecb083",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/study-update-STARTED.json",
+      "bytes": 299,
+      "sha256": "c2fbd3fcddf65b2942f295a224c510a7e5a5eac04f797ec1a086cdb9f4bac019",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/study-update-result.json",
+      "bytes": 1128,
+      "sha256": "859edc48c236f6d21f9ae7ca0f6bfd20ae9c64c595001fa2675ae99249197869",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-invocation-20261110-v1/update_study.py",
+      "bytes": 3801,
+      "sha256": "da535574fc795aec0a000374532f17d5cba265372dd2e539dd0ec5b130842e4d",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/STARTED.json",
+      "bytes": 404,
+      "sha256": "59236bf5cda7a7b203f0fc2a107e19b01763e184be84f13622d257c9d4662701",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/chunk-00000079.gtrace",
+      "bytes": 4194264,
+      "sha256": "97a3d9a0ca2e77559bb95cc65a22c22076969b659483e8e38222e201b3faadaa",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/chunk-00000080.gtrace",
+      "bytes": 4194264,
+      "sha256": "ac4fab6f890fedcb052347061357264c3ddcba8b3b1a3d0679ead835b97d25df",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/extract.py",
+      "bytes": 5621,
+      "sha256": "16c45b4333bf399b939f524ea0582bd68a9f87eb19c62801e3a754fa9176cf8f",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/independent-review-STARTED.json",
+      "bytes": 233,
+      "sha256": "10a145e7f7f76a2dd0254932a61258ab16d5851299d9e7977b34db1be2f79c61",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/independent-review-result.json",
+      "bytes": 7731,
+      "sha256": "10cf134fdf208e1c866ee431687a2db16fe35dfdd619c326755485d5e1e601fa",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/label-correction-STARTED.json",
+      "bytes": 345,
+      "sha256": "8dd395940d361098499a99fffa6f7558240c757e8ba1a30e7ccdf4de0a7e2b97",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v2.json",
+      "bytes": 87942,
+      "sha256": "647c077cc3d24f1baa67a8076fe4d88d40e38336f75ee9e6287eee34c13ea0f0",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v3.json",
+      "bytes": 88273,
+      "sha256": "7af066ef43a7058b764a11006565431921b132d02c03ef4d1d12e54703792d54",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/result.json",
+      "bytes": 87280,
+      "sha256": "cb0c6cb6abb208cbd71cde9231b8094b08bcf037d06f81b70ac8cab46096c7d3",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/source-semantics.json",
+      "bytes": 2305,
+      "sha256": "e86483eeae8042c0a82dd2c34d5352c5597ac11136727ef2454703786316c205",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/study-update-STARTED.json",
+      "bytes": 362,
+      "sha256": "1ed6cd29c2c52a92e0c009720ec6678faf2d82837f94e4e26b56d3154915da6b",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/study-update-result.json",
+      "bytes": 1322,
+      "sha256": "0aba17a39c102c797a494f03c45822506d7ca8d75a3b10769c40d938c6c2b0cf",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/study-worked-examples-before.html",
+      "bytes": 2777,
+      "sha256": "61e39286361fb270890112709406195ac081939ca97823a8eab4156c9de549ec",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/trace-index-subset.json",
+      "bytes": 453701,
+      "sha256": "283baa44b84c019812044a78e5c8569bd25bc666b9fc9094226b7008ee012ae7",
+      "internal_schema": null,
+      "internal_schema_version": 3,
+      "internal_campaign_id": null,
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/update_study.py",
+      "bytes": 5037,
+      "sha256": "5f589366433773e971312f74ad15cc13f44c3bf2433a3da3f131a56e90fd04f7",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/STARTED.json",
+      "bytes": 391,
+      "sha256": "d4ab7cf03091a3e88a9f9fe784c7f62e9d6804a4302eb4992d93763d40f796dd",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/chunk-00000004.gtrace",
+      "bytes": 973464,
+      "sha256": "5cb4d0f9d29ec7b38fadfeb7aaf026a52a65dc4e72d630ae2007f9deaf65f4fa",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/chunk-00000008.gtrace",
+      "bytes": 828264,
+      "sha256": "43d0cff3b302ad58ad4a1b6eee0e4e3a077e2942f75f1f8c25c59f796225d6da",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/chunk-00000016.gtrace",
+      "bytes": 814712,
+      "sha256": "15e129c5651ca3a6b965a4814657de37761cc9aed53e52382bcbdc88eb74f7db",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/extract.py",
+      "bytes": 1947,
+      "sha256": "f7cb70ebe8d8ecf6cab77a950e1cf0faf3c9c0048eeb2d87b3d1e813d05aba75",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v2/result.json",
+      "bytes": 4547,
+      "sha256": "e55b7663b9adef15415298ba4f028ae3dca262c25d15bada7b3df42b2fae6b67",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v3/STARTED.json",
+      "bytes": 413,
+      "sha256": "8e1e0484679efddf6f49689225e0bfa80cff2fc04f5e4a356752d44a37cbb983",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v3/chunk-00000064.gtrace",
+      "bytes": 4194264,
+      "sha256": "49e4c5f33d76bf169a075814c444999d73e3323f2f4721254ef2b2e6d5dc2adb",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v3/chunk-00000080.gtrace",
+      "bytes": 4194264,
+      "sha256": "ac4fab6f890fedcb052347061357264c3ddcba8b3b1a3d0679ead835b97d25df",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v3/extract.py",
+      "bytes": 1949,
+      "sha256": "37b6f5c9aabfa48af28a16e070b53f8e4d59cba78652a2a1334e60aaaec07a2a",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    },
+    {
+      "path": "Q/worked-join-example-20261110-v1/direct-build-v3/result.json",
+      "bytes": 83155,
+      "sha256": "2d2b08a7944863259501e76cadfcd454a7dea9886afb093c48c38e59c01f6d5c",
+      "internal_schema": null,
+      "internal_schema_version": 1,
+      "internal_campaign_id": "lambda-granular-v3-capture-r10",
+      "json_parseable": true
+    },
+    {
+      "path": "evidence/documentation/history/capture-local-journal-before-consolidation-54d0c16dc79be59c6d948123605fd79d198bd1c87f61868e06e9f5604ea34112.md",
+      "bytes": 11505,
+      "sha256": "54d0c16dc79be59c6d948123605fd79d198bd1c87f61868e06e9f5604ea34112",
+      "internal_schema": null,
+      "internal_schema_version": null,
+      "internal_campaign_id": null,
+      "json_parseable": null
+    }
+  ],
+  "limitations": [
+    "No remote durability or complete archive closure is established by this inventory.",
+    "Active forward-invocation-budget audit and live campaign ledgers/journal/study are excluded.",
+    "Large local fixtures, gzip and trace duplicates are identified here but not added to Git by this action.",
+    "Historical source/result failures and corrections remain visible; an identity entry is not an acceptance claim."
+  ],
+  "cloud_calls": 0,
+  "reserve_access": false
+}
