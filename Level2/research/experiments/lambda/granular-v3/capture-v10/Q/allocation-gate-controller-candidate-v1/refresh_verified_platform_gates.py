@@ -1,6 +1,7 @@
 """Reissue source-bound platform receipts from verified, terminal archived outputs."""
 
 import argparse
+from collections import Counter
 import json
 import sys
 from pathlib import Path
@@ -11,11 +12,15 @@ sys.path.insert(0, str(ROOT / "python"))
 from actions import campaign_lock, digest, run_action
 from archive import verify_sources
 from campaign import configuration, gate_path, mark_gate, require_gate
-from controller import block_ledger_binding, read_records, validate_fault_outcome
+from controller import (block_ledger_binding, calibration_epoch_view, cell_terminal_states,
+                        deployment_generation_cohort, read_records, validate_fault_outcome)
 
 BLOCKS = ("readiness", "calibration", "faults")
 BASELINE = Path(__file__).with_name("platform-revalidation-baseline-v1.json")
 FAULT_BASELINE = Path(__file__).with_name("qualification-gate-refresh-baseline.json")
+TERMINAL_BASELINE = Path(__file__).with_name("stress-calibration-terminal-revalidation-v1.json")
+CAPTURE_COMMANDS = {"fault-capture": "faults", "stress-capture": "stress",
+                    "calibration-capture": "calibration"}
 
 
 def verify_archived_platform(root, config, block, recorded):
@@ -92,23 +97,66 @@ def verify_fault_capture(root, config):
             "historical_receipt_ref": baseline, "artifact_paths": [ledger]}
 
 
+def verify_terminal_capture(root, config, block, recorded):
+    reference = recorded["terminal_receipt_ref"]
+    gate = json.loads(gate_path(root, block).read_text())
+    terminal = root / reference["path"]
+    if (gate["receipt_path"] != reference["path"] or gate["receipt_sha256"] != reference["sha256"]
+            or terminal.resolve() != terminal or not terminal.is_relative_to(root / "evidence/actions")
+            or digest(terminal) != reference["sha256"]
+            or gate["config_sha256"] != digest(root / "config/campaign.json")):
+        raise ValueError("Historical capture receipt changed: " + block)
+    receipt = json.loads(terminal.read_text())
+    binding = block_ledger_binding(root, config, block)
+    ledger = root / binding["ledger_path"]
+    ledger_ref = {"path": binding["ledger_path"], "sha256": binding["ledger_sha256"],
+                  "bytes": ledger.stat().st_size}
+    if (receipt["status"] != "SUCCEEDED" or receipt.get("sealed_receipt")
+            or receipt["result"]["state"] != "CAPTURE_COMPLETE"
+            or binding["terminal_full_block"] is not True
+            or binding != recorded["terminal_binding"] or receipt["outputs"] != [ledger_ref]):
+        raise ValueError("Historical terminal capture binding changed: " + block)
+    order = json.loads((root / binding["order_path"]).read_text())
+    records = read_records(ledger)
+    cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    epoch = calibration_epoch_view(root, config, block, order, records)
+    states = cell_terminal_states(config["blocks"][block], order, records, cohort["current_attempt_ids"], epoch)
+    statuses = Counter(row["terminal_status"] for row in states.values())
+    complete = statuses["COMPLETE"] + statuses["COMPLETE_CARRIED_ORIGINAL_PROOF"]
+    exhausted = {cell: row["feasibility_status"] for cell, row in states.items()
+                 if row["terminal_status"] == "CAP_EXHAUSTED"}
+    if (complete != receipt["result"]["completed_cells"] or complete != recorded["completed"]
+            or len(exhausted) != receipt["result"]["exhausted_cells"]
+            or exhausted != recorded["exhausted_cells"]):
+        raise ValueError("Terminal cell accounting changed: " + block)
+    if block == "stress" and "UNKNOWN" in exhausted.values():
+        raise ValueError("Unknown exhausted stress cells require separate review")
+    return {**receipt["result"], "ledger_binding": binding, "exhausted_cell_feasibility": exhausted,
+            "historical_receipt_ref": reference, "artifact_paths": [ledger]}
+
+
 def run(blocks, apply):
     baseline = json.loads(BASELINE.read_text())["blocks"]
     config = configuration(ROOT)
-    proofs = {
-        ("faults" if block == "fault-capture" else "platform-" + block):
-        verify_fault_capture(ROOT, config) if block == "fault-capture"
-        else verify_archived_platform(ROOT, config, block, baseline[block])
-        for block in blocks
-    }
+    terminal = json.loads(TERMINAL_BASELINE.read_text())["blocks"]
+    proofs = {}
+    for operation in blocks:
+        block = CAPTURE_COMMANDS.get(operation)
+        if block == "faults":
+            proofs[block] = (verify_fault_capture(ROOT, config), FAULT_BASELINE)
+        elif block is not None:
+            proofs[block] = (verify_terminal_capture(ROOT, config, block, terminal[block]), TERMINAL_BASELINE)
+        else:
+            proofs["platform-" + operation] = (
+                verify_archived_platform(ROOT, config, operation, baseline[operation]), BASELINE)
     if apply:
         require_gate(ROOT, "freeze-source")
         require_gate(ROOT, "build")
         verify_sources(ROOT)
-        for gate_name, proof in proofs.items():
+        for gate_name, (proof, baseline_path) in proofs.items():
             binding = proof["ledger_binding"]
             inputs = [
-                Path(__file__), FAULT_BASELINE if gate_name == "faults" else BASELINE, ROOT / "config/campaign.json",
+                Path(__file__), baseline_path, ROOT / "config/campaign.json",
                 ROOT / "evidence/source/freeze.json", ROOT / "evidence/build/manifest.json",
                 ROOT / binding["ledger_path"], ROOT / binding["order_path"],
                 ROOT / proof["historical_receipt_ref"]["path"],
@@ -123,7 +171,7 @@ def run(blocks, apply):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("blocks", nargs="+", choices=(*BLOCKS, "fault-capture"))
+    parser.add_argument("blocks", nargs="+", choices=(*BLOCKS, *CAPTURE_COMMANDS))
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     if args.apply:
