@@ -1,0 +1,69 @@
+{
+  "status": "CURRENT_DEPLOYMENT_RUNTIME_CONTINUITY_BASELINE_VERIFIED",
+  "controller": {
+    "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+    "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "runtime": {
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75"
+  },
+  "deployment_index": {
+    "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+    "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "bytes": 13755
+  },
+  "qualified_function_versions": [
+    {
+      "memory_mb": 1769,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+      "version": "1",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "memory_mb": 3072,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+      "version": "1",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "memory_mb": 6144,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m6144",
+      "version": "1",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "memory_mb": 10240,
+      "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+      "version": "1",
+      "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  ],
+  "bridge_provenance": {
+    "runtime_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "runtime_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "runtime_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "controller_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+    "controller_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "continuity_result_sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+    "candidate_ref": {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+      "bytes": 12344,
+      "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+    },
+    "root_review_ref": {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+      "bytes": 3508,
+      "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+    },
+    "activation_ref": {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+      "bytes": 3732,
+      "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+    }
+  },
+  "scope": "Existing local deployment index and reviewed bridge; no cloud or successor claims."
+}
