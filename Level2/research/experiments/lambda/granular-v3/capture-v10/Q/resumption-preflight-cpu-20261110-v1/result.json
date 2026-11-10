@@ -1,0 +1,14 @@
+{
+  "status": "ONE_SECOND_NATIVE_STACK_SAMPLE_COMPLETE",
+  "utc": "2026-11-10T02:31:09.152943+00:00",
+  "pid": 3037,
+  "sample_sha256": "2b9b30f569fbbe44870631651a90bcc3d1bef8c2a93a9f7f448f36752e8a471a",
+  "observation": "61 of83 main-thread stack samples enter JSON scanner; separate branches may include additional decoder work. No Python caller attribution established.",
+  "physical_footprint_reported": "1.6G",
+  "peak_physical_footprint_reported": "2.2G",
+  "scope": "One-second controller-local sample; not worker resource measurements or full-phase CPU accounting",
+  "process_mutated": false,
+  "source_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

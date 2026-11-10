@@ -1,0 +1,37 @@
+{
+  "diagnosis": "The review loader is a concrete repeated full-ledger scan: for each acknowledged recorder-loss outcome encountered, it rereads and strictly JSON-parses the entire ledger. With a 223 MB ledger and four installed receipt files, this can multiply predispatch JSON scanning and transient allocation. The sample establishes JSON decoding as the hot path but does not by itself attribute every sample to this particular loader; the exact action-level call count was not instrumented.",
+  "evidence": {
+    "controller_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+    "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "sample_observation": "PID 3037; 83 samples; 61 in CPython JSON scanner; physical footprint 1.6 GiB, peak 2.2 GiB. Parent later reported process completed predispatch and dispatched d6410a20-8047-4ddd-9f60-440c7fe3b478; no intervention.",
+    "sample_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/resumption-preflight-cpu-20261110-v1/sample.txt",
+    "sample_sha256": "2b9b30f569fbbe44870631651a90bcc3d1bef8c2a93a9f7f448f36752e8a471a"
+  },
+  "limitations": [
+    "This is source-path diagnosis, not a live profiler attribution or benchmark.",
+    "No evidence was gathered on cost per individual receipt; no ledger was reread for this review.",
+    "The reported dispatch occurred after the sample and is parent-provided status."
+  ],
+  "minimal_future_optimization": "During one run_block invocation, retain raw line bytes alongside read_records parsed rows and build a single attempt_id index of DISPATCH/OUTCOME raw records. Pass the exact indexed pair to reviewed_recorder_capacity_loss instead of reopening/reparsing the ledger per receipt. Preserve strict parsing, unique-pair and settlement-order checks, exact raw hashes, and rerun all receipt/evidence/config/source/preservation checks per call. Keep the snapshot invocation-local and verify ledger identity is unchanged; do not use a process-global cache or cached eligibility.",
+  "observed_utc": "2026-11-10T02:32:28+00:00",
+  "schema_version": 1,
+  "scope": "Read-only predispatch CPU diagnosis for action 8d2f...; no live process intervention, no ledger rescan, no tests, cloud, reserve, or source mutation.",
+  "source_findings": [
+    {
+      "finding": "read_records parses every JSONL row into memory.",
+      "location": "python/controller.py:159-169"
+    },
+    {
+      "finding": "run_block invokes read_records once, then builds each CellState by filtering the full in-memory records list per cell.",
+      "location": "python/controller.py:2742-2749"
+    },
+    {
+      "finding": "Each historical unexpected recorder failure invokes reviewed_recorder_capacity_loss.",
+      "location": "python/controller.py:2812-2821"
+    },
+    {
+      "finding": "The loader receives records but does not use them. It reopens the ledger, strictly parses every raw line to locate one attempt pair, then revalidates the exact receipt and five evidence files.",
+      "location": "python/controller.py:3304-3403"
+    }
+  ]
+}

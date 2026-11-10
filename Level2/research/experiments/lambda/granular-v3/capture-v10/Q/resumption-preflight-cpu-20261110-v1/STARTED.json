@@ -1,0 +1,14 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T02:30:31.873118+00:00",
+  "pid": 3037,
+  "operation": "One-second macOS sample of same live predispatch controller; no source/gate/process mutation",
+  "command": [
+    "sample",
+    "3037",
+    "1",
+    "10",
+    "-file",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/resumption-preflight-cpu-20261110-v1/sample.txt"
+  ]
+}
