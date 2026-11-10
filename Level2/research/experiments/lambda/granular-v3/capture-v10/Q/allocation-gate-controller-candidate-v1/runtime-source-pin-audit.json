@@ -1,0 +1,55 @@
+{
+  "status": "CURRENT_RUNTIME_SOURCE_PIN_DEPENDENCIES_VERIFIED",
+  "source_pins": [
+    {
+      "source": {
+        "path": "python/runtime99_controller_bridge.py",
+        "bytes": 32773,
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      },
+      "consumers": [
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a",
+          "pin_lines": [
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "python/controller.py",
+        "bytes": 218631,
+        "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+      },
+      "consumers": [
+        {
+          "path": "python/expected_failure_accounting.py",
+          "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+          "pin_lines": [
+            23
+          ]
+        },
+        {
+          "path": "python/expected_fault_accounting.py",
+          "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+          "pin_lines": [
+            25
+          ]
+        }
+      ]
+    }
+  ],
+  "dispatch_enforcement": {
+    "resolution": 404,
+    "auditor": 426,
+    "locked": 479,
+    "active_build_ref": 315,
+    "file_stats": 499,
+    "main_role": 522,
+    "auxiliary_roles": 527
+  },
+  "integration_constraint": "A runtime successor needs preserved or revalidated pinned source authority as well as the real index/native continuity proof. Preserve locked index, file-stat, main row, and auxiliary-role enforcement.",
+  "campaign_admission": false
+}
