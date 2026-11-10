@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:34:32.442418+00:00",
+  "action": "Qualify macOS sandbox-exec network denial against an unsandboxed loopback positive control, direct Python process and inherited child process; no AWS requests or scientific replay"
+}

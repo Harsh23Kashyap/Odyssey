@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "OS_NETWORK_DENIAL_LOCAL_PROBES_PASSED",
+  "completed_utc": "2026-11-10T13:35:02.334439+00:00",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+  "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+  "sandbox_executable_sha256": "e3d7a792c58a5d3783d2f7274c82d70062393830d8cb1ded713ca554a470bd2f",
+  "profile_sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+  "script_sha256": "50f6ac4bd6982d608e6d978d5824a3117f7a3b8ef1799652b44824c8c8500c69",
+  "invocations": [
+    {
+      "name": "positive_control_before",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/qualify.py",
+        "--probe",
+        "50652",
+        "allowed"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"connection\": \"SUCCEEDED\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sandbox_direct",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/deny-network.sb",
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/qualify.py",
+        "--probe",
+        "50652",
+        "denied"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"connection\": \"DENIED_OR_FAILED\", \"errno\": 1, \"error\": \"PermissionError\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sandbox_inherited_child",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/deny-network.sb",
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/qualify.py",
+        "--spawn-probe",
+        "50652"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"child\": {\"connection\": \"DENIED_OR_FAILED\", \"errno\": 1, \"error\": \"PermissionError\"}}\n",
+      "stderr": ""
+    },
+    {
+      "name": "positive_control_after",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/qualify.py",
+        "--probe",
+        "50652",
+        "allowed"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"connection\": \"SUCCEEDED\"}\n",
+      "stderr": ""
+    }
+  ],
+  "meaning": "Unsandboxed loopback TCP succeeds before and after. sandbox-exec deny network* causes EPERM/EACCES in the direct Python process and its child, without monkeypatching Python networking.",
+  "limitations": [
+    "This qualifies a local OS denial mechanism, not a completed scientific replay.",
+    "The final exact archived analysis command and numerical runtime still must execute under this profile and reproduce required artifacts.",
+    "Only loopback TCP probes were executed; the profile text denies all network operations, but every protocol or resolver mechanism was not separately probed."
+  ],
+  "aws_calls": 0,
+  "lambda_invocations": 0,
+  "reserve_accessed": false
+}

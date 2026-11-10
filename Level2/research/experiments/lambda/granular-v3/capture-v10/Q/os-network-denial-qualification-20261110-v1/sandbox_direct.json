@@ -1,0 +1,16 @@
+{
+  "name": "sandbox_direct",
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/deny-network.sb",
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/qualify.py",
+    "--probe",
+    "50652",
+    "denied"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"connection\": \"DENIED_OR_FAILED\", \"errno\": 1, \"error\": \"PermissionError\"}\n",
+  "stderr": ""
+}
