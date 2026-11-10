@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "parent_path": "Q/overhead-coverage-635-20261110-v1/derive_snapshot_v2.py",
+  "parent_sha256": "eb30c836843c6cfc49d18aabddf2cda55d00fbf95b6d001a5f39278b454baacc",
+  "candidate_sha256": "9d5d781e7b226cf897d28b8187febd9d81b45d71ae5f58ccca2f0e3ca2b66dd7",
+  "changes": [
+    "Only prefix path/count/byte/hash pins and 635->800 scope labels; frozen cohort/cell-state algorithms unchanged"
+  ]
+}

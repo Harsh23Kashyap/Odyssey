@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T13:51:51+00:00",
+  "scope": "Initial local shape review only. Compared this attempt-specific dispatch/outcome and listed local request/index/helper/auditor refs with the installed _recorder_review_assess identity, correctness, bounded recorder-loss, retained-workspace, and NOT_RUN auditor predicates. Full-GET preservation verification is still in progress; no eligibility/acknowledgement decision.",
+  "status": "INITIAL_SHAPE_PASS_PRESERVATION_VERIFICATION_PENDING",
+  "attempt_id": "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+  "block": "overhead",
+  "cell_id": "Q3-sf10-m6144-n2-on",
+  "checks": {
+    "request_observation_identity_and_build_bind": true,
+    "dispatch_request_path_and_raw_hash_bind": true,
+    "query_identity_platform_and_only_archive_qualification_failure": true,
+    "exact_bounded_recorder_reason_set_wait_and_balanced_counters": true,
+    "partial_capture_helper_and_not_run_auditor_shape": true
+  },
+  "evidence_hashes": {
+    "dispatch.raw.json": {
+      "bytes": 791,
+      "sha256": "6dabbf32ed2738feb6500b728754f4f4837b202649306edf57c427381d622979"
+    },
+    "outcome.raw.json": {
+      "bytes": 883302,
+      "sha256": "7dc9a32a5523297c0540fcc10819d5e5683091f0063943f0c225ba24db8f6734"
+    },
+    "preservation-inputs.json": {
+      "bytes": 1962,
+      "sha256": "73044d81ea9e9cfcd566aad084100c754fbacbcd69caf7abcc27a8de8a6393e3"
+    },
+    "controller.py": {
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "request.json": {
+      "bytes": 88100,
+      "sha256": "6dd647b158104c571e6c4cad5317df2d17c9ba054076afcee57940d75f1bc1cd"
+    },
+    "artifact-index.json": {
+      "bytes": 22601,
+      "sha256": "549deabd95e84c88e3feade43e7e750162a3e586e8e30f01a94ce26bbd4698b1"
+    },
+    "helper-capture-join.json": {
+      "bytes": 1222,
+      "sha256": "fbbb7c9e54500a842a385ccb5ac2d1c4dfe63db272fcba9b6ee54986fe33fa78"
+    },
+    "trace-auditor-receipt.json": {
+      "bytes": 3623,
+      "sha256": "94bfff94482dcbe76b8770eb192ba3da9c0e8a9beef75fc7d06c237c0ce785e6"
+    },
+    "trace-audit.json": {
+      "bytes": 363,
+      "sha256": "d9400804ec3dc6bfb28cf4432f5b4807970cba9eac4c613bcd16339572f89507"
+    }
+  },
+  "observed": {
+    "query_success": true,
+    "query_correct": true,
+    "correctness_success": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "collector_s3_capture_complete": true,
+    "trace_complete": false,
+    "archive_complete": false,
+    "cleanup_success": false,
+    "benchmark_eligible": false,
+    "cohort": "excluded",
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "cleanup_errors": [],
+    "failure": null,
+    "controller_terminal_failure": null,
+    "attempted_events": 1916780,
+    "written_events": 1850772,
+    "rejected_events": 66008,
+    "attempted_equals_written_plus_rejected": true,
+    "configured_producer_wait_ms": 100,
+    "producer_max_wait_ns": 100054788,
+    "recorder_failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "helper_status": "INCOMPLETE",
+    "helper_archive_complete": true,
+    "helper_resources_complete": true,
+    "helper_declared_resources_complete": true,
+    "helper_worker_prefix_unchanged": true,
+    "final_workspace_cleanup": false,
+    "helper_retention_integrity_complete": true,
+    "helper_retention_chunk_count": 122,
+    "helper_resource_identity_audit_complete": true,
+    "helper_resource_identity_sample_count": 742,
+    "trace_auditor_status": "NOT_RUN",
+    "trace_auditor_byte_verification_complete": false,
+    "trace_audit_status": "NOT_RUN",
+    "trace_chunk_count": 122,
+    "terminal_settlement_reported_by_preservation_inputs": {
+      "DISPATCH": 800,
+      "OUTCOME": 800
+    },
+    "aws_request_id": "3a0aa754-894c-4df8-bbb6-5b502dcdf2af",
+    "platform_request_id": "3a0aa754-894c-4df8-bbb6-5b502dcdf2af",
+    "helper_request_id": "3a0aa754-894c-4df8-bbb6-5b502dcdf2af",
+    "request_trace_enabled": true,
+    "expected_build_sha": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "dispatch_build_sha": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "index_auditor_receipt_sha_matches": true
+  },
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "receipt_creation_or_publication": false,
+    "reserve_access": false,
+    "source_gate_ledger_changes": false
+  },
+  "pending_blockers": [
+    "Archive preservation/full declared-object GET and SHA verification has not completed in this review; no final recorder receipt eligibility determination.",
+    "The preservation-inputs file reports an 800 DISPATCH / 800 OUTCOME closed ledger prefix, but this review did not re-read the 428879297-byte raw ledger prefix.",
+    "Trace archive remains incomplete and auditor trace analysis is NOT_RUN; no trace promotion or benchmark eligibility."
+  ],
+  "review_findings": [
+    "The five shape predicates match this attempt\u2019s local evidence: exact request path/hash, request/outcome identity and build binding, correct query/platform and only TRACE_ARCHIVE_AUDIT_INCOMPLETE qualification failure, the exact three recorder failure reasons with 100 ms configured wait and balanced counters, and retained partial helper plus NOT_RUN auditor state.",
+    "Counters: attempted 1916780 = written 1850772 + rejected 66008; producer max wait 100054788 ns.",
+    "The outcome remains excluded and charged; this initial shape review does not authorize retries or alter caps/cohort."
+  ],
+  "started_receipt_sha256": "b4b287fc81dd993c61e4ed50fde28a2f06d635682f570ca2decc0f00a696b5a5",
+  "preservation_inputs_status": "SETTLED_EXCLUDED_PAIR_PRESERVED",
+  "preservation_inputs_recorded_utc": "2026-11-10T13:47:36.402912+00:00",
+  "terminal_action_id": "0ec2bb2652a948b584f2216f56b5c9a4",
+  "ledger_prefix_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 428879297,
+    "sha256": "77eba1f3733aa904dc8bd5f0ed4b8dc1e8d2aaec7b424284b9040e710e19b700",
+    "counts": {
+      "DISPATCH": 800,
+      "OUTCOME": 800
+    }
+  },
+  "query_invoked": false,
+  "reserve_accessed": false
+}

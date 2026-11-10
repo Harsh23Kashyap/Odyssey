@@ -1,0 +1,5 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:48:37.465403+00:00",
+  "scope": "Copy exact terminal 800-pair overhead ledger only; no reserve or ledger mutation"
+}

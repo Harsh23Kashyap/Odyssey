@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ACTUAL_PAUSE_AND_COVERAGE_DOCUMENTED",
+  "completed_utc": "2026-11-10T13:54:33.190536+00:00",
+  "journal_after_sha256": "410a5682d88a82b6f0fcf52c1d524eeae6f2dfff66f7457ea0a44cdcf7d23062",
+  "study_after_sha256": "1a3081419976667d5e2007b40aa03aeba3e69a66dcd6a7ba9f6b11eca35e92ce",
+  "visual_render_verified": false,
+  "receipt_published": false,
+  "query_invoked": false
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:54:33.125451+00:00",
+  "operation": "Record actual settled 800/800 pause and exact overhead coverage; partial archive verification still running",
+  "journal_before_sha256": "d35b8a7fb6a6dac595d18d0146658818cff45a0c69cf67c951e85153d4a50f30",
+  "study_before_sha256": "6bcdaa5739fceda4d0a226c30ddfd181c17896a55b91c0db4514eeeb0c6ab608"
+}
