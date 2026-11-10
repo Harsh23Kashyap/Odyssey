@@ -1,0 +1,5 @@
+{
+  "status": "CHECK_FAILED",
+  "utc": "2026-11-10T08:14:22.100463+00:00",
+  "reason": "Verifier expected five links but authored fragment contains four; all source value assertions had passed before link-count assertion. Correct only verifier expectation, retain authored evidence links."
+}

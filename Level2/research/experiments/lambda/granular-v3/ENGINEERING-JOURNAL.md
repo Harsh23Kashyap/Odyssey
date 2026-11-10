@@ -633303,3 +633303,8 @@ The saved metadata registry resolves page `330213`'s exact file and column ident
 ### Independent worked-example review, 2026-11-10
 
 The bounded independent review found no substantive value mismatch. It reverified the raw outcome hash/length and qualification, exact node metrics, all 23,831 records of the selected 4,194,264-byte chunk, 14 probe-tree events across six successful paired spans, nine page events, registry resolution and pinned Parquet byte-counter semantics. It did not reverify the entire trace or claim campaign completion. Its optional provenance note is addressed by a supplemental receipt that pins both the raw outcome and exact trace-index subset, proves that subset is reconstructible from the raw index with only chunk 107 selected, and checks that both registries equal the saved identity resolution. Earlier receipts remain unchanged. [Independent review](capture-v10/Q/worked-examples-independent-review-20261110-v1/independent-review.json) · [provenance supplement](capture-v10/Q/worked-parquet-page-20261110-v1/identity-provenance-result.json).
+
+
+### Study guide worked examples, 2026-11-10
+
+The existing HTML study guide now includes the independently reviewed page and direct join-probe examples with exact values, provenance links and overlap/scope limitations. It distinguishes the historical 564/564 recovery checkpoint from the continuing live capture. The HTML parser passed; a visual rendering has not yet been verified. No measurement source, gate or reserve evidence changed. [Update receipt](capture-v10/Q/study-worked-examples-20261110-v1/result.json).

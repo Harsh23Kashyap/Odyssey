@@ -1,0 +1,18 @@
+{
+  "status": "REVIEWED_EXAMPLES_ADDED_TO_STUDY_GUIDE",
+  "utc": "2026-11-10T08:13:31.997437+00:00",
+  "after_sha256": "d522d679c3a455c988f3943b31fef220139961bfbf46ec42548f3530eb71b93d",
+  "checks": {
+    "unique_new_section": true,
+    "source_measurements_asserted": true,
+    "html_parser": "PASS",
+    "git_whitespace_check": "PASS",
+    "all_join_duration_pairs_match_saved_tree": true,
+    "column_codec_registry_matches": true,
+    "all_four_local_evidence_links_exist": true
+  },
+  "visual_render": "NOT_VERIFIED",
+  "measurement_source_changed": false,
+  "reserve_access": false,
+  "first_check_failure": "first-check-failure.json"
+}

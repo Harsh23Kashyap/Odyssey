@@ -1,0 +1,9 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T08:13:31.988550+00:00",
+  "purpose": "Add reviewed bounded examples to existing study guide; link evidence; clarify historical recovery checkpoint",
+  "path": "Level2/reports/study-guide/edinburgh-study-guide.html",
+  "before_sha256": "bead45896920b2746eb5dc203272dcc6c83fff6ec73711b5fae6de92d068a120",
+  "review_sha256": "d4bbb071a4dff7ebfeb6f7bab2cf32903947d228d6750e735ab7761b1fad1024",
+  "measurement_source_changed": false
+}
