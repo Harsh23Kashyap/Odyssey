@@ -1,0 +1,51 @@
+name: Edinburgh actual bootstrap trace-cap pressure
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-actual-bootstrap-pressure.yml]
+permissions:
+  contents: read
+concurrency:
+  group: edinburgh-actual-bootstrap-pressure
+  cancel-in-progress: false
+jobs:
+  pressure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Level2/research/experiments/lambda/granular-v3/capture-v10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/actual-bootstrap-pressure-20261111-v1/
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/full_bootstrap_container-runtime-v4.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/current-request-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/candidate-inputs-v1.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/execute_fixture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-qualification-v1/stage_runtime_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-bootstrap-hosted-launch-v1/download_inputs.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v2/pressure_fixture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/bounded-async-chunk-commit-v1/phase-b-runtime-overlay-v1/overlay-files.original.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/active-build-manifest.json
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/python/exporter_memory_fixture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/python/telemetry_memory_fixture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/python/helper_capture.py
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py
+      - name: Run one isolated production bootstrap and helper fixture
+        env:
+          CURRENT_BOOTSTRAP_CREDENTIAL_EXPIRY_UTC: ${{ secrets.BOOTSTRAP_PRESSURE_EXPIRY_UTC }}
+          BOOTSTRAP_PRESSURE_READ_0: ${{ secrets.BOOTSTRAP_PRESSURE_READ_0 }}
+          BOOTSTRAP_PRESSURE_READ_1: ${{ secrets.BOOTSTRAP_PRESSURE_READ_1 }}
+          BOOTSTRAP_PRESSURE_READ_2: ${{ secrets.BOOTSTRAP_PRESSURE_READ_2 }}
+          BOOTSTRAP_PRESSURE_READ_3: ${{ secrets.BOOTSTRAP_PRESSURE_READ_3 }}
+          BOOTSTRAP_PRESSURE_READ_4: ${{ secrets.BOOTSTRAP_PRESSURE_READ_4 }}
+        run: python3 -B Q/actual-bootstrap-pressure-20261111-v1/run_hosted.py
+      - name: Preserve fixture result on S3
+        if: always()
+        env:
+          BOOTSTRAP_PRESSURE_RESULT_WRITE: ${{ secrets.BOOTSTRAP_PRESSURE_RESULT_WRITE }}
+        run: python3 -B Q/actual-bootstrap-pressure-20261111-v1/upload_result.py
