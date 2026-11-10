@@ -1,0 +1,23 @@
+{
+  "finished_utc": "2026-11-10T20:35:47.638958+00:00",
+  "lambda_invoked": false,
+  "local_source_modified": false,
+  "put_status": "CREATED_CONDITIONALLY",
+  "query_invoked": false,
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 271415126,
+    "etag": "\"5ffa20497365129f9c73e962e381810e\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+    "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "source_ref": {
+    "bytes": 271415126,
+    "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+    "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd"
+  },
+  "status": "ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+}

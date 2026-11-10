@@ -1,0 +1,221 @@
+{
+  "approved_plan_sections": {
+    "modeling": "PLAN.md \u00a712, lines 878-1005",
+    "runbook_and_acceptance": "PLAN.md \u00a715, lines 1074-1185"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "command_templates_not_executed": [
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py model-inputs4 --manifest <DISCOVERY_BINDING_SPEC>",
+      "purpose": "Emit/validate discovery input closure after exact discovery records and qualification evidence exist."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py model-inputs4 --manifest <AUXILIARY_BINDING_SPEC>",
+      "purpose": "Emit/validate qualified T auxiliary closure after exact W/T evidence exists."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py freeze-model --model-runbook <RUNBOOK_UNDER_evidence/qualification> --model-runbook-sha256 <RUNBOOK_SHA256>",
+      "purpose": "Frontdoor dispatches to model-freeze4 using runbook discovery and qualified_T refs; paths cannot be overridden."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py model-refit4",
+      "purpose": "Exact reproducibility check of frozen discovery bundle; requires freeze-source/freeze."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py confirmation",
+      "purpose": "Collect current confirmation after model freeze; each dispatch persists its frozen prediction before invocation."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py platform --block confirmation",
+      "purpose": "Build the existing platform-confirmation evidence required for model-report4."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py model-report4 --manifest <EVALUATION_AUTHORITY> --model-runbook <RUNBOOK> --model-runbook-sha256 <RUNBOOK_SHA256>",
+      "purpose": "One-shot frozen evaluation; evaluation authority must bind exact confirmation input manifest, prediction receipts, feasibility, frozen model, report output."
+    },
+    {
+      "argv": "<PINNED_CONTROLLER_RUNTIME_V1_PYTHON> <CAP>/python/campaign.py replay --offline --model-runbook <RUNBOOK_WITH_REPLAY_ROLE> --model-runbook-sha256 <RUNBOOK_SHA256>",
+      "purpose": "Frontdoor dispatches to model-replay4 using exact runbook replay role; do not supply --manifest override on alias route."
+    }
+  ],
+  "findings": {
+    "blocker_for_confirmation_report": "CONFIRMED installed producer gap: model-inputs4/execute_binding_spec and population_assembler.assemble reject confirmation_current and are limited to discovery/auxiliary. Yet model-report4 and evaluate_once require an STAGED_MODEL_INPUT_CLOSURE_V1 for confirmation_current plus an evaluation authority. Existing evaluation_manifest helper only signs a supplied inputs/receipts/feasibility bundle; it does not create the required confirmation input closure. Unless an already approved external exact-byte builder exists, a separately reviewed narrowly scoped confirmation_current input-closure builder is required before schema4 report; do not bypass with legacy report or relax the block/path guards.",
+    "os_network_denied_acceptance": "SOURCE_EVIDENCE_GAP: schema4 replay has Python-level socket/subprocess monkeypatching and explicitly records NOT_OS_SANDBOX. Plan section15 requires network-disabled offline replay. Use an external OS-level network-disabled execution environment and preserve its evidence; this need not alter frozen model source if such a runner is available.",
+    "runbook_integration": "No new model-operation candidate is required. The small EXPLICIT_SCHEMA4_RUNBOOK_V1 document and its role manifest refs/hashes must be authored after their upstream output bytes exist; a single runbook cannot prebind unknown post-confirmation output hashes. Keep versions immutable and pass the exact runbook path+SHA to each operation.",
+    "source_candidate_for_discovery_freeze_refit_replay": "NOT_REQUIRED by this source audit: installed operations already provide strict gated schema4 routes; dynamic manifests are data-dependent outputs."
+  },
+  "inputs": {
+    "approved_plan": {
+      "bytes": 54723,
+      "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+      "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+    },
+    "audit_started": {
+      "bytes": 259,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-work-readiness-audit-20261111-v1/STARTED.json",
+      "sha256": "de1d3ad4f140010ff453f8b56d4fef71841d24537ae0deef7d065a9428d7d18a"
+    },
+    "campaign_config": {
+      "bytes": 11084,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "campaign_entrypoint": {
+      "bytes": 143524,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+    },
+    "controller_prediction_bridge": {
+      "bytes": 597,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    "installed_controller": {
+      "bytes": 218631,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "operation_aliases": {
+      "bytes": 25103,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py",
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    "post_overhead_gate_inventory": {
+      "bytes": 1057,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-recorder-loss-review-rebind-20261110-v1/post-overhead-gate-inventory.json",
+      "sha256": "9e32f8120ec25677ba25629eac6418a449b4c5fdf62379ba2473c202f6894ef2"
+    },
+    "post_overhead_sequence_proposal": {
+      "bytes": 1750,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-recorder-loss-review-rebind-20261110-v1/post-overhead-sequence-proposal.json",
+      "sha256": "38bbceb26307ffe601bbf559886d56a649888b8456567a58032eaa81f161b584"
+    },
+    "runbook_source_contract": {
+      "bytes": 9393,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    "schema4_operation_hook": {
+      "bytes": 3616,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/operations_hook.py",
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    "schema4_pipeline": {
+      "bytes": 26817,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    "schema4_population_assembler": {
+      "bytes": 6851,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    "schema4_population_entrypoint": {
+      "bytes": 4249,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    "schema4_protocol": {
+      "bytes": 6037,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272"
+    },
+    "schema4_refit": {
+      "bytes": 2345,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/refit.py",
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    "schema4_runbook_frontdoor": {
+      "bytes": 12216,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/cli.py",
+      "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+    },
+    "schema4_runtime": {
+      "bytes": 30840,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/runtime/schema4.py",
+      "sha256": "5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac"
+    }
+  },
+  "limitations": [
+    "The gate inventory and post-overhead sequence are dated Q metadata; no gate files were read and their statuses are not asserted current.",
+    "No actual schema4 runbook or role manifest was inspected; actual runbook path/hash and model input refs remain data-dependent and unverified.",
+    "The exact absolute controller-runtime-v1 Python executable was not in the allowed source/config records; command templates deliberately require the already pinned runtime value.",
+    "No reserve payload, outcome, log, gate or private artifact was inspected.",
+    "No campaign command, cloud call, model fit, test, source/gate write or dispatch was performed."
+  ],
+  "not_performed": {
+    "campaign_commands": false,
+    "cloud_calls": false,
+    "dispatch": false,
+    "gate_file_reads": false,
+    "model_fit": false,
+    "private_artifact_access": false,
+    "reserve_access": false,
+    "source_or_gate_edits": false,
+    "tests": false
+  },
+  "required_operations_and_inputs": {
+    "confirmation_report": "Confirmation dispatch creates prediction receipts from the frozen model, but after confirmation settles a STAGED_MODEL_INPUT_CLOSURE_V1 with block confirmation_current and complete per-attempt sidecars/requests/identities/feasibility is needed before a STAGED_EVALUATION_AUTHORITY_V1 can be made. Then run schema4 `report`/model-report4 through a runbook with `evaluation` role; report is one-shot/no-tuning.",
+    "discovery_and_T_data": "After qualification/operator-mapping, collect auxiliary then discovery under their existing block and platform gates. Each block needs an NATIVE_MODEL_POPULATION_BINDING_V1 spec covering all attempt inputs and required artifacts (ledger, mapping, admission, source_freeze, protocol, feasibility, every request/identity artifact and qualification sidecar). Auxiliary additionally requires exact T role, parent validation, T catalog/descriptors and qualified W role references.",
+    "freeze": "Use the existing schema4 `freeze-model` frontdoor with a pinned runbook/hash containing exact `discovery` and `qualified_T` manifest refs. It dispatches `model-freeze4`; existing operation fits/freezes the schema4 bundle. Do not use legacy schema3 `freeze`.",
+    "pre_fit_gates": "Use the preserved ordinary post-overhead sequence proposal only as a runbook: required readiness/stress/calibration/overhead/fault raw gates, current platform readiness/stress/calibration/overhead/fault, qualification, and operator-mapping. It is explicitly not executed; the gate-inventory snapshot dated 2026-11-10T18:29Z reported qualification missing and platform-calibration/faults/operator-mapping requiring check/refresh. This was not revalidated as current gate state.",
+    "refit": "Run installed `model-refit4` after freeze-source/freeze gates. It compares the entire discovery fit to the frozen schema4 bundle and writes a result receipt only.",
+    "replay": "After report, run `replay --offline` through a runbook with exact `replay` role or direct `model-replay4`; it verifies frozen inputs/predictions and report equality. Required local analysis refs must be present and hash-matching; full raw trace cache is not implied by the owner-approved bounded-cache amendment."
+  },
+  "reviewed_utc": "2026-11-10T20:35:14+00:00",
+  "schema_version": 1,
+  "scope": "Read-only source/config/approved-plan audit of schema-four discovery fitting/freezing, current-confirmation report, replay, and discovery refit prerequisites. No reserve payload, outcome, log, gate file, or private artifact was opened. No campaign commands, tests, cloud operations, source/gate edits, or model fitting were performed.",
+  "source_pointers": {
+    "alias_routes": {
+      "lines": "211-231",
+      "notes": "run --until discovery expands to auxiliary/platform-auxiliary/discovery/platform-discovery; replay --offline strips the flag then schema4 frontdoor maps replay through the pinned runbook.",
+      "path": "python/operations.py"
+    },
+    "campaign_entrypoint": {
+      "lines": "1786-1788, 1886-1913, 1931-1937, 2141-2240",
+      "notes": "Routes schema4 commands to operations hook; existing compatibility freeze/report/replay route remains distinct; parser requires runbook flags for direct schema4 freeze/report/replay; creates action receipts with sys.executable.",
+      "path": "python/campaign.py"
+    },
+    "confirmation_predictions": {
+      "lines": "2507-2513",
+      "notes": "Frozen schema4 prediction receipt is prepared and persisted before each confirmation DISPATCH.",
+      "path": "python/controller.py"
+    },
+    "discovery_refit": {
+      "lines": "5-38",
+      "notes": "Exact discovery-only reproduction; validates frozen schema4 model, reuses its production and auxiliary manifests, rebuilds and compares the entire bundle, writes no replacement model, no confirmation/reserve read.",
+      "path": "python/model_production_adapter/refit.py"
+    },
+    "offline_guard": {
+      "lines": "117-120, 126-145",
+      "notes": "Patches Python socket/DNS/create_connection and subprocess.Popen/os.system; replay receipt explicitly labels this PYTHON_SOCKET_SUBPROCESS_DENIED_NOT_OS_SANDBOX.",
+      "path": "python/model_production_adapter/pipeline.py"
+    },
+    "population_assembler": {
+      "lines": "6-58",
+      "notes": "Assembler only permits discovery/auxiliary, requires ledger/mapping/admission/source-freeze/protocol, complete DISPATCH-to-terminal closure and attempt_inputs for every attempt; emits STAGED_MODEL_INPUT_CLOSURE_V1 after native validation.",
+      "path": "python/model_production_adapter/population_assembler.py"
+    },
+    "population_binding": {
+      "lines": "31-57",
+      "notes": "model-inputs4 binding spec accepts only discovery or auxiliary, gates source/build/qualification/operator mapping and block/platform gates, verifies each per-attempt request and identity evidence reference, then invokes native assembly.",
+      "path": "python/model_production_adapter/population.py"
+    },
+    "runbook_contract": {
+      "lines": "73-106, 108-150",
+      "notes": "Runbook lives under evidence/qualification, is exact SHA-bound and limited to schema EXPLICIT_SCHEMA4_RUNBOOK_V1 and model_schema_version 4; includes campaign and source-contract SHA; permitted roles are discovery, qualified_T, evaluation, replay, all size/SHA-bound. freeze requires discovery+qualified_T; report requires evaluation; replay requires replay. Frontdoor maps freeze-model/report/replay --offline to schema4 commands and disallows manifest override.",
+      "path": "python/model_production_adapter/cli.py"
+    },
+    "schema4_freeze_report_replay": {
+      "lines": "44-62, 119-145",
+      "notes": "Verification accepts confirmation_current only with allow_confirmation, but evaluation requires a prebuilt input manifest. evaluation_manifest signs an STAGED_EVALUATION_AUTHORITY_V1 referencing input manifest, receipts, feasibility, frozen model and report path. Replay reruns evaluation and requires exact report equality under application-level offline guard.",
+      "path": "python/model_production_adapter/pipeline.py"
+    },
+    "schema4_prerequisites": {
+      "lines": "6-30",
+      "notes": "model-freeze4 requires freeze-source, build, qualification, discovery/platform-discovery, auxiliary/platform-auxiliary, and operator-mapping. model-report4 requires freeze-source/freeze/confirmation/platform-confirmation. model-replay4 requires freeze-source/freeze/report. model-refit4 requires freeze-source/freeze.",
+      "path": "python/model_production_adapter/operations_hook.py"
+    }
+  },
+  "status": "SOURCE_REVIEW_COMPLETE_WITH_ONE_SCHEMA4_CONFIRMATION_INPUT_BLOCKER"
+}

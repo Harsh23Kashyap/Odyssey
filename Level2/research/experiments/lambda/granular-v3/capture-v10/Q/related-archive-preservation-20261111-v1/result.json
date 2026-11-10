@@ -1,0 +1,56 @@
+{
+  "finished_utc": "2026-11-10T20:37:59.755628+00:00",
+  "items": [
+    {
+      "finished_utc": "2026-11-10T20:35:47.638958+00:00",
+      "lambda_invoked": false,
+      "local_source_modified": false,
+      "put_status": "CREATED_CONDITIONALLY",
+      "query_invoked": false,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 271415126,
+        "etag": "\"5ffa20497365129f9c73e962e381810e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+        "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "reserve_access": false,
+      "source_ref": {
+        "bytes": 271415126,
+        "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+        "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd"
+      },
+      "status": "ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+    },
+    {
+      "finished_utc": "2026-11-10T20:37:59.754261+00:00",
+      "lambda_invoked": false,
+      "local_source_modified": false,
+      "put_status": "CREATED_CONDITIONALLY",
+      "query_invoked": false,
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 30004786,
+        "etag": "\"66426a2cdbaf9406afb2529851fa6b6f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "reserve_access": false,
+      "source_ref": {
+        "bytes": 30004786,
+        "path": "Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+        "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9"
+      },
+      "status": "ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+    }
+  ],
+  "lambda_invoked": false,
+  "local_sources_modified": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "status": "BOTH_RELATED_ARCHIVES_FULL_GET_VERIFIED"
+}

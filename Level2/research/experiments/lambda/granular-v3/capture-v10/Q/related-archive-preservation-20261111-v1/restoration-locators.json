@@ -1,0 +1,34 @@
+{
+  "status": "S3_RESTORATION_LOCATORS_FOR_VERIFIED_SUPPLEMENTARY_ARCHIVES",
+  "recorded_utc": "2026-11-10T20:38:48.124531+00:00",
+  "source_result_sha256": "0f1481434486bbc9f7a5fa846b131affc1d71af1b9006812011a90da566a4882",
+  "items": [
+    {
+      "local_path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 271415126,
+        "etag": "\"5ffa20497365129f9c73e962e381810e\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd/source-evidence.tar.gz",
+        "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    },
+    {
+      "local_path": "Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+      "remote_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 30004786,
+        "etag": "\"66426a2cdbaf9406afb2529851fa6b6f\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      }
+    }
+  ],
+  "restoration_rule": "Full GET each exact key (with VersionId if present), verify bytes and SHA before use; do not infer versioning from an ETag. Raw archive files are retained locally at this checkpoint.",
+  "local_files_evicted": false,
+  "full_campaign_archive_closed": false
+}

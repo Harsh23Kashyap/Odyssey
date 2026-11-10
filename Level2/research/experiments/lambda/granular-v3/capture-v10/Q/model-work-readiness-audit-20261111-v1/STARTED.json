@@ -1,0 +1,5 @@
+{
+  "scope": "Read-only audit of approved schema4 model workflow prerequisites from plan and installed source/config/runbook; no reserve payload/outcome/log/gate/private artifact access.",
+  "started_utc": "2026-11-10T20:27:11+00:00",
+  "status": "STARTED"
+}

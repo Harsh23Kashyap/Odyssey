@@ -1,0 +1,13 @@
+{
+  "item": {
+    "bytes": 271415126,
+    "name": "source-evidence.tar.gz",
+    "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+    "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd"
+  },
+  "lambda_invoked": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "started_utc": "2026-11-10T20:19:57.395982+00:00",
+  "status": "STARTED"
+}

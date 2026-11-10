@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "bytes": 271415126,
+      "name": "source-evidence.tar.gz",
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+      "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd"
+    },
+    {
+      "bytes": 30004786,
+      "name": "operator-metrics.jsonl.gz",
+      "path": "Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+      "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9"
+    }
+  ],
+  "lambda_invoked": false,
+  "operation": "Conditional S3 preservation of two preexisting local archive files; no local copy",
+  "query_invoked": false,
+  "reserve_access": false,
+  "started_utc": "2026-11-10T20:19:56.550987+00:00",
+  "status": "STARTED"
+}

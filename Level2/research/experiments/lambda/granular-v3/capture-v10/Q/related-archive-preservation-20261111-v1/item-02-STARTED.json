@@ -1,0 +1,13 @@
+{
+  "item": {
+    "bytes": 30004786,
+    "name": "operator-metrics.jsonl.gz",
+    "path": "Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+    "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9"
+  },
+  "lambda_invoked": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "started_utc": "2026-11-10T20:35:47.639457+00:00",
+  "status": "STARTED"
+}
