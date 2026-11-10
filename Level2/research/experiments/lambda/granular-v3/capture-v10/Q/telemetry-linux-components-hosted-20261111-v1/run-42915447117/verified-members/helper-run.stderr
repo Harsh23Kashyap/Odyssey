@@ -1,0 +1,1 @@
+GRANULAR_TELEMETRY_ALLOC_FAILURE kind=REQUESTED_BYTE_CAP requested_bytes=2097152 cap_bytes=32505856 live_bytes=31457828 high_water_bytes=31457828 denied_allocations=1 vm_size_available=1 vm_size_bytes=3301376

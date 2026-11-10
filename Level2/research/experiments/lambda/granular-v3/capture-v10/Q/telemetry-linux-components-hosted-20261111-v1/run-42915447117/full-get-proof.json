@@ -1,0 +1,21 @@
+{
+  "schema": "telemetry-linux-component-full-get-proof-v1",
+  "status": "FULL_REMOTE_COMPONENT_RESULT_ARCHIVE_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/telemetry-components-results/f43530da-9c96-49da-9e11-3b89f413b9c0/results.zip",
+  "put_performed": true,
+  "put_actor": "GitHub hosted component job 42915447117",
+  "root_put_performed": false,
+  "full_get": {
+    "bytes": 8321,
+    "sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee"
+  },
+  "etag": "\"f5cf077bbfd5cf10c9f942ff93c69b7f\"",
+  "version_id": null,
+  "member_count": 22,
+  "all_members_size_sha_verified": true,
+  "github_run_id": "42915447117",
+  "archive_path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/results.zip",
+  "campaign_admission": false,
+  "lambda_invoked": false
+}

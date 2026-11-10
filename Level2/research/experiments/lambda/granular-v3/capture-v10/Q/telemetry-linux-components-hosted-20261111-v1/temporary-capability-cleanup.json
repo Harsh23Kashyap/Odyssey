@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-10T22:34:32.063997+00:00",
+  "status": "TASK_CREATED_GITHUB_SECRETS_DELETED_AFTER_VERIFIED_RESULTS",
+  "items": [
+    {
+      "name": "TELEMETRY_COMPONENT_LAYER_READ_URL",
+      "deleted": true
+    },
+    {
+      "name": "TELEMETRY_COMPONENT_RESULT_WRITE_URL",
+      "deleted": true
+    }
+  ],
+  "presigned_urls_revoked": false,
+  "remaining_url_policy": "Original one-hour expiry; conditional write key already exists so overwrite denied. No capability value retained locally."
+}

@@ -1,0 +1,1 @@
+{"status":"PASS_COMPONENT_ONLY","cap_bytes":32505856,"live_bytes":548,"high_water_bytes":31457828,"denied_allocations":1,"cap_denial_observed":true,"recovery_after_denial":true,"coverage":"Rust GlobalAlloc only; excludes native malloc/mmap, stacks, RSS"}

@@ -1,0 +1,34 @@
+{
+  "status": "EXISTING_CACHE_ENFORCEMENT_PASSED",
+  "result": {
+    "status": "CACHE_WITHIN_POLICY",
+    "managed_local_bytes": 729104392,
+    "pinned_trace_bytes": 729104392,
+    "free_bytes": 51846320128,
+    "max_bytes": 17179869184,
+    "scope": "MANAGED_TRACE_AND_DATASET_PAYLOADS",
+    "approved_total_max_bytes": 17179869184,
+    "proof_reserved_bytes": 0,
+    "proof_actual_bytes": 0,
+    "combined_actual_bytes": 729104392
+  },
+  "cache_numeric_observations": [
+    {
+      "event": "managed_local",
+      "total_bytes": 729104392,
+      "pinned_bytes": 729104392
+    },
+    {
+      "event": "disk_free",
+      "bytes": 51846320128
+    },
+    {
+      "event": "disk_free",
+      "bytes": 51846320128
+    }
+  ],
+  "finished_utc": "2026-11-10T22:39:37.109328+00:00",
+  "ledger_unchanged": true,
+  "query_invoked": false,
+  "source_modified": false
+}

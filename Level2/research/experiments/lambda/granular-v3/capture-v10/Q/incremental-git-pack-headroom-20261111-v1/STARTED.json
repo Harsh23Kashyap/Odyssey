@@ -1,0 +1,14 @@
+{
+  "schema": "incremental-git-pack-start-v1",
+  "utc": "2026-11-10T22:27:48.710827+00:00",
+  "command": [
+    "git",
+    "repack",
+    "-d",
+    "-l"
+  ],
+  "scope": "Incremental packing of existing loose objects only. No full repack, gc, prune-unreachable, history rewrite or scientific file deletion. Redundant loose copies can be removed only once packed.",
+  "refs_sha256_before": "a2c589a96f51e2afef07c6dcf25b995b27e5d19573f41780602f13240ecef152",
+  "count_objects_before": "count: 2725\nsize: 579.24 MiB\nin-pack: 225943\npacks: 4\nsize-pack: 13.67 GiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes\n",
+  "free_before": 49590906880
+}

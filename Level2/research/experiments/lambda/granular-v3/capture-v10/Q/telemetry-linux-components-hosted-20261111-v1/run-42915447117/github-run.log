@@ -1,0 +1,170 @@
+components	Set up job	﻿2026-11-10T22:32:12.7224491Z Current runner version: '2.338.2'
+components	Set up job	2026-11-10T22:32:12.7246051Z ##[group]Runner Image Provisioner
+components	Set up job	2026-11-10T22:32:12.7246924Z Hosted Compute Agent
+components	Set up job	2026-11-10T22:32:12.7247520Z Version: 20261028.624
+components	Set up job	2026-11-10T22:32:12.7248089Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+components	Set up job	2026-11-10T22:32:12.7249022Z Build Date: 2026-10-28T21:51:42Z
+components	Set up job	2026-11-10T22:32:12.7249665Z Worker ID: {7ebf6573-54d3-4972-8cae-fe2179b8d1ac}
+components	Set up job	2026-11-10T22:32:12.7250288Z Region: westus2
+components	Set up job	2026-11-10T22:32:12.7250857Z Cloud: Azure
+components	Set up job	2026-11-10T22:32:12.7251356Z ##[endgroup]
+components	Set up job	2026-11-10T22:32:12.7252619Z ##[group]Operating System
+components	Set up job	2026-11-10T22:32:12.7253266Z Ubuntu
+components	Set up job	2026-11-10T22:32:12.7253736Z 24.04.5
+components	Set up job	2026-11-10T22:32:12.7254269Z LTS
+components	Set up job	2026-11-10T22:32:12.7254794Z ##[endgroup]
+components	Set up job	2026-11-10T22:32:12.7255391Z ##[group]Runner Image
+components	Set up job	2026-11-10T22:32:12.7256070Z Image: ubuntu-24.04
+components	Set up job	2026-11-10T22:32:12.7256668Z Version: 20261101.360.1
+components	Set up job	2026-11-10T22:32:12.7257605Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+components	Set up job	2026-11-10T22:32:12.7259111Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+components	Set up job	2026-11-10T22:32:12.7259961Z ##[endgroup]
+components	Set up job	2026-11-10T22:32:12.7260956Z ##[group]GITHUB_TOKEN Permissions
+components	Set up job	2026-11-10T22:32:12.7262813Z Contents: read
+components	Set up job	2026-11-10T22:32:12.7263485Z Metadata: read
+components	Set up job	2026-11-10T22:32:12.7263988Z ##[endgroup]
+components	Set up job	2026-11-10T22:32:12.7266238Z Secret source: Actions
+components	Set up job	2026-11-10T22:32:12.7267133Z Cache mode: write
+components	Set up job	2026-11-10T22:32:12.7267869Z Prepare workflow directory
+components	Set up job	2026-11-10T22:32:12.7528648Z Prepare all required actions
+components	Set up job	2026-11-10T22:32:12.7569479Z Getting action download info
+components	Set up job	2026-11-10T22:32:13.1014868Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+components	Set up job	2026-11-10T22:32:13.2282000Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+components	Set up job	2026-11-10T22:32:13.5353578Z Complete job name: components
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-11-10T22:32:13.6078309Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6079180Z with:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6079577Z   persist-credentials: false
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6080037Z   sparse-checkout-cone-mode: false
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6083448Z   sparse-checkout: /Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap/Cargo.toml
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap/src/lib.rs
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/telemetry_extension_allocator.rs
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-worker16-component-probe-20261111-v1/heap_qualify_worker16.rs
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6087108Z   repository: Harsh23Kashyap/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6090417Z   token: ***
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6090804Z   ssh-strict: true
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6091184Z   ssh-user: git
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6091554Z   clean: true
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6091922Z   fetch-depth: 1
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6092296Z   fetch-tags: false
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6092684Z   show-progress: true
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6093071Z   lfs: false
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6093429Z   submodules: false
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6093809Z   set-safe-directory: true
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.6094401Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.9452625Z Syncing repository: Harsh23Kashyap/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.9455628Z ##[group]Getting Git version info
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.9457018Z Working directory is '/home/runner/work/Odyssey/Odyssey'
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:13.9588899Z [command]/usr/bin/git version
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2309181Z git version 2.56.0
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2344626Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2350663Z Temporarily overriding HOME='/home/runner/work/_temp/3f17942c-f47c-4578-bcdb-c0421952b3d4' before making global git config changes
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2353055Z Adding repository directory to the temporary git global config as a safe directory
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2354978Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Odyssey/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2377985Z Deleting the contents of '/home/runner/work/Odyssey/Odyssey'
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2382261Z ##[group]Initializing the repository
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2387149Z [command]/usr/bin/git init /home/runner/work/Odyssey/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2478596Z hint: Using 'master' as the name for the initial branch. This default branch name
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2481121Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2483051Z hint: to use in all of your new repositories, which will suppress this warning,
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2484530Z hint: call:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2485609Z hint:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2486808Z hint: 	git config --global init.defaultBranch <name>
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2488362Z hint:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2489806Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2492382Z hint: 'development'. The just-created branch can be renamed via this command:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2495535Z hint:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2497184Z hint: 	git branch -m <name>
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2498920Z hint:
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2515127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2518571Z Initialized empty Git repository in /home/runner/work/Odyssey/Odyssey/.git/
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2523928Z [command]/usr/bin/git remote add origin https://github.com/Harsh23Kashyap/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2559602Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2561963Z ##[group]Disabling automatic garbage collection
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2564526Z [command]/usr/bin/git config --local gc.auto 0
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2604807Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2607585Z ##[group]Setting up auth
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2610581Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2653500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.2988257Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.3035132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.3726426Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.4479126Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.4481972Z ##[group]Fetching the repository
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:14.4493549Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +9464409894e74d165d20d3d0d5a16c42f68213a4:refs/remotes/origin/codex/lambda-granular-v3-r10
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0406944Z From https://github.com/Harsh23Kashyap/Odyssey
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0408381Z  * [new ref]         9464409894e74d165d20d3d0d5a16c42f68213a4 -> origin/codex/lambda-granular-v3-r10
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0417696Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0418382Z ##[group]Determining the checkout info
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0419146Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0419800Z ##[group]Setting up sparse checkout
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0420394Z [command]/usr/bin/git config core.sparseCheckout true
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0454421Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0483708Z .git/info/sparse-checkout
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0490507Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0491488Z ##[group]Checking out the ref
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:15.0495512Z [command]/usr/bin/git checkout --progress --force -B codex/lambda-granular-v3-r10 refs/remotes/origin/codex/lambda-granular-v3-r10
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1184252Z Switched to a new branch 'codex/lambda-granular-v3-r10'
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1200027Z branch 'codex/lambda-granular-v3-r10' set up to track 'origin/codex/lambda-granular-v3-r10'.
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1213454Z ##[endgroup]
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1299458Z [command]/usr/bin/git log -1 --format=%H
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1332275Z 9464409894e74d165d20d3d0d5a16c42f68213a4
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1362211Z ##[group]Removing auth
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1387074Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1427133Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1779138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1813467Z http.https://github.com/.extraheader
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1823604Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.1866624Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+components	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:16.2186752Z ##[endgroup]
+components	Provision pinned component compiler	﻿2026-11-10T22:32:16.2375252Z ##[group]Run rustup toolchain install 1.96.0 --profile minimal --no-self-update
+components	Provision pinned component compiler	2026-11-10T22:32:16.2376243Z ^[[36;1mrustup toolchain install 1.96.0 --profile minimal --no-self-update^[[0m
+components	Provision pinned component compiler	2026-11-10T22:32:16.2402858Z shell: /usr/bin/bash -e {0}
+components	Provision pinned component compiler	2026-11-10T22:32:16.2403197Z ##[endgroup]
+components	Provision pinned component compiler	2026-11-10T22:32:16.3222869Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+components	Provision pinned component compiler	2026-11-10T22:32:16.7497777Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+components	Provision pinned component compiler	2026-11-10T22:32:16.7542295Z info: downloading 3 components
+components	Provision pinned component compiler	2026-11-10T22:32:23.8028300Z 
+components	Provision pinned component compiler	2026-11-10T22:32:23.8094456Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+components	Provision pinned component compiler	2026-11-10T22:32:23.8095096Z 
+components	Run bounded Linux components with network-isolated execution	﻿2026-11-10T22:32:23.8436360Z ##[group]Run python3 -B Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8437774Z ^[[36;1mpython3 -B Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py^[[0m
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8459686Z shell: /usr/bin/bash -e {0}
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8459920Z env:
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8460095Z   RUSTUP_TOOLCHAIN: 1.96.0
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8466447Z   COMPONENT_LAYER_READ_URL: ***
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8472757Z   COMPONENT_RESULT_WRITE_URL: ***
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:23.8472990Z ##[endgroup]
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:27.1944762Z {"actual_helper_pressure_tested": false, "binaries": {"helper": {"bytes": 455512, "sha256": "5caf079d49101bc7d94712d766626f687198312dcf7cf637fcaf05f8e99be5ac"}, "native": {"bytes": 23632, "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"}, "worker": {"bytes": 523008, "sha256": "40edad3765a2d25b43af5504fdd6a42614f15a1bea7aaadabbf89293d4af9180"}}, "campaign_admission": false, "execution_as_ceiling_bytes": 268435456, "github": {"GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "42915447117", "GITHUB_SHA": "9464409894e74d165d20d3d0d5a16c42f68213a4", "GITHUB_WORKFLOW_REF": "Harsh23Kashyap/Odyssey/.github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml@refs/heads/codex/lambda-granular-v3-r10"}, "host": {"arch": "x86_64", "kernel": "7.0.0-1017-azure", "os": "Linux", "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"}, "lambda_invoked": false, "native_probe_sha256": "8a2eafc47de854390c0958e1f346b19a91d48ec73f59eb8b77f0567b4911fed9", "network_isolation": "sudo unshare --net for each execution; env -i; separate private mount namespace", "physical_rss_hard_cap": false, "reports": {"helper": {"cap_bytes": 32505856, "cap_denial_observed": true, "coverage": "Rust GlobalAlloc only; excludes native malloc/mmap, stacks, RSS", "denied_allocations": 1, "high_water_bytes": 31457828, "live_bytes": 548, "recovery_after_denial": true, "status": "PASS_COMPONENT_ONLY"}, "native": {"after_getrlimit_ok": true, "before_getrlimit_ok": true, "cap_within_40_mib": true, "caps_unchanged": true, "component": "standalone_c_rlimit_probe_payload", "effective_after_bytes": 41943040, "effective_before_bytes": 41943040, "hard_after_bytes": 41943040, "hard_before_bytes": 41943040, "helper_pressure_verified": false, "limit_bytes": 41943040, "malloc_errno": 12, "malloc_errno_is_enomem": true, "malloc_failed": true, "mmap_errno": 12, "mmap_errno_is_enomem": true, "mmap_failed": true, "probe_payload_is_helper_replacement": true, "request_bytes": 41947136, "status": "PASS"}, "worker": {"cap_bytes": 16777216, "charged_live_final_bytes": 0, "charged_peak_bytes": 16776200, "charged_saturation_permille": 999, "cross_scope_thread_free": true, "denied_allocations": 9, "exhaustion_returned_null": true, "fixed_metadata_bytes": 56, "proc_vm_size_kib_observation": 87240, "requested_live_final_bytes": 0, "requested_peak_bytes": 16646144, "result": "pass", "saturated_blocks_max": 2032, "saturated_blocks_min": 2032, "saturation_recovered_each_round": true, "saturation_rounds": 8, "scoped_future_poll_fixed_heap": true, "scoped_vec_box_string_fixed_heap": true, "unscoped_baseline_used_fixed_heap": false}}, "schema": "linux-telemetry-components-result-v1", "status": "THREE_COMPONENTS_PASSED_NOT_FULL_NATIVE_ADMISSION", "utc": "2026-11-10T22:32:27.045807+00:00"}
+components	Run bounded Linux components with network-isolated execution	2026-11-10T22:32:27.1958933Z {"schema": "component-result-archive-upload-v1", "status": "PUT_COMPLETED_REQUIRES_ROOT_FULL_GET", "run_id": "42915447117", "bytes": 8321, "sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee", "member_count": 22}
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	﻿2026-11-10T22:32:27.2094387Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2094742Z with:
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2094946Z   name: telemetry-linux-components-42915447117
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2095266Z   path: /home/runner/work/_temp/telemetry-component-results/
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2095550Z   retention-days: 7
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2095739Z   if-no-files-found: warn
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2097971Z   compression-level: 0
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2098162Z   overwrite: false
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2098367Z   include-hidden-files: false
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.2098579Z ##[endgroup]
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.3471624Z (node:2219) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.3472814Z (Use `node --trace-deprecation ...` to show where the warning was created)
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.3665121Z With the provided path, there will be 22 files uploaded
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.3666807Z Artifact name is valid!
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.3667272Z Root directory input is valid!
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:32:27.6174881Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-11-10T22:32:27.6363020Z Post job cleanup.
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7127352Z [command]/usr/bin/git version
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7186451Z git version 2.56.0
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7310327Z Temporarily overriding HOME='/home/runner/work/_temp/b564abee-32f2-4deb-9932-2b4d579bec79' before making global git config changes
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7311690Z Adding repository directory to the temporary git global config as a safe directory
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7332819Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Odyssey/Odyssey
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7365480Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.7407581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.8005361Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+components	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-11-10T22:32:27.8033383Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+components	Complete job	﻿2026-11-10T22:32:27.8477952Z Cleaning up orphan processes
+components	Complete job	2026-11-10T22:32:27.8770356Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

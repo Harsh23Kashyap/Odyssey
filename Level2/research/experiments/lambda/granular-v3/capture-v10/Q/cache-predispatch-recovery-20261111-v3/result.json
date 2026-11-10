@@ -1,0 +1,9 @@
+{
+  "status": "EXISTING_CACHE_ENFORCEMENT_FAILED",
+  "error_type": "CacheHoldError",
+  "error": "LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled",
+  "finished_utc": "2026-11-10T22:38:13.566086+00:00",
+  "ledger_unchanged": true,
+  "query_invoked": false,
+  "source_modified": false
+}

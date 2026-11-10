@@ -1,0 +1,29 @@
+   Compiling helper-cap-component v0.1.0 (/home/runner/work/_temp/telemetry-component-work/helper)
+warning: constant `MAX_CAP_BYTES` is never used
+  --> src/telemetry_extension_allocator.rs:12:7
+   |
+12 | const MAX_CAP_BYTES: usize = DEFAULT_CAP_BYTES;
+   |       ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `CAP_ENV` is never used
+  --> src/telemetry_extension_allocator.rs:13:11
+   |
+13 | pub const CAP_ENV: &str = "GRANULAR_TELEMETRY_RUST_ALLOC_CAP_BYTES";
+   |           ^^^^^^^
+
+warning: methods `set_limit_before_threads` and `write_report` are never used
+  --> src/telemetry_extension_allocator.rs:35:12
+   |
+22 | impl CappedSystemAllocator {
+   | -------------------------- methods in this implementation
+...
+35 |     pub fn set_limit_before_threads(&self, limit: usize) -> Result<(), &'static str> {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+57 |     pub fn write_report(&self, boundary: &str) {
+   |            ^^^^^^^^^^^^
+
+warning: `helper-cap-component` (bin "helper-cap-component") generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 0.14s

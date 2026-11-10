@@ -1,0 +1,187 @@
+{
+  "bytes_after_removing_all_three_candidates_estimate": 51540566016,
+  "bytes_below_floor": 1140686848,
+  "candidate_files": [
+    {
+      "allocated_bytes": 764805120,
+      "bytes": 764802755,
+      "current_freeze_or_build_reference": false,
+      "index_reference": "evidence/historical/v2/index.json declares this exact normalized file; removal would make local indexed payload absent until restored.",
+      "local_stat": {
+        "allocated_bytes_stat": 764805120,
+        "device": 16777233,
+        "inode": 147988315,
+        "mode": "0o644",
+        "nlink": 1
+      },
+      "name": "historical_normalized_plaintext",
+      "path": "evidence/historical/v2/operator-metrics.jsonl",
+      "remote_restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "compressed_bytes": 30004786,
+        "compressed_sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "kind": "decompress_full_get_verified_gzip",
+        "proof": {
+          "bytes": 991,
+          "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+          "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0"
+        },
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256"
+      },
+      "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+    },
+    {
+      "allocated_bytes": 30007296,
+      "bytes": 30004786,
+      "current_freeze_or_build_reference": false,
+      "local_stat": {
+        "allocated_bytes_stat": 30007296,
+        "device": 16777233,
+        "inode": 147987764,
+        "mode": "0o644",
+        "nlink": 1
+      },
+      "name": "historical_normalized_gzip_local_copy",
+      "path": "Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+      "remote_restore": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "proof": {
+          "bytes": 991,
+          "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+          "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0"
+        },
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9"
+    },
+    {
+      "allocated_bytes": 346832896,
+      "bytes": 346830295,
+      "current_freeze_or_build_reference": false,
+      "local_stat": {
+        "allocated_bytes_stat": 346832896,
+        "device": 16777233,
+        "inode": 147356238,
+        "mode": "0o644",
+        "nlink": 1
+      },
+      "name": "old_v11_source_native_tar",
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+      "remote_restore": {
+        "archive_members": 21280,
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b/source-native.tar.gz",
+        "native_artifacts": 5,
+        "proof": {
+          "bytes": 1729,
+          "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+          "sha256": "2d82b49b008e86c2d303aaad780026be49cc2b561483ec5b7e5b175b8344e7f8"
+        },
+        "source_entries": 46015,
+        "verification": "FULL_GET_SHA256",
+        "version_id": null
+      },
+      "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b"
+    }
+  ],
+  "candidate_total_allocated_bytes": 1141645312,
+  "candidate_total_payload_bytes": 1141637836,
+  "cloud_calls": false,
+  "current_build_manifest": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "current_free_bytes": 50398920704,
+  "current_source_freeze": {
+    "bytes": 15148869,
+    "path": "evidence/source/freeze.json",
+    "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "decision_note": "The three proven local S3-restorable candidates total 1,141,645,312 allocated bytes, which would exceed the measured 48 GiB floor by only 958,464 bytes before any new capture writes. This is far below the requested ~2GB headroom and does not include a safe operating margin. The 51-row old-ELF inventory is stale against current source/build and all exact local paths are missing; no eligible ELF cache can be recommended from it. Do not delete based on this review alone; obtain another bounded exact cache inventory or an approved recovery set with sufficient headroom.",
+  "floor_bytes": 51539607552,
+  "floor_clearance_estimate_after_all_three": 958464,
+  "historical_index": {
+    "bytes": 23215,
+    "indexed_size_bytes": "Not stored in index; independently reported as 764802755 by the exact restoration result.",
+    "operator_metrics": {
+      "path": "evidence/historical/v2/operator-metrics.jsonl",
+      "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965"
+    },
+    "path": "evidence/historical/v2/index.json",
+    "restoration_result_ref": {
+      "bytes": 725,
+      "path": "Q/historical-normalized-recovery-20261111-v1/restoration.result.json",
+      "sha256": "6e52ac04c11892631a6a55f9d56abd0d41c20db7d9acdade13352b1b87e57777"
+    },
+    "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+  },
+  "historical_normalized_derivation": {
+    "bytes": 1901,
+    "path": "Q/historical-normalized-recovery-20261111-v1/regeneration.result.json",
+    "sha256": "02d8e9e9c61f827f8179b19bb1f4321f583b2d7c7bd303879f0123c0dca5ad1c"
+  },
+  "historical_normalized_restore_receipt": {
+    "bytes": 725,
+    "path": "Q/historical-normalized-recovery-20261111-v1/restoration.result.json",
+    "sha256": "6e52ac04c11892631a6a55f9d56abd0d41c20db7d9acdade13352b1b87e57777"
+  },
+  "historical_source_status": "PARTIAL; historical-source-preservation-check reports unrecovered original paths python/controller.py and src/lib.rs.",
+  "no_deletion": true,
+  "old_elf_inventory": {
+    "bytes": 117377,
+    "current_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "current_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+    "currently_missing_or_invalid_paths": 51,
+    "currently_present_regular_paths": 0,
+    "inventory_build": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    "inventory_freeze": {
+      "bytes": 15144781,
+      "path": "evidence/source/freeze.json",
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    "limitations": [
+      "These are uncompressed members backed by full-GET-verified remote packages plus immutable member manifests, not direct full-GET proofs of standalone ELF objects. Root must review exact restoration/membership chain before eviction.",
+      "Allocated-byte sums can overstate APFS clone savings. No actual free-space gain is claimed.",
+      "Protocol packet full_closure_claimed:false denotes selected historical evidence, not a claim of complete research closure."
+    ],
+    "missing_sample": [
+      "evidence/build/artifacts/04fd8471cdc116e9a30d2bb4331c000ba59b4222145a129f3dcb720950897cce/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/113ffcb76cdc4b7279052a9246dc2e743073f2e89c6aeb7fbfee97c05b46cc30/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/4a41ce5c9d1026d28ed2ffc20442b2d56aaefb549c9e2275973e6b0525e5a17d/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/58dba4c2f1504dfd3a5192c77c4d0219bd595897dbf679362a0d8f2f8da17c9b/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/5c6d759f196e2cfacfdf0608e3a33f75dd8d7daa65a63abf6da4dadd9ae4caee/lambda/bootstrap/bootstrap",
+      "evidence/build/artifacts/622bb95fd156deb216cba6c6decac807ba1625fb0536573eb907e98b4dcdbe4e/lambda/bootstrap/bootstrap"
+    ],
+    "path": "Q/storage-recovery-readonly-v1/remote-backed-old-ELF-inventory-v2.json",
+    "present_sample": [],
+    "recorded_elf_paths": 51,
+    "sha256": "fb39bf2eb643912c8b6c07217d60746358613d973bc5d0e6948f47bf951ca3d3",
+    "usable_reviewed_bytes": 0
+  },
+  "old_v11_source_package_local_result": {
+    "bytes": 798,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/result.json",
+    "sha256": "4511db6314f331372697292cb2e5203ac8ad1353b6f644fd276b82abecb4cc82"
+  },
+  "open_fd_check": {
+    "command": "lsof -nP <exact candidate paths>",
+    "exit_code": 1,
+    "interpretation": "No rows for the exact candidate paths; no open file descriptor observed.",
+    "open_rows": []
+  },
+  "reserve_access": false,
+  "reviewed_utc": "2026-11-10T22:20:49.262101+00:00",
+  "schema_version": 1,
+  "source_or_gate_changes": false,
+  "status": "READONLY_CACHE_EVICTION_REVIEW_NO_DELETION"
+}

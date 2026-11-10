@@ -1,0 +1,55 @@
+{
+  "authority": {
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "lambda_invoked": false,
+    "reserve_access": false
+  },
+  "current_github_job_log_ref": {
+    "bytes": 27925,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/github-run.log",
+    "sha256": "0e4a78888055338add01c9c7ee4fe14511ed03513fcb874c161028a4893b7f97"
+  },
+  "current_github_run_metadata_ref": {
+    "bytes": 1715,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/github-run.json",
+    "sha256": "4bb586bc64a348bad8db1a08dfcc834ea8c4d84a9ea958c681fb3a0b8e5f9da1"
+  },
+  "full_get_proof_ref": {
+    "bytes": 874,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/full-get-proof.json",
+    "sha256": "253c2de2274f192371e5235c51d8beb5ae7d51a922b0e9eddc0edca0ac4f57ee"
+  },
+  "provenance": {
+    "execution_review_v2": {
+      "bytes": 1777,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/root-execution-review-v2.json",
+      "sha256": "a1023f914594f3089085a0d16e1794ad393b0e4d04208c6d7f129dea5e51e86d"
+    },
+    "first_failed_run_preserved": true,
+    "second_failed_run_preserved": true,
+    "signature_v4_correction_review_v3": {
+      "bytes": 900,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/root-execution-review-v3.json",
+      "sha256": "f9f095d360fc17875d078d9d7652ad66be18721dfe84841bd903e1fd9bcea827"
+    }
+  },
+  "put_receipt_ref": {
+    "bytes": 251,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/put-receipt.json",
+    "sha256": "fa882fc3c48690b425e872ccebc4cc5c6d47f9966c3f5b244b1dcbc82c6a04b6"
+  },
+  "run_id": "42915447117",
+  "schema": "telemetry-linux-component-archive-closure-v1",
+  "status": "FULL_GET_VERIFIED_NOT_ADMISSION",
+  "upload_locator_ref": {
+    "bytes": 518,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/result-upload-locator-v2.json",
+    "sha256": "2aea76f0ac4e3e4d9564ff95f15379fe9fa33c5dada734b5f509c85430fcbe82"
+  },
+  "uploaded_archive_ref": {
+    "bytes": 8321,
+    "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/results.zip",
+    "sha256": "a45f2423de8d8e36c66b83da454a45ee90e5d183917f6a4884192e32550845ee"
+  }
+}

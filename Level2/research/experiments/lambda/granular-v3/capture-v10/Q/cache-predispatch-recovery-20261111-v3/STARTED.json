@@ -1,0 +1,5 @@
+{
+  "started_utc": "2026-11-10T22:37:53.568569+00:00",
+  "operation": "Run existing cache-policy enforcement once; no query or retry",
+  "query_invoked": false
+}

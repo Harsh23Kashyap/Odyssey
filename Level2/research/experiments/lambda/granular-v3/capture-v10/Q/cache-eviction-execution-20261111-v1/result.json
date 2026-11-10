@@ -1,0 +1,13 @@
+{
+  "status": "REVIEWED_REMOTE_BACKED_LOCAL_CACHE_FILES_EVICTED",
+  "utc": "2026-11-10T22:37:15.182002+00:00",
+  "deleted_path_count": 15,
+  "logical_bytes": 1699219161,
+  "free_before": 50124242944,
+  "free_after": 51823513600,
+  "canonical_raw_ledger_unchanged": true,
+  "historical_index_unchanged": true,
+  "remote_objects_deleted": false,
+  "historical_plaintext_requires_rehydration": true,
+  "current_native_packages_retained": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "INCREMENTAL_PACK_COMMAND_SUCCEEDED",
+  "finished_utc": "2026-11-10T22:28:25.427234+00:00",
+  "refs_unchanged": true,
+  "count_objects_after": "count: 2649\nsize: 569.52 MiB\nin-pack: 226019\npacks: 5\nsize-pack: 13.68 GiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes\n",
+  "free_after": 49590784000,
+  "free_before": 49590906880,
+  "scientific_files_deleted": false,
+  "unreachable_objects_pruned": false
+}

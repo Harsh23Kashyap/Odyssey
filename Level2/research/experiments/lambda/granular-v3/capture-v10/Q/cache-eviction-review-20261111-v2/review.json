@@ -1,0 +1,558 @@
+{
+  "candidate_allocated_bytes": 1699246080,
+  "candidate_count": 15,
+  "candidate_payload_bytes": 1699219161,
+  "candidate_set_allocated_bytes_minus_current_deficit": 281022464,
+  "candidates": [
+    {
+      "bytes": 764802755,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/historical/v2/operator-metrics.jsonl",
+      "name": "historical_normalized_plaintext",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 991,
+        "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+        "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0",
+        "status": "ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "compressed_bytes": 30004786,
+        "compressed_sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "kind": "decompress_full_get_verified_gzip",
+        "proof": {
+          "bytes": 991,
+          "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+          "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0"
+        },
+        "restored_local_output": {
+          "bytes": 764802755,
+          "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+          "verification": "full-GET-verified gzip plus prior verified full decompression SHA"
+        },
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256"
+      },
+      "sha256": "2f8c8f6acac027dc644d8426fd84fdd5d0e9f7623d0e5baacf9a7f33cc5f7965",
+      "stat": {
+        "allocated_bytes": 764805120,
+        "device": 16777233,
+        "inode": 147988315,
+        "mode": "0o644",
+        "mtime_ns": 1794339495574152137,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 30004786,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/historical-normalized-recovery-20261111-v1/operator-metrics.jsonl.gz",
+      "name": "historical_normalized_gzip_local_copy",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 991,
+        "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+        "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0",
+        "status": "ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 30004786,
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/related-archives/e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9/operator-metrics.jsonl.gz",
+        "proof": {
+          "bytes": 991,
+          "path": "Q/related-archive-preservation-20261111-v1/item-02-result.json",
+          "sha256": "3c453593d469d6b14ec8484fdb615ec7876d09bef6f1853412c6bf135789b6c0"
+        },
+        "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "e3a7f5e3759e1e5f897d4cbba73dd811ba5f4e0941b343898669df3b1d2d42e9",
+      "stat": {
+        "allocated_bytes": 30007296,
+        "device": 16777233,
+        "inode": 147987764,
+        "mode": "0o644",
+        "mtime_ns": 1794339182632947198,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 346830295,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/source-native.tar.gz",
+      "name": "old_v11_source_native_tar",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1729,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/closed-source-package-v1/remote-result.json",
+        "sha256": "2d82b49b008e86c2d303aaad780026be49cc2b561483ec5b7e5b175b8344e7f8",
+        "status": "SOURCE_NATIVE_PACKAGE_S3_FULL_GET_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 346830295,
+        "key": "campaigns/lambda-granular-v3-capture-r10/source-closure-v11/ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b/source-native.tar.gz",
+        "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b",
+        "verification": "FULL_GET_SHA256",
+        "version_id": null
+      },
+      "sha256": "ae82acbd4558a792ff864e9510d5e655ad0b440a5ad5449281032e21b406d00b",
+      "stat": {
+        "allocated_bytes": 346832896,
+        "device": 16777233,
+        "inode": 147356238,
+        "mode": "0o644",
+        "mtime_ns": 1794243720816504096,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 189374454,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/source-package-v1/runtime99-source-delta-v9-candidate.tar.gz",
+      "name": "runtime99_v9_source_tar",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 39182,
+        "path": "Q/runtime99-cohort-observer-transition-v1/source-package-v1/remote-closure-v9-candidate.json",
+        "sha256": "f6095e3366e606b655f3626a6a5fd13c874d23f1ca16b905ec4853bc474d0c79",
+        "status": "V9_SOURCE_PACKAGE_AND_OBJECTS_FULL_GET_VERIFIED_NOT_FULL_QUALIFICATION"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 189374454,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v9/fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb/70b45062-09a2-47e4-8252-06bc75107228/runtime99-source-delta-v9-candidate.tar.gz",
+        "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb",
+        "verification": "FULL_GET_SHA256_VERIFIED",
+        "version_id": null
+      },
+      "sha256": "fc16050b41bc298be91636ca61dcdba38094d8b90e1c3394a0f553855030e8cb",
+      "stat": {
+        "allocated_bytes": 189374464,
+        "device": 16777233,
+        "inode": 146631968,
+        "mode": "0o644",
+        "mtime_ns": 1794121903836579842,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 105896037,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-cohort-observer-transition-v1/parent-archive-rehydration-v1/runtime99-source-delta-v8-parent.tar.gz",
+      "name": "runtime99_v8_parent_tar",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 839,
+        "path": "Q/runtime99-cohort-observer-transition-v1/parent-archive-rehydration-v1/result.json",
+        "sha256": "acb421051db8bfd95ae8e8e03438e2066b6977a94ba4a32c3f85a03b73f67acf",
+        "status": "EXACT_PARENT_SOURCE_ARCHIVE_REHYDRATED_FULL_GET_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 105896037,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/v8/f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0/50fabc2d-3844-4dfc-af2a-da3b831d86e1/runtime99-source-delta-v8-candidate.tar.gz",
+        "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+        "verification": "EXACT_PARENT_SOURCE_ARCHIVE_REHYDRATED_FULL_GET_VERIFIED",
+        "version_id": null
+      },
+      "sha256": "f9b1a2614e57a2375648fdfceb603a872dceaa4d49162e4885d03da24aa235a0",
+      "stat": {
+        "allocated_bytes": 105897984,
+        "device": 16777233,
+        "inode": 146442067,
+        "mode": "0o644",
+        "mtime_ns": 1794112565079423195,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 76360797,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-package-v10/runtime99-source-delta-v10-candidate.tar.gz",
+      "name": "runtime99_v10_source_tar",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 71865,
+        "path": "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v10/source-package-v10/remote-closure-v10-candidate.json",
+        "sha256": "694cfacc7937daf8de22c5b1f6b80ffa6705ec430ae6853b5e7f2ab60fcbc233",
+        "status": "V10_SOURCE_PACKAGE_AND_OBJECTS_FULL_GET_VERIFIED_NOT_FULL_QUALIFICATION"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 76360797,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-cohort-observer-transition-v1/v10/271813dfef031625d5e5d879794570930076f1cea29be48539018a7439699c93/63ff6a92-59b0-4635-b483-9666b956f0cc/runtime99-source-delta-v10-candidate.tar.gz",
+        "sha256": "271813dfef031625d5e5d879794570930076f1cea29be48539018a7439699c93",
+        "verification": "FULL_GET_SHA256_VERIFIED",
+        "version_id": null
+      },
+      "sha256": "271813dfef031625d5e5d879794570930076f1cea29be48539018a7439699c93",
+      "stat": {
+        "allocated_bytes": 76361728,
+        "device": 16777233,
+        "inode": 147028352,
+        "mode": "0o644",
+        "mtime_ns": 1794156276134970064,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 12631397,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/runtime99-source-delta-v1/package-v4-candidate/runtime99-source-delta-v4-candidate.tar.gz",
+      "name": "runtime99_v4_source_tar",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 101410,
+        "path": "Q/runtime99-source-delta-v1/package-v4-candidate/s3-preservation-proof-v4-candidate.json",
+        "sha256": "af5bda1bddd4a1a92060802411094d49da57da2f354aa5b7da08564e0a50b05f",
+        "status": "FULL_REMOTE_V4_SOURCE_PACKAGE_AND_SIX_OBJECTS_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 12631397,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification/runtime99-source-delta-v1/35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af/runtime99-source-delta-v4-candidate.tar.gz",
+        "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af",
+        "verification": "FULL_REMOTE_V4_SOURCE_PACKAGE_AND_SIX_OBJECTS_VERIFIED",
+        "version_id": null
+      },
+      "sha256": "35547e4f1686f5668c0204cbbc3cd4b7a92f355af9ea98d6e2f04a5e0c3425af",
+      "stat": {
+        "allocated_bytes": 12632064,
+        "device": 16777233,
+        "inode": 144435335,
+        "mode": "0o644",
+        "mtime_ns": 1794000727670009719,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 37640805,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-4bef18e4-v1/historical-prefix-archives-v1/0ec2bb2652a948b584f2216f56b5c9a4/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_4bef18e4",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1738,
+        "path": "Q/settled-recorder-loss-4bef18e4-v1/historical-prefix-archives-v1/0ec2bb2652a948b584f2216f56b5c9a4/result.json",
+        "sha256": "7f0e9f54698864198b797196d8349469836d4b50dbfcc262304c8f258d56dff3",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 37640805,
+        "etag": "\"fc612d044365bf679324f212816e9395\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-4bef18e4-v1/ledger-prefix/a07d8aee6fadfea06b643068c369f2dfc43943c7a71ba8e6a4f62ceaa312f2ad/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "a07d8aee6fadfea06b643068c369f2dfc43943c7a71ba8e6a4f62ceaa312f2ad",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "a07d8aee6fadfea06b643068c369f2dfc43943c7a71ba8e6a4f62ceaa312f2ad",
+      "stat": {
+        "allocated_bytes": 37642240,
+        "device": 16777233,
+        "inode": 147765689,
+        "mode": "0o644",
+        "mtime_ns": 1794318534555464164,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 15351310,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/9a986dc6ff3d4adeab0ee1d5357a19d9/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_56763f9a_9a986dc6",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1865,
+        "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/9a986dc6ff3d4adeab0ee1d5357a19d9/result.json",
+        "sha256": "817055e1548a172d0ffd314882a596f480f7e20e1342fa7d7d5c30c9f972952b",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 15351310,
+        "etag": "\"77f1d2dbbec0e36da217e2a343fd1180\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/ac0389fdb52f6d6bc44320c848e7ae7b4f4a25dcb4e25b377589574a26d4b628/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "ac0389fdb52f6d6bc44320c848e7ae7b4f4a25dcb4e25b377589574a26d4b628",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "ac0389fdb52f6d6bc44320c848e7ae7b4f4a25dcb4e25b377589574a26d4b628",
+      "stat": {
+        "allocated_bytes": 15351808,
+        "device": 16777233,
+        "inode": 147580946,
+        "mode": "0o644",
+        "mtime_ns": 1794268481651352659,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 13721650,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/ea4df9283c71483f87d3eabbc273d637/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_56763f9a_ea4df928",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1749,
+        "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-archives-v1/ea4df9283c71483f87d3eabbc273d637/result.json",
+        "sha256": "a1811bb10a158818f8c5f8bdf2eaf1eb7858b690c134750df24402b205b7e922",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 13721650,
+        "etag": "\"9ca699b4754b9c349d78ede0caee304c\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/21e889fde8e6819c8d006816379902eed03f46aa6cedd87d4febd8cf76f1e1b9/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "21e889fde8e6819c8d006816379902eed03f46aa6cedd87d4febd8cf76f1e1b9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "21e889fde8e6819c8d006816379902eed03f46aa6cedd87d4febd8cf76f1e1b9",
+      "stat": {
+        "allocated_bytes": 13725696,
+        "device": 16777233,
+        "inode": 147535988,
+        "mode": "0o644",
+        "mtime_ns": 1794260694584866479,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 16168022,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-82ed40f0-v1/historical-prefix-archives-v1/cb68f1baa0614f0aae3a20152b4ab97b/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_82ed40f0",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1745,
+        "path": "Q/settled-recorder-loss-82ed40f0-v1/historical-prefix-archives-v1/cb68f1baa0614f0aae3a20152b4ab97b/result.json",
+        "sha256": "296c831e040b55351895842d7d335234ab05d4a5afcd1ba0c46332166b7dee72",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 16168022,
+        "etag": "\"973168f49a8b72fec21d1948224848b2\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-82ed40f0-v1/ledger-prefix/d669f496d0a390f0775915ba5f44c79e43c1d32fc54661b4ea9ecb696778b0a6/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "d669f496d0a390f0775915ba5f44c79e43c1d32fc54661b4ea9ecb696778b0a6",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "d669f496d0a390f0775915ba5f44c79e43c1d32fc54661b4ea9ecb696778b0a6",
+      "stat": {
+        "allocated_bytes": 16171008,
+        "device": 16777233,
+        "inode": 147587041,
+        "mode": "0o644",
+        "mtime_ns": 1794270178165353688,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 28785882,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_8bb88a27",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1745,
+        "path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/result.json",
+        "sha256": "fe8053cb0150077f8ad155504e6d2021fe8be7758f8ce047a0a4f3c8c70fcf7e",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 28785882,
+        "etag": "\"28daff8f76dd0d3b3aec8435c2b364c9\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-8bb88a27-v1/ledger-prefix/7608731aa4b0126e4fa11ffd3e4cc7933c3cc66844eb639271913e4573b8fd68/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "7608731aa4b0126e4fa11ffd3e4cc7933c3cc66844eb639271913e4573b8fd68",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "7608731aa4b0126e4fa11ffd3e4cc7933c3cc66844eb639271913e4573b8fd68",
+      "stat": {
+        "allocated_bytes": 28786688,
+        "device": 16777233,
+        "inode": 147698394,
+        "mode": "0o644",
+        "mtime_ns": 1794300369146244249,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 23368073,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/historical-prefix-archives-v1/8cfabed394134cf4aa6b48a30bd6d338/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_b7d90a34",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1745,
+        "path": "Q/settled-recorder-loss-b7d90a34-v1/historical-prefix-archives-v1/8cfabed394134cf4aa6b48a30bd6d338/result.json",
+        "sha256": "297c881fbe26e67330ebb4fc557c4b61750727c13a4dcc6dc0e7c3eb05233497",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 23368073,
+        "etag": "\"ab841c63838a251bb0c1d1f5afbfa17a\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-b7d90a34-v1/ledger-prefix/726d85070748c30399a116703629ab12b30dc5655021be9ae9c1b1e67fc40d44/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "726d85070748c30399a116703629ab12b30dc5655021be9ae9c1b1e67fc40d44",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "726d85070748c30399a116703629ab12b30dc5655021be9ae9c1b1e67fc40d44",
+      "stat": {
+        "allocated_bytes": 23371776,
+        "device": 16777233,
+        "inode": 147667654,
+        "mode": "0o644",
+        "mtime_ns": 1794288308931660813,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 19613935,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/historical-prefix-archives-v1/644346d0c4bc40359b3128b8053dc86d/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_fcad928b",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1745,
+        "path": "Q/settled-recorder-loss-fcad928b-v1/historical-prefix-archives-v1/644346d0c4bc40359b3128b8053dc86d/result.json",
+        "sha256": "f1638ed6a520caeb2aae206d4b35e5235fa34ad1a5bb276f9aa7a95e5ce94eef",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 19613935,
+        "etag": "\"3af6064030c8841659562315abcd6070\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-fcad928b-v1/ledger-prefix/abf74e884c4787b06a86df5cd1f61c09fec0c01c7b62a2fa49cb6c35cb8333ab/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "abf74e884c4787b06a86df5cd1f61c09fec0c01c7b62a2fa49cb6c35cb8333ab",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "abf74e884c4787b06a86df5cd1f61c09fec0c01c7b62a2fa49cb6c35cb8333ab",
+      "stat": {
+        "allocated_bytes": 19615744,
+        "device": 16777233,
+        "inode": 147604397,
+        "mode": "0o644",
+        "mtime_ns": 1794277376645198675,
+        "nlink": 1
+      }
+    },
+    {
+      "bytes": 18668963,
+      "local_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/live-ledger-preservation-20261110-v1/historical-prefix-archives-v1/ddc5ac9613104a2587c1de26571ad391/overhead-ledger-prefix.jsonl.gz",
+      "name": "prefix_live_ledger_20261110",
+      "open_fd_check": {
+        "command": "lsof -nP -- <exact path>",
+        "exit_code": 1,
+        "status": "NO_OPEN_FD"
+      },
+      "proof_ref": {
+        "bytes": 1827,
+        "path": "Q/live-ledger-preservation-20261110-v1/historical-prefix-archives-v1/ddc5ac9613104a2587c1de26571ad391/result.json",
+        "sha256": "2f9da37f74b9ac9508a79ff0cd46d2412eee90542eb30912fe1d77d0d5dd2e5b",
+        "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+      },
+      "remote_restore_ref": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 18668963,
+        "etag": "\"9a521c0a3b6f444f664ccc4b7886b9f9\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/live-ledger-preservation-20261110-v1/ledger-prefix/35b31286dcb624add371e373e76afd37d6d2a03203057ddbaf0c3567d55fb4bc/overhead-ledger-prefix.jsonl.gz",
+        "sha256": "35b31286dcb624add371e373e76afd37d6d2a03203057ddbaf0c3567d55fb4bc",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null
+      },
+      "sha256": "35b31286dcb624add371e373e76afd37d6d2a03203057ddbaf0c3567d55fb4bc",
+      "stat": {
+        "allocated_bytes": 18669568,
+        "device": 16777233,
+        "inode": 147599774,
+        "mode": "0o644",
+        "mtime_ns": 1794275120213786258,
+        "nlink": 1
+      }
+    }
+  ],
+  "cloud_calls": false,
+  "current_build_manifest": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "current_free_bytes": 50121383936,
+  "current_source_freeze": {
+    "bytes": 15148869,
+    "path": "evidence/source/freeze.json",
+    "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+  },
+  "deletion_performed": false,
+  "exclusions": [
+    "eacdb870 overhead gzip lacks full-GET proof",
+    "current-native control packet v6/v7 retained",
+    "failed V10 variants lack full-GET proof",
+    "v5/v6 source archives lack full-GET proof"
+  ],
+  "floor_bytes": 51539607552,
+  "free_bytes_below_floor": 1418223616,
+  "prior_review_ref": {
+    "bytes": 9631,
+    "path": "Q/cache-eviction-review-20261111-v1/review.json",
+    "sha256": "7f0d3e08537cf42180bf7ac270fa9f483187963bd3d8bc004ee9181f26f03b4c"
+  },
+  "reserve_access": false,
+  "reviewed_utc": "2026-11-10T22:35:52.329693+00:00",
+  "schema_version": 2,
+  "scope_note": "Exactly 15 files (prior 3 plus 12 additional). Every local SHA, current stat identity and exact-path lsof checked against existing full-GET proof refs.",
+  "source_or_gate_mutation": false,
+  "status": "READONLY_CACHE_RESTORATION_REVIEW_NO_DELETION"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "ALL_ENUMERATED_LOOSE_OBJECTS_VERIFIED_IN_PACK_REDUNDANT_COPIES_REMOVED",
+  "finished_utc": "2026-11-10T22:30:10.173263+00:00",
+  "object_count": 2649,
+  "pack_sha1": "5d84ec681c8491df022ae4ae259d354c925afe93",
+  "packed_all_enumerated_object_ids": true,
+  "refs_unchanged": true,
+  "unreachable_object_content_discarded": false,
+  "free_before": 49589239808,
+  "free_after": 50130223104,
+  "count_after": "count: 0\nsize: 0 bytes\nin-pack: 228668\npacks: 6\nsize-pack: 13.73 GiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes\n"
+}

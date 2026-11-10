@@ -1,0 +1,93 @@
+{
+  "schema": "linux-telemetry-components-result-v1",
+  "status": "THREE_COMPONENTS_PASSED_NOT_FULL_NATIVE_ADMISSION",
+  "utc": "2026-11-10T22:32:27.045807+00:00",
+  "host": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "kernel": "7.0.0-1017-azure",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "github": {
+    "GITHUB_RUN_ID": "42915447117",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_SHA": "9464409894e74d165d20d3d0d5a16c42f68213a4",
+    "GITHUB_WORKFLOW_REF": "Harsh23Kashyap/Odyssey/.github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml@refs/heads/codex/lambda-granular-v3-r10"
+  },
+  "binaries": {
+    "worker": {
+      "sha256": "40edad3765a2d25b43af5504fdd6a42614f15a1bea7aaadabbf89293d4af9180",
+      "bytes": 523008
+    },
+    "helper": {
+      "sha256": "5caf079d49101bc7d94712d766626f687198312dcf7cf637fcaf05f8e99be5ac",
+      "bytes": 455512
+    },
+    "native": {
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+      "bytes": 23632
+    }
+  },
+  "native_probe_sha256": "8a2eafc47de854390c0958e1f346b19a91d48ec73f59eb8b77f0567b4911fed9",
+  "reports": {
+    "worker": {
+      "result": "pass",
+      "cap_bytes": 16777216,
+      "fixed_metadata_bytes": 56,
+      "requested_peak_bytes": 16646144,
+      "charged_peak_bytes": 16776200,
+      "charged_saturation_permille": 999,
+      "requested_live_final_bytes": 0,
+      "charged_live_final_bytes": 0,
+      "denied_allocations": 9,
+      "unscoped_baseline_used_fixed_heap": false,
+      "scoped_vec_box_string_fixed_heap": true,
+      "cross_scope_thread_free": true,
+      "scoped_future_poll_fixed_heap": true,
+      "exhaustion_returned_null": true,
+      "saturation_rounds": 8,
+      "saturated_blocks_min": 2032,
+      "saturated_blocks_max": 2032,
+      "saturation_recovered_each_round": true,
+      "proc_vm_size_kib_observation": 87240
+    },
+    "helper": {
+      "status": "PASS_COMPONENT_ONLY",
+      "cap_bytes": 32505856,
+      "live_bytes": 548,
+      "high_water_bytes": 31457828,
+      "denied_allocations": 1,
+      "cap_denial_observed": true,
+      "recovery_after_denial": true,
+      "coverage": "Rust GlobalAlloc only; excludes native malloc/mmap, stacks, RSS"
+    },
+    "native": {
+      "component": "standalone_c_rlimit_probe_payload",
+      "probe_payload_is_helper_replacement": true,
+      "helper_pressure_verified": false,
+      "limit_bytes": 41943040,
+      "before_getrlimit_ok": true,
+      "effective_before_bytes": 41943040,
+      "hard_before_bytes": 41943040,
+      "cap_within_40_mib": true,
+      "request_bytes": 41947136,
+      "malloc_failed": true,
+      "malloc_errno": 12,
+      "malloc_errno_is_enomem": true,
+      "mmap_failed": true,
+      "mmap_errno": 12,
+      "mmap_errno_is_enomem": true,
+      "after_getrlimit_ok": true,
+      "effective_after_bytes": 41943040,
+      "hard_after_bytes": 41943040,
+      "caps_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "network_isolation": "sudo unshare --net for each execution; env -i; separate private mount namespace",
+  "execution_as_ceiling_bytes": 268435456,
+  "actual_helper_pressure_tested": false,
+  "lambda_invoked": false,
+  "campaign_admission": false,
+  "physical_rss_hard_cap": false
+}
