@@ -1,0 +1,16 @@
+{
+  "schema": "telemetry-component-layer-input-v1",
+  "utc": "2026-11-10T22:21:43.050045+00:00",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/telemetry-components-inputs/eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a/telemetry-layer.zip",
+  "bytes": 5855993,
+  "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "etag": "\"b96be25eae4173bf2973e4f8671e2783\"",
+  "version_id": null,
+  "conditional_put_created": true,
+  "verification": "FULL_GET_BYTES_SHA256",
+  "github_secret": "TELEMETRY_COMPONENT_LAYER_READ_URL",
+  "capability_ttl_seconds": 3600,
+  "capability_value_recorded": false,
+  "lambda_invoked": false
+}

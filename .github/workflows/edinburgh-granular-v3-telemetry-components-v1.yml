@@ -1,0 +1,43 @@
+name: Reviewed telemetry allocation components
+on:
+  push:
+    branches: [codex/lambda-granular-v3-r10]
+    paths: [.github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: granular-v3-telemetry-components-v1
+  cancel-in-progress: false
+jobs:
+  components:
+    if: ${{ github.ref == 'refs/heads/codex/lambda-granular-v3-r10' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap/Cargo.toml
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap/src/lib.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/telemetry_extension_allocator.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-worker16-component-probe-20261111-v1/heap_qualify_worker16.rs
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c
+            /Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/
+      - name: Provision pinned component compiler
+        run: rustup toolchain install 1.96.0 --profile minimal --no-self-update
+      - name: Run bounded Linux components with network-isolated execution
+        env:
+          RUSTUP_TOOLCHAIN: 1.96.0
+          COMPONENT_LAYER_READ_URL: ${{ secrets.TELEMETRY_COMPONENT_LAYER_READ_URL }}
+        run: python3 -B Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: telemetry-linux-components-${{ github.run_id }}
+          path: ${{ runner.temp }}/telemetry-component-results/
+          retention-days: 7
+          if-no-files-found: warn
+          compression-level: 0

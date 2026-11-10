@@ -1,0 +1,36 @@
+{
+  "schema": "root-hosted-components-execution-review-v1",
+  "status": "ROOT_REVIEWED_COMPONENT_HOST_EXECUTION",
+  "reviewed_utc": "2026-11-10T22:21:05.738910+00:00",
+  "files": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py",
+      "bytes": 7820,
+      "sha256": "10ce488a37be801b10404ca871aacd14a7f4d12cdb2394f6bcd30bdbd253bbde"
+    },
+    {
+      "path": ".github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml",
+      "bytes": 2220,
+      "sha256": "a77d91a66ecf0e00260257a3cf25f5518160ee1c2449596ba4207a2ad7d75da8"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/input-pins.json",
+      "bytes": 2024,
+      "sha256": "14e0a93e9f6a0eb696cd71dfcf9c02af094c14e068b51dcd5179ec7663eae7d4"
+    }
+  ],
+  "scope": "One ephemeral GitHub-hosted Linux x86 job, <=15min, compilation plus three bounded component probes. No native worker rebuild, Lambda deployment/invocation, campaign gate or protected reserve access.",
+  "native_pressure_reuse": "Separate compatibility audit required; this job is only missing component evidence, not full admission.",
+  "checks": [
+    "Exact source pins and copied current build snapshot. Exact existing launcher extracted from SHA-pinned layer; never recompiled.",
+    "Pinned Rust1.96/ac68faa20; dependencyfetch occurs before offline --locked builds.",
+    "Each probe runs in fresh network/private-mount namespace with env-i and256MiB outerAS/20CPU-second ceilings; 30second controller timeout. Launcher furtherreduces nativeprobe AS40MiB.",
+    "Different native probe payload explicitly not actual helper SDK/TLS pressure.",
+    "Presigned exact layer read capability only in GitHubsecret, excluded childenv, never printed or archived.",
+    "Output artifacts contain reports/sourcepins/logs, no credentials/privateTLSmaterial."
+  ],
+  "execution_authorized": true,
+  "campaign_admission": false,
+  "lambda_dispatch_authorized": false,
+  "reserve_access": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "linux-telemetry-component-input-pins-v1",
+  "worker_probe": "Q/telemetry-worker16-component-probe-20261111-v1/heap_qualify_worker16.rs",
+  "helper_probe": "Q/telemetry-linux-components-hosted-20261111-v1/helper-probe.rs",
+  "as_probe": "Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c",
+  "layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "files": [
+    {
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "bytes": 109,
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "bytes": 18297,
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "path": "Q/telemetry-worker16-component-probe-20261111-v1/heap_qualify_worker16.rs",
+      "bytes": 8503,
+      "sha256": "f91ee5b7a54d4c62c8c7d6c2f6866ab57ee193e8d527cf19be550adaa995d96a"
+    },
+    {
+      "path": "Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c",
+      "bytes": 4951,
+      "sha256": "ba19aa569549457419531db9b3322cbea742b4bc405f974d40c2bf1005afffe5"
+    },
+    {
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/helper-probe.rs",
+      "bytes": 1548,
+      "sha256": "5235fbd010ed3855b8ea540ac8a169a726002027772e591e3cf58473dc46ccb8"
+    },
+    {
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/active-build-manifest.json",
+      "bytes": 12278,
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    }
+  ]
+}
