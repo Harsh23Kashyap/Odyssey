@@ -1,0 +1,12 @@
+{
+  "schema": "component-result-write-capability-v1",
+  "utc": "2026-11-10T22:25:27.112033+00:00",
+  "status": "CAPABILITY_PREPARED_NOT_OBJECT_UPLOAD",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/telemetry-components-results/3720594f-e900-4ef7-b9b5-0a93a3ee703b/results.zip",
+  "ttl_seconds": 3600,
+  "if_none_match": "*",
+  "value_recorded": false,
+  "github_secret": "TELEMETRY_COMPONENT_RESULT_WRITE_URL",
+  "runtime_archive_max_bytes": 2097152
+}

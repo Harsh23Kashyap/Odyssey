@@ -1,0 +1,38 @@
+{
+  "schema": "root-hosted-components-execution-review-v2",
+  "status": "ROOT_REVIEWED_COMPONENT_HOST_EXECUTION",
+  "reviewed_utc": "2026-11-10T22:25:56.292668+00:00",
+  "files": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py",
+      "bytes": 9155,
+      "sha256": "8d0ff09da47a7775a3b92d31bf66b87afaa56d1618ea0acbfc3e048339f03743"
+    },
+    {
+      "path": ".github/workflows/edinburgh-granular-v3-telemetry-components-v1.yml",
+      "bytes": 2342,
+      "sha256": "a9f60134ae58f44130ee2f22e5a3ce64e492dcaa1619b8e30474595e893aeaf4"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/input-pins.json",
+      "bytes": 2024,
+      "sha256": "14e0a93e9f6a0eb696cd71dfcf9c02af094c14e068b51dcd5179ec7663eae7d4"
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/stage_result_upload_secret.py",
+      "bytes": 1527,
+      "sha256": "188aea597de7acd4e87fdb639bb02572095420dea729eb6e3a37480f60238034"
+    }
+  ],
+  "predecessor": "root-execution-review-v1.json",
+  "changes": [
+    "Mandatory conditionalPUT resultZIP to one preselectedS3key with2MiB runtimecap, SHA/membermanifestprinted for rootfullGET.",
+    "GitHubartifact copy optional only; required componentrun/S3upload remain failclosed.",
+    "All COMPONENT_* and AWS_* credential variables removed from build-child environment; execution env-i.",
+    "Full nonsecret component reports printed for independent recovery."
+  ],
+  "qualification_admission": false,
+  "lambda_invoked": false,
+  "protected_reserve_access": false,
+  "execution_authorized": true
+}

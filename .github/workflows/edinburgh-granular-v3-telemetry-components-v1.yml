@@ -32,9 +32,11 @@ jobs:
         env:
           RUSTUP_TOOLCHAIN: 1.96.0
           COMPONENT_LAYER_READ_URL: ${{ secrets.TELEMETRY_COMPONENT_LAYER_READ_URL }}
+          COMPONENT_RESULT_WRITE_URL: ${{ secrets.TELEMETRY_COMPONENT_RESULT_WRITE_URL }}
         run: python3 -B Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-linux-components-hosted-20261111-v1/run_hosted.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
+        continue-on-error: true
         with:
           name: telemetry-linux-components-${{ github.run_id }}
           path: ${{ runner.temp }}/telemetry-component-results/

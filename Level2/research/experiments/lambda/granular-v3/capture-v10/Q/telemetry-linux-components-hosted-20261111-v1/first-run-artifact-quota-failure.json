@@ -1,0 +1,10 @@
+{
+  "run_id": 42913927454,
+  "head_sha": "c401cd4983d19bd5728a174228baf3f639bbc252",
+  "status": "COMPONENT_EXECUTION_STEP_PASSED_ARCHIVE_UPLOAD_FAILED",
+  "cause": "GitHub artifact storage quota exceeded",
+  "full_component_reports_recovered": false,
+  "qualification_admission": false,
+  "rerun_scope": "Same three small non-Lambda component probes; add required S3 conditional upload/full-GET preservation, keep optional GitHub artifact upload.",
+  "recorded_utc": "2026-11-10T22:24:57.973416+00:00"
+}

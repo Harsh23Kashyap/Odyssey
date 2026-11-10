@@ -1,0 +1,17 @@
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	﻿2026-11-10T22:22:31.8903302Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8903556Z with:
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8903700Z   name: telemetry-linux-components-42913927454
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8903931Z   path: /home/runner/work/_temp/telemetry-component-results/
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904126Z   retention-days: 7
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904253Z   if-no-files-found: warn
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904394Z   compression-level: 0
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904520Z   overwrite: false
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904648Z   include-hidden-files: false
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:31.8904791Z ##[endgroup]
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.0010982Z (node:2196) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.0011757Z (Use `node --trace-deprecation ...` to show where the warning was created)
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.0153746Z With the provided path, there will be 22 files uploaded
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.0154668Z Artifact name is valid!
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.0155059Z Root directory input is valid!
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-11-10T22:22:32.1602382Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+components	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending

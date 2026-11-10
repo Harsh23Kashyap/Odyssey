@@ -47,7 +47,7 @@ def main():
         need(path.is_file() and not path.is_symlink(), 'SOURCE_REGULAR')
         need(path.stat().st_size == row['bytes'] and digest(path) == row['sha256'], 'SOURCE_DRIFT')
     shutil.copyfile(HERE / 'input-pins.json', out / 'input-pins.json')
-    clean = {k: v for k, v in os.environ.items() if not k.startswith(('AWS_', 'COMPONENT_LAYER_'))}
+    clean = {k: v for k, v in os.environ.items() if not k.startswith(('AWS_', 'COMPONENT_'))}
     clean['CARGO_TARGET_DIR'] = str(work / 'target')
     toolchain = command(['rustc', '--version', '--verbose'], out, 'rustc', clean).decode()
     need('rustc 1.96.0 (ac68faa20' in toolchain, 'RUST_TOOLCHAIN')
@@ -117,7 +117,25 @@ def main():
     need(a['status'] == 'PASS' and a['effective_before_bytes'] == 41943040 and a['hard_before_bytes'] == 41943040 and a['malloc_failed'] and a['mmap_failed'] and a['caps_unchanged'], 'NATIVE_RESULT')
     result = {'schema': 'linux-telemetry-components-result-v1', 'status': 'THREE_COMPONENTS_PASSED_NOT_FULL_NATIVE_ADMISSION', 'utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'host': {'os': platform.system(), 'arch': platform.machine(), 'kernel': platform.release(), 'rustc': toolchain}, 'github': {k: os.environ[k] for k in ['GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_WORKFLOW_REF']}, 'binaries': {n: {'sha256': digest(p), 'bytes': p.stat().st_size} for n, p in binaries.items()}, 'native_probe_sha256': digest(payload / 'telemetry-extension'), 'reports': reports, 'network_isolation': 'sudo unshare --net for each execution; env -i; separate private mount namespace', 'execution_as_ceiling_bytes': 268435456, 'actual_helper_pressure_tested': False, 'lambda_invoked': False, 'campaign_admission': False, 'physical_rss_hard_cap': False}
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({'status': result['status'], 'run_id': os.environ['GITHUB_RUN_ID']}))
+    print(json.dumps(result, sort_keys=True))
+    archive_path = work / 'component-results.zip'
+    members = []
+    total = 0
+    with zipfile.ZipFile(archive_path, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(out.iterdir()):
+            need(path.is_file() and not path.is_symlink(), 'RESULT_MEMBER_REGULAR')
+            total += path.stat().st_size
+            need(total <= 2 * 1024 * 1024, 'RESULT_BYTES_CAP')
+            members.append({'path': path.name, 'bytes': path.stat().st_size, 'sha256': digest(path)})
+            archive.write(path, path.name)
+        archive.writestr('archive-members.json', json.dumps({'members': members}, sort_keys=True))
+    need(archive_path.stat().st_size <= 2 * 1024 * 1024, 'RESULT_ARCHIVE_CAP')
+    upload_url = os.environ['COMPONENT_RESULT_WRITE_URL']
+    need(upload_url.startswith('https://'), 'RESULT_HTTPS')
+    request = urllib.request.Request(upload_url, data=archive_path.read_bytes(), method='PUT', headers={'Content-Type': 'application/zip', 'If-None-Match': '*'})
+    with urllib.request.urlopen(request, timeout=30) as uploaded:
+        need(uploaded.status == 200, 'RESULT_UPLOAD')
+    print(json.dumps({'schema': 'component-result-archive-upload-v1', 'status': 'PUT_COMPLETED_REQUIRES_ROOT_FULL_GET', 'run_id': os.environ['GITHUB_RUN_ID'], 'bytes': archive_path.stat().st_size, 'sha256': digest(archive_path), 'member_count': len(members)}))
 
 
 if __name__ == '__main__':
