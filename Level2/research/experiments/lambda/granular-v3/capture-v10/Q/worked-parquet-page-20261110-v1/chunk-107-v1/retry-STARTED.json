@@ -1,0 +1,13 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:09:52.788325+00:00",
+  "maximum_objects": 1,
+  "maximum_bytes": 4194304,
+  "reason": "Exact declared object is 4194264 bytes; increase only this local read-only example fetch cap before action. No benchmark or campaign attempt limits change.",
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-parquet-page-20261110-v1/fetch_middle.py"
+  ],
+  "script_sha256": "bd52c951e6148eb64a273303535c7d8826e0b46eb37882a481784b6a187a38bf",
+  "query_dispatch": false
+}

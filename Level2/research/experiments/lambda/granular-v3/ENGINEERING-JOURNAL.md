@@ -633262,3 +633262,18 @@ Overhead attempt `2d37cd04-8c0b-4faf-888e-cca79ad7e1a9` (`Q9-sf10-m10240-n2-on`)
 | 1 | 0.001522 | 39.280690 | 39.282212 | 0 | 1634015 | 1634015 | 324 |
 
 The build counters are concentrated in partition 0; partition 1 records zero build input rows and a small build timer. That is an observed counter distribution, not by itself proof of a particular scheduling or sharing mechanism. The native timers describe overlapping elapsed work, not CPU time, and must not be added to obtain query wall time. `join_time` is not claimed to be exclusive probe time. Output row/batch counters describe volume; they do not isolate output-production duration. A complete direct-event join walkthrough remains outstanding. [Original labels and metrics](capture-v10/Q/worked-join-example-20261110-v1/node-9-native-metrics.json) · [provenance and limitations](capture-v10/Q/worked-join-example-20261110-v1/result.json).
+
+
+### Worked Parquet page from a real trace, 2026-11-10
+
+Qualified overhead attempt `2d37cd04-8c0b-4faf-888e-cca79ad7e1a9` (`Q9-sf10-m10240-n2-on`) contains a complete codec span for page identity `330213`, node 41, partition 1, thread 10. The first downloaded chunk contained no Parquet events; that result remains recorded. Middle chunk 107 was then fetched and verified against its exact SHA, bytes and 23,831-event count. Its first complete selected codec span is the example below. This bounded illustrative selection is not a new whole-trace audit or an aggregate benchmark result.
+
+| Measurement | Recorded value | Meaning |
+|---|---:|---|
+| Compressed page / codec input | 41,905 bytes | Actual compressed slice length passed to decompression |
+| Uncompressed page / expected codec output | 41,899 bytes | Page buffer size, checked by successful enclosing page setup; not Arrow array or SQL output bytes |
+| Codec elapsed duration | 13,300 ns (13.300 µs) | Recorded elapsed codec span |
+| Codec thread CPU duration | 12,277 ns (12.277 µs) | Separately recorded per-thread CPU duration |
+| Enclosing page setup elapsed duration | 17,464 ns (17.464 µs) | Includes the codec span; do not add the two |
+
+Events 1,278,541 and 1,278,547 share codec span ID 330215 and the same file/row-group/column/page identities. The codec and enclosing setup both ended successfully. Compressed bytes can slightly exceed uncompressed bytes, as they do here; compression need not reduce every page. Remote S3 reading has a separate boundary and is not included in this codec span. The selected events do not establish the codec algorithm name. The raw chunk is retained locally and on S3; only the small evidence records and extractor are committed. [Page events](capture-v10/Q/worked-parquet-page-20261110-v1/chunk-107-v1/result.json) · [checks, source hash and limitations](capture-v10/Q/worked-parquet-page-20261110-v1/page-summary.json).

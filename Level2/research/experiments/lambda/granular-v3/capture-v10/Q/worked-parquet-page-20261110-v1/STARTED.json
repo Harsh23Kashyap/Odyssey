@@ -1,0 +1,11 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:07:44.629696+00:00",
+  "purpose": "Read first trace chunk of qualified Q9 attempt; verify full bytes and decode with frozen event reader for illustrative page example",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "maximum_fetch_objects": 1,
+  "maximum_fetch_bytes": 1521352,
+  "cloud_query_dispatch": false,
+  "reserve_access": false,
+  "fallback": "If first chunk lacks complete page example record coverage gap; do not claim full-trace scan"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:09:05.721485+00:00",
+  "reason": "First chunk has no Parquet events; inspect one middle chunk only",
+  "ordinal": 107,
+  "maximum_objects": 1,
+  "maximum_bytes": 2097152,
+  "query_dispatch": false,
+  "reserve_access": false,
+  "scope": "Illustrative page selection, not whole trace reanalysis"
+}

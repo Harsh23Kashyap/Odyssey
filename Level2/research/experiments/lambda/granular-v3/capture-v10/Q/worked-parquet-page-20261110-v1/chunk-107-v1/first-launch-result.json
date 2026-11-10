@@ -1,0 +1,15 @@
+{
+  "status": "FAILED_BEFORE_CLOUD_GET",
+  "utc": "2026-11-10T07:09:15.207302+00:00",
+  "reason": "Declared chunk exceeds conservative 2MiB local analysis fetch cap",
+  "chunk": {
+    "bytes": 4194264,
+    "events": 23831,
+    "filename": "chunk-00000107.gtrace",
+    "first_sequence": 1278490,
+    "last_sequence": 1302320,
+    "ordinal": 107,
+    "sha256": "3caa1ba3588b533078fd186e295a00f41475c48d0a6aee1414b58c6d851adde0"
+  },
+  "cloud_get_performed": false
+}

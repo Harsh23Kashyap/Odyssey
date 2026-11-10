@@ -1,0 +1,46 @@
+{
+  "status": "ILLUSTRATIVE_PAGE_SPAN_JOIN_VERIFIED",
+  "utc": "2026-11-10T07:11:18.135960+00:00",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "cell_id": "Q9-sf10-m10240-n2-on",
+  "page_id": 330213,
+  "node_id": 41,
+  "partition_id": 1,
+  "thread_id": 10,
+  "file_id": 16046654142006844922,
+  "row_group_id": 300,
+  "column_id": 5376531389245499591,
+  "compressed_page_bytes": 41905,
+  "uncompressed_page_bytes": 41899,
+  "codec_input_bytes": 41905,
+  "codec_expected_output_bytes": 41899,
+  "codec_elapsed_ns": 13300,
+  "codec_thread_cpu_ns": 12277,
+  "decode_setup_elapsed_ns": 17464,
+  "codec_begin_sequence": 1278541,
+  "codec_end_sequence": 1278547,
+  "source_reference": {
+    "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+    "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427",
+    "lines": [
+      396,
+      410
+    ]
+  },
+  "checks": [
+    "Exact chunk SHA, byte count and event count verified by existing trace_reader.",
+    "Codec BEGIN/END span and thread agree; successful end and successful enclosing page setup.",
+    "All selected events share file/row-group/column/page identity."
+  ],
+  "limitations": [
+    "Illustrative page from overhead suite, not aggregate performance or model validation.",
+    "Two chunks inspected, not entire trace reanalysis.",
+    "The byte counter supplies expected decompressed page bytes; enclosing successful page setup checks page buffer length. These are not Arrow array bytes or SQL result bytes.",
+    "Codec elapsed span is nested inside page setup and cannot be added to it.",
+    "Remote S3 transfer occurs separately; this codec span does not measure S3 transfer.",
+    "No codec algorithm name is inferred from these page events.",
+    "The remote object is unversioned; future restoration must recheck bytes against its recorded SHA."
+  ],
+  "cloud_dispatch": false,
+  "reserve_access": false
+}

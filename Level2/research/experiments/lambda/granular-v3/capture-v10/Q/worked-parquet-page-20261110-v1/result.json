@@ -1,0 +1,38 @@
+{
+  "status": "FIRST_CHUNK_VERIFIED_AND_DECODED",
+  "utc": "2026-11-10T07:08:09.262267+00:00",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "cell_id": "Q9-sf10-m10240-n2-on",
+  "chunk": {
+    "bytes": 1521352,
+    "events": 8644,
+    "filename": "chunk-00000000.gtrace",
+    "first_sequence": 0,
+    "last_sequence": 8643,
+    "ordinal": 0,
+    "sha256": "9f92e0b17d2e2bb631d33b48ff1ed288caeb48108b22f0fd8109a9f232b7bee7"
+  },
+  "remote_reference": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 1521352,
+    "etag": "\"27e4f2a898e394a474e4114f70a48ee3\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q9-sf10-m10240-n2-on/2d37cd04-8c0b-4faf-888e-cca79ad7e1a9/trace/chunk-00000000.gtrace",
+    "sha256": "9f92e0b17d2e2bb631d33b48ff1ed288caeb48108b22f0fd8109a9f232b7bee7",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "verification_service": {
+      "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+      "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+      "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+      "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+      "version": "1"
+    },
+    "version_id": null,
+    "version_state": "UNVERSIONED"
+  },
+  "events_decoded": 8644,
+  "complete_codec_end_events_in_chunk": 0,
+  "whole_trace_reverified": false,
+  "scope": "One already-qualified observation first chunk only; fresh full-object SHA and event-count verification.",
+  "cloud_dispatch": false,
+  "reserve_access": false
+}
