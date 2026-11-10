@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:17:47.599839+00:00",
+  "action": "Correct replay alias audit using exact frozen source and isolated pure-planner fixtures; no model replay, gate publication, reserve access or cloud call"
+}
