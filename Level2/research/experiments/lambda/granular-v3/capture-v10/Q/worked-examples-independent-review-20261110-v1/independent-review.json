@@ -1,0 +1,169 @@
+{
+  "checks": {
+    "bounded_overlap_limitations_present": true,
+    "direct_probe_spans_and_identity": true,
+    "native_node_metrics_match_raw_node": true,
+    "outcome_qualification_matches": true,
+    "page_event_identity_and_metrics_match": true,
+    "page_registry_file_and_column_match": true,
+    "pinned_parquet_source_and_trace_reader_match": true,
+    "raw_outcome_hash_and_length_match_result": true,
+    "trace_reader_reverified_selected_local_chunk_and_probe_rows": true
+  },
+  "input_hashes": {
+    "direct_probe": {
+      "bytes": 11705,
+      "path": "Q/worked-join-example-20261110-v1/direct-probe-v1/result.json",
+      "sha256": "263e8c0873712b3f1b7137e554bc5c1c4210c4cf14bac57e915eaf47ed545fe5"
+    },
+    "identity_resolution": {
+      "bytes": 1024,
+      "path": "Q/worked-parquet-page-20261110-v1/identity-resolution-result.json",
+      "sha256": "5cf747919183bd5fde90bb9635d06c1c9132e27ea5274862585f168da9bebf08"
+    },
+    "join_result": {
+      "bytes": 2230,
+      "path": "Q/worked-join-example-20261110-v1/result.json",
+      "sha256": "620d0698a9fbace1b12e72e88c650cc69842048ec0315353859e038f9f5fd2e2"
+    },
+    "node_metrics": {
+      "bytes": 8341,
+      "path": "Q/worked-join-example-20261110-v1/node-9-native-metrics.json",
+      "sha256": "b23eb4e1e772ec3cd8f2e771a899ad139689f96150aa93f134da5183fbc76ee8"
+    },
+    "outcome_raw": {
+      "bytes": 1477831,
+      "path": "Q/worked-join-example-20261110-v1/outcome.raw.json",
+      "sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5"
+    },
+    "page_chunk": {
+      "bytes": 4194264,
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/chunk-00000107.gtrace",
+      "sha256": "3caa1ba3588b533078fd186e295a00f41475c48d0a6aee1414b58c6d851adde0"
+    },
+    "page_chunk_result": {
+      "bytes": 7587,
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/result.json",
+      "sha256": "7ac955c78379e19dbc5e473ce209364095c127f05b797f1f2f59892fcbaec72b"
+    },
+    "page_example_start": {
+      "bytes": 509,
+      "path": "Q/worked-parquet-page-20261110-v1/STARTED.json",
+      "sha256": "16bbd5b8369eb42eaa6b0fb198a08143d05ba4975451b5915b820390cb1cd98b"
+    },
+    "page_summary": {
+      "bytes": 1913,
+      "path": "Q/worked-parquet-page-20261110-v1/page-summary.json",
+      "sha256": "00ff8ce0106176582d54a1dc1f19822a8ed9521047bcac0e30b922b3c6891bf4"
+    },
+    "serialized_reader_source": {
+      "bytes": 106321,
+      "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+      "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
+    },
+    "trace_index_subset": {
+      "bytes": 453435,
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/trace-index-subset.json",
+      "sha256": "976feb3a6f9a90d2009ce768541b7bb90a7e2d8f917c4dab0a4fb653a1ba6c61"
+    },
+    "trace_reader_source": {
+      "bytes": 13395,
+      "path": "python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    }
+  },
+  "no_campaign_completion_claim": true,
+  "provenance_note": "The codec/file/column values are independently confirmed against the matching entries in trace-index-subset.json metadata. However, identity-resolution-result.json pins the raw outcome hash and not the trace-index-subset file hash. This review records the exact subset hash above; preserving a direct subset-hash link would make that lookup more reproducible. This is a provenance limitation, not a demonstrated value mismatch.",
+  "reviewed_utc": "2026-11-10T08:03:44+00:00",
+  "schema_version": 1,
+  "scope": "Read-only independent verification of the named worked-example artifacts and one local middle trace chunk. No cloud, reserve, source/gate change, dispatch, or campaign-wide review.",
+  "source_excerpt_verified": "serialized_reader.rs lines 396-410 allocate expected uncompressed page size, set decompressor output target to uncompressed_page_size minus offset, count compressed slice length and expected output size, then reject if resulting page buffer length differs from the full expected page size.",
+  "verdict": "NO_SUBSTANTIVE_VALUE_MISMATCH_FOUND_WITH_ONE_PROVENANCE_NOTE",
+  "verified_details": {
+    "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+    "direct_probe": {
+      "all_spans_have_one_successful_end": true,
+      "batch_id": 826,
+      "durations_or_thread_cpu_are_not_summed": true,
+      "events": 14,
+      "full_parent_chain_included": false,
+      "node_id": 33,
+      "one_selected_middle_chunk_only": true,
+      "parent_map_matches": true,
+      "partition_id": 0,
+      "span_end_elapsed_and_thread_cpu_fields_preserved": true,
+      "spans": 6,
+      "thread_id": 9
+    },
+    "limited_interpretation": [
+      "Node timing metrics are overlapping work and have separate scopes; do not sum them or treat as query wall time.",
+      "Direct event probe covers the selected root and six spans in this batch; its parent 330251 is outside the selected set, and native partition metrics are not direct build events.",
+      "Only local chunk 107 was decoded in this review. The saved page result explicitly says the whole trace was not reverified; this review makes no whole-trace claim.",
+      "Page byte counter uses compressed input length and expected decompressed size in this path. Successful page setup verifies final page buffer length; these numbers are not Arrow array or SQL result bytes."
+    ],
+    "node9": {
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "parent_ids": [
+        8
+      ],
+      "partition_count": 2,
+      "partitions": [
+        {
+          "build_input_rows": 25,
+          "build_time_ns": 643270,
+          "elapsed_compute_ns": 40224162,
+          "input_rows": 1627598,
+          "join_time_ns": 39433319,
+          "output_batches": 324,
+          "output_rows": 1627598,
+          "partition_id": 0
+        },
+        {
+          "build_input_rows": 0,
+          "build_time_ns": 1522,
+          "elapsed_compute_ns": 39282212,
+          "input_rows": 1634015,
+          "join_time_ns": 39280690,
+          "output_batches": 324,
+          "output_rows": 1634015,
+          "partition_id": 1
+        }
+      ],
+      "timing_semantics": "native record labels retain overlapping_elapsed_work; output counts are not durations."
+    },
+    "page": {
+      "chunk_bytes": 4194264,
+      "chunk_hash": "3caa1ba3588b533078fd186e295a00f41475c48d0a6aee1414b58c6d851adde0",
+      "codec": "SNAPPY",
+      "codec_elapsed_ns": 13300,
+      "codec_end_events_in_selected_chunk": 208,
+      "codec_input_bytes": 41905,
+      "codec_thread_cpu_ns": 12277,
+      "column_id": 5376531389245499591,
+      "column_path": "l_suppkey",
+      "decoded_chunk_events": 23831,
+      "enclosing_page_setup_elapsed_ns": 17464,
+      "expected_decompressed_bytes": 41899,
+      "file_id": 16046654142006844922,
+      "page_id": 330213,
+      "page_related_events": 9,
+      "physical_type": "INT64",
+      "row_group_id": 300,
+      "serialized_reader_source_sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427",
+      "trace_reader_source_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+      "whole_trace_reverified": false
+    },
+    "qualification": {
+      "archive_complete": true,
+      "benchmark_eligible": true,
+      "cleanup_success": true,
+      "collector_s3_capture_complete": true,
+      "identity_complete": true,
+      "platform_join_complete": true,
+      "qualification_errors": [],
+      "query_correct": true,
+      "trace_complete": true
+    }
+  }
+}
