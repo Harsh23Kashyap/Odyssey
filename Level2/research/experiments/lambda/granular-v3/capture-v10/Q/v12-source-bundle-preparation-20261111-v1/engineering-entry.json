@@ -1,0 +1,81 @@
+{
+  "actual_previously_executed_commands": [
+    [
+      "nice",
+      "-n",
+      "10",
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-source-bundle-preparation-20261111-v1/build_bundle.py"
+    ],
+    [
+      "nice",
+      "-n",
+      "10",
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-source-bundle-preparation-20261111-v1/verify_bundle.py"
+    ]
+  ],
+  "actual_results": {
+    "archive_bytes": 271415126,
+    "archive_sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+    "builder": "BUILT_SOURCE_BYTES_VERIFIED_READBACK_PENDING",
+    "readback": "LOCAL_SOURCE_BUNDLE_FULL_READBACK_VERIFIED",
+    "verified_decoded_bytes": 809047005,
+    "verified_members": 21275
+  },
+  "cloud_calls": false,
+  "entry_id": "V3-SOURCE-BUNDLE-20261111-01",
+  "evidence_refs": {
+    "build_bundle.py": {
+      "bytes": 10069,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/build_bundle.py",
+      "sha256": "490769a8eaf64de7249a6b135ed23514da0f02eff3f29e2735e0e266e7ff910e"
+    },
+    "bundle.manifest.json": {
+      "bytes": 3852508,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/bundle.manifest.json",
+      "sha256": "27c85f4cb241baa03d6231dfa0ccd499d8596d3a177136058b25ae597450b5c5"
+    },
+    "bundle.result.json": {
+      "bytes": 300,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/bundle.result.json",
+      "sha256": "17a35eb6b5beea168b7be369a999e01cf3986c096797fc817dbe968fa5d99732"
+    },
+    "bundle.started.json": {
+      "bytes": 263,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/bundle.started.json",
+      "sha256": "58521169901d7df6fde4591567201b5774f1565c45a5f016613ca2a91afdf8dd"
+    },
+    "readback.STARTED.json": {
+      "bytes": 245,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/readback.STARTED.json",
+      "sha256": "e0e801fb8968b566e3c81fb0aae636b8eaa3ba997f3446d489fa49bf988f3ba8"
+    },
+    "readback.result.json": {
+      "bytes": 805,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/readback.result.json",
+      "sha256": "ab9d5e0754b779d81e0a095db7b548b2548268718a0d43b77107cd8f4ef6ffb4"
+    },
+    "verify_bundle.py": {
+      "bytes": 3268,
+      "path": "Q/v12-source-bundle-preparation-20261111-v1/verify_bundle.py",
+      "sha256": "844244f21d974c0d653134bdd713549af0e7613971710edb5d71d2d98d1918cc"
+    }
+  },
+  "limitations": [
+    "Registration checks existing proofs and archive identity; it does not rerun construction or full decode.",
+    "Remote upload/full GET and full campaign archive closure remain pending.",
+    "No model fitting, confirmation or offline scientific replay is established by a source bundle."
+  ],
+  "next_dependency": "Preserve raw local bundle; perform reviewed S3 preservation after the current capture batch settles.",
+  "original_build_started_utc": "2026-11-10T18:41:14+00:00",
+  "original_readback_finished_utc": "2026-11-10T18:43:04.241441+00:00",
+  "phase": "granular-v3",
+  "purpose": "Preserve a portable exact source-byte package, separate from scientific measurements and full campaign archive closure",
+  "query_invoked": false,
+  "registered_utc": "2026-11-10T19:12:27.441420+00:00",
+  "schema_version": 1,
+  "source_or_gate_changed": false,
+  "status": "EXISTING_VERIFIED_LOCAL_SOURCE_BUNDLE_PROVENANCE_REGISTERED",
+  "working_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh"
+}

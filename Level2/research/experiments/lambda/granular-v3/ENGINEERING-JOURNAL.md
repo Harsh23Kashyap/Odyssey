@@ -102,6 +102,23 @@ The final documentation audit must still cover all 17 required journal sections 
 The connected Gmail account was a work mailbox. Its visible Shyam matches concerned unrelated SDK/work activity; the DataFusion search returned no message IDs. Arc did not expose a readable Gmail page, and Chrome computer-use access timed out. This does not establish the contents or absence of the original research correspondence. The original mentor-chain reread remains unverified; requirements in this journal continue to be attributed to the approved phase plan. No research mail was sent or drafted. The [read-only access receipt](capture-v10/Q/project-progression-frontmatter-20261111-v1/mentor-mail-access-check.json) records the limit without retaining unrelated message bodies. This access gap does not stop the already authorized measurement campaign.
 
 
+## Verified local source-bundle entry, 11 November
+
+Entry `V3-SOURCE-BUNDLE-20261111-01` packages the exact frozen source bytes for later inspection and restoration. The builder streamed each unique content-addressed source object once, verified its size and SHA-256, and enforced the existing free-space floor. A separate reader then checked exact archive membership, every member size/hash, and a complete gzip decode without extracting files. Both commands exited 0.
+
+Working directory: `/Users/harshkashyap/Projects/Research/University of Edinburgh`. The actual commands were:
+
+```sh
+nice -n 10 /Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-source-bundle-preparation-20261111-v1/build_bundle.py
+nice -n 10 /Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python Level2/research/experiments/lambda/granular-v3/capture-v10/Q/v12-source-bundle-preparation-20261111-v1/verify_bundle.py
+```
+
+The result is a 271,415,126-byte archive containing 21,275 verified members and 809,047,005 decoded bytes, bound to source freeze `31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b` and build `5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472`. The raw archive stays local and is excluded from Git; metadata, scripts and proofs are versioned. No original source object was evicted.
+
+Action `e75dd3fc13a349d09e21fb3305c3a5a0` subsequently registered the existing proof identities and literal commands. It did not rebuild, repeat the full decode, call AWS, change a gate or invoke a query. [Engineering entry](capture-v10/Q/v12-source-bundle-preparation-20261111-v1/engineering-entry.json) · [registration receipt](capture-v10/evidence/actions/e75dd3fc13a349d09e21fb3305c3a5a0/terminal.json) · [full readback](capture-v10/Q/v12-source-bundle-preparation-20261111-v1/readback.result.json).
+
+Remote upload/full readback and full campaign archive closure are still pending. This artifact does not establish model fitting, confirmation accuracy or the final offline scientific reproduction. The next dependency is durable S3 preservation after the current measurement batch settles.
+
 ## Recorder investigation: offline Linux result, 2 November
 
 The first restore and preparation attempts failed visibly and remain in the action history. V3 recovery stopped at its physical metadata reserve. V4 completed the compressed archive hash check, decoded and verified all three original archive members, and restored only the two required ancestors with their original modes and private inodes. Action 4272bbd650e042168c3aa902949f23d9 is the successful restoration receipt.

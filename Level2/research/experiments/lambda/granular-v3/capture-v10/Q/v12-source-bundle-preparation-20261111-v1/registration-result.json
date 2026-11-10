@@ -1,0 +1,10 @@
+{
+  "registered_utc": "2026-11-10T19:14:02.312018+00:00",
+  "action_id": "e75dd3fc13a349d09e21fb3305c3a5a0",
+  "status": "SUCCEEDED",
+  "canonical_entry_path": "evidence/actions/e75dd3fc13a349d09e21fb3305c3a5a0/local-source-bundle-engineering-entry.json",
+  "entry_copy": "engineering-entry.json",
+  "entry_bytes": 3607,
+  "entry_sha256": "6b0fc544bbd79ea70bf63b277d374b824b0e4f888fb36211c9c9fffbcc37b5f7",
+  "scope": "Record existing creation/readback commands and proof identities, not a rebuild or scientific replay"
+}
