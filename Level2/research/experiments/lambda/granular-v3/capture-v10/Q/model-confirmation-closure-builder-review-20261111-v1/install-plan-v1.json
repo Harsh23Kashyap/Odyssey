@@ -1,0 +1,41 @@
+{
+  "status": "UNEXECUTED_INSTALL_PLAN_THREE_PRODUCTION_FILES_PLUS_NEW_REGRESSION_TEST",
+  "recorded_utc": "2026-11-10T21:40:37.027488+00:00",
+  "candidate_manifest_ref": {
+    "path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-manifest-v3.json",
+    "sha256": "98529e79816f9fcc4adea10b0b72b2ff8927b1ea0230d9bd5b739e69ac9b4c97"
+  },
+  "production_changes": [
+    {
+      "path": "python/model_production_adapter/population.py",
+      "installed_sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+      "candidate_sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    {
+      "path": "python/model_production_adapter/population_assembler.py",
+      "installed_sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+      "candidate_sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+    },
+    {
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "installed_sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "candidate_sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+    }
+  ],
+  "new_test_change": {
+    "path": "tests/test_confirmation_population.py",
+    "preimage": "ABSENT",
+    "candidate_path": "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3/tests/test_confirmation_population.py",
+    "candidate_sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3",
+    "tests": 8,
+    "scope": "Synthetic contract tests only; real authorized-readiness component proof is separate."
+  },
+  "prerequisites": [
+    "Wait for the current capture action to settle; no unresolved worker/auditor operations.",
+    "Preserve exact canonical source preimages; enforce candidate-manifest hashes.",
+    "Run fresh affected Python/reference checks and strict valid native-test reuse or fresh native tests as required.",
+    "Freeze and archive the complete source closure, rebuild the reviewed controller-only manifest, and refresh affected admission gates before any further cloud capture or model work."
+  ],
+  "no_model_fit_before_source_closure": true,
+  "installed_source_changed": false
+}

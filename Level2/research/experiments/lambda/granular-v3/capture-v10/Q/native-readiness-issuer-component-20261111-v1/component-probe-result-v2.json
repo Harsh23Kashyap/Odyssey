@@ -1,0 +1,209 @@
+{
+  "attempt": {
+    "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+    "block": "readiness",
+    "cell_id": "Q9-sf10-m10240-n2",
+    "ledger_dispatch_line": 41,
+    "ledger_outcome_line": 42
+  },
+  "authoritative_locator_derivation": {
+    "aws_other_calls": 0,
+    "aws_profile": "edinburgh-shyam",
+    "aws_s3_get_calls": 2,
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "conditional_get_header": "If-Match from exact receipt ETag",
+    "derivation": "Prefix and bucket extracted from START/END and full-get object entries in the exact admitted terminal for this session; key suffix and zero-padded job/result names formed by the pinned archive_auditor_session SessionClient._keys and job/result path templates.",
+    "get_objects": [
+      {
+        "bytes": 72373,
+        "etag": "\"0fcd87609037d8c358aaa90583d8db16\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/jobs/job-00000000.json",
+        "match": true,
+        "role": "job",
+        "sha256": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547"
+      },
+      {
+        "bytes": 148948,
+        "etag": "\"f8240e4502ee6a516141fd85229a2567\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/results/job-00000000.json",
+        "match": true,
+        "role": "result",
+        "sha256": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1"
+      }
+    ],
+    "lists": 0,
+    "other_sessions": 0,
+    "receipt_job_number": 0,
+    "receipt_session_id": "f0e89cfc-79c2-471a-90af-89be00548fb3",
+    "region": "us-west-1",
+    "session_prefix": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1",
+    "version_id": null,
+    "worker_or_auditor_invocations": 0
+  },
+  "campaign_root": "Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "completed_utc": "2026-11-10T21:16:02Z",
+  "inputs": {
+    "admitted_terminal_evidence": {
+      "bytes": 2829,
+      "path": "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/failed-session-metadata-v1/terminal-evidence.json",
+      "sha256": "30bce8976c458bf6406f1a23db4db0abd3e51d436c45c129c345ce2d80c1ae19"
+    },
+    "admitted_terminal_ledger": {
+      "bytes": 334363,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+      "sha256": "6ca4411eebe7df91786ed3ef0e29ad81df9b6e1df175445015c4e7e769ae8f11"
+    },
+    "current_application_timing": {
+      "bytes": 21259,
+      "path": "python/application_timing.py",
+      "sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+    },
+    "installed_issuer_pins_unmodified": {
+      "bytes": 689,
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    },
+    "job_raw": {
+      "bytes": 72373,
+      "path": "Q/native-readiness-issuer-component-20261111-v1/job-job-00000000.json",
+      "sha256": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547"
+    },
+    "native_issuer_installed_source": {
+      "bytes": 10944,
+      "path": "python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    "neutral_started": {
+      "bytes": 471,
+      "path": "Q/native-readiness-issuer-component-20261111-v1/STARTED.json",
+      "sha256": "5e2a8028679a906d47b6f691c03e5fdc7627bc9c4c3cb602f1625f50a0171ed3"
+    },
+    "old_application_timing_object": {
+      "bytes": 17578,
+      "path": "evidence/source/objects/17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    "overlay_issuer_pins": {
+      "bytes": 689,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/issuer-pin-overlay-v1/issuer-pins.json",
+      "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+    },
+    "overlay_native_issuer": {
+      "bytes": 10944,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/issuer-pin-overlay-v1/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    "pinned_archive_auditor_protocol": {
+      "bytes": 93199,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    "pipeline_verifier": {
+      "bytes": 26817,
+      "path": "python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    "probe_script": {
+      "bytes": 5224,
+      "path": "Q/native-readiness-issuer-component-20261111-v1/run_readiness_component_probe.py",
+      "sha256": "516cbb44fb9154bca49d999a8a1c4c64be76dced96c47125fdf3e8262a66334c"
+    },
+    "qualification_module": {
+      "bytes": 43141,
+      "path": "python/qualification.py",
+      "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+    },
+    "readiness_artifact_index": {
+      "bytes": 399264,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/artifact-index.json",
+      "sha256": "9051bfab0291b8676746d40e5cc85de9ff651e115d2c424ff41aeefa4840724b"
+    },
+    "readiness_helper_join": {
+      "bytes": 1217,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/helper-capture-join.json",
+      "sha256": "289647f10e9f644a1dba7525c5b8db6d7815531fcdf8d06707e73284af946692"
+    },
+    "readiness_invoke_metadata": {
+      "bytes": 3138,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/invoke-metadata.json",
+      "sha256": "9872f66f0df5711ee31213a464f3ab3331a546487172bc4b729cfe6ec2deee2e"
+    },
+    "readiness_invoke_response": {
+      "bytes": 21545,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/invoke-response.bin",
+      "sha256": "4024d444508f0394cedbb891eb36a23ccd4807a93962979c274bf97f6583047d"
+    },
+    "readiness_platform_tail": {
+      "bytes": 917,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/platform-tail.log",
+      "sha256": "b7b05bfe8a85017fbbe53b4cab4d4249e7e178ce2d8a939ef39a4ac9526d310b"
+    },
+    "readiness_raw_ledger": {
+      "bytes": 71338915,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    "readiness_request": {
+      "bytes": 222525,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/request.json",
+      "sha256": "05f9e51a2617d729ef35bf84faf86ed06afd64b935e7fcbb5784a8e17adbfc75"
+    },
+    "readiness_trace_audit": {
+      "bytes": 13320,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-audit.json",
+      "sha256": "23d9995da5470b7cae138c2678f6ef91106f97fcc4afaf737c3f9170bf5a4e5a"
+    },
+    "readiness_trace_receipt": {
+      "bytes": 173490,
+      "path": "evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-auditor-receipt.json",
+      "sha256": "64dd4007669bd117018750c0b7561f770f165ea1f34074d0fb9b58197f26637c"
+    },
+    "result_raw": {
+      "bytes": 148948,
+      "path": "Q/native-readiness-issuer-component-20261111-v1/result-job-00000000.json",
+      "sha256": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1"
+    },
+    "s3_get_result": {
+      "bytes": 3354,
+      "path": "Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/rehydration-v2/s3-get-result-v1.json",
+      "sha256": "738566cea69e4f045ab203c88daac52ef641748dbfccea8f33fe2145fd4f1517"
+    },
+    "source_freeze": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    }
+  },
+  "interpretation": "The real native issuer successfully recomputed the exact existing readiness component proof using the Q-only source pin overlay and two receipt-bound auditor object GETs. The same installed pipeline verifier refuses readiness as model-input authority. No record was relabeled as confirmation or discovery and no model fitting, evaluation, or admission occurred.",
+  "limits": [
+    "This validates a readiness issuer component, not a confirmation_current closure or the candidate population assembler against live campaign input.",
+    "The source pin overlay is Q-only; current installed issuer-pins/source freeze/gate state is unchanged.",
+    "No worker or auditor was invoked; only the two exact auditor S3 job/result object GETs were made.",
+    "No reserve data was accessed, and no scientific training or model evaluation was performed."
+  ],
+  "real_component_results": {
+    "auditor_terminal_status": "PARTIAL",
+    "byte_verification_complete": true,
+    "exact_readiness_pair_selected": true,
+    "full_get_job_result_and_trace_validation": true,
+    "issuer_modules_source_pins_pass_after_overlay": true,
+    "local_index_artifacts_verified_count": 13,
+    "original_qualification_recomputed_and_equal": true,
+    "pipeline_rejection_for_readiness_manifest": "INPUT_MANIFEST_SCHEMA",
+    "readiness_training_allowed": false,
+    "remote_only_trace_objects_count": 210,
+    "terminal_admission_valid": true,
+    "trace_integrity_status": "COMPLETE"
+  },
+  "schema": "REAL_READINESS_ISSUER_COMPONENT_VALIDATION_V2",
+  "source_pin_reconciliation": {
+    "changed_pin": "python/application_timing.py",
+    "current_file": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+    "installed_pin_file_edited": false,
+    "live_source_edited": false,
+    "native_issuer_pin_overlay_only": true,
+    "old_pin": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+    "semantic_delta": "Only adds the controlled reference-hash-mismatch fault quarantine path requiring block=faults and the precise injected fault signature; this attempt is block=readiness."
+  },
+  "status": "REAL_NATIVE_ISSUER_COMPONENT_PASS_PIPELINE_SCOPE_REJECTION_PASS"
+}

@@ -1,0 +1,14 @@
+{
+  "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+  "job_number": 0,
+  "prohibited": [
+    "S3 list",
+    "other sessions",
+    "worker/auditor invocation",
+    "reserve",
+    "campaign mutation"
+  ],
+  "schema": "EXACT_READINESS_AUDITOR_OBJECT_GET_STARTED_V1",
+  "scope": "Two exact session job/result objects only, derived from the same readiness attempt receipt and admitted terminal object keys; ETag-conditioned GET then size/SHA verification.",
+  "session_id": "f0e89cfc-79c2-471a-90af-89be00548fb3"
+}

@@ -1,0 +1,4373 @@
+{
+  "cohort": {
+    "current_generation_outcomes": 849,
+    "historical_generation_outcomes": 10,
+    "identity": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "restart_review_sha256": "99b3805f9642114f87c95e8d746400ec96ed87431b99650f37c474acc5edb4c1"
+  },
+  "consistent_file_at_end": true,
+  "coverage": {
+    "cap_exhausted_cells": 1,
+    "cells_total": 320,
+    "complete_cells": 158,
+    "feasibility_counts": {
+      "CONFIRMED_INFEASIBLE_IN_CAPTURE": 1,
+      "FEASIBLE_COMPLETE": 158,
+      "UNKNOWN": 161
+    },
+    "incomplete_cells": 160,
+    "pending_cells": 1,
+    "qualified_retained_observations": 474,
+    "remaining_retained_observations": 486,
+    "retained_target": 960
+  },
+  "derivation_v2": {
+    "actual_failure_field": "actual_failure_counts includes only current-generation OUTCOME/RESOLUTION rows with qualification.benchmark_eligible is not true",
+    "argv": [
+      "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+      "Q/overhead-coverage-live-77675-20261111-v1/derive_snapshot_v2.py"
+    ],
+    "captured_raw_prefix_bytes_read": 462629982,
+    "captured_raw_prefix_sha256": "a6de441af87194a32903f0dd936dbb8dec8e6c7e3913f724c59c49fd2861058a",
+    "cloud_calls": false,
+    "coverage_and_classification_totals_unchanged": true,
+    "current_generation_filter": "dispatch deployment_identity equals pinned overhead generation index identity by cell memory, matching deployment_generation_cohort is_current semantics",
+    "derived_utc": "2026-11-10T21:15:09.545132+00:00",
+    "installed_category_field": "installed_outcome_category_counts mirrors cell_terminal_states category aggregation over OUTCOME rows, including UNKNOWN for outcomes without a failure object",
+    "pins": {
+      "campaign_config": {
+        "bytes": 11084,
+        "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+      },
+      "controller": {
+        "bytes": 218631,
+        "path": "python/controller.py",
+        "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+      },
+      "generation_index": {
+        "bytes": 13755,
+        "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+        "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+      },
+      "saved_overhead_order": {
+        "bytes": 64995,
+        "sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+      }
+    },
+    "raw_read_mode": "one bounded in-memory read of exactly the captured prefix; no full-ledger reread or plaintext copy",
+    "reserve_access": false,
+    "source_snapshot": "Q/overhead-coverage-live-77675-20261111-v1/snapshot.json",
+    "source_snapshot_sha256": "5ed65f2c9945d81aa76ae98c2fa8743a972214303066aff6729a42581f1911b7",
+    "status": "CATEGORY_LABEL_AND_FAILURE_COUNT_CORRECTION",
+    "working_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+  },
+  "derived_utc": "2026-11-10T21:08:56.714451+00:00",
+  "excluded_failure_counts": {
+    "ENGINE_MEMORY_EXHAUSTED": 5,
+    "OOM": 4,
+    "UNKNOWN": 9
+  },
+  "limitations": [
+    "Only the in-memory newline-terminated prefix read above is represented.",
+    "If consistent_file_at_end is false, newer appends after the captured prefix are outside this checkpoint.",
+    "Failure/resource/exclusion categories are observations and do not imply infeasibility."
+  ],
+  "method": {
+    "cloud_calls": false,
+    "generation_filter": "controller.deployment_generation_cohort(... block=overhead, require_restart_review=True)",
+    "ledger_copied": false,
+    "lock_used": false,
+    "reserve_access": false,
+    "state_code": "controller.cell_terminal_states + controller.CellState"
+  },
+  "observed_utc_start": "2026-11-10T21:08:47.408794+00:00",
+  "per_cell": {
+    "Q1-sf1-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf1-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf1-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf1-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf1-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf1-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf1-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf10-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf10-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf2-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf2-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m10240-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 6,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 6
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 6,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q1-sf5-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q1-sf5-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf1-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf1-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m1769-n1-on": {
+      "actual_failure_counts": {
+        "ENGINE_MEMORY_EXHAUSTED": 5,
+        "OOM": 3
+      },
+      "actual_non_benchmark_eligible_outcomes": 8,
+      "actual_qualification_exclusion_counts": {
+        "NOT_BENCHMARK_ELIGIBLE": 8
+      },
+      "dispatches": 8,
+      "feasibility": "CONFIRMED_INFEASIBLE_IN_CAPTURE",
+      "installed_outcome_category_counts": {
+        "ENGINE_MEMORY_EXHAUSTED": 5,
+        "OOM": 3
+      },
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 8,
+      "status": "CAP_EXHAUSTED"
+    },
+    "Q18-sf10-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf10-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m3072-n2-off": {
+      "actual_failure_counts": {
+        "OOM": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "NOT_BENCHMARK_ELIGIBLE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "OOM": 1,
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf10-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf2-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf2-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf2-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf2-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf2-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 6,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 6
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 6,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf2-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 6,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 6
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 6,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q18-sf5-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q18-sf5-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf1-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf1-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m10240-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m10240-n2-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m1769-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf10-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf10-m6144-n2-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 9,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "RUNTIME_FAILURE_UNCLASSIFIED": 1,
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 9,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf2-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf2-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 11,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 11
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 11,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q3-sf5-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q3-sf5-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf1-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf1-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 6,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 6
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 6,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 6,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 6
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 6,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m1769-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "NOT_BENCHMARK_ELIGIBLE": 1
+      },
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf10-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf10-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf2-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf2-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q6-sf5-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q6-sf5-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 7,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 7
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 7,
+      "status": "COMPLETE"
+    },
+    "Q9-sf1-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf1-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 3,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 2
+      },
+      "pending_attempt_ids": [
+        "d6ca697a-da02-4bac-b2bb-f1de6d129709"
+      ],
+      "retained": 0,
+      "settled": 2,
+      "status": "PENDING_TRANSPORT_OR_ARCHIVE"
+    },
+    "Q9-sf10-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf10-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf10-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf2-m10240-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf2-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf2-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf2-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf2-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m6144-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf2-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m10240-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m10240-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m10240-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m10240-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m1769-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m1769-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m1769-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m1769-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m3072-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m3072-n1-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m3072-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m3072-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m6144-n1-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    },
+    "Q9-sf5-m6144-n1-on": {
+      "actual_failure_counts": {
+        "UNKNOWN": 1
+      },
+      "actual_non_benchmark_eligible_outcomes": 1,
+      "actual_qualification_exclusion_counts": {
+        "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 1
+      },
+      "dispatches": 8,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 8
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 8,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m6144-n2-off": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 5,
+      "feasibility": "FEASIBLE_COMPLETE",
+      "installed_outcome_category_counts": {
+        "UNKNOWN": 5
+      },
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "settled": 5,
+      "status": "COMPLETE"
+    },
+    "Q9-sf5-m6144-n2-on": {
+      "actual_failure_counts": {},
+      "actual_non_benchmark_eligible_outcomes": 0,
+      "actual_qualification_exclusion_counts": {},
+      "dispatches": 0,
+      "feasibility": "UNKNOWN",
+      "installed_outcome_category_counts": {},
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "settled": 0,
+      "status": "INCOMPLETE"
+    }
+  },
+  "pins": {
+    "campaign_config": {
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "campaign_source": {
+      "bytes": 143524,
+      "path": "python/campaign.py",
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+    },
+    "controller": {
+      "bytes": 218631,
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "current_build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    "current_source_freeze": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "fresh_budget_policy": {
+      "bytes": 18431,
+      "path": "python/fresh_qualification_budget_policy.py",
+      "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+    },
+    "saved_overhead_order": {
+      "bytes": 64995,
+      "sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+    }
+  },
+  "qualification_exclusion_counts": {
+    "NOT_BENCHMARK_ELIGIBLE": 10,
+    "TRACE_ARCHIVE_AUDIT_INCOMPLETE": 8
+  },
+  "raw_prefix": {
+    "all_outcomes_follow_dispatch": true,
+    "bytes": 462629982,
+    "dispatches": 860,
+    "lines": 1719,
+    "path": "evidence/raw/overhead.jsonl",
+    "pending_dispatches": 1,
+    "read_stat_after_read": {
+      "inode": 130907483,
+      "mtime_ns": 1794344741586104423,
+      "size": 462629982
+    },
+    "read_stat_start": {
+      "inode": 130907483,
+      "mtime_ns": 1794344741586104423,
+      "size": 462629982
+    },
+    "settlements": 859,
+    "sha256": "a6de441af87194a32903f0dd936dbb8dec8e6c7e3913f724c59c49fd2861058a",
+    "stat_at_end": {
+      "inode": 130907483,
+      "mtime_ns": 1794344741586104423,
+      "size": 462629982
+    }
+  },
+  "resource_failure_counts": {
+    "ENGINE_MEMORY_EXHAUSTED": 5,
+    "OOM": 4
+  },
+  "schema_version": 1,
+  "scope": "overhead block only; in-memory closed-prefix observation; no overall campaign percentage or reserve state",
+  "status": "OVERHEAD_PREFIX_WITH_PENDING_DISPATCHES"
+}

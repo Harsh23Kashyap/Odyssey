@@ -1,0 +1,33 @@
+{
+  "status": "Q_ONLY_THREE_FILE_CANDIDATE_PREPARED_NOT_INSTALLED_OR_FROZEN",
+  "prepared_utc": "2026-11-10T21:20:07.969404+00:00",
+  "changes": [
+    {
+      "path": "python/model_production_adapter/population.py",
+      "installed_sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+      "candidate_sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    {
+      "path": "python/model_production_adapter/population_assembler.py",
+      "installed_sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+      "candidate_sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+    },
+    {
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "installed_sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+      "candidate_sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+    }
+  ],
+  "test_provenance": "Assembler/population and eight-test source bytes are unchanged from candidate-v2, whose exact contract tests root ran successfully. The only v3 addition is the one-entry issuer-pin successor, separately checked using the real readiness issuer component.",
+  "real_component_proof": {
+    "path": "Q/native-readiness-issuer-component-20261111-v1/component-probe-result-v2.json",
+    "sha256": "ba87130afbd36f9160d938e8380d2f46ac96a44d419724ae2da03a1a7bba98dd"
+  },
+  "remaining": [
+    "Full affected prefreeze suite and source-contract closure before installing or freezing this candidate.",
+    "A real confirmation_current bundle is not yet built; this component check does not substitute for final confirmation evaluation or offline replay."
+  ],
+  "installed_source_unchanged": true,
+  "worker_or_auditor_invoked": false,
+  "reserve_access": false
+}

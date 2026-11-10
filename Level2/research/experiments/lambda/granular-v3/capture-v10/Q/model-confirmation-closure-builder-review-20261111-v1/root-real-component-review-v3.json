@@ -1,0 +1,25 @@
+{
+  "status": "ROOT_REAL_READINESS_COMPONENT_RERUN_PASSED_CANDIDATE_STILL_UNINSTALLED",
+  "recorded_utc": "2026-11-10T21:30:07.144678+00:00",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/native-readiness-issuer-component-20261111-v1/run_readiness_component_probe.py"
+  ],
+  "exit_code": 0,
+  "probe_source_sha256": "516cbb44fb9154bca49d999a8a1c4c64be76dced96c47125fdf3e8262a66334c",
+  "component_result_ref": {
+    "path": "Q/native-readiness-issuer-component-20261111-v1/component-probe-result-v2.json",
+    "sha256": "ba87130afbd36f9160d938e8380d2f46ac96a44d419724ae2da03a1a7bba98dd"
+  },
+  "actual_result": {
+    "qualification_recomputed": true,
+    "trace_status": "COMPLETE",
+    "terminal_status": "PARTIAL",
+    "readiness_training_allowed": false,
+    "pipeline_rejection": "INPUT_MANIFEST_SCHEMA",
+    "aws_calls_in_root_rerun": 0,
+    "worker_or_auditor_invocations": 0
+  },
+  "installed_pins_unchanged": true,
+  "limitation": "Not a full confirmation_current closure test or a model fit/evaluation. Full prefreeze validation remains pending."
+}

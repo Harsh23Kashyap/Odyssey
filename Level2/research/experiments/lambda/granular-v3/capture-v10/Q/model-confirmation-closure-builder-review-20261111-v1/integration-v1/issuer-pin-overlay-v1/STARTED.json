@@ -1,0 +1,4 @@
+{
+  "schema": "READINESS_ISSUER_PIN_OVERLAY_STARTED_V1",
+  "scope": "Q-only overlay of native_issuer issuer-pins for exact readiness component check; no installed mutation, gate, model admission or campaign change."
+}

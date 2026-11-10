@@ -1,0 +1,177 @@
+{
+  "authority_separation": {
+    "fit_or_evaluation_run": false,
+    "original_block": "readiness",
+    "pipeline_authority_probe": "A signed minimal manifest declaring block=readiness was rejected by the installed pipeline verifier with INPUT_MANIFEST_SCHEMA, before any fit or evaluation path.",
+    "record_relabelled": false,
+    "training_allowed": false
+  },
+  "blocking_inputs": [
+    {
+      "bytes": 72373,
+      "local_attempt_object_path_present": false,
+      "raw_sha256": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547",
+      "role": "job_ref",
+      "source_object_path_present": false
+    },
+    {
+      "bytes": 148948,
+      "local_attempt_object_path_present": false,
+      "raw_sha256": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1",
+      "role": "result_ref",
+      "source_object_path_present": false
+    }
+  ],
+  "checks": {
+    "auditor_session_terminal_admission_passes": true,
+    "current_qualification_recompute_matches_original": true,
+    "exact_readiness_dispatch_outcome_selected_without_relabeling": true,
+    "full_auditor_job_result_validation_completed": false,
+    "local_index_artifact_bytes_verified": true,
+    "native_issuer_issue_completed": false,
+    "overlay_native_modules_exact_current_pins_pass": true,
+    "pipeline_rejects_readiness_as_model_input_authority": true
+  },
+  "inputs": {
+    "auditor_terminal_evidence": {
+      "bytes": 2829,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/failed-session-metadata-v1/terminal-evidence.json",
+      "sha256": "30bce8976c458bf6406f1a23db4db0abd3e51d436c45c129c345ce2d80c1ae19"
+    },
+    "auditor_terminal_ledger": {
+      "bytes": 332937,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+      "sha256": "ab35d9b2ff9452bcfba729d52876b3e461f9bee80194ad25b8de5b8fc81026eb"
+    },
+    "authorized_readiness_attempt_source": {
+      "bytes": 10944,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    "current_application_timing": {
+      "bytes": 21259,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py",
+      "sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+    },
+    "installed_issuer_pins_pre_overlay": {
+      "bytes": 689,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/issuer-pins.json",
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    },
+    "old_pinned_application_timing": {
+      "bytes": 17578,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/objects/17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    "os_network_denial_qualification": {
+      "bytes": 4020,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/result.json",
+      "sha256": "5f867e3cdbfa27be8efa078abf9591a78d04b47a3619068f0b1b69e30427b745"
+    },
+    "overlay_issuer_pins": {
+      "bytes": 689,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/issuer-pin-overlay-v1/issuer-pins.json",
+      "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+    },
+    "overlay_native_issuer": {
+      "bytes": 10944,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/issuer-pin-overlay-v1/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    "readiness_artifact_index": {
+      "bytes": 399264,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/artifact-index.json",
+      "sha256": "9051bfab0291b8676746d40e5cc85de9ff651e115d2c424ff41aeefa4840724b"
+    },
+    "readiness_auditor_receipt": {
+      "bytes": 173490,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-auditor-receipt.json",
+      "sha256": "64dd4007669bd117018750c0b7561f770f165ea1f34074d0fb9b58197f26637c"
+    },
+    "readiness_helper_join": {
+      "bytes": 1217,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/helper-capture-join.json",
+      "sha256": "289647f10e9f644a1dba7525c5b8db6d7815531fcdf8d06707e73284af946692"
+    },
+    "readiness_invoke_metadata": {
+      "bytes": 3138,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/invoke-metadata.json",
+      "sha256": "9872f66f0df5711ee31213a464f3ab3331a546487172bc4b729cfe6ec2deee2e"
+    },
+    "readiness_invoke_response": {
+      "bytes": 21545,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/invoke-response.bin",
+      "sha256": "4024d444508f0394cedbb891eb36a23ccd4807a93962979c274bf97f6583047d"
+    },
+    "readiness_platform_tail": {
+      "bytes": 917,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/platform-tail.log",
+      "sha256": "b7b05bfe8a85017fbbe53b4cab4d4249e7e178ce2d8a939ef39a4ac9526d310b"
+    },
+    "readiness_request": {
+      "bytes": 222525,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/request.json",
+      "sha256": "05f9e51a2617d729ef35bf84faf86ed06afd64b935e7fcbb5784a8e17adbfc75"
+    },
+    "readiness_source_ledger": {
+      "bytes": 71338915,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    "readiness_trace_audit": {
+      "bytes": 13320,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-audit.json",
+      "sha256": "23d9995da5470b7cae138c2678f6ef91106f97fcc4afaf737c3f9170bf5a4e5a"
+    }
+  },
+  "limits": [
+    "This does not complete native_issuer.issue or verify the full auditor job/result object chain.",
+    "The overlay pin does not amend installed issuer-pins, source freeze, source plan, or gate; future campaign use requires ordinary reviewed source transition and freeze closure.",
+    "Remote-only object entries were read as receipt metadata only; no new GET/hash was performed.",
+    "No campaign admission, discovery fit, confirmation fit/evaluation, model freeze, or source/gate pass is claimed."
+  ],
+  "observed_results": {
+    "artifact_index": {
+      "local_artifact_count": 13,
+      "local_artifact_hashes_verified": 13,
+      "remote_only_rows_claim_full_get": true,
+      "remote_only_trace_object_count": 210
+    },
+    "auditor_terminal": {
+      "ledger_line": 10,
+      "session_id": "f0e89cfc-79c2-471a-90af-89be00548fb3",
+      "terminal_status": "PARTIAL"
+    },
+    "dispatch_line": 41,
+    "dispatch_raw_sha256": "05cd9841926f6b0b4bb2de3c0f7b23b6a329a7ac1f6c5b85456019818752ae29",
+    "ledger_raw_sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b",
+    "outcome_line": 42,
+    "outcome_qualification": {
+      "benchmark_eligible": true,
+      "qualification_errors": []
+    },
+    "outcome_raw_sha256": "e45a55f7938d9b314ae774590a4438f497fb519b9eeb06f0f612c54a5df6309c",
+    "pipeline_rejection": "INPUT_MANIFEST_SCHEMA"
+  },
+  "pin_assessment": {
+    "current_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+    "current_source_matches": 6,
+    "drifted_entry": "python/application_timing.py",
+    "exact_old_source_object_present": true,
+    "issuer_pin_entries": 7,
+    "old_pin_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+    "overlay": "Q-only copy of native_issuer.py and issuer-pins.json with only the application_timing pin updated to the current installed source hash. This tests component compatibility only and is not an installed/frozen pin update.",
+    "semantic_delta": "The diff adds a special quarantine path for an injected reference_hash_mismatch fault when block=faults. The readiness request has block=readiness, so the added predicate cannot match this attempt; the successful readiness validation path is unchanged."
+  },
+  "reviewed_utc": "2026-11-10T21:05:49Z",
+  "schema": "READINESS_ISSUER_COMPONENT_VALIDATION_V1",
+  "scope": {
+    "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+    "block": "readiness",
+    "cell_id": "Q9-sf10-m10240-n2",
+    "purpose": "Engineering component validation only; do not treat readiness as discovery or confirmation input/admission.",
+    "source_access": "Only exact authorized readiness attempt raw pair/request/artifact package, its exact auditor session terminal, pin-listed source files, and one archived source object were read."
+  },
+  "status": "REAL_READINESS_COMPONENT_PARTIAL_PASS_ISSUE_BLOCKED_BY_MISSING_LOCAL_JOB_AND_RESULT_BYTES",
+  "why_issue_not_run": "The attempt artifact index contains the local request/response/artifact set, remote-only trace metadata and a receipt with job/result full-GET SHA/byte metadata, but no local raw auditor job or result bytes. native_issuer.issue requires concrete hash/size-bound job_ref and result_ref documents and calls the actual audit-result validator. Fetching those bytes would require new remote object reads; none were performed."
+}

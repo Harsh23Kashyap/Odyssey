@@ -1,0 +1,33 @@
+{
+  "api": "ec2:DescribeInstances",
+  "auth_refresh_attempted": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "error_code": "UnauthorizedOperation",
+  "error_message": "User arn:aws:iam::356764711652:user/harsh is not authorized to perform ec2:DescribeInstances because no identity-based policy allows the ec2:DescribeInstances action",
+  "exact_name_tag": "harsh-granular-r10-qualification-only",
+  "filter": {
+    "Name": "tag:Name",
+    "Values": [
+      "harsh-granular-r10-qualification-only"
+    ]
+  },
+  "finished_utc": "2026-11-10T21:11:25.549717+00:00",
+  "instances": null,
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "requested_fields": [
+    "InstanceId",
+    "State",
+    "Tags",
+    "InstanceType",
+    "LaunchTime",
+    "ImageId",
+    "PrivateDnsName",
+    "PrivateIpAddress"
+  ],
+  "reserve_access": false,
+  "resource_mutation": false,
+  "schema_version": 1,
+  "scope": "Single exact EC2 Name tag filter only; no account-wide or campaign-wide inventory",
+  "status": "SCOPED_INVENTORY_NOT_VERIFIED"
+}

@@ -1,0 +1,46 @@
+{
+  "actions": {
+    "aws_calls": 0,
+    "local_files_written_except_this_locator_receipt": 0,
+    "s3_gets": 0
+  },
+  "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+  "declared_full_get_refs": {
+    "job": {
+      "bytes": 72373,
+      "etag": "\"0fcd87609037d8c358aaa90583d8db16\"",
+      "sha256": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547",
+      "version_id": null
+    },
+    "result": {
+      "bytes": 148948,
+      "etag": "\"f8240e4502ee6a516141fd85229a2567\"",
+      "sha256": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1",
+      "version_id": null
+    }
+  },
+  "exact_locator_availability": {
+    "bucket_present_in_full_get_refs": false,
+    "key_present_in_full_get_refs": false,
+    "notes": "The receipt contains expected SHA-256, byte length, ETag and null version_id for job/result, but does not name their bucket/key. No remote location was guessed from session naming conventions or other configuration.",
+    "receipt_auditor_binding_fields": [
+      "code_sha256",
+      "function_arn",
+      "source_sha256",
+      "trace_reader_sha256",
+      "version"
+    ],
+    "version_id_present": false
+  },
+  "job_number": 0,
+  "next_requirement": "An authoritative exact bucket/key (and version ID if any) for each raw object must be supplied by a directly bound source record before issuing these GETs.",
+  "observed_utc": "2026-11-10T21:08:16Z",
+  "receipt_ref": {
+    "bytes": 173490,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-auditor-receipt.json",
+    "sha256": "64dd4007669bd117018750c0b7561f770f165ea1f34074d0fb9b58197f26637c"
+  },
+  "schema": "EXACT_AUDITOR_OBJECT_REHYDRATION_LOCATOR_LIMITATION_V1",
+  "session_id": "f0e89cfc-79c2-471a-90af-89be00548fb3",
+  "status": "NO_GET_PERFORMED_EXACT_BUCKET_AND_KEYS_ABSENT_FROM_RECEIPT"
+}

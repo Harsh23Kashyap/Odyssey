@@ -1,0 +1,6 @@
+{
+  "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+  "schema": "NATIVE_READINESS_ISSUER_COMPONENT_STARTED_V1",
+  "scope": "Exact authorized readiness attempt only, use existing receipt-bound full GET outputs copied into this neutral Q path so strict artifact scoping accepts them. No modification to source package or campaign evidence.",
+  "source_pin_overlay_ref": "Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/issuer-pin-overlay-v1"
+}

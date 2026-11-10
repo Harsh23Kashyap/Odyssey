@@ -1,0 +1,59 @@
+{
+  "admitted_terminal_evidence": {
+    "bytes": 2829,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/failed-session-metadata-v1/terminal-evidence.json",
+    "sha256": "30bce8976c458bf6406f1a23db4db0abd3e51d436c45c129c345ce2d80c1ae19"
+  },
+  "aws_get_count": 2,
+  "aws_other_calls": 0,
+  "completed_utc": "2026-11-10T21:13:29Z",
+  "locator_derivation": "Bucket and session prefix were extracted from the exact admitted terminal evidence object keys bound to this receipt session id. job_number=0 came from this same trace auditor receipt. Pinned SessionClient._keys/job/result key construction produced the two exact keys. No list, other-session, or reserve request was issued.",
+  "objects": [
+    {
+      "aws_checksum_crc32": "AOK2iw==",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "content_length": 72373,
+      "etag": "\"0fcd87609037d8c358aaa90583d8db16\"",
+      "if_match": "\"0fcd87609037d8c358aaa90583d8db16\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/jobs/job-00000000.json",
+      "local_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/rehydration-v2/job-job-00000000.json",
+      "profile": "edinburgh-shyam",
+      "region": "us-west-1",
+      "role": "job",
+      "sha256_downloaded": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547",
+      "sha256_expected": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547",
+      "verified": true,
+      "version_id": null
+    },
+    {
+      "aws_checksum_crc32": "HPoorw==",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "content_length": 148948,
+      "etag": "\"f8240e4502ee6a516141fd85229a2567\"",
+      "if_match": "\"f8240e4502ee6a516141fd85229a2567\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/results/job-00000000.json",
+      "local_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/integration-v1/rehydration-v2/result-job-00000000.json",
+      "profile": "edinburgh-shyam",
+      "region": "us-west-1",
+      "role": "result",
+      "sha256_downloaded": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1",
+      "sha256_expected": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1",
+      "verified": true,
+      "version_id": null
+    }
+  ],
+  "pinned_protocol_source": {
+    "bytes": 93199,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py",
+    "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+  },
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "schema": "READINESS_AUDITOR_JOB_RESULT_REHYDRATION_V1",
+  "source_receipt": {
+    "bytes": 173490,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/readiness/Q9-sf10-m10240-n2/ca3e2071-96fa-4d68-9bf5-aaad24b52b2e/trace-auditor-receipt.json",
+    "sha256": "64dd4007669bd117018750c0b7561f770f165ea1f34074d0fb9b58197f26637c"
+  },
+  "status": "TWO_EXACT_RECEIPT_BOUND_OBJECTS_RETRIEVED_AND_HASH_VERIFIED"
+}

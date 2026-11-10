@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-10T22:03:32.540511+00:00",
+  "aws_sts_verified_this_turn": true,
+  "account": "356764711652",
+  "principal": "arn:aws:iam::356764711652:user/harsh",
+  "live_pid": 45348,
+  "exec_session": 77675,
+  "ledger_counts": {
+    "DISPATCH": 899,
+    "OUTCOME": 899
+  },
+  "last_record_type": "OUTCOME",
+  "last_attempt_id": "f55026a7-081a-4731-8d08-338e8db39c27",
+  "scope": "Overhead only; no reserve read. Concurrent ledger snapshot, not full closure.",
+  "allocation_qualification": "Current canonical contract remains NOT_MET. Q-only exact-binary Linux addendum being prepared; no admission promotion.",
+  "model_candidate": "Uninstalled candidate3, 8 synthetic source-only contract checks and real readiness issuer component checked. Full prefreeze verification pending."
+}
