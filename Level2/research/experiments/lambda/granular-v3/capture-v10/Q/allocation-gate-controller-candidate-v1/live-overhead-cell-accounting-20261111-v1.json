@@ -1,0 +1,22 @@
+{
+  "status": "LIVE_OVERHEAD_PREFIX_CELL_ACCOUNTING",
+  "prefix_bytes": 514220335,
+  "prefix_sha256": "c63b4e8f618801738dec44c388b38ca0e7a68c5863db711288ffbed89b0aa834",
+  "records": {
+    "DISPATCH": 951,
+    "OUTCOME": 950
+  },
+  "cell_terminal_status": {
+    "COMPLETE": 175,
+    "CAP_EXHAUSTED": 1,
+    "PENDING_TRANSPORT_OR_ARCHIVE": 1,
+    "INCOMPLETE": 143
+  },
+  "cell_feasibility_status": {
+    "FEASIBLE_COMPLETE": 175,
+    "CONFIRMED_INFEASIBLE_IN_CAPTURE": 1,
+    "UNKNOWN": 144
+  },
+  "exhausted_unknown_cells": [],
+  "campaign_admission": false
+}
