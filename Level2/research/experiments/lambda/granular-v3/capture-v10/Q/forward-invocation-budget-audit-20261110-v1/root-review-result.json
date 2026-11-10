@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ROOT_REVIEWED_BOUNDED_HISTORICAL_BUDGET_AUDIT",
+  "completed_utc": "2026-11-10T13:14:39.862425+00:00",
+  "verified_inputs": [
+    {
+      "path": "config/campaign.json",
+      "kind": "exact_file",
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "evidence/budget/attempt-plan.json",
+      "kind": "exact_file",
+      "bytes": 1103,
+      "sha256": "2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f"
+    },
+    {
+      "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+      "kind": "exact_file",
+      "bytes": 3600,
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    },
+    {
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+      "kind": "historical_append_only_prefix",
+      "bytes": 317259,
+      "sha256": "c850e1d6dc203c973570c5002ede8a69fd6be7e03edda9c70dbcaff8e46cba1f"
+    },
+    {
+      "path": "python/controller.py",
+      "kind": "exact_file",
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    {
+      "path": "python/budget_policy.py",
+      "kind": "exact_file",
+      "bytes": 43754,
+      "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "kind": "exact_file",
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "path": "python/current_generation_archive_auditor.py",
+      "kind": "exact_file",
+      "bytes": 41801,
+      "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52"
+    },
+    {
+      "path": "evidence/budget/r10-readiness-allocation-amendment.json",
+      "kind": "exact_file",
+      "bytes": 1366,
+      "sha256": "2ff4563edc82ea41eed43716ed6ed80e493431c0e3ee937d6e3978709b147d75"
+    },
+    {
+      "path": "python/fresh_qualification_budget_policy.py",
+      "kind": "exact_file",
+      "bytes": 18431,
+      "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+    },
+    {
+      "path": "python/fresh_qualification_budget_contract.json",
+      "kind": "exact_file",
+      "bytes": 7363,
+      "sha256": "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"
+    },
+    {
+      "path": "python/fresh_qualification_budget_approval.json",
+      "kind": "exact_file",
+      "bytes": 1521,
+      "sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"
+    },
+    {
+      "path": "python/readiness_budget_epoch_admission.py",
+      "kind": "exact_file",
+      "bytes": 68149,
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    {
+      "path": "python/readiness_budget_epoch_contract.json",
+      "kind": "exact_file",
+      "bytes": 8889,
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    {
+      "path": "python/readiness_budget_epoch_approval.json",
+      "kind": "exact_file",
+      "bytes": 694,
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    }
+  ],
+  "reviewed_reports": [
+    {
+      "path": "result.json",
+      "sha256": "0870331043ea8ec83f55f8a7b17353b1d6c8e0713ba3d724007380941f57b1fc"
+    },
+    {
+      "path": "effective-caps-addendum-result.json",
+      "sha256": "bc5fadc868ef27476377788a754ea03ef26447c71d0c785898fc78e85030b0be"
+    }
+  ],
+  "interpretation": "Effective shared caps are corrected by the addendum. 2405 known charges and 13179 remaining describe the pinned historical public snapshot, not live remaining capacity. Subsequent worker/session charges reduce remaining capacity. Reserve data was not accessed; no current exact global total is asserted. Pooling means auditor jobs are not individual Lambda invocations. No unavoidable global shortfall demonstrated by this nominal scenario.",
+  "dispatch_authority": false,
+  "source_or_gate_changes": false,
+  "reserve_accessed": false
+}

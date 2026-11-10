@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:14:39.857331+00:00",
+  "action": "Verify bounded budget audit identities and arithmetic; no reserve access, cloud call, or campaign mutation"
+}

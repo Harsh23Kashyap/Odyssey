@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "reviewed_utc": "2026-11-10T13:05:15+00:00",
+  "status": "EFFECTIVE_SHARED_CAP_OVERLAY_CORRECTION_BOUNDED",
+  "scope": "Narrow immutable correction to effective shared block allocation overlay values in v1. Used the exact hash-pinned fresh qualification and readiness epoch contracts/approvals and policy source. No reserve evidence or raw ledger reread; no shared_budget_summary call.",
+  "supersedes_or_corrects": {
+    "prior_result_path": "Q/forward-invocation-budget-audit-20261110-v1/result.json",
+    "prior_result_sha256": "0870331043ea8ec83f55f8a7b17353b1d6c8e0713ba3d724007380941f57b1fc",
+    "correction": "The prior field hash_pinned_r10_allocation_record_declares represented the intermediate R10 allocation values (readiness 181, stress 51, calibration 634), not the effective values after the readiness epoch and fresh qualification overlays. Preserve prior JSON unchanged."
+  },
+  "input_identities": {
+    "python/fresh_qualification_budget_policy.py": {
+      "bytes": 18431,
+      "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+    },
+    "python/fresh_qualification_budget_contract.json": {
+      "bytes": 7363,
+      "sha256": "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"
+    },
+    "python/fresh_qualification_budget_approval.json": {
+      "bytes": 1521,
+      "sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"
+    },
+    "python/readiness_budget_epoch_admission.py": {
+      "bytes": 68149,
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    "python/readiness_budget_epoch_contract.json": {
+      "bytes": 8889,
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    "python/readiness_budget_epoch_approval.json": {
+      "bytes": 694,
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    }
+  },
+  "overlay_validation": {
+    "readiness_epoch": {
+      "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
+      "approval_sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5",
+      "contract_status": "APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE",
+      "approval_status": "USER_APPROVED_RECORDED",
+      "source_effect": "readiness 181 -> 231 after readiness epoch inputs pass; global 15584 unchanged; other allocations unchanged; historical charges preserved",
+      "non_authority_status_from_source": "USER_APPROVED_OVERLAY_NOT_DISPATCH_AUTHORITY"
+    },
+    "fresh_qualification": {
+      "contract_sha256": "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f",
+      "approval_sha256": "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261",
+      "contract_status": "USER_APPROVED_BUDGET_OVERLAY_NOT_CAMPAIGN_ADMISSION",
+      "approval_status": "USER_APPROVED",
+      "base_allocations": {
+        "readiness": 231,
+        "stress": 51,
+        "calibration": 634,
+        "overhead": 2291,
+        "auxiliary": 992,
+        "discovery": 3840,
+        "confirmation": 3840,
+        "reserve": 3840,
+        "faults": 16
+      },
+      "new_allocations": {
+        "readiness": 231,
+        "stress": 69,
+        "calibration": 899,
+        "overhead": 2291,
+        "auxiliary": 992,
+        "discovery": 3840,
+        "confirmation": 3840,
+        "reserve": 3840,
+        "faults": 16
+      },
+      "approved_shared_deltas": {
+        "stress": 18,
+        "calibration": 265,
+        "overhead": 0
+      },
+      "scope_flags": {
+        "main_campaign_admission": false,
+        "campaign_dispatch_authorization": false,
+        "historical_dispatches_refunded": false
+      }
+    },
+    "verification_boundary": "Checked source constants, overlay functions, exact raw document sizes and SHA-256 values, statuses, and allocation fields. Did not call the policy loader/overlay function because it also validates ledgers; no raw ledger reread was needed."
+  },
+  "effective_allocations_and_remaining_from_existing_counts": {
+    "allocations": {
+      "readiness": 231,
+      "stress": 69,
+      "calibration": 899,
+      "overhead": 2291,
+      "auxiliary": 992,
+      "discovery": 3840,
+      "confirmation": 3840,
+      "reserve": 3840,
+      "faults": 16
+    },
+    "observed_nonreserve_query_dispatch_counts_reused_from_v1": {
+      "auxiliary": 0,
+      "calibration": 776,
+      "confirmation": 0,
+      "discovery": 0,
+      "faults": 16,
+      "overhead": 1114,
+      "readiness": 222,
+      "stress": 55
+    },
+    "block_allocation_remaining": {
+      "readiness": 9,
+      "stress": 14,
+      "calibration": 123,
+      "overhead": 1177,
+      "auxiliary": 992,
+      "discovery": 3840,
+      "confirmation": 3840,
+      "reserve": null,
+      "faults": 0
+    },
+    "effective_allocation_sum": 16018,
+    "global_attempt_ceiling": 15584,
+    "effective_sum_above_global_ceiling": 434,
+    "global_remaining_at_latest_public_snapshot": 13179,
+    "note": "Reserve allocation is known from public contract; reserve charge and per-block remainder remain unknown because reserve data was not accessed. The global ceiling dominates allocated block maxima; this sum does not authorize spending."
+  },
+  "unchanged_forward_scenario": {
+    "nominal_future_worker_observation_slots": 7395,
+    "global_remainder_after_nominal_workers": 5784,
+    "reason": "Effective overlays change allocations but not the global ceiling or the nominal design slot scenario; the v1 snapshot and caveats remain in force."
+  },
+  "limitations": [
+    "Latest global remainder remains conditional on no reserve dispatch after the public aggregate snapshot; reserve ledger was not opened.",
+    "Counts are reused only from the v1 public nonreserve ledger snapshot; no per-cell or raw-ledger rederivation was performed.",
+    "The readiness contract\u2019s status text is APPROVED_SOURCE_CANDIDATE_NOT_ACTIVE; this addendum records the values the installed policy path applies after its readiness epoch checks, not standalone activation authority.",
+    "No source, gate, budget, ledger, cap, or campaign state was changed. No cloud call or dispatch."
+  ],
+  "started_receipt_sha256": "63642a3d318641fd6174ee9ac4be5eb19b7db1a81baf12410c25befedbba699f"
+}

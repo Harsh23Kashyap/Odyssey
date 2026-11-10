@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:45:14.015205+00:00",
+  "scope": "Read-only audit of public invocation budget/configuration, controller charging/caps, and non-reserve planned design counts. No cloud calls, mutations, or reserve artifact inspection. Preserve live overhead process 0ec2.. / session 97777.",
+  "status": "STARTED"
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T13:03:47.693050+00:00",
+  "scope": "Narrow correction to effective overlay caps only: inspect exact fresh qualification policy, its hash-pinned contract/approval documents, and readiness epoch overlay provenance. Preserve v1. Do not scan raw ledgers, call shared_budget_summary, or access reserve artifacts.",
+  "status": "STARTED"
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "reviewed_utc": "2026-11-10T12:59:06+00:00",
+  "scope": "Read-only public shared-dispatch-budget audit. Read config, controller/auditor budget code, the public shared auditor session ledger, and configured non-reserve public raw dispatch ledgers. No reserve outcomes/logs/gates/private artifacts opened. Live overhead action 0ec2... session 97777 left untouched.",
+  "status": "BOUNDED_PUBLIC_BUDGET_SNAPSHOT_AND_FORWARD_SCENARIO",
+  "source_identities": {
+    "config/campaign.json": {
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "evidence/budget/attempt-plan.json": {
+      "bytes": 1103,
+      "sha256": "2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f"
+    },
+    "evidence/decisions/r10-within-global-reallocation-proposed.json": {
+      "bytes": 3600,
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    },
+    "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl": {
+      "bytes": 317259,
+      "sha256": "c850e1d6dc203c973570c5002ede8a69fd6be7e03edda9c70dbcaff8e46cba1f"
+    },
+    "python/controller.py": {
+      "bytes": 218631,
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "python/budget_policy.py": {
+      "bytes": 43754,
+      "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+    },
+    "python/archive_auditor_session.py": {
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    "python/current_generation_archive_auditor.py": {
+      "bytes": 41801,
+      "sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52"
+    },
+    "evidence/budget/r10-readiness-allocation-amendment.json": {
+      "bytes": 1366,
+      "sha256": "2ff4563edc82ea41eed43716ed6ed80e493431c0e3ee937d6e3978709b147d75"
+    }
+  },
+  "global_budget": {
+    "ceiling": 15584,
+    "latest_public_shared_snapshot": {
+      "basis": "Latest public archive-auditor SESSION DISPATCH record in analysis-ledger.jsonl",
+      "pre_dispatch_combined_count": 2404,
+      "pre_dispatch_query_count": 2183,
+      "pre_dispatch_analysis_count": 221,
+      "latest_session_charged_after_snapshot": 1,
+      "known_combined_after_latest_session": 2405,
+      "remaining_at_snapshot": 13179,
+      "condition": "Exact only if no reserve DISPATCH occurred after that public aggregate record; the reserve ledger was not opened, so post-snapshot reserve charges are unknown."
+    },
+    "nonreserve_public_query_dispatches": 2183,
+    "auditor_session_dispatches": 222,
+    "nonreserve_query_block_dispatches": {
+      "auxiliary": 0,
+      "calibration": 776,
+      "confirmation": 0,
+      "discovery": 0,
+      "faults": 16,
+      "overhead": 1114,
+      "readiness": 222,
+      "stress": 55
+    },
+    "current_capture_v10_dispatches": {
+      "auxiliary": 0,
+      "calibration": 526,
+      "confirmation": 0,
+      "discovery": 0,
+      "faults": 16,
+      "overhead": 766,
+      "readiness": 121,
+      "stress": 36
+    },
+    "reconciliation": "The public auditor record has 2404 = 2183 queries + 221 prior sessions before its own charge. Current permitted public query counts remain 2183 and the auditor session ledger has 222 total dispatches. This yields 2405 known combined charges at that snapshot. It does not require reading reserve outcomes."
+  },
+  "configured_block_caps": {
+    "global_configured_attempt_ceiling": 15584,
+    "per_cell_caps": {
+      "auxiliary": 8,
+      "calibration": 8,
+      "confirmation": 24,
+      "discovery": 24,
+      "faults": 1,
+      "overhead": 8,
+      "readiness": 2,
+      "reserve": 24,
+      "stress": 2
+    },
+    "base_cells_times_cap_allocations": {
+      "auxiliary": 992,
+      "calibration": 384,
+      "confirmation": 3840,
+      "discovery": 3840,
+      "faults": 16,
+      "overhead": 2560,
+      "readiness": 80,
+      "reserve": 3840,
+      "stress": 32
+    },
+    "hash_pinned_r10_allocation_record_declares": {
+      "auxiliary": 992,
+      "calibration": 634,
+      "confirmation": 3840,
+      "discovery": 3840,
+      "faults": 16,
+      "overhead": 2291,
+      "readiness": 181,
+      "reserve": 3840,
+      "stress": 51
+    },
+    "declared_reallocated_sum": 15685,
+    "global_ceiling_dominates_by": 101,
+    "interpretation": "The R10 allocation file is referenced by config as an allocation decision; these per-block numbers are subordinate to the unchanged 15584 global limit and do not authorize that sum as spend. Calibration/readiness/stress public lifetime rows are at or above those declared ceilings; no additional work in those completed/support blocks is assumed."
+  },
+  "forward_design_scenario": {
+    "overhead_basis": "Root-provided closed 635-dispatch prefix snapshot: 116 complete, 203 incomplete, 1 cap-exhausted. Scenario counts 203 incomplete cells x 5 target observations = 1015; excludes the exhausted cell because it has no new attempt under unchanged cap.",
+    "auxiliary_design_slots": {
+      "cells": 124,
+      "conditioning_plus_retained_per_cell": 5,
+      "slots": 620
+    },
+    "discovery_design_slots": {
+      "cells": 160,
+      "conditioning_plus_retained_per_cell": 12,
+      "slots": 1920
+    },
+    "confirmation_design_slots": {
+      "cells": 160,
+      "conditioning_plus_retained_per_cell": 12,
+      "slots": 1920
+    },
+    "reserve_design_slots": {
+      "cells": 160,
+      "conditioning_plus_retained_per_cell": 12,
+      "slots": 1920,
+      "evidence_accessed": false
+    },
+    "nominal_future_worker_observation_slots": 7395,
+    "global_remainder_after_these_worker_slots": 5784,
+    "scenario_not_strict_minimum": true,
+    "assumptions_and_omissions": [
+      "The overhead base is an older 635-dispatch snapshot. Current CAP ledger has 766 overhead dispatches (765 outcomes, one pending) per root-provided live status. No per-cell outcomes after the 635 prefix were reread, so 1015 is a gross plan-side scenario and may overstate remaining qualified observations.",
+      "Incomplete overhead cells may already have qualifying observations; those credits are not recalculated.",
+      "One cap-exhausted overhead cell is not given extra attempts; any infeasibility disposition remains a separate reviewed state.",
+      "Auxiliary and three main-block counts use configured design targets only; they are not a forecast of all retries.",
+      "Failed or extra attempts are not included and still consume the global budget; no refunds are assumed.",
+      "Reserve design uses only campaign configuration counts, never reserve outcomes or ledgers."
+    ]
+  },
+  "auditor_budget_behavior": {
+    "global_charge_kind": "Worker query DISPATCH rows plus archive-auditor session DISPATCH rows; no refunds. Job assignments are separately capped and are not Lambda invocations.",
+    "session_ceiling": 1536,
+    "observed_session_dispatches": 222,
+    "nominal_session_slots_remaining": 1314,
+    "max_jobs_per_session": 64,
+    "session_window_seconds": 840,
+    "trace_query_preflight": "For each trace-enabled worker query, controller performs a pre-dispatch check requiring at least 2 global slots: one worker query plus one possible fresh auditor session slot. This is a capacity hold, not an automatic session charge per query.",
+    "actual_session_charge": "A new session consumes one global invocation when started. audit_trace can reuse an active session until its job/time/end constraints require rotation; job assignments are distinct from session dispatches.",
+    "future_session_count": "Unknown without future trace manifests and runtime/job fit. The session maximum and current count bound remaining auditor invocations to 1314, but the separate 46752 job-assignment limit may bind earlier; current job-registry headroom was not inspected.",
+    "scenario_sensitivity": "If every one of 7395 future worker queries forced a fresh auditor session, that would need 14790 extra slots and exceed the 13179 global remainder by 1611; this is not a source-required one-session-per-query rule. Pooling is implemented, so this worst case is a sensitivity bound, not the expected charge."
+  },
+  "conclusion": {
+    "demonstrated_unavoidable_global_shortfall_before_later_blocks": false,
+    "reason": "At the known public snapshot, 13179 global slots remain versus 7395 nominal future worker design slots. That leaves 5784 slots for future auditor sessions and failures/extra attempts. The separate 1314 remaining auditor-session ceiling also fits within that global headroom if all are consumed. Exact future session use and any post-snapshot reserve charge remain unknown.",
+    "no_cap_change_or_approval_requested": true
+  },
+  "limitations": [
+    "The public shared-budget implementation normally also counts the sealed-reserve block. It was not invoked because it would read that ledger. The public aggregate auditor dispatch record supplies the last combined count; no post-snapshot reserve check was performed.",
+    "Per-cell qualification state was not recomputed; overhead scenario uses root-provided 635-prefix summary and does not incorporate post-prefix results.",
+    "The older evidence/budget/r10-readiness-allocation-amendment.json is dated 2026-10-20 and was not used as current consumption.",
+    "No cloud calls, source/gate/ledger changes, dispatch, or cap modification occurred."
+  ],
+  "started_receipt_sha256": "bfff44912d075f987b6f21e5c06dec5f086a83342e856306d148ad8958f76aed"
+}
