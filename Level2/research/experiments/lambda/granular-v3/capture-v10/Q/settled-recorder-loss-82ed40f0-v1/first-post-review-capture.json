@@ -1,0 +1,29 @@
+{
+  "status": "FIRST_ORDINARY_POST_REVIEW_CAPTURE_ELIGIBLE",
+  "recorded_utc": "2026-11-10T00:40:09.835282+00:00",
+  "action_id": "644346d0c4bc40359b3128b8053dc86d",
+  "attempt_id": "0e5d99c2-5cde-4072-ac2c-f7a400bf0d82",
+  "cell_id": "Q3-sf10-m10240-n1-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_outcome_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "offset_bytes": 187271079,
+    "bytes_including_line_delimiter": 601764,
+    "sha256_including_line_delimiter": "8dc58f1647ecc40106cb664b2d41480dd8195b6490711bb4b04669b9fb471186"
+  },
+  "original_failed_attempt_promoted": false,
+  "caps_changed": false,
+  "batch_complete": false,
+  "reserve_access": false
+}
