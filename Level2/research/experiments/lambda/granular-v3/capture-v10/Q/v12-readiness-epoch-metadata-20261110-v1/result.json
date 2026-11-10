@@ -1,0 +1,31 @@
+{
+  "all_caps_and_charges_unchanged": true,
+  "campaign_admission": false,
+  "completed_utc": "2026-11-10T18:15:57.562949+00:00",
+  "deployment_authorized": false,
+  "independent_review_ref": {
+    "bytes": 8699,
+    "path": "Q/v12-readiness-epoch-metadata-20261110-v1/independent-review-result.json",
+    "sha256": "3a7cd3fab9fa4fccd2ddd8940850c6c951da2894e35c118abe597e3fc0ab24a0"
+  },
+  "native_runtime_unchanged": true,
+  "published_refs": [
+    {
+      "bytes": 1910,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
+      "sha256": "a8ea7e029d4d68f894850d43829a56b3418131c3953081cacde5973633fb31ea"
+    },
+    {
+      "bytes": 2130,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/root-review-v1.json",
+      "sha256": "8f1679eb020662034524b2d2a22138621b8cdc7f759ba275ba16ff8b298d8c9b"
+    },
+    {
+      "bytes": 1818,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/activation-v1.json",
+      "sha256": "f29fc3dd2f3369514bd0cdb3acfc2902b001446488ffa77a4dae97f58388d5f5"
+    }
+  ],
+  "query_invoked": false,
+  "status": "READINESS_EPOCH_METADATA_REBOUND_STRICT_CONTEXT_PASSED_NOT_ADMITTED"
+}

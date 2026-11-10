@@ -5,7 +5,7 @@
   "native_transition_gate_ref": {
     "bytes": 81611,
     "path": "python/current_native_qualification_transition.py",
-    "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
   },
   "restart_review_ref": {
     "bytes": 45993,

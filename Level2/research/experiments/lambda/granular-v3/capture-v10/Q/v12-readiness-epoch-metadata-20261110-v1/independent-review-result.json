@@ -1,0 +1,173 @@
+{
+  "authority": {
+    "activation_issued": false,
+    "campaign_admission": false,
+    "deployment_authorized": false,
+    "dispatch_authorized": false,
+    "live_selector_written": false,
+    "query_invoked": false,
+    "reserve_payload_accessed": false,
+    "review_only": true,
+    "root_review_issued": false
+  },
+  "checks": {
+    "activation_template_rebinds_and_clears_activation_signature": true,
+    "admission_predicate_checks_controller_gate_and_ref": true,
+    "authority_flags_false_and_metadata_pending": true,
+    "candidate_changes_only_gate_ref": true,
+    "contract_approval_owner_ceilings_and_charge_policy_unchanged": true,
+    "deployment_identity_matches_exact_10240_row": true,
+    "gate_ref_matches_current_freeze_row_and_archived_bytes": true,
+    "native_verifier_binds_candidate_to_current_gate": true,
+    "publisher_has_no_cloud_or_query_dispatch": true,
+    "publisher_rechecks_candidate_diff_and_exact_gate": true,
+    "publisher_requires_hash_pinned_review_and_checks_all_refs": true,
+    "publisher_runs_strict_context_and_epoch_verifiers": true,
+    "restart_review_ref_and_charged_restart_record_unchanged": true,
+    "review_template_rebinds_and_clears_review_signature": true,
+    "runtime99_generation_and_index_unchanged": true
+  },
+  "decision": {
+    "activation_status": "ACTIVE_FOR_READINESS_EPOCH",
+    "authority_effect": "Metadata binding only; no scientific qualification reuse, campaign admission or query authorization.",
+    "recommendation": "The candidate changes only the stale native_transition_gate_ref to the exact current gate bytes present in the frozen controller source. Templates rebind the candidate and clear prior root-review/activation signatures. Root may issue a fresh review and separate activation from these exact bytes; the publisher then runs strict readiness preparation and transition validation.",
+    "root_review_status": "ROOT_REVIEWED_READINESS_NATIVE_EPOCH"
+  },
+  "inputs": {
+    "activation_template": {
+      "bytes": 1682,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/activation.template.json",
+      "sha256": "eaa2478421e4c6831ddcaf13a6fff468aa0b5fd52fb48d8f5cf1d17101b82771"
+    },
+    "admission_validator": {
+      "bytes": 68149,
+      "path": "python/readiness_budget_epoch_admission.py",
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    "archived_native_transition_gate": {
+      "bytes": 81611,
+      "path": "evidence/source/objects/bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+    },
+    "bridge_activation": {
+      "bytes": 3732,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+      "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+    },
+    "bridge_candidate": {
+      "bytes": 12344,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+      "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+    },
+    "bridge_module": {
+      "bytes": 32773,
+      "path": "python/runtime99_controller_bridge.py",
+      "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+    },
+    "bridge_review": {
+      "bytes": 3508,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+      "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+    },
+    "budget_epoch_approval": {
+      "bytes": 694,
+      "path": "python/readiness_budget_epoch_approval.json",
+      "sha256": "ac1ab33417af56d37c4aacec2ce025bcb5e09aac07240c4f5111ba86aa9c5cd5"
+    },
+    "budget_epoch_contract": {
+      "bytes": 8889,
+      "path": "python/readiness_budget_epoch_contract.json",
+      "sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d"
+    },
+    "campaign_config": {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "candidate": {
+      "bytes": 1910,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/candidate.json",
+      "sha256": "a8ea7e029d4d68f894850d43829a56b3418131c3953081cacde5973633fb31ea"
+    },
+    "controller_build_manifest": {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    "native_transition_gate": {
+      "bytes": 81611,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+    },
+    "preimage_activation": {
+      "bytes": 1743,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/preimage/activation.json",
+      "sha256": "8ad34d3f57880d4f15eef0a6480862b20a27f4f927e18940e2a839e04dcd5ec9"
+    },
+    "preimage_candidate": {
+      "bytes": 1910,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/preimage/candidate.json",
+      "sha256": "4457f2de846e9b432c4cca7f4f1350668d9eb50515f8b49cee7167ea8c8eea96"
+    },
+    "preimage_review": {
+      "bytes": 2130,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/preimage/review.json",
+      "sha256": "a5a7645c9ca623396766e64966128794ceaed9b7091697c1ea8abb812577e49b"
+    },
+    "publisher": {
+      "bytes": 4077,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/publish.py",
+      "sha256": "2b43be8a7ef10a75c6eb8630f8b85b0861a3cfac17389a074f42b3863ad59133"
+    },
+    "restart_review": {
+      "bytes": 45993,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
+      "sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82"
+    },
+    "review_template": {
+      "bytes": 2081,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/review.template.json",
+      "sha256": "764bfe54a43eb5322716195ef5277d319e20ed84ffdfab3cd542b5b05cbb49d3"
+    },
+    "runtime99_index": {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    "source_freeze": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "source_transition_candidate": {
+      "bytes": 24018,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json",
+      "sha256": "52ca26706538a71f09cf51dab702c08c670b4c9cf423e7f06fa96be185930b4c"
+    },
+    "source_transition_review": {
+      "bytes": 20678,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json",
+      "sha256": "cfdd41f7f23492068c7ff2dee8bb732892dd2c7a5b3863c7e44fb3a4394f70b0"
+    },
+    "started": {
+      "bytes": 196,
+      "path": "Q/v12-readiness-epoch-metadata-20261110-v1/STARTED.json",
+      "sha256": "d5ae313e1297fd0ab5585e96eadbc67e16e2c103a232e2ef321628b42fff13a3"
+    },
+    "telemetry_allocation": {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    }
+  },
+  "limitations": [
+    "The full installed readiness context and strict verifier were not executed by this reviewer.",
+    "The reviewed publisher performs root-review and activation issuance as the deliberate invocation, supersedes three exact metadata selectors with history, then runs strict local validation; it was not invoked.",
+    "Existing restart charges and owner ceilings are preserved by the unchanged metadata, contract and approval refs; no new eligibility or scientific measurement is claimed."
+  ],
+  "reviewed_utc": "2026-11-10T18:13:07+00:00",
+  "reviewer": "recorder_timeout_review",
+  "schema_version": 1,
+  "scope": "Bounded read-only review of the v12 readiness native-epoch candidate, immutable preimages, pending review/activation templates, installed admission and gate predicates, frozen gate identity, runtime99 generation/index/deployment, restart review and owner ceiling inputs. No live selector writes, approval/activation issuance, cloud, deployment, query, dispatch, or reserve access.",
+  "status": "INDEPENDENT_READINESS_EPOCH_METADATA_REVIEW_PASS_PENDING_ROOT_REVIEW_AND_ACTIVATION"
+}

@@ -4,7 +4,7 @@
   "candidate_ref": {
     "bytes": 1910,
     "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/candidate.json",
-    "sha256": "4457f2de846e9b432c4cca7f4f1350668d9eb50515f8b49cee7167ea8c8eea96"
+    "sha256": "a8ea7e029d4d68f894850d43829a56b3418131c3953081cacde5973633fb31ea"
   },
   "contract_sha256": "66b474bd05d52410ee378eda697ac2c3d242b494305d4efccb6677936ec3db6d",
   "deployment_identity": {
@@ -20,12 +20,14 @@
     "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
   },
   "generation_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+  "issued_by": "root",
+  "issued_utc": "2026-11-10T18:15:42.972830+00:00",
   "restart_review_ref": {
     "bytes": 45993,
     "path": "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/readiness-restart-review-v1.json",
     "sha256": "310533fcf5168ab215c1a2750b7912347b8f53d167e6bf4fb9db21a569d3cd82"
   },
-  "root_review_sha256": "a5a7645c9ca623396766e64966128794ceaed9b7091697c1ea8abb812577e49b",
+  "root_review_sha256": "8f1679eb020662034524b2d2a22138621b8cdc7f759ba275ba16ff8b298d8c9b",
   "schema": "readiness-budget-native-epoch-activation-v1",
   "scientific_qualification_reuse": false,
   "status": "ACTIVE_FOR_READINESS_EPOCH"

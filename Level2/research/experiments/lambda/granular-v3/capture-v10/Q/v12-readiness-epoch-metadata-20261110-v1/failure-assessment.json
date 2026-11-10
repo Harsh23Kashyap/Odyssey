@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-10T18:12:51.396751+00:00",
+  "status": "READINESS_STOPPED_BEFORE_QUERY_PENDING_REVIEWED_METADATA_REBIND",
+  "failure": "READINESS_NATIVE_EPOCH_REVIEWED_CONTROLLER_GATE_REF_MISMATCH",
+  "observed_stale_gate_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+  "current_frozen_gate_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f",
+  "deployment_live_check_action": "834f26b88f52429b8439f5875c54648e",
+  "query_invoked": false,
+  "source_change_needed": false,
+  "approved_cap_change_needed": false
+}

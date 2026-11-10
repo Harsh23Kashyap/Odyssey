@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-10T18:15:06.886862+00:00",
+  "status": "ONLY_NATIVE_TRANSITION_GATE_REF_CHANGED",
+  "changed_keys": [
+    "native_transition_gate_ref"
+  ],
+  "runtime_generation_unchanged": true,
+  "restart_charges_binding_unchanged": true,
+  "owner_approval_binding_unchanged": true,
+  "query_invoked": false
+}
