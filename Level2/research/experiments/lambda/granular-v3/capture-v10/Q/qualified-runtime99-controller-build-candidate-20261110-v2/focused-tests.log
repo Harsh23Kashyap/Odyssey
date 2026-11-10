@@ -1,0 +1,13 @@
+test_compiler_input_closure_requires_exact_paths_sizes_and_hashes (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_compiler_input_closure_requires_exact_paths_sizes_and_hashes) ... ok
+test_native_artifact_guard_checks_archives_and_extracted_binaries (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_native_artifact_guard_checks_archives_and_extracted_binaries) ... ok
+test_real_schema_loader_rejects_tampered_refs_and_review_binding (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_real_schema_loader_rejects_tampered_refs_and_review_binding) ... ok
+test_real_schema_strict_loader_reads_actual_refs_and_index_with_fixture_only_bridge (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_real_schema_strict_loader_reads_actual_refs_and_index_with_fixture_only_bridge) ... ok
+test_rekey_changes_only_three_expected_fields_and_rejects_wrong_parent (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_rekey_changes_only_three_expected_fields_and_rejects_wrong_parent) ... ok
+test_reuse_modes_are_mutually_exclusive_before_any_campaign_io (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_reuse_modes_are_mutually_exclusive_before_any_campaign_io) ... ok
+test_special_build_emits_rekey_and_proof_without_compiling (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_special_build_emits_rekey_and_proof_without_compiling) ... ok
+test_stale_freeze_scalar_refuses_before_loading_proofs_or_writing (isolated_v2_test_campaign.QualifiedRuntime99ControllerBuildTests.test_stale_freeze_scalar_refuses_before_loading_proofs_or_writing) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.149s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-10T11:21:38.390501+00:00",
+  "source_json_markdown_log_whitespace": "PASS",
+  "full_staged_diff_check": "WARN: preserved unified diff context lines contain a literal space, and one diff ends with an original blank context line",
+  "raw_diff_bytes_normalized": false,
+  "fixture_payloads_staged": false,
+  "live_source_installed": false
+}

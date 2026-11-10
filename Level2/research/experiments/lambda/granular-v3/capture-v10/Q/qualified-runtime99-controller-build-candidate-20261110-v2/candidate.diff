@@ -1,0 +1,27 @@
+--- Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v2/preimages/campaign.py	2026-11-10 15:55:14
++++ Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v2/staged/python/campaign.py	2026-11-10 16:03:28
+@@ -840,8 +840,23 @@
+ 
+ 
+ def _build_qualified_runtime99_controller_rekey(root, directory, verified, freeze, source_freeze_sha256):
++    root_lexical = Path(os.path.abspath(Path(root)))
+     root = Path(root).resolve(strict=True)
+-    freeze_rel = str(Path(freeze).resolve(strict=True).relative_to(root))
++    freeze_arg = Path(freeze)
++    freeze_lexical = (Path(os.path.abspath(freeze_arg)) if freeze_arg.is_absolute()
++                      else root_lexical / freeze_arg)
++    try:
++        freeze_rel = freeze_lexical.relative_to(root_lexical).as_posix()
++    except ValueError as exc:
++        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE") from exc
++    try:
++        freeze_path = _runtime99_regular_path(root, freeze_rel)
++    except RuntimeError as exc:
++        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE") from exc
++    if not freeze_path.is_relative_to(root):
++        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE")
++    if digest(freeze_path) != source_freeze_sha256:
++        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_DIGEST_MISMATCH")
+     gate, proof = _load_qualified_runtime99_controller_preflight(root)
+     parent_identity = gate.RUNTIME99_SOURCE_PARENT
+     parent_build = proof["parent_build"]

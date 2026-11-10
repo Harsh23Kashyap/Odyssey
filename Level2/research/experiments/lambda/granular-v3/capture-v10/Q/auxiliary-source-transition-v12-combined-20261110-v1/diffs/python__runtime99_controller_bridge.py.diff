@@ -1,0 +1,21 @@
+--- python/runtime99_controller_bridge.py
++++ python/runtime99_controller_bridge.py
+@@ -13,12 +13,12 @@
+ import importlib.util
+ from pathlib import Path, PurePosixPath
+ 
+-DIR = "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge"
+-CANDIDATE_REL = DIR + "/bridge-candidate-v11.json"
+-REVIEW_REL = DIR + "/bridge-root-review-v11.json"
+-ACTIVATION_REL = DIR + "/bridge-activation-v11.json"
+-SOURCE_TRANSITION_CANDIDATE_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json"
+-SOURCE_TRANSITION_REVIEW_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json"
++DIR = "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge"
++CANDIDATE_REL = DIR + "/bridge-candidate-v12.json"
++REVIEW_REL = DIR + "/bridge-root-review-v12.json"
++ACTIVATION_REL = DIR + "/bridge-activation-v12.json"
++SOURCE_TRANSITION_CANDIDATE_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json"
++SOURCE_TRANSITION_REVIEW_REL = "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json"
+ CONTINUITY_CONTRACT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json"
+ CONTINUITY_RESULT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json"
+ CONTINUITY_VERIFIER_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py"

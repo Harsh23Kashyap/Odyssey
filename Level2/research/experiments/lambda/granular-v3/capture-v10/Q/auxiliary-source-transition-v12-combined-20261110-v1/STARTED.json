@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T11:19:39.583273+00:00",
+  "purpose": "Combine seven reviewed Q-only source candidates; verify live frozen preimages; no install or authority issuance"
+}

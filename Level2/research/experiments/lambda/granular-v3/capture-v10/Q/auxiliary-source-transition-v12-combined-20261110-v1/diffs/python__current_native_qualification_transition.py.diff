@@ -1,0 +1,17 @@
+--- python/current_native_qualification_transition.py
++++ python/current_native_qualification_transition.py
+@@ -728,10 +728,10 @@
+ # fixed runtime99 candidate path; invalid or incomplete documents never fall
+ # through to the historical 551->99 verifier.
+ RUNTIME99_SOURCE_DIR = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-cohort-observer-v1"
+-RUNTIME99_SOURCE_CANDIDATE_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json"
+-RUNTIME99_SOURCE_REVIEW_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json"
+-RUNTIME99_SOURCE_CONTRACT_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json"
+-RUNTIME99_SOURCE_AUTHORITY_SHA256="1a025228d1a779fba77e98f935b040f6b13b32a2664b3a03054a354512a3f700"
++RUNTIME99_SOURCE_CANDIDATE_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json"
++RUNTIME99_SOURCE_REVIEW_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json"
++RUNTIME99_SOURCE_CONTRACT_PATH = "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-contract-candidate-v12.json"
++RUNTIME99_SOURCE_AUTHORITY_SHA256="20d1b91f9e1ea49425f41320f87da777d5d0a2122f5def08ff0609ceefd4248c"
+ RUNTIME99_PARENT_GATE_SNAPSHOT_REL = "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py"
+ RUNTIME99_PARENT_GATE_SNAPSHOT_BYTES = 51223
+ RUNTIME99_PARENT_GATE_SNAPSHOT_SHA256 = "d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d"

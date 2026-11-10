@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "bytes": 36969,
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+      "sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923"
+    },
+    {
+      "bytes": 17940,
+      "path": "Q/recorder-backpressure-review-20261109-v1/stage-manifest-v11-v3.json",
+      "sha256": "eecfbe85971a688468001084c49db2b5fa09795adde227c3be5f834401787216"
+    },
+    {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    },
+    {
+      "bytes": 3769,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+      "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+    },
+    {
+      "bytes": 12278,
+      "path": "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json",
+      "sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    },
+    {
+      "bytes": 15144781,
+      "path": "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+    },
+    {
+      "bytes": 81611,
+      "path": "python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "bytes": 24400,
+      "path": "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "sha256": "fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b"
+    }
+  ],
+  "fixture_only": true,
+  "note": "Only explicitly referenced static preflight metadata and exact gate/adoption source bytes are copied. No refs are recursively followed.",
+  "schema": "qualified-runtime99-real-schema-fixture-manifest-v1",
+  "source_preflight_path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json"
+}

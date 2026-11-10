@@ -1,0 +1,20 @@
+--- Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/preimages/campaign.py	2026-11-10 16:42:21
++++ Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/python/campaign.py	2026-11-10 16:44:02
+@@ -857,6 +857,7 @@
+         raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE")
+     if digest(freeze_path) != source_freeze_sha256:
+         raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_DIGEST_MISMATCH")
++    freeze = freeze_path
+     gate, proof = _load_qualified_runtime99_controller_preflight(root)
+     parent_identity = gate.RUNTIME99_SOURCE_PARENT
+     parent_build = proof["parent_build"]
+@@ -878,7 +879,8 @@
+             or second_gate.RUNTIME99_SOURCE_AUTHORITY_SHA256 != proof["authority_sha256"]):
+         raise RuntimeError("QUALIFIED_RUNTIME99_PREFLIGHT_CHANGED_BEFORE_WRITE")
+     if (source_identity(root, allow_pending_approvals=True) != verified
+-            or verify_sources(root) != digest(freeze)):
++            or verify_sources(root) != source_freeze_sha256
++            or digest(freeze) != source_freeze_sha256):
+         raise RuntimeError("QUALIFIED_RUNTIME99_SOURCE_CHANGED_BEFORE_WRITE")
+     _verify_qualified_runtime99_native_artifacts(root, parent_build, proof["parent_freeze"])
+     manifest_path = root / "evidence/build/manifest.json"

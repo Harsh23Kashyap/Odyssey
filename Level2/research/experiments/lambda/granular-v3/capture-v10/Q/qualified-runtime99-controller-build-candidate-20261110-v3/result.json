@@ -1,0 +1,56 @@
+{
+  "schema": "qualified-runtime99-controller-build-candidate-result-v3",
+  "recorded_utc": "2026-11-10T11:18:07Z",
+  "status": "Q_ONLY_CANDIDATE_ORDINARY_DISCOVERY_FOCUSED_TESTS_PASS",
+  "candidate": {
+    "path": "staged/python/campaign.py",
+    "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+    "bytes": 143524,
+    "diff_from_v2_sha256": "84430a48e2b08add5620f2b017b2478e9bac91dd01f5b1b405bc25996bc434ad"
+  },
+  "tests": {
+    "path": "staged/tests/test_campaign.py",
+    "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+    "bytes": 114631,
+    "diff_from_v2_sha256": "4b7cdf0f0251857407b53a4db2a367dff10868a486072b079766fa535714a2a5"
+  },
+  "execution": {
+    "runner": "run_isolated_tests.py",
+    "runner_sha256": "c560724ed10a6235a26689cf597d3cfecc329dd31a14e5a7ca31074c16a3fb96",
+    "python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "method": "ordinary unittest discovery of test_campaign.py in a disposable CAP, then execute only QualifiedRuntime99ControllerBuildTests; no fixture setter or skip",
+    "focused_result": "9 passed",
+    "log_sha256": "4a77ef593e60bd4d8df7c21dbe307b0e420af9f4d11b42e6b7e8c0c100a9c73c",
+    "py_compile": "PASS for staged campaign, tests, materializer, and runner"
+  },
+  "fixture": {
+    "manifest": "fixture-manifest.json",
+    "manifest_sha256": "2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15",
+    "materializer": "materialize_fixture.py",
+    "materializer_sha256": "0a9f499e5dec4d42fd9c8315974860fe349e0a773d3f78ec6bdbad16cd2db442",
+    "rehydration_notes": "fixture-rehydration.md",
+    "eight_files": "Exactly pinned path/size/SHA records are in the manifest; six named metadata refs plus two archived source objects."
+  },
+  "coverage": [
+    "Strict loader reads actual copied preflight, staged manifest, parent freeze/build/index, and hosted Linux toolchain refs using the exact-origin copied transition gate and adoption helper source.",
+    "Only runtime99_controller_source_bridge is replaced after loading the exact adoption-helper bytes; the generated synthetic review is explicitly fixture-only and does not simulate approval.",
+    "Tampered reference bytes, missing index, and source-patch binding mismatch are rejected.",
+    "Stale freeze scalar and freeze drift after proof verification are rejected before manifest publication.",
+    "Successful mocked build action emits a receipt; mark_gate and require_gate bind the manifest and reject later output tampering. This test mocks proof/native artifact boundaries and claims no native qualification."
+  ],
+  "limitations": [
+    "This does not replay the full v11 preflight helper or establish a real v12 prefreeze review.",
+    "No full suite, normal build action, source freeze, gate refresh, installation, deployment, campaign admission, or dispatch occurred.",
+    "No live source or configuration was changed; v1/v2 candidates remain preserved and this Q-only candidate carries no execution or admission authority."
+  ],
+  "v1_v2_preserved": {
+    "v1_campaign_sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+    "v1_tests_sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3",
+    "v2_campaign_sha256": "85864bbc77df3abf4dfd8f870b124ecd14b171c9327ea747bd2767cd0842a1d4",
+    "v2_tests_sha256": "108c082aa780a3a8c89d1e087f2fd8fd7185fd922d672cc954e280823981f67b"
+  },
+  "live_source_sha256": {
+    "python/campaign.py": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "tests/test_campaign.py": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+  }
+}

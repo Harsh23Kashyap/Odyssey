@@ -1,0 +1,57 @@
+{
+  "schema": "qualified-runtime99-controller-build-candidate-result-v2",
+  "recorded_utc": "2026-11-10T10:34:10Z",
+  "status": "Q_ONLY_CANDIDATE_STRICT_SCHEMA_TESTS_PASS",
+  "candidate": {
+    "path": "staged/python/campaign.py",
+    "sha256": "85864bbc77df3abf4dfd8f870b124ecd14b171c9327ea747bd2767cd0842a1d4",
+    "bytes": 143439,
+    "diff_sha256_from_v1": "9d0d34d218995f25246666347d1ad520a21689fd358f5d46ff9273722232fd5c"
+  },
+  "tests": {
+    "path": "staged/tests/test_campaign.py",
+    "sha256": "108c082aa780a3a8c89d1e087f2fd8fd7185fd922d672cc954e280823981f67b",
+    "bytes": 108217,
+    "diff_sha256_from_v1": "50267d633a205c5ecaf6e4307c4c12f304210cb7f9e2ba5f1d3d4e8ca6737cc8"
+  },
+  "test_execution": {
+    "runner": "run_isolated_tests.py",
+    "runner_sha256": "6442e9b564bd19f6800c060ff197a7d7454cdb0bd992669e94942d44d8c2bf44",
+    "python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "test_class": "QualifiedRuntime99ControllerBuildTests",
+    "result": "8 passed",
+    "log_sha256": "5a30b3b1181cae1c14f9a568a0d6398d51d566b35d173d429f4eac4294d51e11",
+    "static_compile": "PASS"
+  },
+  "fixture": {
+    "manifest_path": "fixture-manifest.json",
+    "manifest_sha256": "7a3713a9683a590ddd517eee28b3d63ff2e2b4d88fdbdaf213f4f3ef2c6072e8",
+    "preparation_script": "prepare_schema_fixture.py",
+    "preparation_script_sha256": "7ca1c60de663db5134b2529c62fae712c46752544393e518e912cf66eb937085",
+    "real_preflight_ref": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+    "real_preflight_sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923",
+    "real_transition_gate_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+    "real_adoption_helper_sha256": "fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b",
+    "copy_scope": "The fixture copies only the exact staged-manifest, preflight, parent freeze/build/index, hosted toolchain refs, and the exact gate/adoption source files. No references are followed recursively."
+  },
+  "coverage": [
+    "Actual candidate loader reads the copied real refs with the actual transition gate read_json, deployment validator, normalized authority function, and exact-origin gate/adoption source modules.",
+    "Only runtime99_controller_source_bridge is replaced after loading the exact adoption source bytes. The test supplies a synthetic fixture-only review summary and does not simulate or assert an approval.",
+    "Tampered preflight bytes, missing parent index, and review-to-preflight patch binding mismatch are rejected.",
+    "Stale freeze scalar/path fails before proof loading or output writes.",
+    "The isolated success case produces a build action receipt; mark_gate and require_gate bind the emitted manifest and reject post-action tampering. Native proof/artifact checks and preflight-loader boundary are mocked only in that separate build-receipt test."
+  ],
+  "limitations": [
+    "The copied preflight is actual v11 metadata, but the test review is synthetic and fixture-only. It is not a real review, authority, or v12 prefreeze artifact.",
+    "No complete runtime99 preflight replay, normal build, full suite, freeze action, gate refresh, installation, deployment, campaign admission, or dispatch was performed.",
+    "All live source files remain untouched; this Q-only candidate grants no authority."
+  ],
+  "v1_preserved": {
+    "candidate_sha256": "180b247de491d9ee5b231b11d64b7f7183a137d1fe3f178a80442476211b5301",
+    "tests_sha256": "a67f64d7a82bf9b2316614ca84e07b538e11bcf758921792eae6b73fbe3ae6c3"
+  },
+  "live_source_sha256": {
+    "python/campaign.py": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+    "tests/test_campaign.py": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+  }
+}

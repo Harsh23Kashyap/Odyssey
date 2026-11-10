@@ -1,0 +1,157 @@
+--- tests/test_auxiliary_schema.py
++++ tests/test_auxiliary_schema.py
+@@ -1,3 +1,5 @@
++import types
++from unittest.mock import patch
+ import copy
+ import hashlib
+ import importlib.util
+@@ -31,7 +33,148 @@
+     return 'Schema { fields: [Field { name: ' + json.dumps(name) + ', data_type: ' + native + ', nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }'
+ 
+ 
++def load_production_auxiliary_roles_for_bound_test():
++    source = (CAP / 'python/auxiliary_roles.py').resolve()
++    spec = importlib.util.spec_from_file_location(
++        'capture_v10_production_auxiliary_roles_bound_test', source)
++    if spec is None or spec.loader is None:
++        raise AssertionError('PRODUCTION_AUXILIARY_ROLES_IMPORT_SPEC_MISSING')
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    if Path(module.__file__).resolve() != source:
++        raise AssertionError('PRODUCTION_AUXILIARY_ROLES_IMPORT_ORIGIN_CHANGED')
++    return module
++
++
+ class AuxiliarySchemaTests(unittest.TestCase):
++
++    def test_bound_accepts_hash_only_and_exact_size_references(self):
++        bound = load_production_auxiliary_roles_for_bound_test().bound
++        relative = 'evidence/references/auxiliary/ref.json'
++        path = self.root / relative
++        path.parent.mkdir(parents=True, exist_ok=True)
++        payload = b'{"fixture":"reference"}'
++        path.write_bytes(payload)
++        digest = hashlib.sha256(payload).hexdigest()
++
++        self.assertEqual(bound(self.root, {'path': relative, 'sha256': digest}), path)
++        self.assertEqual(bound(self.root, {'path': relative, 'sha256': digest,
++                                          'bytes': len(payload)}), path)
++
++    def test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid(self):
++        bound = load_production_auxiliary_roles_for_bound_test().bound
++        relative = 'evidence/references/auxiliary/empty.json'
++        path = self.root / relative
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_bytes(b'')
++        digest = hashlib.sha256(b'').hexdigest()
++        self.assertEqual(bound(self.root, {'path': relative, 'sha256': digest, 'bytes': 0}), path)
++
++        for invalid_size in (True, False, 0.0, 1.5, -1):
++            with self.subTest(invalid_size=invalid_size):
++                with self.assertRaisesRegex(ValueError, 'T_REFERENCE_SIZE_INVALID'):
++                    bound(self.root, {'path': relative, 'sha256': digest,
++                                      'bytes': invalid_size})
++
++    def test_bound_rejects_declared_size_mismatch_and_extra_reference_fields(self):
++        bound = load_production_auxiliary_roles_for_bound_test().bound
++        relative = 'evidence/references/auxiliary/ref.json'
++        path = self.root / relative
++        path.parent.mkdir(parents=True, exist_ok=True)
++        payload = b'bound-size-check'
++        path.write_bytes(payload)
++        digest = hashlib.sha256(payload).hexdigest()
++
++        with self.assertRaisesRegex(ValueError, 'T_REFERENCE_SIZE_CHANGED'):
++            bound(self.root, {'path': relative, 'sha256': digest, 'bytes': len(payload) + 1})
++        with self.assertRaisesRegex(ValueError, 'T_REFERENCE_FIELDS'):
++            bound(self.root, {'path': relative, 'sha256': digest, 'bytes': len(payload),
++                              'unexpected': 'not part of the reference contract'})
++
++    def test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths(self):
++        bound = load_production_auxiliary_roles_for_bound_test().bound
++        relative = 'evidence/references/auxiliary/ref.json'
++        path = self.root / relative
++        path.parent.mkdir(parents=True, exist_ok=True)
++        payload = b'path-scope-check'
++        path.write_bytes(payload)
++        digest = hashlib.sha256(payload).hexdigest()
++        unsafe_paths = (
++            str(path),
++            '../outside.json',
++            'evidence/reserve/object.json',
++            'evidence/confirmation/object.json',
++        )
++        for unsafe_path in unsafe_paths:
++            with self.subTest(unsafe_path=unsafe_path):
++                with self.assertRaisesRegex(ValueError, 'T_REFERENCE_SCOPE'):
++                    bound(self.root, {'path': unsafe_path, 'sha256': digest})
++
++    def test_bound_rejects_wrong_or_malformed_sha256(self):
++        bound = load_production_auxiliary_roles_for_bound_test().bound
++        relative = 'evidence/references/auxiliary/ref.json'
++        path = self.root / relative
++        path.parent.mkdir(parents=True, exist_ok=True)
++        payload = b'hash-binding-check'
++        path.write_bytes(payload)
++
++        for incorrect_sha in ('0' * 64, 'not-a-sha256', None):
++            with self.subTest(incorrect_sha=incorrect_sha):
++                with self.assertRaisesRegex(ValueError, 'T_REFERENCE_CHANGED'):
++                    bound(self.root, {'path': relative, 'sha256': incorrect_sha})
++
++    def test_qualification_artifacts_uses_operation_generation_for_auxiliary(self):
++        auxiliary = load_production_auxiliary_roles_for_bound_test()
++
++        class StopAtResolver(Exception):
++            pass
++
++        for mode, expected_layer_calls in (('cloudwatch_only', 0), ('external_layer', 1)):
++            with self.subTest(mode=mode):
++                calls = {'build': [], 'resolver': []}
++                worker_path = object()
++                layer_path = object()
++                controller = types.ModuleType('controller')
++                controller.build_artifact_path = lambda root, key, legacy: (
++                    calls['build'].append((root, key, legacy)) or
++                    (worker_path if key == 'worker_package_path' else layer_path))
++                controller.platform_capture_mode = lambda config: mode
++
++                def record_resolver(name):
++                    def resolve(root, config, worker, layer, *args, **kwargs):
++                        calls['resolver'].append((root, config, worker, layer, name, kwargs))
++                        raise StopAtResolver()
++                    return resolve
++
++                controller.resolve_operation_generation = record_resolver('resolve_operation_generation')
++                controller.resolve_controller_generation = record_resolver('resolve_controller_generation')
++                deployment_generation = types.ModuleType('deployment_generation')
++                deployment_generation.resolve_generation = lambda *a, **k: self.fail('unexpected generation resolver')
++                deployment_generation.load_generation_index = lambda *a, **k: self.fail('generation index read')
++                worker_roles = types.ModuleType('worker_roles')
++                worker_roles.load_output_role = lambda *a, **k: self.fail('worker evidence read')
++                worker_roles.select_worker_role = lambda *a, **k: self.fail('worker selector used')
++                config = object()
++                expected_build = [(self.root, 'worker_package_path', 'worker.zip')]
++                expected_layer = None
++                if expected_layer_calls:
++                    expected_build.append((self.root, 'telemetry_layer_path', 'telemetry-layer.zip'))
++                    expected_layer = layer_path
++
++                with patch.dict(sys.modules, {
++                    'controller': controller,
++                    'deployment_generation': deployment_generation,
++                    'worker_roles': worker_roles,
++                }):
++                    with self.assertRaises(StopAtResolver):
++                        auxiliary.qualification_artifacts(
++                            self.root, config, Path(auxiliary.T_MANIFEST))
++
++                self.assertEqual(calls['build'], expected_build)
++                self.assertEqual(calls['resolver'], [(
++                    self.root, config, worker_path, expected_layer,
++                    'resolve_operation_generation', {'purpose': 'auxiliary'})])
++
+     def setUp(self):
+         self.temporary = tempfile.TemporaryDirectory()
+         self.addCleanup(self.temporary.cleanup)
