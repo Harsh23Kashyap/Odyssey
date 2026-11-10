@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:57:24.488640+00:00",
+  "before_sha256": "34f56349a8797f08aa62604a99f164dbf4768b21bad5c3d8d6788854d57a5b71",
+  "old_panel": "<!-- CURRENT ENGINEERING STATE BEGIN -->\n\nThe exact settled recorder failure b7d90a34 was independently reviewed, validated by the installed loader in isolation, and acknowledged by guarded action `1109835be2d74e1c969fafd8aee78b54`. The original trace remains incomplete and excluded; all charges and caps are unchanged. All 46 partial objects and the complete 522/522 ledger prefix passed full S3 readback/SHA verification. Ordinary `overhead --limit 500` has restarted with normal admission checks, without source/native changes or automatic future recovery.\n\nApproximately 35% of the full approved plan is done and 65% remains. The conditional estimate is 7\u201314 days assuming stable access and no major repairs; failures may extend it. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Auxiliary experiments, discovery, confirmation, unopened reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding.\n\n",
+  "scope": "Replace only current-state panel; all chronological entries remain"
+}

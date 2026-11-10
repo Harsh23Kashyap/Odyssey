@@ -2,7 +2,7 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-The exact settled recorder failure b7d90a34 was independently reviewed, validated by the installed loader in isolation, and acknowledged by guarded action `1109835be2d74e1c969fafd8aee78b54`. The original trace remains incomplete and excluded; all charges and caps are unchanged. All 46 partial objects and the complete 522/522 ledger prefix passed full S3 readback/SHA verification. Ordinary `overhead --limit 500` has restarted with normal admission checks, without source/native changes or automatic future recovery.
+The latest overhead action `629ff0abcbad4774bcd41fc9edbcd593` ended on a 930-second invocation-response timeout. Ordinary final-worker-artifact reconciliation `81e5c0f5f79642b78770c8f66d569b27` settled attempt `f6017d62-5e9b-47f2-8d68-0d482e4ae127` without reinvoking the worker. Correctness, trace, archive, platform, identity and cleanup checks passed; missing controller round-trip duration keeps the outcome excluded and charged. The ledger settled at 564 dispatches/564 outcomes. Normal `overhead --limit 500` has restarted and is performing ordinary admission checks. No live source/native changes, attempt refunds or cap changes were made. Recovery receipts are under [pending-invocation-f6017d62-v1](capture-v10/Q/pending-invocation-f6017d62-v1/reconciliation-result.json).
 
 Approximately 35% of the full approved plan is done and 65% remains. The conditional estimate is 7–14 days assuming stable access and no major repairs; failures may extend it. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Auxiliary experiments, discovery, confirmation, unopened reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding.
 
