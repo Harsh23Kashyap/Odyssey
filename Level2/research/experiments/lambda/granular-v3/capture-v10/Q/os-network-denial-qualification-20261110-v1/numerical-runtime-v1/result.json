@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "SYNTHETIC_SCHEMA4_NUMERICS_MATCH_UNDER_OS_NETWORK_DENIAL",
+  "completed_utc": "2026-11-10T13:42:45.592972+00:00",
+  "foundation_sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+  "profile_sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+  "script_sha256": "ddb8f700d3750953c114d8fa66ef3a3dc3431ccbdd2501558e56d3351140a724",
+  "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+  "canonical_output_sha256": "260647ece946784325fbc75cdf90b6396f71e8ff56781f61c1a045fa66ead3e5",
+  "canonical_output_bytes_equal": true,
+  "coverage": [
+    "Exact installed weighted ridge fitting and prediction",
+    "Training-only preprocessing with log transforms and a missing feature",
+    "Repeated synthetic fit equality and inference on a synthetic held row",
+    "Separate sandboxed and unsandboxed processes produce identical canonical numerical bytes"
+  ],
+  "limitations": [
+    "Synthetic numerical compatibility only; no real discovery or auxiliary observations were used.",
+    "Does not execute campaign gates, full schema4 selection/cross-fitting, actual refit, report replay or archive derivation.",
+    "The final archived numerical runtime and actual scientific artifacts still require end-to-end OS-isolated reproduction."
+  ],
+  "cloud_calls": 0,
+  "reserve_accessed": false,
+  "live_source_changed": false
+}

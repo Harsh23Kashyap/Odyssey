@@ -633533,3 +633533,8 @@ The earlier replay-frontdoor audit omitted `model_production_adapter.cli.frontdo
 
 
 Independent review of the replay/refit candidate subsequently completed with no blocker in the bounded delta (`independent-review-result.json`, SHA-256 `051ba989981e7ade812e5819e4c54fe485f991a20b01dc00fcd960c9683e966e`). Root rechecked all nine bound artifact identities. The review confirms existing gates and sequential failure propagation, while preserving the distinction between fixture validation and an actual numerical replay. The separately recorded macOS isolation probe does not change those numerical-validation limits.
+
+
+### 2026-11-10 — Numerical foundation compatible with OS network denial
+
+The retained `os-network-denial-qualification-20261110-v1/numerical-runtime-v1/check_runtime.py` ran the installed schema-four numerical foundation in separate unsandboxed and OS-network-denied processes using the pinned Python. A synthetic weighted-ridge fixture exercised training-only preprocessing, log transforms, nullable-feature imputation, repeated-fit equality and held-row inference. Both processes exited zero and emitted byte-identical canonical numerical JSON. Raw process results and source/profile/interpreter/output hashes are retained. No campaign observations, real discovery fit, report replay or reserve bytes were used. This is numerical compatibility evidence only; full candidate selection/cross-fitting, archived-runtime closure and actual OS-isolated scientific reproduction remain pending.

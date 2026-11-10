@@ -1,0 +1,11 @@
+{
+  "name": "unsandboxed",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/numerical-runtime-v1/check_runtime.py",
+    "--probe"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"held_synthetic_prediction\":3147.2930548167687,\"model\":{\"alpha\":1.0,\"coefficients\":[0.10664940620988117,-0.00112025482616609,0.20645496109599615],\"intercept\":7.41142675877133,\"objective\":\"sum(w*log1p residual^2)+alpha*L2; intercept unpenalized\",\"preprocessor\":{\"all_missing\":[false,false,false],\"features\":[\"input_rows\",\"node_est_output_rows\",\"memory_mb\"],\"imputation\":[5.719326145214975,4.262646172641405,2119.0],\"log1p\":[\"input_rows\",\"node_est_output_rows\"],\"mean\":[5.719326145214975,4.262646172641405,2119.0],\"nullable\":[\"node_est_output_rows\"],\"std\":[0.5697556463444686,0.5070689724180423,165.83123951777],\"weight_sum\":8.0},\"regression_parameter_count\":4},\"numpy_source_sha256\":\"2e8da3e4385e79c4885b3f7324a8b957e6f01732b239e99e266a12c62a008b8d\",\"numpy_version\":\"2.4.4\",\"predictions\":[987.4966207627971,1269.0461368897538,1550.8870632524417,1852.4268226370061,2186.416984479968,2561.247356873641],\"repeat_fit_exact\":true,\"source_sha256\":\"fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229\"}\n",
+  "stderr": ""
+}
