@@ -1,0 +1,33 @@
+{
+  "status": "RECONCILED_WITHOUT_REINVOKE",
+  "utc": "2026-11-10T06:53:34.573997+00:00",
+  "action_id": "81e5c0f5f79642b78770c8f66d569b27",
+  "counts": {
+    "DISPATCH": 564,
+    "OUTCOME": 564
+  },
+  "attempt_id": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+  "cohort": "excluded",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": []
+  },
+  "worker_status": {
+    "query_success": true,
+    "correctness_success": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "cleanup_success": true,
+    "failure": null
+  },
+  "worker_reinvoke": false,
+  "attempt_refunded": false,
+  "exclusion_reason": "Controller round-trip duration was not persisted because the invocation response timed out. controller.py:2146-2147 excludes missing round_trip even when all other qualification checks pass."
+}

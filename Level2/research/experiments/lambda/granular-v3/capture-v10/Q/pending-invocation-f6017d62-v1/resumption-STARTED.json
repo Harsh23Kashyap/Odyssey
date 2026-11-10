@@ -1,0 +1,19 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:54:14.992730+00:00",
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/campaign.py",
+    "overhead",
+    "--limit",
+    "500"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "ledger_dispatches": 564,
+  "ledger_outcomes": 564,
+  "pending_attempts": 0,
+  "prior_attempt_excluded": true,
+  "attempt_refunded": false,
+  "source_changed": false,
+  "admission": "Ordinary campaign command rechecks all source, deployment, readiness, budgets, and pending-attempt gates before any new dispatch"
+}

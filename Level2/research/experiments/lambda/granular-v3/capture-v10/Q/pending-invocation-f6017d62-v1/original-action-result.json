@@ -1,0 +1,23 @@
+{
+  "status": "ORIGINAL_ACTION_FAILED_EVIDENCE_PRESERVED",
+  "utc": "2026-11-10T06:52:13.112334+00:00",
+  "action_id": "629ff0abcbad4774bcd41fc9edbcd593",
+  "terminal_reference": {
+    "path": "evidence/actions/629ff0abcbad4774bcd41fc9edbcd593/terminal.json",
+    "sha256": "b9578445ffa50ac50c26e4b2590becb5c673e1c9feb105527a4af805098bc881"
+  },
+  "terminal_status": "FAILED",
+  "terminal_error": {
+    "message": "SESSION_END_WITHOUT_LAMBDA_RESPONSE",
+    "type": "SessionAuditError"
+  },
+  "process_exit_code": 1,
+  "primary_attempt_error": "ReadTimeoutError, read_timeout=930; controller-error.json retained",
+  "auditor_shutdown_error": "SESSION_END_WITHOUT_LAMBDA_RESPONSE; does not establish worker failure",
+  "ledger_dispatches": 564,
+  "ledger_outcomes": 563,
+  "unresolved_attempt": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+  "reconciliation": "Started ordinary FINAL_WORKER_ARTIFACT resolver; outcome not yet known",
+  "worker_reinvoke": false,
+  "attempt_refund": false
+}

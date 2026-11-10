@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "utc": "2026-11-10T06:47:26.477511+00:00",
+  "dependency": "Original overhead action terminal; recheck unresolved state before any reconciliation. If it settles normally, do not reconcile.",
+  "source": "python/controller.py:resolve_attempt, FINAL_WORKER_ARTIFACT branch",
+  "ordinary_command": [
+    "python/campaign.py",
+    "reconcile",
+    "--block",
+    "overhead",
+    "--attempt-id",
+    "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+    "--proof",
+    "Q/pending-invocation-f6017d62-v1/final-worker-proof-candidate.json"
+  ],
+  "verification": "Ordinary resolver independently refetches exact dispatch-derived observation key; requires object SHA metadata, dispatch identities, and full settle_response trace/archive/platform/cleanup/identity qualification. Prefix query_success alone does not establish eligibility.",
+  "worker_reinvoke": false,
+  "attempt_refund": false,
+  "outcome_mutation_performed": false
+}

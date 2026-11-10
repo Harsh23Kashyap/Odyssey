@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:46:33.187412+00:00",
+  "operation": "GetObject exact observation object listed in result.json; preserve raw bytes/hash, inspect attempt identity and status only",
+  "query_dispatch": false,
+  "outcome_ledger_mutation": false,
+  "reserve_access": false
+}

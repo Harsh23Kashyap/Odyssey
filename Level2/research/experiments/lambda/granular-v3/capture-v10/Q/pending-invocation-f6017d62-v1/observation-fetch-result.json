@@ -1,0 +1,27 @@
+{
+  "status": "OBSERVATION_BYTES_PRESERVED_NOT_SETTLED",
+  "utc": "2026-11-10T06:46:35.073483+00:00",
+  "object": {
+    "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/observation.json",
+    "bytes": 327406,
+    "last_modified": "2026-11-10T06:36:51+00:00"
+  },
+  "sha256": "86939530543646e94189c7435fe6e36f1996da257336bf2cd94609feab0b763e",
+  "bytes": 327406,
+  "matches_listed_size": true,
+  "version_id": null,
+  "identity_and_status": {
+    "attempt_id": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+    "cell_id": "Q6-sf10-m1769-n1-on",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "query_success": true,
+    "correctness_success": true,
+    "benchmark_eligible": false,
+    "trace_complete": true,
+    "archive_complete": true,
+    "failure": null
+  },
+  "outcome_ledger_mutation": false,
+  "query_dispatch": false,
+  "reserve_access": false
+}

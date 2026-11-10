@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:45:54.269642+00:00",
+  "attempt_id": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+  "operation": "S3 ListObjectsV2 metadata only, exact existing attempt prefix, max1000, one SDK attempt, five-second connect and ten-second read timeout",
+  "query_dispatch": false,
+  "reserve_access": false
+}

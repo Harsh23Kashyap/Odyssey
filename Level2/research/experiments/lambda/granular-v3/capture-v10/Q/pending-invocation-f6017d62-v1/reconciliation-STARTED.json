@@ -1,0 +1,27 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:51:27.253734+00:00",
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/campaign.py",
+    "reconcile",
+    "--block",
+    "overhead",
+    "--attempt-id",
+    "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+    "--proof",
+    "Q/pending-invocation-f6017d62-v1/final-worker-proof-candidate.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "prior_process_terminal_exit_code": 1,
+  "original_error": {
+    "attempt_id": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+    "message": "Read timeout on endpoint URL: \"https://lambda.us-west-1.amazonaws.com/2015-03-31/functions/harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769/invocations?Qualifier=1\"",
+    "pending": true,
+    "recovery": "Positive final evidence or definite pre-execution rejection required; no blind retry.",
+    "type": "ReadTimeoutError"
+  },
+  "proof_sha256": "962a70077a8b4f221b81f78954fdc641a77e719777d2398b884a75479ad33091",
+  "worker_reinvoke": false,
+  "attempt_refund": false
+}

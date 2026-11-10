@@ -1,0 +1,702 @@
+{
+  "status": "METADATA_ONLY_LIST_SUCCEEDED",
+  "utc": "2026-11-10T06:45:56.968313+00:00",
+  "attempt_id": "f6017d62-5e9b-47f2-8d68-0d482e4ae127",
+  "object_count": 138,
+  "is_truncated": false,
+  "objects": [
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/application-completion/e61c146d-1c71-4cc5-b5d8-0888fab280ed.json",
+      "bytes": 9239,
+      "last_modified": "2026-11-10T06:36:51+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/observation.json",
+      "bytes": 327406,
+      "last_modified": "2026-11-10T06:36:51+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/platform/05f23252-f26e-4883-893f-971167925233-e61c146d-1c71-4cc5-b5d8-0888fab280ed.json",
+      "bytes": 846,
+      "last_modified": "2026-11-10T06:36:52+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/platform/13aec8ce-137d-4d99-b239-0c00d9fbfbe4-e61c146d-1c71-4cc5-b5d8-0888fab280ed.json",
+      "bytes": 725,
+      "last_modified": "2026-11-10T06:43:16+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/platform/78d4be88-598e-41c4-86ed-6cb9847e87fe-e61c146d-1c71-4cc5-b5d8-0888fab280ed.json",
+      "bytes": 643,
+      "last_modified": "2026-11-10T06:35:36+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/pre-collection.json",
+      "bytes": 14524,
+      "last_modified": "2026-11-10T06:36:28+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000000.gtrace",
+      "bytes": 1074664,
+      "last_modified": "2026-11-10T06:35:37+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000001.gtrace",
+      "bytes": 1014824,
+      "last_modified": "2026-11-10T06:35:38+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000002.gtrace",
+      "bytes": 996168,
+      "last_modified": "2026-11-10T06:35:39+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000003.gtrace",
+      "bytes": 963432,
+      "last_modified": "2026-11-10T06:35:40+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000004.gtrace",
+      "bytes": 882824,
+      "last_modified": "2026-11-10T06:35:41+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000005.gtrace",
+      "bytes": 867160,
+      "last_modified": "2026-11-10T06:35:42+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000006.gtrace",
+      "bytes": 1036296,
+      "last_modified": "2026-11-10T06:35:43+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000007.gtrace",
+      "bytes": 931576,
+      "last_modified": "2026-11-10T06:35:44+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000008.gtrace",
+      "bytes": 941256,
+      "last_modified": "2026-11-10T06:35:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000009.gtrace",
+      "bytes": 1018344,
+      "last_modified": "2026-11-10T06:35:46+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000010.gtrace",
+      "bytes": 935800,
+      "last_modified": "2026-11-10T06:35:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000011.gtrace",
+      "bytes": 992648,
+      "last_modified": "2026-11-10T06:35:48+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000012.gtrace",
+      "bytes": 961496,
+      "last_modified": "2026-11-10T06:35:49+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000013.gtrace",
+      "bytes": 880184,
+      "last_modified": "2026-11-10T06:35:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000014.gtrace",
+      "bytes": 977336,
+      "last_modified": "2026-11-10T06:35:51+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000015.gtrace",
+      "bytes": 903064,
+      "last_modified": "2026-11-10T06:35:52+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000016.gtrace",
+      "bytes": 862232,
+      "last_modified": "2026-11-10T06:35:53+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000017.gtrace",
+      "bytes": 872264,
+      "last_modified": "2026-11-10T06:35:54+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000018.gtrace",
+      "bytes": 858008,
+      "last_modified": "2026-11-10T06:35:56+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000019.gtrace",
+      "bytes": 809432,
+      "last_modified": "2026-11-10T06:35:57+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000020.gtrace",
+      "bytes": 804152,
+      "last_modified": "2026-11-10T06:35:57+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000021.gtrace",
+      "bytes": 866456,
+      "last_modified": "2026-11-10T06:35:59+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000022.gtrace",
+      "bytes": 823864,
+      "last_modified": "2026-11-10T06:35:59+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000023.gtrace",
+      "bytes": 816648,
+      "last_modified": "2026-11-10T06:36:01+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000024.gtrace",
+      "bytes": 913800,
+      "last_modified": "2026-11-10T06:36:01+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000025.gtrace",
+      "bytes": 912920,
+      "last_modified": "2026-11-10T06:36:03+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000026.gtrace",
+      "bytes": 888280,
+      "last_modified": "2026-11-10T06:36:03+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000027.gtrace",
+      "bytes": 912920,
+      "last_modified": "2026-11-10T06:36:05+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000028.gtrace",
+      "bytes": 796936,
+      "last_modified": "2026-11-10T06:36:06+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000029.gtrace",
+      "bytes": 755048,
+      "last_modified": "2026-11-10T06:36:06+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000030.gtrace",
+      "bytes": 878952,
+      "last_modified": "2026-11-10T06:36:08+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000031.gtrace",
+      "bytes": 857304,
+      "last_modified": "2026-11-10T06:36:09+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000032.gtrace",
+      "bytes": 805912,
+      "last_modified": "2026-11-10T06:36:10+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000033.gtrace",
+      "bytes": 708056,
+      "last_modified": "2026-11-10T06:36:11+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000034.gtrace",
+      "bytes": 881944,
+      "last_modified": "2026-11-10T06:36:12+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000035.gtrace",
+      "bytes": 963080,
+      "last_modified": "2026-11-10T06:36:13+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000036.gtrace",
+      "bytes": 797288,
+      "last_modified": "2026-11-10T06:36:14+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000037.gtrace",
+      "bytes": 807848,
+      "last_modified": "2026-11-10T06:36:15+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000038.gtrace",
+      "bytes": 239192,
+      "last_modified": "2026-11-10T06:36:16+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000039.gtrace",
+      "bytes": 88184,
+      "last_modified": "2026-11-10T06:36:17+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000040.gtrace",
+      "bytes": 88008,
+      "last_modified": "2026-11-10T06:36:18+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000041.gtrace",
+      "bytes": 87832,
+      "last_modified": "2026-11-10T06:36:19+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000042.gtrace",
+      "bytes": 87480,
+      "last_modified": "2026-11-10T06:36:20+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000043.gtrace",
+      "bytes": 87128,
+      "last_modified": "2026-11-10T06:36:21+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000044.gtrace",
+      "bytes": 87304,
+      "last_modified": "2026-11-10T06:36:22+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000045.gtrace",
+      "bytes": 87480,
+      "last_modified": "2026-11-10T06:36:23+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000046.gtrace",
+      "bytes": 88184,
+      "last_modified": "2026-11-10T06:36:24+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000047.gtrace",
+      "bytes": 88184,
+      "last_modified": "2026-11-10T06:36:25+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000048.gtrace",
+      "bytes": 89240,
+      "last_modified": "2026-11-10T06:36:26+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000049.gtrace",
+      "bytes": 89240,
+      "last_modified": "2026-11-10T06:36:27+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000050.gtrace",
+      "bytes": 89768,
+      "last_modified": "2026-11-10T06:36:28+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000051.gtrace",
+      "bytes": 88888,
+      "last_modified": "2026-11-10T06:36:29+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000052.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:29+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000053.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:29+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000054.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:30+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000055.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:30+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000056.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:30+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000057.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:31+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000058.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:31+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000059.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:31+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000060.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:32+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000061.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:32+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000062.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:32+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000063.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:33+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000064.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:33+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000065.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:33+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000066.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:34+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000067.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:34+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000068.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:34+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000069.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:35+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000070.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:35+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000071.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:35+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000072.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:36+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000073.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:36+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000074.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:36+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000075.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:37+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000076.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:37+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000077.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:37+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000078.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:37+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000079.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:38+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000080.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:38+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000081.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:39+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000082.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:39+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000083.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:39+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000084.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:40+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000085.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:40+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000086.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:40+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000087.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:41+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000088.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:41+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000089.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:41+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000090.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:42+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000091.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:42+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000092.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:43+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000093.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:43+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000094.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:43+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000095.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:43+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000096.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:44+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000097.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:44+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000098.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:44+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000099.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000100.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000101.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000102.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000103.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:46+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000104.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:46+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000105.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:46+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000106.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:46+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000107.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000108.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000109.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000110.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000111.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:47+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000112.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:48+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000113.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:48+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000114.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:48+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000115.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:48+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000116.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:49+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000117.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:49+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000118.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:49+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000119.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:49+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000120.gtrace",
+      "bytes": 4194264,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunk-00000121.gtrace",
+      "bytes": 1475592,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/chunks.jsonl",
+      "bytes": 24803,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/collector-s3.jsonl",
+      "bytes": 192177,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/extension-artifact-acks.jsonl",
+      "bytes": 6232,
+      "last_modified": "2026-11-10T06:36:51+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/finalization.json",
+      "bytes": 51477,
+      "last_modified": "2026-11-10T06:36:45+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/helper-capture-receipt.json",
+      "bytes": 9434,
+      "last_modified": "2026-11-10T06:36:53+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/helper-trace-artifacts.json",
+      "bytes": 4794,
+      "last_modified": "2026-11-10T06:36:51+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/retained-chunks.jsonl",
+      "bytes": 106335,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/target-process.jsonl",
+      "bytes": 4006608,
+      "last_modified": "2026-11-10T06:36:52+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/trace-index.json",
+      "bytes": 281984,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m1769-n1-on/f6017d62-5e9b-47f2-8d68-0d482e4ae127/trace/uploads.jsonl",
+      "bytes": 104411,
+      "last_modified": "2026-11-10T06:36:50+00:00"
+    }
+  ],
+  "query_execution_or_success_proven": false,
+  "query_dispatch": false,
+  "reserve_access": false
+}
