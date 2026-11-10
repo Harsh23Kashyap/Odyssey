@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-10T09:31:56Z",
+  "timestamp_semantics": "The clock reading was obtained after the STARTED artifact was created; exact creation time is unknown.",
+  "scope": "Q-only correction to v2 resolver regression fragment: invoke the proposed method with the v1 exact-source loader against isolated candidate and baseline copies.",
+  "preserve": ["v1 and v2 preparation artifacts unchanged"],
+  "prohibited": ["live source or test edits", "cloud", "ledger", "reserve", "campaign gate changes", "dispatch", "full preflight"]
+}

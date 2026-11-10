@@ -1,0 +1,7 @@
+{
+  "candidate_source_path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+  "schema_version": 1,
+  "scope": "Prepare and run only a local fake-module resolver-boundary check for qualification_artifacts(). Preserve v1. No live test/source edit; no cloud, ledger, reserve, deployment, dispatch, or full preflight.",
+  "started_utc": "2026-11-10T09:27:01+00:00",
+  "target_test_path": "tests/test_auxiliary_schema.py"
+}

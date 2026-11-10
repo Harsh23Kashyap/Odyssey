@@ -1,0 +1,6 @@
+test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

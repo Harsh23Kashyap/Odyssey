@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "RECEIPT_HISTORY_LOSS_RECORDED",
+  "recorded_utc": "2026-11-10T09:41:08.788979+00:00",
+  "finding": "Independent reviewer reused STARTED.json and overwrote the earlier root test-merge preparation start receipt. The overwritten original bytes and exact start timestamp were not preserved elsewhere in this package.",
+  "preserved_current_review_start": {
+    "path": "STARTED.json",
+    "sha256": "b850896af04f9e3a064e9def6948d2e54cdb3b46b9ede13f7325cb6de84aaaea"
+  },
+  "additional_exact_copy": "independent-review-STARTED.json",
+  "remaining_evidence": "Root execution command/tool outcome and merge result preserve actual preparation and its completion timestamp; original start bytes cannot be reconstructed exactly.",
+  "reconstruction_performed": false,
+  "impact": "Documentation provenance defect for this isolated test preparation; no query, model, ledger, source, gate, reserve, or candidate/test result bytes changed.",
+  "future_rule": "Exclusive creation of separately named review-start receipts; never reuse existing receipt paths."
+}

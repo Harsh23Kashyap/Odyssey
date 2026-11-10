@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "Q_ONLY_COMBINED_TEST_CANDIDATE_AST_VERIFIED_NOT_INSTALLED",
+  "finished_utc": "2026-11-10T09:35:51.810548+00:00",
+  "inputs": [
+    {
+      "path": "tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+    },
+    {
+      "path": "Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag",
+      "sha256": "c7e1ba3bb79a2fdbb8cbf899e7cd678eb4c534d0a10a438336829002f4b5c183"
+    },
+    {
+      "path": "Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag",
+      "sha256": "d5629e7c720632b423fe7cbeda67582ad989b4547bc613127c43f3cf75e829a7"
+    }
+  ],
+  "candidate": {
+    "path": "Q/auxiliary-tracked-test-merge-20261110-v1/tests/test_auxiliary_schema.py",
+    "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+    "bytes": 29091
+  },
+  "new_methods": [
+    "test_bound_accepts_hash_only_and_exact_size_references",
+    "test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths",
+    "test_bound_rejects_declared_size_mismatch_and_extra_reference_fields",
+    "test_bound_rejects_wrong_or_malformed_sha256",
+    "test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid",
+    "test_qualification_artifacts_uses_operation_generation_for_auxiliary"
+  ],
+  "checks": {
+    "existing_class_body_ast_preserved": true,
+    "other_original_top_level_ast_preserved": true,
+    "syntax_compilation": true,
+    "exact_import_origin_helper": true
+  },
+  "full_target_suite_run": false,
+  "live_source_or_tests_changed": false,
+  "admission": false,
+  "next": "Review combined diff, install only after active action terminal/pending guard, then ordinary verify-local before freeze/build."
+}

@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "cases": [
+      {
+        "build_calls": 1,
+        "candidate_fix_passed": false,
+        "mode": "cloudwatch_only",
+        "resolver": {
+          "args": [],
+          "config_is_expected": true,
+          "kwargs": {},
+          "layer_is_expected": true,
+          "name": "resolve_controller_generation",
+          "root_is_expected": true,
+          "worker_is_expected": true
+        }
+      },
+      {
+        "build_calls": 2,
+        "candidate_fix_passed": false,
+        "mode": "external_layer",
+        "resolver": {
+          "args": [],
+          "config_is_expected": true,
+          "kwargs": {},
+          "layer_is_expected": true,
+          "name": "resolve_controller_generation",
+          "root_is_expected": true,
+          "worker_is_expected": true
+        }
+      }
+    ],
+    "import_origin_verified_from_exact_temporary_copy": true,
+    "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py",
+    "source_bytes": 12695,
+    "source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+    "source_sha256_length": 64
+  },
+  "candidate": {
+    "cases": [
+      {
+        "build_calls": 1,
+        "candidate_fix_passed": true,
+        "mode": "cloudwatch_only",
+        "resolver": {
+          "args": [],
+          "config_is_expected": true,
+          "kwargs": {
+            "purpose": "auxiliary"
+          },
+          "layer_is_expected": true,
+          "name": "resolve_operation_generation",
+          "root_is_expected": true,
+          "worker_is_expected": true
+        }
+      },
+      {
+        "build_calls": 2,
+        "candidate_fix_passed": true,
+        "mode": "external_layer",
+        "resolver": {
+          "args": [],
+          "config_is_expected": true,
+          "kwargs": {
+            "purpose": "auxiliary"
+          },
+          "layer_is_expected": true,
+          "name": "resolve_operation_generation",
+          "root_is_expected": true,
+          "worker_is_expected": true
+        }
+      }
+    ],
+    "import_origin_verified_from_exact_temporary_copy": true,
+    "source": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+    "source_bytes": 12993,
+    "source_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+    "source_sha256_length": 64
+  }
+}

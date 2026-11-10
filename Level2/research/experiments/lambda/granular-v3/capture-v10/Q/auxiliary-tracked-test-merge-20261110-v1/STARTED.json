@@ -1,0 +1,6 @@
+{
+  "observed_utc": "2026-11-10T09:36:21Z",
+  "timestamp_semantics": "Clock reading observed immediately before writing this review receipt; exact filesystem write time not asserted.",
+  "scope": "Q-only review of candidate diff and merged test copy against exact live test file and prior v1/v3 fragments.",
+  "prohibited": ["live source/test edits", "cloud", "ledger", "reserve", "dispatch", "full-suite rerun"]
+}

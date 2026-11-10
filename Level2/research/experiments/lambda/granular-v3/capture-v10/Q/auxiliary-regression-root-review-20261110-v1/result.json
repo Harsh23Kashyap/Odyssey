@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ROOT_BOUNDED_REVIEW_PASS_NOT_INSTALLED",
+  "finished_utc": "2026-11-10T09:38:41.046631+00:00",
+  "reviewed_inputs": [
+    {
+      "path": "Q/auxiliary-tracked-test-candidate-20261110-v3/method-result.json",
+      "sha256": "403352389abd841db999f4984af7ea38fc8a2b2bef0dc7e5578c89dcdc1f2854"
+    },
+    {
+      "path": "Q/auxiliary-tracked-test-merge-20261110-v1/result.json",
+      "sha256": "873a395548413769638784691dea3400c1bc0326a356151be18d357f77fa79c3"
+    }
+  ],
+  "findings": [
+    "V2 proposed resolver fragment used a potentially shadowed global module and its runner tested duplicated logic; preserved, corrected in v3.",
+    "V3 executes its actual proposed method with exact temporary candidate/baseline copies. Candidate passes both layer modes; baseline fails both because it selects the generic controller generation.",
+    "Combined Q-only test candidate adds six regression methods with one exact-origin helper; original AST nodes remain unchanged. No installed full-suite run yet."
+  ],
+  "next_dependency": "Independent combined diff review, then only after live action terminal/pending guard install final source/tests/selectors and run ordinary verification/freeze/build.",
+  "selector_preparation_note": "Final runtime99_controller_bridge.py selector changes also require its exact final byte count/SHA in readiness_cell_cap_extension.TRI_EXPECTED_SOURCE_PINS; do not retain the v11 bridge pin. Bootstrap selector behavior still needs focused validation.",
+  "source_tests_gates_unchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T09:41:08.788672+00:00",
+  "purpose": "Preserve review start bytes and disclose earlier preparation STARTED overwrite without fabricating lost bytes"
+}

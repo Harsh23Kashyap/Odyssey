@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "checked_utc": "2026-11-10T09:39:39.001323+00:00",
+  "status": "SOURCE_AND_METADATA_WHITESPACE_PASS_RAW_FORMATTING_PRESERVED",
+  "command": "git diff --cached --check -- *.py *.pyfrag *.json *.md (quoted pathspecs)",
+  "exit_code": 0,
+  "full_staged_check": "Reported one trailing space in raw unittest baseline output and two context-only blank-line spaces in generated unified diff; originals preserved as evidence, not normalized.",
+  "combined_independent_review_ref": {
+    "path": "Q/auxiliary-tracked-test-merge-20261110-v1/independent-review.json",
+    "sha256": "d55561ebd194e496149aeeb62690a904806857fae9aeaf3d806c3e260ab20fde"
+  },
+  "installed_source_tests_unchanged": true
+}

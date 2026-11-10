@@ -1,0 +1,69 @@
+# Proposed helper and method insertion for tests/test_auxiliary_schema.py.
+# Existing module imports already provide importlib.util, Path, and CAP.
+import types
+from unittest.mock import patch
+
+def load_production_auxiliary_roles_for_bound_test():
+    source = (CAP / 'python/auxiliary_roles.py').resolve()
+    spec = importlib.util.spec_from_file_location(
+        'capture_v10_production_auxiliary_roles_resolver_test', source)
+    if spec is None or spec.loader is None:
+        raise AssertionError('PRODUCTION_AUXILIARY_ROLES_IMPORT_SPEC_MISSING')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if Path(module.__file__).resolve() != source:
+        raise AssertionError('PRODUCTION_AUXILIARY_ROLES_IMPORT_ORIGIN_CHANGED')
+    return module
+
+# Add inside AuxiliarySchemaTests.
+def test_qualification_artifacts_uses_operation_generation_for_auxiliary(self):
+    auxiliary = load_production_auxiliary_roles_for_bound_test()
+
+    class StopAtResolver(Exception):
+        pass
+
+    for mode, expected_layer_calls in (('cloudwatch_only', 0), ('external_layer', 1)):
+        with self.subTest(mode=mode):
+            calls = {'build': [], 'resolver': []}
+            worker_path = object()
+            layer_path = object()
+            controller = types.ModuleType('controller')
+            controller.build_artifact_path = lambda root, key, legacy: (
+                calls['build'].append((root, key, legacy)) or
+                (worker_path if key == 'worker_package_path' else layer_path))
+            controller.platform_capture_mode = lambda config: mode
+
+            def record_resolver(name):
+                def resolve(root, config, worker, layer, *args, **kwargs):
+                    calls['resolver'].append((root, config, worker, layer, name, kwargs))
+                    raise StopAtResolver()
+                return resolve
+
+            controller.resolve_operation_generation = record_resolver('resolve_operation_generation')
+            controller.resolve_controller_generation = record_resolver('resolve_controller_generation')
+            deployment_generation = types.ModuleType('deployment_generation')
+            deployment_generation.resolve_generation = lambda *a, **k: self.fail('unexpected generation resolver')
+            deployment_generation.load_generation_index = lambda *a, **k: self.fail('generation index read')
+            worker_roles = types.ModuleType('worker_roles')
+            worker_roles.load_output_role = lambda *a, **k: self.fail('worker evidence read')
+            worker_roles.select_worker_role = lambda *a, **k: self.fail('worker selector used')
+            config = object()
+            expected_build = [(self.root, 'worker_package_path', 'worker.zip')]
+            expected_layer = None
+            if expected_layer_calls:
+                expected_build.append((self.root, 'telemetry_layer_path', 'telemetry-layer.zip'))
+                expected_layer = layer_path
+
+            with patch.dict(sys.modules, {
+                'controller': controller,
+                'deployment_generation': deployment_generation,
+                'worker_roles': worker_roles,
+            }):
+                with self.assertRaises(StopAtResolver):
+                    auxiliary.qualification_artifacts(
+                        self.root, config, Path(auxiliary.T_MANIFEST))
+
+            self.assertEqual(calls['build'], expected_build)
+            self.assertEqual(calls['resolver'], [(
+                self.root, config, worker_path, expected_layer,
+                'resolve_operation_generation', {'purpose': 'auxiliary'})])

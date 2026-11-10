@@ -1,0 +1,51 @@
+{
+  "finished_utc": "2026-11-10T09:33:52.174466+00:00",
+  "status": "PROPOSED_METHOD_PASS_CANDIDATE_AND_FAIL_BASELINE",
+  "fragment_sha256": "d5629e7c720632b423fe7cbeda67582ad989b4547bc613127c43f3cf75e829a7",
+  "fragment_bytes": 3611,
+  "source_pins": {
+    "candidate": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "bytes": 12993
+    },
+    "baseline": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py",
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "bytes": 12695
+    }
+  },
+  "results": {
+    "candidate": {
+      "tests_run": 1,
+      "successful": true,
+      "failures": 0,
+      "errors": 0,
+      "source_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "source_bytes": 12993,
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-method-ea98vnvy/python/auxiliary_roles.py",
+      "failed_test_ids": [],
+      "details": "test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+    },
+    "baseline": {
+      "tests_run": 1,
+      "successful": false,
+      "failures": 2,
+      "errors": 0,
+      "source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "source_bytes": 12695,
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-method-zm30jgyt/python/auxiliary_roles.py",
+      "failed_test_ids": [
+        "__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary (mode='cloudwatch_only')",
+        "__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary (mode='external_layer')"
+      ],
+      "details": "test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... \n  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only') ... FAIL\n  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer') ... FAIL\n\n======================================================================\nFAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag\", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary\n    self.assertEqual(calls['resolver'], [(\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n        self.root, config, worker_path, expected_layer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'resolve_operation_generation', {'purpose': 'auxiliary'})])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [(Pos[152 chars]one, 'resolve_controller_generation', {})] != [(Pos[152 chars]one, 'resolve_operation_generation', {'purpose': 'auxiliary'})]\n\nFirst differing element 0:\n(Posi[150 chars]None, 'resolve_controller_generation', {})\n(Posi[150 chars]None, 'resolve_operation_generation', {'purpose': 'auxiliary'})\n\n  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),\n    <object object at 0x1008f0b90>,\n    <object object at 0x1008f0960>,\n    None,\n-   'resolve_controller_generation',\n?            ^  -------\n\n+   'resolve_operation_generation',\n?            ^^^^^^^\n\n-   {})]\n+   {'purpose': 'auxiliary'})]\n\n======================================================================\nFAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag\", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary\n    self.assertEqual(calls['resolver'], [(\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n        self.root, config, worker_path, expected_layer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'resolve_operation_generation', {'purpose': 'auxiliary'})])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [(Pos[178 chars]60>, 'resolve_controller_generation', {})] != [(Pos[178 chars]60>, 'resolve_operation_generation', {'purpose': 'auxiliary'})]\n\nFirst differing element 0:\n(Posi[176 chars]960>, 'resolve_controller_generation', {})\n(Posi[176 chars]960>, 'resolve_operation_generation', {'purpose': 'auxiliary'})\n\n  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),\n    <object object at 0x1008f0bb0>,\n    <object object at 0x1008f0bf0>,\n    <object object at 0x1008f0960>,\n-   'resolve_controller_generation',\n?            ^  -------\n\n+   'resolve_operation_generation',\n?            ^^^^^^^\n\n-   {})]\n+   {'purpose': 'auxiliary'})]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=2)\n"
+    }
+  },
+  "full_target_test_file_run": false,
+  "live_source_or_tests_changed": false,
+  "cloud_calls": false,
+  "campaign_or_gate_mutation": false,
+  "reserve_access": false,
+  "limitation": "This executes only the proposed method via the v1 exact-source loader and isolated disposable copies; no production artifacts or generation index are read."
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "VISUAL_VERIFICATION_NOT_COMPLETED_BROWSER_LOCAL_ACCESS_BLOCKED",
+  "finished_utc": "2026-11-10T09:28:19.435982+00:00",
+  "attempts": [
+    {
+      "surface": "WebKit file URL",
+      "result": "Access to file protocol is blocked"
+    },
+    {
+      "surface": "WebKit loopback exact-file HTTP",
+      "result": "Blocked by Web Inspector"
+    },
+    {
+      "surface": "Chrome loopback exact-file HTTP",
+      "result": "net::ERR_BLOCKED_BY_CLIENT"
+    }
+  ],
+  "local_server": {
+    "bound_address": "127.0.0.1",
+    "port": 62087,
+    "served_path_only": "/study.html",
+    "session_id": 74533,
+    "terminal_exit": 130,
+    "port_closed_verified": true
+  },
+  "source_html_unchanged": true,
+  "screenshot_produced": false,
+  "limitations": "Earlier structural/value checks still stand; neither this attempt nor the earlier blank headless screenshot proves visual rendering. No browser policy or user network setting changed."
+}

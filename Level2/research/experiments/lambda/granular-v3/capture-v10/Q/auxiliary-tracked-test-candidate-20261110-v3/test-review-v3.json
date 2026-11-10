@@ -1,0 +1,128 @@
+{
+  "decision": "V3 is a valid, scoped regression fragment for the resolver fix and its actual proposed method passes on candidate while detecting both baseline modes. V2 is superseded for method-pass evidence.",
+  "execution": {
+    "baseline_result": {
+      "details": "test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... \n  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only') ... FAIL\n  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer') ... FAIL\n\n======================================================================\nFAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag\", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary\n    self.assertEqual(calls['resolver'], [(\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n        self.root, config, worker_path, expected_layer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'resolve_operation_generation', {'purpose': 'auxiliary'})])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [(Pos[152 chars]one, 'resolve_controller_generation', {})] != [(Pos[152 chars]one, 'resolve_operation_generation', {'purpose': 'auxiliary'})]\n\nFirst differing element 0:\n(Posi[150 chars]None, 'resolve_controller_generation', {})\n(Posi[150 chars]None, 'resolve_operation_generation', {'purpose': 'auxiliary'})\n\n  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),\n    <object object at 0x1008f0b90>,\n    <object object at 0x1008f0960>,\n    None,\n-   'resolve_controller_generation',\n?            ^  -------\n\n+   'resolve_operation_generation',\n?            ^^^^^^^\n\n-   {})]\n+   {'purpose': 'auxiliary'})]\n\n======================================================================\nFAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag\", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary\n    self.assertEqual(calls['resolver'], [(\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n        self.root, config, worker_path, expected_layer,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'resolve_operation_generation', {'purpose': 'auxiliary'})])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [(Pos[178 chars]60>, 'resolve_controller_generation', {})] != [(Pos[178 chars]60>, 'resolve_operation_generation', {'purpose': 'auxiliary'})]\n\nFirst differing element 0:\n(Posi[176 chars]960>, 'resolve_controller_generation', {})\n(Posi[176 chars]960>, 'resolve_operation_generation', {'purpose': 'auxiliary'})\n\n  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),\n    <object object at 0x1008f0bb0>,\n    <object object at 0x1008f0bf0>,\n    <object object at 0x1008f0960>,\n-   'resolve_controller_generation',\n?            ^  -------\n\n+   'resolve_operation_generation',\n?            ^^^^^^^\n\n-   {})]\n+   {'purpose': 'auxiliary'})]\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=2)\n",
+      "errors": 0,
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-method-zm30jgyt/python/auxiliary_roles.py",
+      "failed_test_ids": [
+        "__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary (mode='cloudwatch_only')",
+        "__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary (mode='external_layer')"
+      ],
+      "failures": 2,
+      "source_bytes": 12695,
+      "source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "successful": false,
+      "tests_run": 1
+    },
+    "candidate_result": {
+      "details": "test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+      "errors": 0,
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-method-ea98vnvy/python/auxiliary_roles.py",
+      "failed_test_ids": [],
+      "failures": 0,
+      "source_bytes": 12993,
+      "source_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "successful": true,
+      "tests_run": 1
+    },
+    "expected_discrimination": "Candidate passes the one test with cloudwatch_only and external_layer subtests; baseline fails each subtest because it selects resolve_controller_generation without purpose=auxiliary.",
+    "import_shadowing_guard": "The method calls load_production_auxiliary_roles_for_bound_test() locally; the helper imports CAP/python/auxiliary_roles.py and asserts exact module.__file__. The harness supplies CAP pointing at the exact candidate or baseline copy under a disposable root.",
+    "method_actually_executed": true,
+    "pinned_python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python"
+  },
+  "hash_lengths_checked": "Every listed SHA256 is computed from the corresponding exact file and has length 64.",
+  "inputs": {
+    "baseline_method_output": {
+      "bytes": 4176,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/baseline-method-output.txt",
+      "sha256": "c474fe749befa46f93cb143d93cfcd996f2bbe54501bec270e7c10fd81822f9e",
+      "sha256_length": 64
+    },
+    "candidate_method_output": {
+      "bytes": 295,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/candidate-method-output.txt",
+      "sha256": "3936fa89f6d0a5fc1f48cc5bfecf31451d335161ae552575c966fd459bed8e47",
+      "sha256_length": 64
+    },
+    "candidate_source": {
+      "bytes": 12993,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "sha256_length": 64
+    },
+    "installed_baseline_source": {
+      "bytes": 12695,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py",
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "sha256_length": 64
+    },
+    "target_test_file_unchanged": {
+      "bytes": 21642,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037",
+      "sha256_length": 64
+    },
+    "v1_exact_source_helper_and_prior_harness": {
+      "bytes": 3643,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/isolated-run-v1/run_regression.py",
+      "sha256": "fc8fb7508a5adbc4f43a3ec8faa2a5e3b1abe704301102713f0d0a791def737c",
+      "sha256_length": 64
+    },
+    "v1_helper_fragment": {
+      "bytes": 4451,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag",
+      "sha256": "c7e1ba3bb79a2fdbb8cbf899e7cd678eb4c534d0a10a438336829002f4b5c183",
+      "sha256_length": 64
+    },
+    "v2_correction_note": {
+      "bytes": 1337,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/v2-correction-note.json",
+      "sha256": "69d4040c1353d7368ec05c5110d88a6da84940aab91ad09db7e16316f858fea3",
+      "sha256_length": 64
+    },
+    "v2_fragment_preserved": {
+      "bytes": 2569,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/test-insertion-v2.pyfrag",
+      "sha256": "79ee459563d46b743bdd0f0425be7fba5410102f4cf3e4ea5a234a25a7f4dea1",
+      "sha256_length": 64
+    },
+    "v2_review_preserved": {
+      "bytes": 6199,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/test-review-v2.json",
+      "sha256": "b94c1866a17eeb12501b59a173e2e397938230bfff26e59ed3066d98e3f957a4",
+      "sha256_length": 64
+    },
+    "v3_fragment": {
+      "bytes": 3611,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag",
+      "sha256": "d5629e7c720632b423fe7cbeda67582ad989b4547bc613127c43f3cf75e829a7",
+      "sha256_length": 64
+    },
+    "v3_result": {
+      "bytes": 6969,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/method-result.json",
+      "sha256": "403352389abd841db999f4984af7ea38fc8a2b2bef0dc7e5578c89dcdc1f2854",
+      "sha256_length": 64
+    },
+    "v3_runner": {
+      "bytes": 4001,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/run_proposed_method.py",
+      "sha256": "b2a3c38216b3ef8135f0712dfbbd6b28dfb6f393e6bdea1f27b7b165e223fa07",
+      "sha256_length": 64
+    },
+    "v3_started": {
+      "bytes": 544,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/STARTED.json",
+      "sha256": "c14b4e1448a9294e48fb652705faa84527fa6f93ddd44d0055155a6152a2e729",
+      "sha256_length": 64
+    }
+  },
+  "limitations": [
+    "Only the proposed method was run in the isolated harness; the full target test file was not run.",
+    "The resolver sentinel stops before generation index, worker evidence, or campaign artifact reads.",
+    "No live source or test changes were made."
+  ],
+  "observed_utc": "2026-11-10T09:33:52.174466+00:00",
+  "scope": "Q-only correction and execution of the actual proposed resolver method; no live test/source edits, cloud, ledger, gate mutation, dispatch, or reserve access."
+}

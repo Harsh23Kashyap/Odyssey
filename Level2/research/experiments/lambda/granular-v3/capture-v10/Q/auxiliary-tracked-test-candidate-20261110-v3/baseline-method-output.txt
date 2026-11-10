@@ -1,0 +1,68 @@
+test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) ... 
+  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only') ... FAIL
+  test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer') ... FAIL
+
+======================================================================
+FAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='cloudwatch_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary
+    self.assertEqual(calls['resolver'], [(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        self.root, config, worker_path, expected_layer,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'resolve_operation_generation', {'purpose': 'auxiliary'})])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(Pos[152 chars]one, 'resolve_controller_generation', {})] != [(Pos[152 chars]one, 'resolve_operation_generation', {'purpose': 'auxiliary'})]
+
+First differing element 0:
+(Posi[150 chars]None, 'resolve_controller_generation', {})
+(Posi[150 chars]None, 'resolve_operation_generation', {'purpose': 'auxiliary'})
+
+  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),
+    <object object at 0x1008f0b90>,
+    <object object at 0x1008f0960>,
+    None,
+-   'resolve_controller_generation',
+?            ^  -------
+
++   'resolve_operation_generation',
+?            ^^^^^^^
+
+-   {})]
++   {'purpose': 'auxiliary'})]
+
+======================================================================
+FAIL: test_qualification_artifacts_uses_operation_generation_for_auxiliary (__main__.QualificationGenerationResolverRegression.test_qualification_artifacts_uses_operation_generation_for_auxiliary) (mode='external_layer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag", line 67, in test_qualification_artifacts_uses_operation_generation_for_auxiliary
+    self.assertEqual(calls['resolver'], [(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+        self.root, config, worker_path, expected_layer,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'resolve_operation_generation', {'purpose': 'auxiliary'})])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(Pos[178 chars]60>, 'resolve_controller_generation', {})] != [(Pos[178 chars]60>, 'resolve_operation_generation', {'purpose': 'auxiliary'})]
+
+First differing element 0:
+(Posi[176 chars]960>, 'resolve_controller_generation', {})
+(Posi[176 chars]960>, 'resolve_operation_generation', {'purpose': 'auxiliary'})
+
+  [(PosixPath('/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-resolver-data-1_0bdig_'),
+    <object object at 0x1008f0bb0>,
+    <object object at 0x1008f0bf0>,
+    <object object at 0x1008f0960>,
+-   'resolve_controller_generation',
+?            ^  -------
+
++   'resolve_operation_generation',
+?            ^^^^^^^
+
+-   {})]
++   {'purpose': 'auxiliary'})]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=2)

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T09:27:04.862246+00:00",
+  "purpose": "Visual check of worked examples with WebKit browser; prior blank headless Chrome screenshot remains failed evidence",
+  "input_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html",
+  "input_sha256": "808ef38ee8973cf2498033e5a3a0fa89194050b85298642deb9e6f89bb4df6ff"
+}

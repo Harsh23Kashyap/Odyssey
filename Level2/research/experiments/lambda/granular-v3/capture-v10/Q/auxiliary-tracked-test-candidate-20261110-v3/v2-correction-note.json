@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-10T09:33:52.174466+00:00",
+  "preserved_v2_fragment": {
+    "bytes": 2569,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/test-insertion-v2.pyfrag",
+    "sha256": "79ee459563d46b743bdd0f0425be7fba5410102f4cf3e4ea5a234a25a7f4dea1",
+    "sha256_length": 64
+  },
+  "reason": "The v2 proposed method called the global auxiliary_roles import, which can be shadowed by STAGED_PYTHON. The v2 standalone runner tested separate resolver logic and did not execute that proposed method. Do not use v2 as proof that its fragment passes.",
+  "supersedes": {
+    "bytes": 6199,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/test-review-v2.json",
+    "sha256": "b94c1866a17eeb12501b59a173e2e397938230bfff26e59ed3066d98e3f957a4",
+    "sha256_length": 64
+  },
+  "v3_resolution": "V3 calls the same load_production_auxiliary_roles_for_bound_test() exact-source helper from v1 into a local auxiliary variable, then calls that module in the proposed method. A disposable harness executes the v3 fragment itself against exact candidate and baseline copies."
+}

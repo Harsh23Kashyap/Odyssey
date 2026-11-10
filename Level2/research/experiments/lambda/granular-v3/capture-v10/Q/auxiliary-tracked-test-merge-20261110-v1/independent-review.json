@@ -1,0 +1,79 @@
+{
+  "candidate_expected_sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+  "checks": {
+    "all_five_bound_methods_match_v1_fragment_ast": true,
+    "all_other_original_top_level_nodes_unchanged_after_new_imports_and_helper": true,
+    "candidate_sha_matches_expected": true,
+    "exactly_six_new_methods": [
+      "test_bound_accepts_hash_only_and_exact_size_references",
+      "test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths",
+      "test_bound_rejects_declared_size_mismatch_and_extra_reference_fields",
+      "test_bound_rejects_wrong_or_malformed_sha256",
+      "test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid",
+      "test_qualification_artifacts_uses_operation_generation_for_auxiliary"
+    ],
+    "existing_modified_class_body_unchanged_excluding_six_new_methods": true,
+    "full_suite_rerun": false,
+    "loader_helper_matches_v1_fragment_ast": true,
+    "merged_copy_compiles": true,
+    "resolver_method_matches_v3_fragment_ast": true
+  },
+  "limits": [
+    "This review did not rerun tests; the merged receipt records syntax compilation and AST-preservation checks.",
+    "No installed suite, source transition, campaign gate, or admission decision is implied."
+  ],
+  "observed_utc": "2026-11-10T09:38:23Z",
+  "pins": {
+    "candidate_copy": {
+      "bytes": 29091,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-merge-20261110-v1/tests/test_auxiliary_schema.py",
+      "sha256": "0107fa39c0357fc743c4662b12f3cc8ebe48e3a4326524517b6522c22c9a0156",
+      "sha256_length": 64
+    },
+    "candidate_diff": {
+      "bytes": 8117,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-merge-20261110-v1/candidate.diff",
+      "sha256": "65a8e979bbd04f9bfbdb66693be47e5b0796517ed4c58bf332caf9253cb414df",
+      "sha256_length": 64
+    },
+    "candidate_receipt": {
+      "bytes": 1811,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-merge-20261110-v1/result.json",
+      "sha256": "873a395548413769638784691dea3400c1bc0326a356151be18d357f77fa79c3",
+      "sha256_length": 64
+    },
+    "live_test_file": {
+      "bytes": 21642,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037",
+      "sha256_length": 64
+    },
+    "review_started": {
+      "bytes": 415,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-merge-20261110-v1/STARTED.json",
+      "sha256": "b850896af04f9e3a064e9def6948d2e54cdb3b46b9ede13f7325cb6de84aaaea",
+      "sha256_length": 64
+    },
+    "v1_bound_fragment": {
+      "bytes": 4451,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag",
+      "sha256": "c7e1ba3bb79a2fdbb8cbf899e7cd678eb4c534d0a10a438336829002f4b5c183",
+      "sha256_length": 64
+    },
+    "v1_regression_harness": {
+      "bytes": 3643,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/isolated-run-v1/run_regression.py",
+      "sha256": "fc8fb7508a5adbc4f43a3ec8faa2a5e3b1abe704301102713f0d0a791def737c",
+      "sha256_length": 64
+    },
+    "v3_resolver_fragment": {
+      "bytes": 3611,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v3/test-insertion-v3.pyfrag",
+      "sha256": "d5629e7c720632b423fe7cbeda67582ad989b4547bc613127c43f3cf75e829a7",
+      "sha256_length": 64
+    }
+  },
+  "review": "Bounded PASS. Candidate contains only the two explicit new imports, the exact-source helper, and the five v1 bound tests plus v3 resolver regression. The helper loads CAP/python/auxiliary_roles.py directly with spec_from_file_location and verifies __file__, so STAGED_PYTHON cannot shadow the module under test. The resolver test stores that loaded module in a local auxiliary variable, patches the lazy controller/generation/worker imports, and asserts resolver name/purpose, root/config/path arguments, and no-layer/external-layer behavior. AST comparisons confirm the six additions match their reviewed fragments; original class body and all other original top-level nodes are preserved. The candidate remains Q-only.",
+  "scope": "Bounded Q-only review of merged diff/copy, exact live test, and v1/v3 fragments. No rerun or live mutation.",
+  "timestamp_semantics": "Clock observed immediately before review write; exact write time not asserted."
+}

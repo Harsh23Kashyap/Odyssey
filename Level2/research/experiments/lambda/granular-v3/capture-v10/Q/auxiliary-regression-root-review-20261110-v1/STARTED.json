@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T09:38:41.045975+00:00",
+  "status": "STARTED",
+  "purpose": "Record bounded root review of actual v3 resolver method evidence and combined test candidate; no full-suite or admission claim"
+}

@@ -1,0 +1,120 @@
+{
+  "decision": "The proposed fragment covers the regression: it differentiates the candidate from baseline for both no-layer and external-layer modes, while ensuring resolution receives the original root/config and correct artifact paths. It is Q-only and not yet installed or run as part of the main test suite.",
+  "execution": {
+    "full_191_artifact_preflight_run": false,
+    "full_target_test_file_run": false,
+    "invoked_command": "<pinned_python> <isolated_resolver_check.py> > <isolated-resolver-result.json>",
+    "observed_result": "Candidate passed both cases. Baseline reached the resolver but called resolve_controller_generation with no purpose keyword in both modes, as expected. Result records exact byte lengths, 64-character SHA256 values, call identity checks, and resolver args/kwargs.",
+    "pinned_python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python"
+  },
+  "inputs": {
+    "candidate_source": {
+      "bytes": 12993,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "sha256_length": 64
+    },
+    "installed_baseline_source": {
+      "bytes": 12695,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py",
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "sha256_length": 64
+    },
+    "isolated_result": {
+      "bytes": 2551,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/isolated-resolver-result.json",
+      "sha256": "329da671945ceb4fe6944ddb086a1bff83f023fa054844c70718a9ad36e0c9a5",
+      "sha256_length": 64
+    },
+    "isolated_runner": {
+      "bytes": 4665,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/isolated_resolver_check.py",
+      "sha256": "716fafb95ca1412200dd1ef52205551cd27acb57f4236eea5944cb690d2a5930",
+      "sha256_length": 64
+    },
+    "proposed_test_fragment": {
+      "bytes": 2569,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/test-insertion-v2.pyfrag",
+      "sha256": "79ee459563d46b743bdd0f0425be7fba5410102f4cf3e4ea5a234a25a7f4dea1",
+      "sha256_length": 64
+    },
+    "started_record": {
+      "bytes": 456,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v2/STARTED.json",
+      "sha256": "b966b6a1f3bea3437e59009678579b99d7f17d593356691eb2d1ea76b02f889d",
+      "sha256_length": 64
+    },
+    "target_test_file": {
+      "bytes": 21642,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037",
+      "sha256_length": 64
+    }
+  },
+  "limitations": [
+    "The candidate module is exercised in a standalone exact-copy harness, not via the full test file.",
+    "No cloud behavior or generation-index contents are exercised; the sentinel deliberately stops before those operations.",
+    "The source and test files remain unchanged."
+  ],
+  "result_excerpt": {
+    "baseline": {
+      "cases": [
+        {
+          "candidate_fix_passed": false,
+          "kwargs": {},
+          "mode": "cloudwatch_only",
+          "resolver": "resolve_controller_generation"
+        },
+        {
+          "candidate_fix_passed": false,
+          "kwargs": {},
+          "mode": "external_layer",
+          "resolver": "resolve_controller_generation"
+        }
+      ],
+      "source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+    },
+    "candidate": {
+      "cases": [
+        {
+          "candidate_fix_passed": true,
+          "kwargs": {
+            "purpose": "auxiliary"
+          },
+          "mode": "cloudwatch_only",
+          "resolver": "resolve_operation_generation"
+        },
+        {
+          "candidate_fix_passed": true,
+          "kwargs": {
+            "purpose": "auxiliary"
+          },
+          "mode": "external_layer",
+          "resolver": "resolve_operation_generation"
+        }
+      ],
+      "source_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+    }
+  },
+  "reviewed_utc": "2026-11-10T09:29:48Z",
+  "scope": "Q-only proposed regression addition for qualification_artifacts resolver selection; no live source/test edits, campaign/gate/ledger mutation, cloud calls, dispatch, or reserve access.",
+  "source_observation": {
+    "baseline_lines": "141-148; imports and calls resolve_controller_generation without purpose.",
+    "candidate_and_baseline_hashes_match_runner_pins": true,
+    "candidate_lines": "145-152; imports resolve_operation_generation then passes purpose=auxiliary at the resolver call."
+  },
+  "test_design": {
+    "assertions": [
+      "exact root and config object identity",
+      "exact worker and optional layer object identity",
+      "resolver function name and purpose keyword",
+      "artifact path keys and legacy names",
+      "resolver sentinel stops before generation index, role evidence, or workloads access"
+    ],
+    "cases": [
+      "cloudwatch_only => worker path built once, layer=None",
+      "external_layer => worker and telemetry layer paths built in order"
+    ],
+    "imports": "types and unittest.mock.patch are explicit in the fragment; test module uses its existing auxiliary_roles import. The standalone runner loads each exact source into a disposable copy and verifies __file__ equals that exact copy."
+  }
+}
