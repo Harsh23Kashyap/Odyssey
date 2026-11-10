@@ -1,0 +1,16 @@
+{
+  "status": "ROOT_SEMANTIC_REVIEW_SUPPORTS_Q_ONLY_TIMING_PIN_SUCCESSOR_PENDING_COMPONENT_VALIDATION",
+  "utc": "2026-11-10T21:01:58.483170+00:00",
+  "old_source_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+  "current_source_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83",
+  "review_scope": "Complete exact-byte diff of archived pinned application_timing source against installed source.",
+  "findings": [
+    "New predicate accepts only faults/reference_hash_mismatch with exact FAULT-reference_hash_mismatch-n1/n2 cell names, failed query/correctness and exact injected reference identity signature.",
+    "The public validate_completion function remains unchanged. The ingest exception is re-raised unless it matches that exact controlled-fault signature.",
+    "Accepted controlled-fault branch archives completion but records benchmark_eligible=false, measurement_complete=false and model_partition_complete=false; it does not manufacture successful model timings.",
+    "Readiness, discovery, auxiliary and confirmation requests cannot enter this branch because block must equal faults. Native model issuer does not admit faults as a training/evaluation population."
+  ],
+  "decision": "A one-entry Q-only issuer pin successor may bind the actual current source after real component validation. This is not installed source or gate approval and does not permit model fitting yet.",
+  "new_tests_or_scientific_data_used": false,
+  "installed_pin_changed": false
+}

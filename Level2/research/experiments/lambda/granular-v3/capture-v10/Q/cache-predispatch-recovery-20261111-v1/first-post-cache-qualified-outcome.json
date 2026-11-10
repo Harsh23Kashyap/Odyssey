@@ -1,0 +1,22 @@
+{
+  "status": "POST_CACHE_RECOVERY_QUERY_CAPTURE_PASSED",
+  "observed_utc": "2026-11-10T21:03:17.076440+00:00",
+  "exec_session": 77675,
+  "counts": {
+    "DISPATCH": 859,
+    "OUTCOME": 858
+  },
+  "attempt_id": "d986c69d-c1ab-4a38-bf05-f8be707d2849",
+  "cell_id": "Q9-sf10-m3072-n2-on",
+  "cohort": "conditioning",
+  "checks": {
+    "benchmark_eligible": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "cleanup_success": true,
+    "query_correct": true,
+    "identity_complete": true,
+    "platform_join_complete": true
+  },
+  "qualification_errors": []
+}

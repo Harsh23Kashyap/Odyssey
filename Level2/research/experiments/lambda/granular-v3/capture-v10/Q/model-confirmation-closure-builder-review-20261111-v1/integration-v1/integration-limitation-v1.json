@@ -1,0 +1,78 @@
+{
+  "decision": {
+    "candidate_v2_contract_tests": "8 synthetic contract tests already pass per candidate-review-v2.json; they use callback issuers/verifier and do not assert native acceptance.",
+    "candidate_v2_mutation": "NONE",
+    "synthetic_positive_native_issuer_test": "NOT RUN: would require representing synthetic full-GET/session facts as accepted proof.",
+    "tampered_request_ledger_hash_negative_suite": "NOT RUN: no positive native fixture exists to tamper without fabricating the underlying proof chain."
+  },
+  "inputs": {
+    "auditor_validator": {
+      "bytes": 93199,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    "candidate_v2_assembler": {
+      "bytes": 8047,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/python/model_production_adapter/population_assembler.py",
+      "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+    },
+    "candidate_v2_population": {
+      "bytes": 5011,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/python/model_production_adapter/population.py",
+      "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+    },
+    "candidate_v2_tests": {
+      "bytes": 15659,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v2/tests/test_confirmation_population.py",
+      "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+    },
+    "excluded_issuer": {
+      "bytes": 6873,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/excluded.py",
+      "sha256": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713"
+    },
+    "issuer_pins": {
+      "bytes": 689,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/issuer-pins.json",
+      "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+    },
+    "native_issuer": {
+      "bytes": 10944,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    "pipeline_verifier": {
+      "bytes": 26817,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    "qualification": {
+      "bytes": 43141,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/qualification.py",
+      "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+    }
+  },
+  "limits": [
+    "No live confirmation or reserve data was read.",
+    "No campaign source, freeze, gate, model, or operation was changed or executed.",
+    "No cloud/network request was made.",
+    "This is a concrete fixture limitation, not a finding that candidate-v2 is ready to install or freeze."
+  ],
+  "reasoning": [
+    "native_issuer.issue requires the exact DISPATCH/OUTCOME pair and attempt-bound request, local invoke metadata and response, REPORT-derived platform tail, artifact index, auditor receipt, analysis job and result, and a matching session terminal admitted from the auditor ledger.",
+    "The issuer binds job/result bytes and sizes to receipt full-GET claims, checks every indexed local artifact SHA/size, checks remote-only objects against the auditor result, recomputes qualification, and requires trace/helper completion. A synthetic file tree cannot truthfully prove that remote full-GET or the auditor session occurred.",
+    "archive_auditor_session.validate_audit_result verifies consistency of supplied audit result and receipt claims. It does not independently contact S3; generating mutually consistent synthetic claims and passing them would manufacture accepted full-GET proof values.",
+    "The installed pipeline verifier recomputes native sidecars by calling the actual issuer. Thus a successful end-to-end eligible fixture would require a real archived capture proof chain, or would have to fake precisely the facts this review must not counterfeit.",
+    "The inspected repository test fixtures do not contain a reusable full native confirmation capture proof chain. The named fixtures in tests/fixtures concern recorder capacity, application timing, and plan parity, not a real eligible invocation/archive auditor chain."
+  ],
+  "required_authentic_inputs_for_a_future_positive_fixture": [
+    "Attempt-specific raw confirmation DISPATCH/OUTCOME ledger records and exact request, response, metadata and platform artifacts.",
+    "Original trace artifact index and auditor receipt, plus the exact analysis job and result objects bound to that session.",
+    "Authentic full-GET SHA/size proofs for job/result and every required local/remote trace object.",
+    "Matching auditor session dispatch and terminal admission, source freeze, and a frozen package closure whose issuer pins match the invoked files."
+  ],
+  "reviewed_utc": "2026-11-10T20:56:26Z",
+  "schema": "SYNTHETIC_NATIVE_ISSUER_INTEGRATION_LIMITATION_V1",
+  "scope": "Read-only inspection of exact candidate-v2 and installed native issuer, excluded issuer, qualification and pipeline/auditor validation contracts. Candidate-v2 remains unchanged.",
+  "status": "BLOCKED_POSITIVE_NATIVE_ISSUER_FIXTURE_REQUIRES_AUTHENTIC_CAPTURE_AND_ARCHIVE_PROOFS"
+}
