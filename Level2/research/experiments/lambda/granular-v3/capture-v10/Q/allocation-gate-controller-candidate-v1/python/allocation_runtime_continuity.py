@@ -89,3 +89,50 @@ def locked_runtime_provenance(root, allocation_evidence):
         "campaign_admission": False,
         "scientific_qualification_reuse": False,
     }
+
+
+PARENT_CLOSURE_REF = {
+    "path": "Q/allocation-gate-controller-candidate-v1/runtime-parent-read-closure.json",
+    "bytes": 25766,
+    "sha256": "cae99bbae1a14d2ceff71c1ffd0c216830b1818e23d3b0c88e401fe9028a5db8",
+}
+
+
+def replay_parent_runtime(root):
+    """Validate the predecessor authority using its exact archived controller files."""
+    import json
+    import os
+    import tempfile
+    from combined_allocation_qualification import PARENT_INDEX_REF, source_rows
+    from controller import build_artifact_path
+    from runtime99_controller_bridge import resolve_runtime99
+
+    root = Path(root).resolve()
+    closure = read_ref(root, PARENT_CLOSURE_REF)
+    parent = read_ref(root, PARENT_INDEX_REF)["references"]
+    frozen = source_rows(read_ref(root, parent["evidence/source/freeze.json"]))
+    locations = {path: ref["path"] for path, ref in parent.items()}
+    for path in ("python/campaign.py", "python/expected_fault_accounting.py"):
+        locations[path] = frozen[path]["archived_path"]
+    checked = []
+    with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:
+        mirror = Path(tmp).resolve()
+        for ref in closure["refs"]:
+            relative = ref["path"]
+            actual = locations.get(relative, relative)
+            archived = {**ref, "path": actual}
+            require(file_ref(root, actual) == archived, "parent bridge input changed: " + relative)
+            destination = mirror / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.link(root / actual, destination)
+            checked.append(archived)
+        config = json.loads((mirror / "config/campaign.json").read_text())
+        worker = build_artifact_path(mirror, "worker_package_path", "worker.zip")
+        layer = build_artifact_path(mirror, "telemetry_layer_path", "telemetry-layer.zip")
+        generation, proof = resolve_runtime99(mirror, config, worker, layer, purpose="qualification")
+        require(generation.function_prefix == closure["runtime_prefix"]
+                and proof["campaign_admission"] is False,
+                "parent bridge replay returned an unexpected runtime")
+        return {"runtime_prefix": generation.function_prefix,
+                "runtime_index_sha256": proof["runtime_deployment_index_sha256"],
+                "consumed_refs": checked}
