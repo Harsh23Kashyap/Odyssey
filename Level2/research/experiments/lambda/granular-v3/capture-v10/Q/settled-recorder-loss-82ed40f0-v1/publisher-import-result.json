@@ -1,0 +1,9 @@
+{
+  "status": "GUARDED_IMPORT_AND_ROOT_PATH_CHECK_PASSED_NOT_EXECUTED",
+  "finished_utc": "2026-11-10T00:20:42.916658+00:00",
+  "publisher_sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376",
+  "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "review_published": false,
+  "query_invoked": false,
+  "ledger_mutated": false
+}

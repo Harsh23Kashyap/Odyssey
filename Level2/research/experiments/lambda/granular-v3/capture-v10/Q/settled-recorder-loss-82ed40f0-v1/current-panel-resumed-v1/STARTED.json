@@ -1,0 +1,6 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:34:15.887066+00:00",
+  "operation": "Update fixed current panel after published exact review and normal restart",
+  "before_sha256": "4891777e73d9ad523208b3fe59d243b3437f021f626ffee7e09d986c312bc4da"
+}

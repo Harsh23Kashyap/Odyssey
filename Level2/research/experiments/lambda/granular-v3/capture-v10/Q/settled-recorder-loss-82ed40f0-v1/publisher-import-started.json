@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:20:42.888192+00:00",
+  "operation": "Import guarded publisher without executing __main__; verify root and source paths",
+  "publisher_sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376",
+  "review_published": false,
+  "query_invoked": false
+}

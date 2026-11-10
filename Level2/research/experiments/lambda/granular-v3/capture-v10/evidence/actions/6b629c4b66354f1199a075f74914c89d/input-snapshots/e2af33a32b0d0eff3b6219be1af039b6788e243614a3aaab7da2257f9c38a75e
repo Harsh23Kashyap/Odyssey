@@ -1,0 +1,348 @@
+{
+  "artifacts": [
+    {
+      "bytes": 543266,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/b6fbf547f882266fda2362482442a15963babf36ccebf6c465bf3b11fa6b0e46",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 543266,
+        "etag": "\"84c307f5f51c0a286a408ddc161f28dd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/observation.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "b6fbf547f882266fda2362482442a15963babf36ccebf6c465bf3b11fa6b0e46",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "b6fbf547f882266fda2362482442a15963babf36ccebf6c465bf3b11fa6b0e46",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 543266,
+        "etag": "\"84c307f5f51c0a286a408ddc161f28dd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/observation.json",
+        "outcome": "ACKNOWLEDGED",
+        "sha256": "b6fbf547f882266fda2362482442a15963babf36ccebf6c465bf3b11fa6b0e46",
+        "upload_ns": 107734670,
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 9207,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/641511a20181fa9d1a946e450a27d758566f525c915a603f26ec608afb2ad62a",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 9207,
+        "etag": "\"c8f3d7ddf6428166b0c7c09e9db82832\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/application-completion/225e721e-c209-44ab-8e59-404674b54a35.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "641511a20181fa9d1a946e450a27d758566f525c915a603f26ec608afb2ad62a",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "641511a20181fa9d1a946e450a27d758566f525c915a603f26ec608afb2ad62a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 9207,
+        "etag": "\"c8f3d7ddf6428166b0c7c09e9db82832\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/application-completion/225e721e-c209-44ab-8e59-404674b54a35.json",
+        "sha256": "641511a20181fa9d1a946e450a27d758566f525c915a603f26ec608afb2ad62a",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 6244,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/20bf9f4a04b238fe5e7e0582741b35edb30fdca907d251ad26f156d8db6c7852",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 6244,
+        "etag": "\"1867a53148cb9079ac7077da5f91ba82\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/extension-artifact-acks.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "20bf9f4a04b238fe5e7e0582741b35edb30fdca907d251ad26f156d8db6c7852",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "20bf9f4a04b238fe5e7e0582741b35edb30fdca907d251ad26f156d8db6c7852",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 6244,
+        "etag": "\"1867a53148cb9079ac7077da5f91ba82\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/extension-artifact-acks.jsonl",
+        "outcome": "ACKNOWLEDGED",
+        "sha256": "20bf9f4a04b238fe5e7e0582741b35edb30fdca907d251ad26f156d8db6c7852",
+        "upload_ns": 26709543,
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 49459,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/5f3fa0c7fc2cf60383553ee6c8c8c95aab20701985bdf39f30afaa592b598d73",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49459,
+        "etag": "\"8031a77984ff40d5fd4f41fb117d1b68\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/pre-collection.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "5f3fa0c7fc2cf60383553ee6c8c8c95aab20701985bdf39f30afaa592b598d73",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "5f3fa0c7fc2cf60383553ee6c8c8c95aab20701985bdf39f30afaa592b598d73",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49459,
+        "etag": "\"8031a77984ff40d5fd4f41fb117d1b68\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/pre-collection.json",
+        "outcome": "ACKNOWLEDGED",
+        "sha256": "5f3fa0c7fc2cf60383553ee6c8c8c95aab20701985bdf39f30afaa592b598d73",
+        "upload_ns": 29804394,
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 9567,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/0792331ba811682e21289d1060a23c9ffef99ee9ada4bc4d4763e7e94de9fd4a",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 9567,
+        "etag": "\"407a0c851873963c05dad03a81ac1a3b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/helper-capture-receipt.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "0792331ba811682e21289d1060a23c9ffef99ee9ada4bc4d4763e7e94de9fd4a",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "0792331ba811682e21289d1060a23c9ffef99ee9ada4bc4d4763e7e94de9fd4a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 9567,
+        "etag": "\"407a0c851873963c05dad03a81ac1a3b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/helper-capture-receipt.json",
+        "sha256": "0792331ba811682e21289d1060a23c9ffef99ee9ada4bc4d4763e7e94de9fd4a",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 68561,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/e316d0e564ecd5cac752d6a014b4b0d27e1648f2a84ab5c20e4f307432a5ae34",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 68561,
+        "etag": "\"3aca9293cf362662afa0d9057bbf4ac7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/finalization.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "e316d0e564ecd5cac752d6a014b4b0d27e1648f2a84ab5c20e4f307432a5ae34",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "e316d0e564ecd5cac752d6a014b4b0d27e1648f2a84ab5c20e4f307432a5ae34",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":68561,\"etag\":\"\\\"3aca9293cf362662afa0d9057bbf4ac7\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/finalization.json\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"e316d0e564ecd5cac752d6a014b4b0d27e1648f2a84ab5c20e4f307432a5ae34\",\"upload_ns\":29173478,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 68561,
+        "etag": "\"3aca9293cf362662afa0d9057bbf4ac7\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/finalization.json",
+        "sha256": "e316d0e564ecd5cac752d6a014b4b0d27e1648f2a84ab5c20e4f307432a5ae34",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 286571,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/dfae1580ca81f46b9e452b1f91ef38d62a63698e1570f1c09d5f15e836fd89cf",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 286571,
+        "etag": "\"e89620bc446d135bc3882bd356168d8b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/trace-index.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "dfae1580ca81f46b9e452b1f91ef38d62a63698e1570f1c09d5f15e836fd89cf",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "dfae1580ca81f46b9e452b1f91ef38d62a63698e1570f1c09d5f15e836fd89cf",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":286571,\"etag\":\"\\\"e89620bc446d135bc3882bd356168d8b\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/trace-index.json\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"dfae1580ca81f46b9e452b1f91ef38d62a63698e1570f1c09d5f15e836fd89cf\",\"upload_ns\":39693257,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 286571,
+        "etag": "\"e89620bc446d135bc3882bd356168d8b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/trace-index.json",
+        "sha256": "dfae1580ca81f46b9e452b1f91ef38d62a63698e1570f1c09d5f15e836fd89cf",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 22723,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/67bc7c44d6bfad0d2ae55974c1a7b977981bac19582207ad3a2603ae85db76cb",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 22723,
+        "etag": "\"0caf018e89a3d48cf5f4d1484b1ccdb0\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/chunks.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "67bc7c44d6bfad0d2ae55974c1a7b977981bac19582207ad3a2603ae85db76cb",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "67bc7c44d6bfad0d2ae55974c1a7b977981bac19582207ad3a2603ae85db76cb",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":22723,\"etag\":\"\\\"0caf018e89a3d48cf5f4d1484b1ccdb0\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/chunks.jsonl\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"67bc7c44d6bfad0d2ae55974c1a7b977981bac19582207ad3a2603ae85db76cb\",\"upload_ns\":28815945,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 22723,
+        "etag": "\"0caf018e89a3d48cf5f4d1484b1ccdb0\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/chunks.jsonl",
+        "sha256": "67bc7c44d6bfad0d2ae55974c1a7b977981bac19582207ad3a2603ae85db76cb",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 95953,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/783fbacde76331f95ce4cf6206f416f09eba59d1b952c89ce61f2c121e1c9c50",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 95953,
+        "etag": "\"3a4e3f3e331c8139646aab43db0df4de\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/uploads.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "783fbacde76331f95ce4cf6206f416f09eba59d1b952c89ce61f2c121e1c9c50",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "783fbacde76331f95ce4cf6206f416f09eba59d1b952c89ce61f2c121e1c9c50",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":95953,\"etag\":\"\\\"3a4e3f3e331c8139646aab43db0df4de\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/uploads.jsonl\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"783fbacde76331f95ce4cf6206f416f09eba59d1b952c89ce61f2c121e1c9c50\",\"upload_ns\":37169450,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 95953,
+        "etag": "\"3a4e3f3e331c8139646aab43db0df4de\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/uploads.jsonl",
+        "sha256": "783fbacde76331f95ce4cf6206f416f09eba59d1b952c89ce61f2c121e1c9c50",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 176213,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/1273200e766f56ebdcceb724f2a88236cc2b42f79b560e133f8453d89d010882",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 176213,
+        "etag": "\"be7f8821fd7cab679d37ea41773a0671\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/collector-s3.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "1273200e766f56ebdcceb724f2a88236cc2b42f79b560e133f8453d89d010882",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "1273200e766f56ebdcceb724f2a88236cc2b42f79b560e133f8453d89d010882",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":176213,\"etag\":\"\\\"be7f8821fd7cab679d37ea41773a0671\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/collector-s3.jsonl\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"1273200e766f56ebdcceb724f2a88236cc2b42f79b560e133f8453d89d010882\",\"upload_ns\":60118279,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 176213,
+        "etag": "\"be7f8821fd7cab679d37ea41773a0671\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/collector-s3.jsonl",
+        "sha256": "1273200e766f56ebdcceb724f2a88236cc2b42f79b560e133f8453d89d010882",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 97840,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/74702edcaef168daee626a3edc15928f250f1a0fe821afc3bb6b018b31c57c2d",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 97840,
+        "etag": "\"dfb1ab5c633c010924d99fdeac4f5cbd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/retained-chunks.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "74702edcaef168daee626a3edc15928f250f1a0fe821afc3bb6b018b31c57c2d",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "74702edcaef168daee626a3edc15928f250f1a0fe821afc3bb6b018b31c57c2d",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":97840,\"etag\":\"\\\"dfb1ab5c633c010924d99fdeac4f5cbd\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/retained-chunks.jsonl\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"74702edcaef168daee626a3edc15928f250f1a0fe821afc3bb6b018b31c57c2d\",\"upload_ns\":28820011,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 97840,
+        "etag": "\"dfb1ab5c633c010924d99fdeac4f5cbd\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/retained-chunks.jsonl",
+        "sha256": "74702edcaef168daee626a3edc15928f250f1a0fe821afc3bb6b018b31c57c2d",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 4804,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/1526a8d10bff52f53e6a485f2ca798f400964246b5e46c31aee38b3da21df905",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4804,
+        "etag": "\"45c10afac94c63b1b67ee4db404ce0f6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/helper-trace-artifacts.json",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "1526a8d10bff52f53e6a485f2ca798f400964246b5e46c31aee38b3da21df905",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "1526a8d10bff52f53e6a485f2ca798f400964246b5e46c31aee38b3da21df905",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":4804,\"etag\":\"\\\"45c10afac94c63b1b67ee4db404ce0f6\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/helper-trace-artifacts.json\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"1526a8d10bff52f53e6a485f2ca798f400964246b5e46c31aee38b3da21df905\",\"upload_ns\":23376931,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4804,
+        "etag": "\"45c10afac94c63b1b67ee4db404ce0f6\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/helper-trace-artifacts.json",
+        "sha256": "1526a8d10bff52f53e6a485f2ca798f400964246b5e46c31aee38b3da21df905",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "bytes": 3727737,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/objects/810c6c8c7da8364257599bcaffc4562302c2a144001357d05052b0463c7fef29",
+      "remote_verification": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 3727737,
+        "etag": "\"a591790cb2b39900bf005a77f1dbe8f4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/target-process.jsonl",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "810c6c8c7da8364257599bcaffc4562302c2a144001357d05052b0463c7fef29",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "sha256": "810c6c8c7da8364257599bcaffc4562302c2a144001357d05052b0463c7fef29",
+      "source": {
+        "artifact_reference": "{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":3727737,\"etag\":\"\\\"a591790cb2b39900bf005a77f1dbe8f4\\\"\",\"key\":\"campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/target-process.jsonl\",\"outcome\":\"ACKNOWLEDGED\",\"sha256\":\"810c6c8c7da8364257599bcaffc4562302c2a144001357d05052b0463c7fef29\",\"upload_ns\":85120143,\"version_id\":null}",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 3727737,
+        "etag": "\"a591790cb2b39900bf005a77f1dbe8f4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace/target-process.jsonl",
+        "sha256": "810c6c8c7da8364257599bcaffc4562302c2a144001357d05052b0463c7fef29",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    }
+  ],
+  "remote_only_trace_objects": [],
+  "trace_auditor_receipt": {
+    "path": "evidence/attempts/overhead/Q3-sf10-m10240-n1-on/82ed40f0-973b-492b-9bd8-3c779b803a6a/trace-auditor-receipt.json",
+    "sha256": "f7d37e20734ea8bcf8f9635eb4fd6b0255bea6b6c49c0ad4a4112edd494dc5bf"
+  }
+}

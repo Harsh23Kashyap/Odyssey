@@ -1,0 +1,39 @@
+{
+  "status": "LOCAL_EVIDENCE_SHAPE_PASS_PRESERVATION_STILL_REQUIRED",
+  "review_recorded_utc": "2026-11-10T00:17:29.204370+00:00",
+  "reviewer": "recorder_timeout_review independent agent",
+  "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+  "query_success": true,
+  "query_correct": true,
+  "cohort": "excluded",
+  "trace_complete": false,
+  "archive_complete": false,
+  "configured_producer_wait_ms": 100,
+  "max_observed_wait_ns": 100054577,
+  "attempted_events": 1546176,
+  "written_events": 1516645,
+  "rejected_events": 29531,
+  "trace_chunks": 112,
+  "declared_trace_chunk_bytes": 266930416,
+  "queue_capacity": 4096,
+  "queue_high_water": 4096,
+  "outcome_cleanup_errors": [],
+  "qualification_errors": [
+    "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+  ],
+  "helper_status": "INCOMPLETE",
+  "helper_retention_audit_complete": true,
+  "helper_resource_audit_complete": true,
+  "helper_resource_samples": 719,
+  "final_workspace_cleanup": false,
+  "auditor_status": "NOT_RUN",
+  "limitations": [
+    "This local shape review is not a byte-preservation proof or acknowledgement.",
+    "Require exact seven-document raw binding and independent full-object size/hash verification.",
+    "Old acknowledgements do not cover this attempt."
+  ],
+  "cloud_calls_by_reviewer": false,
+  "source_or_gate_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

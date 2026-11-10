@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:22:34.944815+00:00",
+  "operation": "Preserve the exact fully settled380/380 ledger from recorder-paused action",
+  "query_invoked": false,
+  "ledger_mutated": false,
+  "reserve_access": false
+}

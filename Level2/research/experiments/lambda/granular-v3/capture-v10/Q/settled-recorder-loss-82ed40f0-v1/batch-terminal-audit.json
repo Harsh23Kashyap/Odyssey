@@ -1,0 +1,52 @@
+{
+  "status": "BATCH_TERMINAL_ALL_DISPATCHES_SETTLED_RECORDER_PAUSE_RETAINED",
+  "recorded_utc": "2026-11-10T00:19:23.503891+00:00",
+  "action_id": "cb68f1baa0614f0aae3a20152b4ab97b",
+  "state": "PAUSED_RECORDER_FAILURE",
+  "new_attempts": 48,
+  "eligible_new_attempts": 38,
+  "cohorts": {
+    "conditioning": 19,
+    "retained": 19,
+    "excluded": 10
+  },
+  "dispatches": 380,
+  "outcomes": 380,
+  "pending": 0,
+  "ledger_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 187270283,
+    "sha256": "9948c2d881a255ec7fe85582da92ee21b367b29dc97dee16f75dca6044bd0de9"
+  },
+  "terminal_ref": {
+    "path": "evidence/actions/cb68f1baa0614f0aae3a20152b4ab97b/terminal.json",
+    "bytes": 20131,
+    "sha256": "e44e075313e77ab60c41eab266c2ef7e42545a4c48d323f12e090793f96da2eb"
+  },
+  "recorder_failure": {
+    "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "attempted_events": 1546176,
+    "cell_id": "Q3-sf10-m10240-n1-on",
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_success": true,
+    "recorded_failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "rejected_events": 29531,
+    "signals": [
+      "RECORDER_REPORTED_FAILURE",
+      "RECORDER_REPORTED_INCOMPLETE",
+      "RECORDER_REJECTED_EVENTS",
+      "RECORDER_EVENT_COUNT_MISMATCH"
+    ],
+    "written_events": 1516645
+  },
+  "query_invoked": false,
+  "trace_promoted": false,
+  "caps_changed": false,
+  "reserve_access": false
+}

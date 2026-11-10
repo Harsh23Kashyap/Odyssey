@@ -1,0 +1,10 @@
+{
+  "status": "POSTREVIEW_CANDIDATE_ACCEPTED_BY_INSTALLED_LOADER_IN_ISOLATION",
+  "finished_utc": "2026-11-10T00:28:15.846944+00:00",
+  "candidate_sha256": "3a840f3e2186bddbe0169e35e3460e76d3c0c5ea148c1b69ec8ad06cd53bed6c",
+  "live_review_written": false,
+  "live_ledger_unchanged": true,
+  "temporary_root_removed": true,
+  "query_invoked": false,
+  "reserve_access": false
+}

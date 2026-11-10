@@ -1,0 +1,32 @@
+{
+  "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+  "benchmark_eligible": false,
+  "cloud_calls_by_reviewer": false,
+  "conditions": [
+    "Materialize candidate-final.json and this independent-final-review.json before executing prepared publisher.",
+    "Keep every other proposal field and all source/evidence pins unchanged.",
+    "Do not refund charges, promote trace, declare cell infeasibility or enable automatic future recovery."
+  ],
+  "installed_assessor_status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "ledger_dispatches": 380,
+  "ledger_outcomes": 380,
+  "permitted_finalization_fields": [
+    "status",
+    "reviewed_utc",
+    "reviewed_by"
+  ],
+  "preservation_bytes": 272028561,
+  "preservation_objects": 125,
+  "proposal_sha256": "d0702fa41a281896142d74bb6687d22fea7f9a29d70bda2853f2be87c9181863",
+  "publisher_sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376",
+  "query_invoked": false,
+  "reserve_access": false,
+  "review_recorded_utc": "2026-11-10T00:28:15.625255+00:00",
+  "reviewer": "recorder_timeout_review independent agent",
+  "reviewer_noted_missing_final_files": "Expected staged dependency: proposal existed while final files were deliberately not created before review. Root resolves by explicit post-review materialization without publisher edits.",
+  "seven_raw_evidence_hashes_verified": true,
+  "status": "EXACT_PROPOSAL_SEMANTICALLY_ELIGIBLE_AFTER_FINAL_ARTIFACT_MATERIALIZATION",
+  "trace_chunks": 112,
+  "trace_complete": false,
+  "verdict": "Evidence supports only exact acknowledgement allowing ordinary separately charged new attempts under unchanged caps."
+}

@@ -1,0 +1,6 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:19:23.568841+00:00",
+  "operation": "Correct current panel to settled recorder pause",
+  "before_sha256": "62b01580e295a2855e0d31474d244aec1b04bd8d4f99d99ca7e7ec094df9bde4"
+}

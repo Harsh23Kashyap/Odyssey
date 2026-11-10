@@ -1,0 +1,42 @@
+{
+  "status": "CODE_SHAPE_PASS_FINAL_PRESERVATION_AND_CANDIDATE_REVIEW_PENDING",
+  "review_recorded_utc": "2026-11-10T00:25:20.835174+00:00",
+  "reviewer": "recorder_timeout_review independent agent",
+  "source_refs": [
+    {
+      "path": "Q/settled-recorder-loss-82ed40f0-v1/prepare_proposal.py",
+      "bytes": 3150,
+      "sha256": "97aa7ea03764aa25673600b7ebf8aeefac203c5cb2dce3605bf48d434d268d13"
+    },
+    {
+      "path": "Q/settled-recorder-loss-82ed40f0-v1/publish_review_v1.py",
+      "bytes": 3089,
+      "sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376"
+    }
+  ],
+  "checks": [
+    "Correct capture root paths",
+    "Preparation calls installed strict raw assessor",
+    "Publisher holds campaign lock and requires current launch/deploy preconditions",
+    "Exact failed attempt and380/380 settled counts required",
+    "Active config/source/controller pins rechecked",
+    "Atomic per-attempt acknowledgement only; installed receipt validator reruns exact evidence checks",
+    "Ledger SHA unchanged and original cohort remains excluded",
+    "Action inputs include publisher/candidate/ledger/independent review/config/source/controller/referenced preservation evidence"
+  ],
+  "no_path_found_to": [
+    "Refund attempt charges",
+    "Change attempt/resource caps",
+    "Promote incomplete trace",
+    "Acknowledge future failures automatically",
+    "Dispatch a query"
+  ],
+  "publication_eligible": false,
+  "limitations": [
+    "Review covers script shape only; completed full-object preservation and final review documents remain mandatory."
+  ],
+  "review_published": false,
+  "query_invoked": false,
+  "cloud_calls_by_reviewer": false,
+  "reserve_access": false
+}

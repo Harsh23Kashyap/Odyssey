@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_BEFORE_ARCHIVE_ACTION_AND_CLOUD_CALLS",
+  "recorded_utc": "2026-11-10T00:22:57.096132+00:00",
+  "exit_code": 1,
+  "error_type": "FileNotFoundError",
+  "cause": "New task directory lacked historical-prefix-archives-v1 parent expected by reused archiver.",
+  "recovery": "Create only the expected empty parent and rerun unchanged script; no S3 operation or query occurred before failure."
+}

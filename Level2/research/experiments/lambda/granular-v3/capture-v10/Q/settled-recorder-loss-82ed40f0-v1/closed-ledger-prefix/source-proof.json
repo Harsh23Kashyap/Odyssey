@@ -1,0 +1,15 @@
+{
+  "action_id": "cb68f1baa0614f0aae3a20152b4ab97b",
+  "payload_path": "Q/settled-recorder-loss-82ed40f0-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+  "bytes": 187270283,
+  "sha256": "9948c2d881a255ec7fe85582da92ee21b367b29dc97dee16f75dca6044bd0de9",
+  "batch_state": "PAUSED_RECORDER_FAILURE",
+  "dispatches": 380,
+  "outcomes": 380,
+  "pending": 0,
+  "terminal_ref": {
+    "path": "evidence/actions/cb68f1baa0614f0aae3a20152b4ab97b/terminal.json",
+    "bytes": 20131,
+    "sha256": "e44e075313e77ab60c41eab266c2ef7e42545a4c48d323f12e090793f96da2eb"
+  }
+}

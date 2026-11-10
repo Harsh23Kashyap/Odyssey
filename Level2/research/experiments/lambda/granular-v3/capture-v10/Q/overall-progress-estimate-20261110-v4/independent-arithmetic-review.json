@@ -1,0 +1,28 @@
+{
+  "status": "ARITHMETIC_AND_PROVENANCE_CHECK_PASSED",
+  "review_recorded_utc": "2026-11-10T00:31:51.845812+00:00",
+  "reviewer": "recorder_timeout_review independent agent",
+  "closed_attempts": 271,
+  "closed_elapsed_seconds": 19146.74003446,
+  "weighted_seconds_per_attempt": 70.65217724892989,
+  "remaining_design_slots": 7675,
+  "nominal_capture_days": 6.276104865573344,
+  "unrounded_total_days": [
+    7.276104865573344,
+    12.414157298360015
+  ],
+  "rounded_conditional_days": [
+    7,
+    13
+  ],
+  "milestone_percent_not_derived_from_attempts": true,
+  "caveats": [
+    "Uneven mix and action elapsed include startup/evidence workflow",
+    "No later complete/infeasible or partial-cell credits",
+    "Future failures, repair and access interruption can extend range",
+    "Planning scenario, no deadline or confidence interval"
+  ],
+  "cloud_calls_by_reviewer": false,
+  "model_fit_performed": false,
+  "reserve_access": false
+}

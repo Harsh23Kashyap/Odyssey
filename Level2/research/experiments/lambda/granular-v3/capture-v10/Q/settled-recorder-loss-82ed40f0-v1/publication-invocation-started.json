@@ -1,0 +1,16 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:29:20.355344+00:00",
+  "operation": "Execute guarded exact-settled-loss acknowledgement publisher after preservation and independent review",
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-82ed40f0-v1/publish_review_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh",
+  "publisher_sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376",
+  "candidate_sha256": "3a840f3e2186bddbe0169e35e3460e76d3c0c5ea148c1b69ec8ad06cd53bed6c",
+  "query_invoked": false,
+  "trace_promoted": false,
+  "caps_changed": false,
+  "reserve_access": false
+}

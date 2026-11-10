@@ -1,0 +1,22 @@
+{
+  "status": "EXACT_SETTLED_RECORD_BYTES_PRESERVED",
+  "refs": [
+    {
+      "path": "Q/settled-recorder-loss-82ed40f0-v1/dispatch.raw.json",
+      "bytes": 795,
+      "sha256": "8fc0dec4b4ce5bf938f65642291063c6868ec86dcb2e095708bf8222130603a4"
+    },
+    {
+      "path": "Q/settled-recorder-loss-82ed40f0-v1/outcome.raw.json",
+      "bytes": 561111,
+      "sha256": "cd32e8c63ed7f016e592b84ab755e8c9d1200a6ffbd83f5c9c362a0ff99ca699"
+    }
+  ],
+  "ledger_counts": {
+    "DISPATCH": 380,
+    "OUTCOME": 380
+  },
+  "trace_promoted": false,
+  "caps_changed": false,
+  "reserve_access": false
+}

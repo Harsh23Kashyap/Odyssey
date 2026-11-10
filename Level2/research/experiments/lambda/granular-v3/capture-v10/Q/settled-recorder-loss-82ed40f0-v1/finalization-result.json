@@ -1,0 +1,16 @@
+{
+  "status": "FINAL_RECEIPT_MATERIALIZED_AFTER_INDEPENDENT_REVIEW_NOT_PUBLISHED",
+  "finished_utc": "2026-11-10T00:28:15.625764+00:00",
+  "changed_fields": [
+    "reviewed_by",
+    "reviewed_utc",
+    "status"
+  ],
+  "proposal_sha256": "d0702fa41a281896142d74bb6687d22fea7f9a29d70bda2853f2be87c9181863",
+  "candidate_sha256": "3a840f3e2186bddbe0169e35e3460e76d3c0c5ea148c1b69ec8ad06cd53bed6c",
+  "publisher_sha256": "7012984b481b3816c501e4964fedffaa232ab42c78285495eb15b38a04caa376",
+  "review_timestamp_after_independent_review": true,
+  "live_review_written": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

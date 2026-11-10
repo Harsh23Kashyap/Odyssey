@@ -1,0 +1,10 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:15:40.932581+00:00",
+  "operation": "Preserve exact newly settled recorder-loss records and verify declared partial S3 bytes",
+  "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+  "query_invoked": false,
+  "trace_promoted": false,
+  "caps_changed": false,
+  "reserve_access": false
+}
