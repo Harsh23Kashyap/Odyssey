@@ -1,0 +1,329 @@
+{
+  "status": "PRE_OVERHEAD_COMPLETION_GATE_AUDIT",
+  "gates": {
+    "faults": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/a7738f98da1b4f1b92ca0b900dcbae8f/terminal.json",
+        "sha256": "cc3b216051960ce1dab2c949880326099927c2d40961a9777562ecdfe14e84fa"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "78a1d6103e4e536ef7058bc90f7514b8c21f244c08c79de845d31d5b73a2aea7",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/controller.py",
+          "historical_sha256": "356ca46ff782d32e1f210260ebb8fc71b2be3b3ff9fb16a1e7431921e0c3a1c3",
+          "active_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "8f6157c7ba7dfa3b23e5f4721075bb539596ce11e7c61abd65babb58e3b476dd",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/expected_failure_accounting.py",
+          "historical_sha256": "871a7665636216bcab91623ee6a95a9799b2ab343b3bba763d1b1102c463ce12",
+          "active_sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+        },
+        {
+          "path": "python/expected_fault_accounting.py",
+          "historical_sha256": "843bc9b3c600f03a743957644c3324c984c25bc824e34fd4b7ec364f3dd52c22",
+          "active_sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "a53333cccc1ddf03e62439a5a16e430f8ad7ef23020e3b3b8dd06d97d74ba0bd",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "809263187e9acf91516414a0eaebbfcb89371c3b9125b93bac818fc5031cd775",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "platform-faults": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/9a3b474426c24da78e4da986578c7825/terminal.json",
+        "sha256": "544420e4d8bae5f3e49b1fa3a2c076e2249beb0e89fff7780541bcc52e9bf1b4"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "78a1d6103e4e536ef7058bc90f7514b8c21f244c08c79de845d31d5b73a2aea7",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/controller.py",
+          "historical_sha256": "356ca46ff782d32e1f210260ebb8fc71b2be3b3ff9fb16a1e7431921e0c3a1c3",
+          "active_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "8f6157c7ba7dfa3b23e5f4721075bb539596ce11e7c61abd65babb58e3b476dd",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/expected_failure_accounting.py",
+          "historical_sha256": "871a7665636216bcab91623ee6a95a9799b2ab343b3bba763d1b1102c463ce12",
+          "active_sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+        },
+        {
+          "path": "python/expected_fault_accounting.py",
+          "historical_sha256": "843bc9b3c600f03a743957644c3324c984c25bc824e34fd4b7ec364f3dd52c22",
+          "active_sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "a53333cccc1ddf03e62439a5a16e430f8ad7ef23020e3b3b8dd06d97d74ba0bd",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "809263187e9acf91516414a0eaebbfcb89371c3b9125b93bac818fc5031cd775",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "operator-mapping": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/cd1dbf637c8e4339a6920e89d15036a4/terminal.json",
+        "sha256": "038daf8d4ca3ec725cba4fefdbca6d65a6fc77191a710242c224c03bbcd8d51e"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/application_timing.py",
+          "historical_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+          "active_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+        },
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "c064fee7ee753365dc70942e4bc793ca3a07983e0a97d3595fb22bd1ab5ae3b4",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/controller.py",
+          "historical_sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc",
+          "active_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/expected_failure_accounting.py",
+          "historical_sha256": "84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a",
+          "active_sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+        },
+        {
+          "path": "python/expected_fault_accounting.py",
+          "historical_sha256": "44f156a502af46f9163c3e6af3ae7081a55a0249c6c308db7bb49c0b469ec7cb",
+          "active_sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "451be7bf5d6c1339a3c0b55f1d3b33fed40ccf4cf444d6372033351351414d30",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "readiness": {
+      "status": "CURRENT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/0c3cc2c0103c448392351b89113a5416/terminal.json",
+        "sha256": "face9a33fdce0b503fc6f2294bcbac14e57b2a12911a7f3ee484f13d251cb50a"
+      },
+      "changed_inputs": []
+    },
+    "platform-readiness": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/11903f617fe949818d1a19efe97cabae/terminal.json",
+        "sha256": "5eaa021c8e9d331f44458e74d75a2ac7927ca72b0092fdb39fa446312e0cb10f"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "stress": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/4ab5b972f2c54c3586828f11d15ba19e/terminal.json",
+        "sha256": "bfd4c01bd819972f9421d3a5b813c58f1e7599cffecc1f2c6862fe51248e79c3"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "calibration": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/3f46cadd94ff4a26ba7748941acba29a/terminal.json",
+        "sha256": "6bf80bf76107fed61f872ff51def78ace0d2fd06a7d69025ca8a1599aa91ad43"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    },
+    "platform-calibration": {
+      "status": "STALE_SOURCE_INPUT",
+      "historical_terminal_ref": {
+        "path": "evidence/actions/c0c9d79c12684050badf86bc9247f756/terminal.json",
+        "sha256": "ee8067a26abd65fa375c29d52217c19c662ccfbbcb4c9675aef0ed5380f9c92b"
+      },
+      "changed_inputs": [
+        {
+          "path": "python/application_timing.py",
+          "historical_sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+          "active_sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+        },
+        {
+          "path": "python/auxiliary_roles.py",
+          "historical_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+          "active_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+        },
+        {
+          "path": "python/campaign.py",
+          "historical_sha256": "c064fee7ee753365dc70942e4bc793ca3a07983e0a97d3595fb22bd1ab5ae3b4",
+          "active_sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+        },
+        {
+          "path": "python/controller.py",
+          "historical_sha256": "b1660d9a30ca31e88909523022a92406ff8de595dc9b64ede46a104d1f2067bc",
+          "active_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+        },
+        {
+          "path": "python/current_native_qualification_transition.py",
+          "historical_sha256": "45db9f5809e0ba39d383fd2e8b9d6bafe12e72d1008b6d520446829a4f7b7002",
+          "active_sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+        },
+        {
+          "path": "python/expected_failure_accounting.py",
+          "historical_sha256": "84bfcc6d57e2f885a69a4e7c141829ac5f61e6c1a2420a24a6af0013d2512b8a",
+          "active_sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+        },
+        {
+          "path": "python/expected_fault_accounting.py",
+          "historical_sha256": "44f156a502af46f9163c3e6af3ae7081a55a0249c6c308db7bb49c0b469ec7cb",
+          "active_sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+        },
+        {
+          "path": "python/readiness_cell_cap_extension.py",
+          "historical_sha256": "451be7bf5d6c1339a3c0b55f1d3b33fed40ccf4cf444d6372033351351414d30",
+          "active_sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+        },
+        {
+          "path": "python/runtime99_controller_bridge.py",
+          "historical_sha256": "3d7306a03b2b1286351ca9daa9452da2552b96351138453506d8815001dfd860",
+          "active_sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+        }
+      ]
+    }
+  },
+  "fault_ledger": {
+    "path": "evidence/raw/faults.jsonl",
+    "sha256": "59ace980787fc5ff8f2bf82e3bbc8587f2177f3dafde82b9faf8826435101210",
+    "dispatches": 16,
+    "outcomes": 16,
+    "scientific_samples": 0
+  },
+  "campaign_admission": false
+}
