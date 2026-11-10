@@ -1,0 +1,65 @@
+{
+  "status": "REAL_NATIVE_JOIN_METRIC_EXAMPLE_EXTRACTED",
+  "utc": "2026-11-10T07:05:42.881728+00:00",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "cell_id": "Q9-sf10-m10240-n2-on",
+  "suite": "overhead",
+  "cohort": "retained",
+  "deployment_identity": {
+    "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m10240",
+    "version": "1",
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "outcome_row_sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5",
+  "outcome_raw_bytes": 1477831,
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "node": {
+    "id": 9,
+    "name": "HashJoinExec",
+    "partitions": 2
+  },
+  "partition_metrics": [
+    {
+      "partition_id": 0,
+      "build_time_ns": 643270,
+      "join_time_ns": 39433319,
+      "elapsed_compute_ns": 40224162,
+      "build_input_rows": 25,
+      "input_rows": 1627598,
+      "output_rows": 1627598,
+      "output_batches": 324
+    },
+    {
+      "partition_id": 1,
+      "build_time_ns": 1522,
+      "join_time_ns": 39280690,
+      "elapsed_compute_ns": 39282212,
+      "build_input_rows": 0,
+      "input_rows": 1634015,
+      "output_rows": 1634015,
+      "output_batches": 324
+    }
+  ],
+  "limitations": [
+    "Illustrative overhead observation, not a discovery fit or generalization result.",
+    "Native timing metrics are overlapping elapsed work, not thread CPU time or disjoint wall-clock stages.",
+    "join_time is preserved under its native label; it is not asserted to be exclusive probe time.",
+    "output_rows and output_batches measure output volume, not isolated output-production duration.",
+    "No sum of these metrics is presented as query wall time.",
+    "This native-metric example does not substitute for the still-required direct event-level join walkthrough."
+  ],
+  "source_changed": false,
+  "model_fitted": false,
+  "cloud_dispatch": false,
+  "reserve_access": false
+}

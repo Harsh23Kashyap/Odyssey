@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T07:04:53.473785+00:00",
+  "purpose": "Extract an illustrative qualified traced Q9 operator example from overhead ledger; no model fitting, cloud dispatch or reserve access",
+  "input": "evidence/raw/overhead.jsonl",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "scope": "Real observation with original metric labels; retain elapsed/operator metrics overlap limitation"
+}

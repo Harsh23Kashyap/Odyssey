@@ -633250,3 +633250,15 @@ A read-only audit confirmed that the generic `replay` command still follows the 
 ### Invocation response timeout and evidence reconciliation, 2026-11-10
 
 Overhead action `629ff0abcbad4774bcd41fc9edbcd593` ended after attempt `f6017d62-5e9b-47f2-8d68-0d482e4ae127` reached the configured 930-second controller read timeout. Auditor shutdown then reported `SESSION_END_WITHOUT_LAMBDA_RESPONSE`; that secondary error does not prove worker failure. A scoped read-only S3 list found 138 objects and the exact observation was preserved and hashed. Ordinary `campaign.py reconcile --block overhead --attempt-id f6017d62-5e9b-47f2-8d68-0d482e4ae127 --proof Q/pending-invocation-f6017d62-v1/final-worker-proof-candidate.json` succeeded as action `81e5c0f5f79642b78770c8f66d569b27`. All trace/archive/platform/identity/correctness/cleanup checks passed, but the missing controller round-trip duration correctly keeps the outcome excluded. The worker was not reinvoked and its charge was not refunded. The ledger is settled at 564 dispatches/564 outcomes. Normal overhead resumption is being started through its ordinary admission gates. [Receipts](capture-v10/Q/pending-invocation-f6017d62-v1/reconciliation-result.json).
+
+
+### Worked native join metrics from a real traced invocation, 2026-11-10
+
+Overhead attempt `2d37cd04-8c0b-4faf-888e-cca79ad7e1a9` (`Q9-sf10-m10240-n2-on`) passed all recorded qualification checks. HashJoinExec node 9 provides the following native metrics. This is an illustrative measured overhead observation, not discovery/model-validation evidence.
+
+| Partition | Build time (ms) | Native join time (ms) | Elapsed compute (ms) | Build input rows | Input rows | Output rows | Output batches |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.643270 | 39.433319 | 40.224162 | 25 | 1627598 | 1627598 | 324 |
+| 1 | 0.001522 | 39.280690 | 39.282212 | 0 | 1634015 | 1634015 | 324 |
+
+The build counters are concentrated in partition 0; partition 1 records zero build input rows and a small build timer. That is an observed counter distribution, not by itself proof of a particular scheduling or sharing mechanism. The native timers describe overlapping elapsed work, not CPU time, and must not be added to obtain query wall time. `join_time` is not claimed to be exclusive probe time. Output row/batch counters describe volume; they do not isolate output-production duration. A complete direct-event join walkthrough remains outstanding. [Original labels and metrics](capture-v10/Q/worked-join-example-20261110-v1/node-9-native-metrics.json) · [provenance and limitations](capture-v10/Q/worked-join-example-20261110-v1/result.json).
