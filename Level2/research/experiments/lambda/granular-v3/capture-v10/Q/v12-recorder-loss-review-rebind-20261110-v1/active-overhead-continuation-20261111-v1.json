@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-10T18:51:54.903950+00:00",
+  "previous_goal_turn": "progress: live overhead outcomes advanced and source bundle full readback completed",
+  "live_handle": {
+    "exec_session": 31472,
+    "pid": 30353,
+    "command": "campaign.py overhead --limit 100"
+  },
+  "latest_verified_counts": {
+    "dispatches": 809,
+    "outcomes": 808
+  },
+  "new_resumed_outcomes_checked_so_far": "All observed new outcomes qualified; conditioning and retained tags preserved",
+  "next": "Poll this exact handle. Do not restart until terminal. On valid settled batch completion, if overhead unfinished and ordinary gates still pass, run ordinary overhead without an artificial small --limit; retain all installed per-cell/shared/global ceilings and failure stops.",
+  "source_bundle": {
+    "path": "Q/v12-source-bundle-preparation-20261111-v1/source-evidence.tar.gz",
+    "sha256": "7a156095680f0375ec3ba69c7706b4b50b70fb799b1ba5bf8fd3e38e1f843bbd",
+    "bytes": 271415126,
+    "full_local_readback": "PASS",
+    "remote_upload_and_full_GET": "PENDING",
+    "excluded_from_git": "Exact local .git/info/exclude entry; raw bytes remain locally present"
+  },
+  "later_qualification_sequence": "post-overhead-sequence-proposal.json, ordinary gate inventory beside this file",
+  "reserve": "Never inspect or unseal protected payloads/outcomes/logs/gates/private artifacts",
+  "goal_remains_active": true
+}

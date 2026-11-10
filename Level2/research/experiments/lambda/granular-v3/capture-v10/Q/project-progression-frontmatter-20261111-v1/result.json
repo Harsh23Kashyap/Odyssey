@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-10T19:06:17.052090+00:00",
+  "status": "CANONICAL_JOURNAL_PROGRESS_MAP_INSERTED_LINKS_CHECKED",
+  "frontmatter_sha256": "9a043d237e3cae13ce03b327f1604d584d663b6bf138376e054d32412dafcf13",
+  "journal_after_sha256": "02f0617063f5a3dd6f50ba645711e879eb039b259599e1d48193338a86e830bc",
+  "baseline_metrics_verified_against_saved_completed_reports": true,
+  "local_links_checked": true,
+  "mermaid_render_verified": false,
+  "final_documentation_closeout_complete": false,
+  "query_invoked": false,
+  "formatting_check": "Initial diff check found an extra EOF blank line in the frontmatter source; removed before commit. Original-mail coverage limitation is recorded separately."
+}

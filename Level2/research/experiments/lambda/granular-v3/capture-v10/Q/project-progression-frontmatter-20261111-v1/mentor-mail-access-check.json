@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-10T19:04:12.881068+00:00",
+  "scope": "Read-only attempt to revisit the requested research mentor mail chain; no unrelated mail bodies retained",
+  "connected_account": "Work mailbox, not established as the research mailbox",
+  "searches": [
+    {
+      "query": "DataFusion",
+      "message_ids_returned": 0
+    },
+    {
+      "query": "Shyam",
+      "result": "Visible header matches concerned a different person and SDK/work notifications; not used as research evidence"
+    }
+  ],
+  "browser_fallback": {
+    "Arc": "Gmail opened but remained blank/inaccessible",
+    "Chrome": "Computer-use getApp timed out"
+  },
+  "original_research_chain_freshly_read": false,
+  "research_direction_basis": "Approved phase plan and previously preserved research-context evidence; no claim of fresh original-mail coverage",
+  "mail_sent_or_drafted": false,
+  "campaign_blocked_by_mail_access": false
+}

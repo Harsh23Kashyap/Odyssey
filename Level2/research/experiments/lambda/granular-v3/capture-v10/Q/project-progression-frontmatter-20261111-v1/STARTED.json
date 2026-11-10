@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-10T18:56:17.046217+00:00",
+  "purpose": "Add a readable historical progression and evidence-boundary front section to the one canonical engineering Markdown; no model results or reserve inspection",
+  "journal_before_sha256": "397f54d82bda30baf1f088092e2977aee9f87f40f1cf901a6d3710e447fe7551",
+  "journal_before_bytes": 45826757,
+  "baseline_document_copies": [
+    {
+      "source_path": ".implementation/lambda-full-v1/Level2/lambda-model-v2/HANDOFF.md",
+      "copied_path": "baseline-HANDOFF.md",
+      "bytes": 14160,
+      "sha256": "ac6614e3da06cbf2acca2a68d25bea7a34b504699d5eb76fbd702d3e59342b20"
+    },
+    {
+      "source_path": ".implementation/lambda-full-v1/Level2/lambda-model-v2/evidence/report/TECHNICAL-REPORT.md",
+      "copied_path": "baseline-TECHNICAL-REPORT.md",
+      "bytes": 2874,
+      "sha256": "28221e87154c40a4197124d7671e20b81887a4afe6cff79e68b4ba4aef56ed37"
+    }
+  ],
+  "query_invoked": false
+}
