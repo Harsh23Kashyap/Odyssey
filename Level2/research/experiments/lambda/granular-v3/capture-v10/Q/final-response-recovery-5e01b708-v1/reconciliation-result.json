@@ -1,0 +1,14 @@
+{
+  "status": "RECONCILED_WITHOUT_WORKER_REINVOKE",
+  "utc": "2026-11-10T03:54:46.748079+00:00",
+  "action_id": "a23af67b6918430b8f221916daea51c9",
+  "terminal_sha256": "fa0647123d72ca8175f14a4161ccbb8e117e6e3f8d8cbe3fdead6ebff6b69c3a",
+  "result": {
+    "attempt_cap_refunded": false,
+    "cohort": "retained",
+    "recovery": "FINAL_INVOKE_RESPONSE",
+    "resolved": "5e01b708-770d-45b9-953a-685c16bfe658"
+  },
+  "normal_overhead_command_started": true,
+  "admission_bypass": false
+}

@@ -2,9 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-Cloud capture is stopped pending AWS authentication and reconciliation of attempt `5e01b708-770d-45b9-953a-685c16bfe658`. Action `8d2f25f0dd624a4e9e90cd405ddc8ace` is terminal after S3 HEAD 400 and an auditor close error; a subsequent STS check returned ExpiredToken. The ledger has 473 dispatches and 472 outcomes. The saved final invoke response and metadata have a hash-bound recovery proof under `capture-v10/Q/final-response-recovery-5e01b708-v1/`; reconciliation has not run and the worker will not be blindly retried. Source and native identities remain unchanged.
+AWS access is restored. Reconciliation action `a23af67b6918430b8f221916daea51c9` succeeded for attempt `5e01b708-770d-45b9-953a-685c16bfe658` using its saved final response. The outcome is retained and benchmark eligible with complete trace and archive evidence. The query was not reinvoked and its charge remains counted. The ledger was fully settled at 473 dispatches and 473 outcomes before the normal overhead command was started again; normal admission checks remain in force. Source and native identities remain unchanged.
 
-Approximately 35% of the full approved plan is done and 65% remains. The conditional remaining-time estimate is 7–14 days assuming stable access and no major repairs; authentication downtime and new failures may extend it. This is a subjective milestone estimate, not attempt consumption. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Confirmation, sealed reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding. The reserve remains unopened.
+Approximately 35% of the full approved plan is done and 65% remains. The conditional remaining-time estimate is 7–14 days assuming stable access and no major repairs; downtime and failures may extend it. This is a subjective milestone estimate, not attempt consumption. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Auxiliary experiments, discovery, confirmation, unopened reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding.
 
 <!-- CURRENT ENGINEERING STATE END -->
 
@@ -633226,3 +633226,7 @@ Added the65-attempt closed ordinary batch to the prior four same-controller batc
 ### 2026-11-10: Saved-response reconciliation prepared after cloud evidence-fetch failure
 
 The ordinary overhead action ended after 28 new dispatches: 27 settled outcomes and one unresolved final response. The primary saved error is S3 HeadObject 400 Bad Request; auditor shutdown then raised SESSION_OBJECT_GET_FAILED. A subsequent STS verification returned ExpiredToken, which establishes the current authentication blocker without proving the original 400 cause. Exact response and metadata SHA-256 values are preserved in [the recovery proof](capture-v10/Q/final-response-recovery-5e01b708-v1/proof.json), with STARTED and local-status receipts. Reconciliation has not yet executed. All charges remain; no worker reinvocation, source change, gate override or reserve access occurred.
+
+### 2026-11-10: Original response reconciled and ordinary overhead command restarted
+
+AWS STS verified account 356764711652. The ordinary `reconcile --block overhead --attempt-id 5e01b708-770d-45b9-953a-685c16bfe658 --proof Q/final-response-recovery-5e01b708-v1/proof.json` action completed SUCCEEDED, retaining the original attempt without worker reinvocation or refund. Its trace/archive and benchmark eligibility passed ordinary settlement. The normal `overhead --limit 500` command was then started using the pinned controller executable. Its pre-dispatch checks remain required; starting the command alone does not establish a new accepted observation. See the [reconciliation receipt](capture-v10/Q/final-response-recovery-5e01b708-v1/reconciliation-result.json).
