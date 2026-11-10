@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T11:30:19.777646+00:00",
+  "purpose": "Locate illustrative direct join-build spans in at most3 enumerated early chunks of same saved invocation; fullGET hash checks; no new query",
+  "ordinals": [
+    1,
+    2,
+    3
+  ],
+  "max_download_bytes": 12582912
+}

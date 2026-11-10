@@ -633431,3 +633431,8 @@ Independent diagnosis confirmed that the historical T01 validator intentionally 
 
 
 The combined v2 package passed independent bounded review at 2026-11-10T11:29:22Z. The reviewer confirmed the sole v1-to-v2 change is the strengthened historical test loop, the 33-path map differs only in that test’s after identity, and all seven installed preimages remain frozen. [Review receipt](capture-v10/Q/auxiliary-source-transition-v12-combined-20261110-v2/independent-review-result.json). This permits integration preparation only; full installed verification and real prefreeze review remain pending.
+
+
+### Bounded direct-build example search
+
+Read and full-object hash-verified only chunks 1, 2 and 3 from the already saved Q9/SF10 invocation used for the join/probe example. These chunks contain no join.build events, so this bounded search did not produce a direct build-span example. No new query ran and no whole-trace reverification is claimed. The native build metrics and previously extracted probe/page examples remain available; a direct build example is still outstanding. [Bounded result](capture-v10/Q/worked-join-example-20261110-v1/direct-build-v1/result.json).
