@@ -1,0 +1,29 @@
+{
+  "status": "NO_COMMITS_FOR_TWO_EXACT_ORIGINAL_SOURCE_PATHS_IN_TARGETED_LOGS",
+  "recorded_utc": "2026-11-10T20:25:30.034222+00:00",
+  "queries": [
+    {
+      "git_root": "repository root",
+      "paths": [
+        ".implementation/lambda-full-v1/Level2/lambda-model-v2/python/controller.py",
+        ".implementation/lambda-full-v1/Level2/lambda-model-v2/src/lib.rs"
+      ]
+    },
+    {
+      "git_root": ".implementation/lambda-full-v1",
+      "paths": [
+        "Level2/lambda-model-v2/python/controller.py",
+        "Level2/lambda-model-v2/src/lib.rs"
+      ]
+    }
+  ],
+  "flags": [
+    "--all",
+    "--format=%H"
+  ],
+  "results_empty": true,
+  "limitation": "Only these exact paths in these Git histories were queried. No claim that originals cannot exist elsewhere; historical source closure remains PARTIAL.",
+  "source_modified": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

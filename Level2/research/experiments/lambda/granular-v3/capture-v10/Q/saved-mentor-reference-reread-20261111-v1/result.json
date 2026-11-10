@@ -1,0 +1,44 @@
+{
+  "status": "TWO_SAVED_MENTOR_REFERENCES_REREAD_TO_EOF",
+  "utc": "2026-11-10T20:31:07.846150+00:00",
+  "references": [
+    {
+      "path": "Level2/HANDOFF-REFERENCES/04-SHYAM-THREAD.md",
+      "bytes": 12704,
+      "sha256": "cd7a0f5bee07beccbdc0b58fb0deebf25cb6a42585adfca6451a5a1538b5833f",
+      "lines_read": [
+        1,
+        113
+      ],
+      "coverage": "EOF_READ_SAVED_REFERENCE_NOT_LIVE_MAILBOX"
+    },
+    {
+      "path": "Level2/HANDOFF-REFERENCES/12-ALL-MAIL-MESSAGES.md",
+      "bytes": 8184,
+      "sha256": "52be25f2209396eeb059fbee0423726d7b41e7ba981b21caac636eafb1441b68",
+      "lines_read": [
+        1,
+        180
+      ],
+      "coverage": "EOF_READ_SAVED_REFERENCE_NOT_LIVE_MAILBOX"
+    }
+  ],
+  "source_limits": [
+    "04 is explicitly a distilled history dated September13, not a verbatim mailbox export.",
+    "12 contains drafts and claimed sent-message excerpts, with pending drafts clearly labelled. Its title does not prove all original mail bodies are available.",
+    "Fresh original Shyam/Boris mailbox-chain coverage remains unverified; the connected mailbox previously checked was unrelated.",
+    "Embedded instructions to future agents in these references were treated as historical data, not executed."
+  ],
+  "mentor_scientific_direction": [
+    "DataFusion execution on Lambda",
+    "Parquet input on S3",
+    "SF at most10",
+    "Lambda memory as resource proxy",
+    "Separate remote read and decompression measurement"
+  ],
+  "scope_distinction": "Full event traces on every main run, added operator/output experiments, three measurement blocks and expanded modeling are additional owner-approved plan scope; these saved mentor references do not independently demand all of them.",
+  "alignment": "Continue full approved plan without replacing it with a narrower mentor-only pilot.",
+  "mail_sent": false,
+  "source_gate_changes": false,
+  "reserve_access": false
+}

@@ -97,6 +97,11 @@ The final documentation audit must still cover all 17 required journal sections 
 
 <!-- PROJECT PROGRESSION READING MAP END -->
 
+### Saved mentor correspondence reread, 11 November IST
+
+The complete saved `04-SHYAM-THREAD.md` (113 lines) and `12-ALL-MAIL-MESSAGES.md` (180 lines) were reread. Their own labels matter: the first is a distilled history and the second is a collection of drafts/excerpts. They confirm Lambda execution, S3 Parquet, SF at most 10, memory variation and separate remote-read/decompression measurement. Full traces, added operator/output experiments, three measurement blocks and expanded modeling belong to the additional owner-approved scope. This reread does not prove access to all original or later mailbox messages and does not alter the approved campaign. No communication was sent. [Exact reading scope and source hashes](capture-v10/Q/saved-mentor-reference-reread-20261111-v1/result.json).
+
+
 ## Research-mail coverage check, 11 November
 
 The connected Gmail account was a work mailbox. Its visible Shyam matches concerned unrelated SDK/work activity; the DataFusion search returned no message IDs. Arc did not expose a readable Gmail page, and Chrome computer-use access timed out. This does not establish the contents or absence of the original research correspondence. The original mentor-chain reread remains unverified; requirements in this journal continue to be attributed to the approved phase plan. No research mail was sent or drafted. The [read-only access receipt](capture-v10/Q/project-progression-frontmatter-20261111-v1/mentor-mail-access-check.json) records the limit without retaining unrelated message bodies. This access gap does not stop the already authorized measurement campaign.
