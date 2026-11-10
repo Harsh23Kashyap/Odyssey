@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T09:25:30.361624+00:00",
+  "purpose": "Record completed full plan and saved correspondence-summary reading, plus isolated regression results; preserve limits of coverage"
+}

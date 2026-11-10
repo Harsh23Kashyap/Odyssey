@@ -1,0 +1,53 @@
+test_bound_accepts_hash_only_and_exact_size_references (__main__.BoundReferenceRegressionTests.test_bound_accepts_hash_only_and_exact_size_references) ... ERROR
+test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths (__main__.BoundReferenceRegressionTests.test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths) ... ok
+test_bound_rejects_declared_size_mismatch_and_extra_reference_fields (__main__.BoundReferenceRegressionTests.test_bound_rejects_declared_size_mismatch_and_extra_reference_fields) ... FAIL
+test_bound_rejects_wrong_or_malformed_sha256 (__main__.BoundReferenceRegressionTests.test_bound_rejects_wrong_or_malformed_sha256) ... ok
+test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid (__main__.BoundReferenceRegressionTests.test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid) ... ERROR
+
+======================================================================
+ERROR: test_bound_accepts_hash_only_and_exact_size_references (__main__.BoundReferenceRegressionTests.test_bound_accepts_hash_only_and_exact_size_references)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag", line 27, in test_bound_accepts_hash_only_and_exact_size_references
+    self.assertEqual(bound(self.root, {'path': relative, 'sha256': digest,
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      'bytes': len(payload)}), path)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-ma9ayn04/python/auxiliary_roles.py", line 17, in bound
+    need(isinstance(ref, dict) and set(ref) == {'path', 'sha256'}, 'T_REFERENCE_FIELDS')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-ma9ayn04/python/auxiliary_roles.py", line 9, in need
+    raise ValueError(code)
+ValueError: T_REFERENCE_FIELDS
+
+======================================================================
+ERROR: test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid (__main__.BoundReferenceRegressionTests.test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag", line 38, in test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid
+    self.assertEqual(bound(self.root, {'path': relative, 'sha256': digest, 'bytes': 0}), path)
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-ma9ayn04/python/auxiliary_roles.py", line 17, in bound
+    need(isinstance(ref, dict) and set(ref) == {'path', 'sha256'}, 'T_REFERENCE_FIELDS')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-ma9ayn04/python/auxiliary_roles.py", line 9, in need
+    raise ValueError(code)
+ValueError: T_REFERENCE_FIELDS
+
+======================================================================
+FAIL: test_bound_rejects_declared_size_mismatch_and_extra_reference_fields (__main__.BoundReferenceRegressionTests.test_bound_rejects_declared_size_mismatch_and_extra_reference_fields)
+----------------------------------------------------------------------
+ValueError: T_REFERENCE_FIELDS
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag", line 56, in test_bound_rejects_declared_size_mismatch_and_extra_reference_fields
+    with self.assertRaisesRegex(ValueError, 'T_REFERENCE_SIZE_CHANGED'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "T_REFERENCE_SIZE_CHANGED" does not match "T_REFERENCE_FIELDS"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=1, errors=2)

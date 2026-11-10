@@ -1,0 +1,7 @@
+{
+  "candidate_source_path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+  "schema_version": 1,
+  "scope": "Prepare a Q-only regression-test insertion for the reviewed auxiliary_roles bound() candidate. No live source/test/selector/gate modification and no cloud, ledger, reserve, deployment, dispatch, or prior broad test/preflight rerun.",
+  "started_utc": "2026-11-10T09:21:03+00:00",
+  "target_live_path": "tests/test_auxiliary_schema.py"
+}

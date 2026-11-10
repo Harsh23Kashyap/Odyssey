@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "finished_utc": "2026-11-10T09:24:50.318791+00:00",
+  "status": "ISOLATED_REGRESSIONS_PASS_AND_DETECT_BASELINE_DEFECT",
+  "inputs": [
+    {
+      "path": "Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag",
+      "sha256": "c7e1ba3bb79a2fdbb8cbf899e7cd678eb4c534d0a10a438336829002f4b5c183"
+    },
+    {
+      "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+    },
+    {
+      "path": "python/auxiliary_roles.py",
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+    }
+  ],
+  "results": {
+    "candidate": {
+      "tests_run": 5,
+      "successful": true,
+      "failures": 0,
+      "errors": 0,
+      "source_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-apojismg/python/auxiliary_roles.py",
+      "failed_test_ids": []
+    },
+    "baseline": {
+      "tests_run": 5,
+      "successful": false,
+      "failures": 1,
+      "errors": 2,
+      "source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+      "exact_import_origin": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/aux-bound-regression-ma9ayn04/python/auxiliary_roles.py",
+      "failed_test_ids": [
+        "__main__.BoundReferenceRegressionTests.test_bound_rejects_declared_size_mismatch_and_extra_reference_fields",
+        "__main__.BoundReferenceRegressionTests.test_bound_accepts_hash_only_and_exact_size_references",
+        "__main__.BoundReferenceRegressionTests.test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid"
+      ]
+    }
+  },
+  "live_source_changed": false,
+  "live_tests_changed": false,
+  "campaign_admission": false,
+  "cloud_calls": false,
+  "limitation": "Five proposed bound-reference methods only; no ordinary installed-suite or qualification claim."
+}

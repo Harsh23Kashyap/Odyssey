@@ -1,0 +1,44 @@
+{
+  "import_origin": "Each test loads CAP/python/auxiliary_roles.py by exact path and asserts module.__file__ resolves to that file, avoiding the optional STAGED_PYTHON path shadowing the test module import.",
+  "installation_note": "This fragment is intended for later review and insertion into the already allowlisted tests/test_auxiliary_schema.py after the reviewed candidate source is installed. It has not been applied and tests were not run.",
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "ledger_access": false,
+    "live_source_edit": false,
+    "live_test_edit": false,
+    "reserve_access": false,
+    "selector_or_gate_change": false,
+    "tests_run": false
+  },
+  "pins": {
+    "candidate_source": {
+      "bytes": 12993,
+      "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+    },
+    "insertion_fragment": {
+      "bytes": 4451,
+      "path": "Q/auxiliary-tracked-test-candidate-20261110-v1/test-insertion-v1.pyfrag",
+      "sha256": "c7e1ba3bb79a2fdbb8cbf899e7cd678eb4c534d0a10a438336829002f4b5c183"
+    },
+    "target_test_file": {
+      "bytes": 21642,
+      "path": "tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+    }
+  },
+  "recorded_utc": "2026-11-10T09:21:03+00:00",
+  "schema_version": 1,
+  "scope": "Focused regression insertion for candidate auxiliary_roles.bound() behavior. No live tests/source changed and no test run.",
+  "status": "Q_ONLY_REGRESSION_INSERTION_PREPARED_NOT_INSTALLED_OR_RUN",
+  "test_cases": [
+    "accept exactly {path,sha256}",
+    "accept exactly {path,sha256,bytes} with actual byte length",
+    "accept a zero-byte file when bytes is exactly integer 0",
+    "reject bool, float, and negative byte declarations with T_REFERENCE_SIZE_INVALID",
+    "reject mismatched byte length and extra reference field",
+    "reject absolute, traversal, reserve, and confirmation paths",
+    "reject wrong, malformed, and non-string SHA values with T_REFERENCE_CHANGED"
+  ]
+}

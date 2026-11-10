@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "DOCUMENTED",
+  "started_utc": "2026-11-10T09:25:30.361624+00:00",
+  "purpose": "Record completed full plan and saved correspondence-summary reading, plus isolated regression results; preserve limits of coverage",
+  "finished_utc": "2026-11-10T09:25:30.362681+00:00",
+  "reading_ledger": [
+    {
+      "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+      "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+      "bytes": 54723,
+      "lines": 1179,
+      "read_coverage": "Full text to EOF in bounded tool outputs",
+      "limitation": "Original plan plus its recorded amendment section; later chat-approved cap changes remain additional authorities"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/HANDOFF-REFERENCES/04-SHYAM-THREAD.md",
+      "sha256": "cd7a0f5bee07beccbdc0b58fb0deebf25cb6a42585adfca6451a5a1538b5833f",
+      "bytes": 12704,
+      "lines": 113,
+      "read_coverage": "Full text to EOF in bounded tool outputs",
+      "limitation": "Saved distilled correspondence, not a fresh retrieval of original emails"
+    }
+  ],
+  "regression_result": {
+    "path": "Q/auxiliary-tracked-test-candidate-20261110-v1/isolated-run-v1/result.json",
+    "sha256": "5c529fc71ad20d3c77097dc6672414e71d021c4380da53758d1cc3a15d9e542f"
+  },
+  "scope_conclusion": "Mentor core requirements are Lambda, S3 Parquet, SF<=10, memory variation and separate reading/decompression; full traces, auxiliary suite, three blocks and archive/replay are owner-approved added scope, not independently attributed mentor requests.",
+  "next_dependency": "Complete live overhead capture before installed-source transition and normal qualification.",
+  "no_live_source_or_gate_changes": true
+}

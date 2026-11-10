@@ -1,0 +1,10 @@
+test_bound_accepts_hash_only_and_exact_size_references (__main__.BoundReferenceRegressionTests.test_bound_accepts_hash_only_and_exact_size_references) ... ok
+test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths (__main__.BoundReferenceRegressionTests.test_bound_rejects_absolute_traversal_reserve_and_confirmation_paths) ... ok
+test_bound_rejects_declared_size_mismatch_and_extra_reference_fields (__main__.BoundReferenceRegressionTests.test_bound_rejects_declared_size_mismatch_and_extra_reference_fields) ... ok
+test_bound_rejects_wrong_or_malformed_sha256 (__main__.BoundReferenceRegressionTests.test_bound_rejects_wrong_or_malformed_sha256) ... ok
+test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid (__main__.BoundReferenceRegressionTests.test_bound_size_is_a_nonnegative_exact_integer_and_zero_is_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK

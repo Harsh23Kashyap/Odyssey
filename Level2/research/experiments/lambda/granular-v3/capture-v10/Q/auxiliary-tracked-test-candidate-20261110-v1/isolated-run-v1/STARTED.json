@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T09:24:35.756314+00:00",
+  "status": "STARTED",
+  "purpose": "Execute proposed five regression methods against exact candidate and unchanged production baseline in disposable roots; no live edits, cloud or campaign dispatch"
+}
