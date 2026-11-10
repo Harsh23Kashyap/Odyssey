@@ -1,0 +1,258 @@
+{
+  "allowed_source_and_test_paths": {
+    "candidate_source": [
+      "python/auxiliary_roles.py"
+    ],
+    "constraint": "All are in the currently reviewed 33-path allowlist; exact source contract, patch map, source freeze, and standard checks still determine admissibility.",
+    "selector_source": [
+      "python/current_native_qualification_transition.py",
+      "python/runtime99_controller_bridge.py",
+      "python/readiness_cell_cap_extension.py"
+    ],
+    "test_paths": [
+      "tests/test_auxiliary_schema.py",
+      "tests/test_campaign.py",
+      "tests/test_runtime99_controller_bridge.py",
+      "tests/test_readiness_budget_epoch_admission.py"
+    ]
+  },
+  "candidate_assessment": {
+    "candidate_diff_scope": [
+      "python/auxiliary_roles.py"
+    ],
+    "candidate_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+    "diff_sha256": "7d9cb2d0dc17f8ff506b3485eba3f58edd54dad48a2857004640c5cd44e25eac",
+    "isolated_edge_result": {
+      "baseline_artifact_count": 191,
+      "checks": [
+        "path-null",
+        "path-integer",
+        "sha-null",
+        "sha-integer",
+        "sha-short",
+        "backslash-path",
+        "duplicate-identical",
+        "duplicate-conflicting-hash",
+        "duplicate-conflicting-size"
+      ],
+      "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/edge-check-result.json",
+      "sha256": "fa2e4042a641304b665cd818aee2039a210d8c2a63cd946c7d2fe085508d1cf4",
+      "status": "ISOLATED_EDGE_CASES_PASSED_NOT_ADMISSION"
+    },
+    "isolated_focused_result": {
+      "artifact_count": 191,
+      "focused_checks": [
+        "hash-only",
+        "with-size",
+        "wrong-size",
+        "negative-size",
+        "bool-size",
+        "float-size",
+        "hash-mismatch",
+        "extra-field",
+        "absolute-path",
+        "traversal",
+        "reserve-scope",
+        "confirmation-scope",
+        "symlink"
+      ],
+      "status": "ISOLATED_CANDIDATE_PASSED_NOT_ADMISSION"
+    },
+    "isolated_full_preflight": {
+      "artifact_count": 191,
+      "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/full-preflight-retry-result.json",
+      "sha256": "0468a702f9968889e6ee2de368af07cfe0cfb573fcdeeb91a75ae73ba21228d0",
+      "status": "ISOLATED_FULL_ARTIFACT_PREFLIGHT_PASSED_NOT_ADMISSION"
+    },
+    "limitations": [
+      "All checks/preflight are isolated Q evidence, not installed-source validation or campaign admission. The full retry used an adjacent byte-identical t_witness copy to satisfy isolated import-origin checking.",
+      "The 13 focused checks plus nine edge checks already have receipts; do not rerun the Q edge script. Port needed regression tests into allowed repository test files before ordinary verify-local."
+    ],
+    "v11_contract_allowlisted_path_count": 33
+  },
+  "immutable_v11_documents": [
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json"
+  ],
+  "missing_prerequisites": [
+    "No Q-only draft emitter currently exists that writes versioned successor drafts and v12 candidates while never promoting canonical freeze/build or stamping review/active fields. Existing v4 preparer/emitter are unsafe unchanged; a narrow draft-only emitter is needed after real freeze/build outputs exist.",
+    "Tracked regression coverage for the candidate and selector constants must be added within existing allowlisted tests/test_auxiliary_schema.py, tests/test_campaign.py, tests/test_runtime99_controller_bridge.py, and tests/test_readiness_budget_epoch_admission.py as applicable. Current Q-only 22+191 evidence does not replace repository tests.",
+    "No source transition, post-fix freeze/build, refreshed gates, or campaign admission has occurred."
+  ],
+  "non_authority": "No authorization to execute commands, modify source/gates, create reviews/activation, invoke cloud, deploy, query, dispatch, or inspect reserve. All selector/freeze/build/gate work remains conditional on live-action closure, no pending dispatch, ordinary checks and actual review.",
+  "normal_parent_identity": {
+    "native_reuse_rule": "Treat the b53/ac937 source/build as the existing pre-auxiliary parent history, not the new post-fix freeze/build. Preserve runtime99 native bytes and reuse worker/native test evidence only through standard strict reuse checks; stop if those checks fail. No Python-only change implies new Lambda qualification runs.",
+    "pre_auxiliary_successor_build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "pre_auxiliary_successor_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "runtime99_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "runtime99_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "runtime99_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+  },
+  "pinned_python": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+  "proposed_commands": [
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python -c 'import sys; from pathlib import Path; sys.path.insert(0,\"python\"); import campaign,controller; root=Path.cwd(); print(controller.require_no_unresolved_query_dispatches(root,campaign.configuration(root)))'",
+      "purpose": "Read-only non-reserve pending-dispatch guard, after live terminal only.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py references",
+      "purpose": "Must precede verify-local. Reuse exact existing complete reference bytes if ordinary validation returns VERIFIED_EXISTING_INDEPENDENT_REFERENCE_ARTIFACTS; regeneration only when no complete valid coverage exists.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py verify-local --reuse-identical-native-tests",
+      "purpose": "Ordinary full local validation after source/tests review and references; strict native test reuse only.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py freeze-source",
+      "purpose": "Produce new post-fix source freeze only after verify-local succeeds.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py build --reuse-identical-worker",
+      "purpose": "Produce new post-fix build manifest; strict identical worker reuse only; stop on any mismatch.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py forecast",
+      "purpose": "Refresh only when ordinary gate status says stale.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py inputs",
+      "purpose": "Refresh only when stale; normal command may perform remote full verification.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py input-heads",
+      "purpose": "Refresh only when stale; normal remote head validation.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py deploy",
+      "purpose": "Only after reviewed v12 selectors resolve exact existing runtime99 resources; standard validation, no new function/layer/index creation implied.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python python/campaign.py qualification --auxiliary-role-manifest evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json",
+      "purpose": "Ordinary T-role qualification only after prerequisite gates; this proposal does not authorize auxiliary dispatch.",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "proposed_sequence": [
+    {
+      "action": "Wait for the active overhead action terminal record and output refs; do not alter source or selector files before it closes.",
+      "status": "NOT_EXECUTED",
+      "step": 1
+    },
+    {
+      "action": "Run the non-reserve unresolved-dispatch guard; stop if any configured block is pending.",
+      "status": "NOT_EXECUTED",
+      "step": 2
+    },
+    {
+      "action": "Preserve the nine fixed v11 selector documents byte-for-byte. Port the relevant already-passing candidate/edge cases into the allowlisted tests and add v12 selector/bootstrap regression coverage.",
+      "status": "NOT_EXECUTED",
+      "step": 3
+    },
+    {
+      "action": "Install only reviewed source/test changes within the exact allowlist. Build an exact source patch map from immutable native99 parent through current b53/ac937 pre-auxiliary successor; do not mutate gate records yet.",
+      "status": "NOT_EXECUTED",
+      "step": 4
+    },
+    {
+      "action": "Run references first, reusing validated existing complete coverage where possible; then run verify-local --reuse-identical-native-tests. Stop on any ordinary gate or strict reuse failure.",
+      "status": "NOT_EXECUTED",
+      "step": 5
+    },
+    {
+      "action": "After verification, run freeze-source and build --reuse-identical-worker to create new post-fix artifacts in a fresh versioned successor draft path. Keep all existing v11/v4 artifacts unchanged.",
+      "status": "NOT_EXECUTED",
+      "step": 6
+    },
+    {
+      "action": "Create a narrow Q-only draft emitter for v12 candidates and new successor refs only. Do not publish canonical freeze/build or issue review/activation fields; obtain reviews as separate actual authority steps.",
+      "status": "NOT_EXECUTED",
+      "step": 7
+    },
+    {
+      "action": "Update the three allowlisted selector modules to v12 paths and recompute source authority pin; emit source/bridge/cap candidates/reviews/activation only through reviewed steps, keeping cap values and runtime99 identity unchanged.",
+      "status": "NOT_EXECUTED",
+      "step": 8
+    },
+    {
+      "action": "Run current strict source/bridge/cap verifiers and refresh normal stale gates only. Reuse runtime99 native identity only if exact checks pass.",
+      "status": "NOT_EXECUTED",
+      "step": 9
+    },
+    {
+      "action": "Run normal qualification with existing auxiliary T manifest after required gates validate. Do not dispatch any auxiliary attempt under this preparation proposal.",
+      "status": "NOT_EXECUTED",
+      "step": 10
+    }
+  ],
+  "recorded_utc": "2026-11-10T08:27:28+00:00",
+  "required_order_and_reuse": [
+    "Wait for original live overhead action terminal receipt/output; then run unresolved-dispatch precondition across configured non-reserve blocks. No live source/selector mutation before both conditions.",
+    "Check normal prepare gate, then run ordinary references command before verify-local. campaign.py references validates and reuses the existing complete 20-reference coverage and exact hashes when coverage is valid; regenerate only if the ordinary command finds no complete coverage. Do not alter valid references merely due to this auxiliary fix.",
+    "After reviewed candidate and tests are installed, run verify-local --reuse-identical-native-tests; this requires references and still runs ordinary Python/reference checks.",
+    "Only after verify-local passes, run freeze-source and then build --reuse-identical-worker. These produce a new post-fix successor; do not overwrite v4 b53/ac937 or historical preimages.",
+    "Prepare versioned successor drafts and v12 candidates; obtain real source/bridge/cap review separately. Never auto-stamp root review, activation, or issued status.",
+    "Refresh stale normal forecast/inputs/input-heads/deploy/platform/operator-mapping/qualification gates as required by current gate status. Qualification must use the existing T role manifest; no auxiliary dispatch is authorized here."
+  ],
+  "schema_version": 2,
+  "scope": "Read-only, Q-only transition preparation. All future commands remain NOT_EXECUTED. No source/test/gate/freeze/build/deploy/qualification/query/dispatch/cloud/reserve action was taken while preparing this artifact.",
+  "status": "PREPARATION_PROPOSAL_NOT_EXECUTED",
+  "successor_selector_namespace": {
+    "compatibility": "The selectors are constants in existing allowlisted source paths, so a reviewed v12 source transition can preserve all v11 bytes. Recompute and bind the normalized source authority SHA after the selector edits; do not copy it from v11. Keep stable continuity/owner/proposal refs and native99 identity unchanged unless the normal verifier requires otherwise. No fixed-path compatibility requirement makes v11 overwrite necessary.",
+    "paths": [
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-contract-candidate-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/candidate-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/root-review-v12.json",
+      "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/activation-v12.json"
+    ],
+    "required_allowlisted_selector_constants": {
+      "python/current_native_qualification_transition.py": [
+        "RUNTIME99_SOURCE_CANDIDATE_PATH",
+        "RUNTIME99_SOURCE_REVIEW_PATH",
+        "RUNTIME99_SOURCE_CONTRACT_PATH",
+        "RUNTIME99_SOURCE_AUTHORITY_SHA256"
+      ],
+      "python/readiness_cell_cap_extension.py": [
+        "TRI_CANDIDATE_REL",
+        "TRI_REVIEW_REL",
+        "TRI_ACTIVATION_REL",
+        "TRI_BRIDGE_DIR (and derived bridge candidate/review/activation refs)",
+        "TRI_BOOTSTRAP_CANDIDATE_REL only if bootstrap behavior is intentionally part of the new selector chain; its code is used at lines 235-236 and must be explicitly re-pointed or shown safe by a focused test"
+      ],
+      "python/runtime99_controller_bridge.py": [
+        "DIR",
+        "CANDIDATE_REL",
+        "REVIEW_REL",
+        "ACTIVATION_REL",
+        "SOURCE_TRANSITION_CANDIDATE_REL",
+        "SOURCE_TRANSITION_REVIEW_REL"
+      ]
+    },
+    "root": "Q/recorder-backpressure-review-20261109-v1/activation-v12"
+  },
+  "supersedes": {
+    "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal.json",
+    "reason": "Corrects the already-existing passing isolated edge-check result and replaces the unsafe suggestion to rewrite fixed v11 selector documents with a versioned v12 selector namespace.",
+    "sha256": "6da67837ce53d196044d6e9a4c4e274dae0d09c365c019b1694f25857e94ef4b"
+  }
+}

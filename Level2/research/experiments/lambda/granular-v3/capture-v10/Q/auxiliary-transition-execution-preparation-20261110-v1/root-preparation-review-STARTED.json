@@ -1,0 +1,5 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T08:32:54.026541+00:00",
+  "scope": "Check versioned proposal identity, command non-execution, candidate receipts and immutable-v11 references only; no source/gate/cloud changes"
+}

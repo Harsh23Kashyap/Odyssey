@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only preparation proposal for the isolated auxiliary_roles fix after live overhead closes; no source/gate/canonical metadata mutation, tests, build, freeze, cloud, deployment, dispatch, or reserve access.",
+  "started_utc": "2026-11-10T08:17:40+00:00"
+}

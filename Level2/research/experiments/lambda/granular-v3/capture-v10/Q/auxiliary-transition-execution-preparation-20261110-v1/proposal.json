@@ -1,0 +1,376 @@
+{
+  "candidate_assessment": {
+    "allowed_source_paths_from_v11_contract": [
+      "python/application_timing.py",
+      "python/auxiliary_roles.py",
+      "python/campaign.py",
+      "python/controller.py",
+      "python/current-stress-policy-v2.json",
+      "python/current_generation_archive_auditor.py",
+      "python/current_native_qualification_transition.py",
+      "python/expected_failure_accounting.py",
+      "python/expected_fault_accounting.py",
+      "python/fault_capture_binding_producer_v3.py",
+      "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+      "python/platform_logs.py",
+      "python/readiness_budget_epoch_admission.py",
+      "python/readiness_cell_cap_extension.py",
+      "python/runtime99_controller_bridge.py",
+      "python/runtime99_readiness_continuity.py",
+      "python/t_witness.py",
+      "tests/fixtures/recorder-capacity-loss-v1.json",
+      "tests/test_accounting_source_pins.py",
+      "tests/test_auxiliary_schema.py",
+      "tests/test_campaign.py",
+      "tests/test_controller_current_generation_auditor.py",
+      "tests/test_expected_failure_qualification_integration.py",
+      "tests/test_fault_capture_binding_producer_v3.py",
+      "tests/test_model_source_pin.py",
+      "tests/test_operations.py",
+      "tests/test_platform_scope.py",
+      "tests/test_qualification_stress_alias.py",
+      "tests/test_readiness_budget_epoch_admission.py",
+      "tests/test_readiness_budget_epoch_policy.py",
+      "tests/test_recorder_capacity_review.py",
+      "tests/test_runtime99_controller_bridge.py",
+      "tests/test_supplemental_archive_index.py"
+    ],
+    "allowed_test_paths_to_extend": [
+      "tests/test_auxiliary_schema.py",
+      "tests/test_campaign.py"
+    ],
+    "candidate_diff_scope": [
+      "python/auxiliary_roles.py"
+    ],
+    "candidate_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+    "contract_total_allowlisted_paths": 33,
+    "diff_sha256": "7d9cb2d0dc17f8ff506b3485eba3f58edd54dad48a2857004640c5cd44e25eac",
+    "isolated_full_preflight_artifacts": 191,
+    "isolated_full_preflight_status": "ISOLATED_FULL_ARTIFACT_PREFLIGHT_PASSED_NOT_ADMISSION",
+    "reproducible_13_check_status": "ISOLATED_CANDIDATE_PASSED_NOT_ADMISSION",
+    "review_status": "STAGED_CANDIDATE_REVIEW_PASS_WITH_FOCUSED_TEST_GAPS",
+    "unrun_edge_script": "verify_edge_cases.py and edge-check-STARTED.json exist; no edge-check-result.json was found. Run only after live action terminal and no-pending check."
+  },
+  "commands": [
+    {
+      "command": "python3 -c 'import sys; from pathlib import Path; sys.path.insert(0, \"python\"); import campaign,controller; root=Path.cwd(); print(controller.require_no_unresolved_query_dispatches(root,campaign.configuration(root)))'",
+      "phase": "after_live_action_terminal_only",
+      "purpose": "Read-only current-root non-reserve unsettled-dispatch precondition; fail closed if any pending.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/verify_edge_cases.py",
+      "phase": "after_live_action_terminal_only",
+      "purpose": "Run isolated candidate edge cases (malformed references and duplicate identical/conflicting hash/conflicting size); writes only Q candidate receipts, not admission.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py verify-local --reuse-identical-native-tests",
+      "phase": "after_source_candidate_and_tests_review",
+      "purpose": "Ordinary full local checks; reuse pinned native Rust tests only if exact strict reuse checks pass; Python/reference checks still execute.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py freeze-source",
+      "phase": "after_verify_local_pass",
+      "purpose": "Create new normal source freeze from installed reviewed source/test bytes.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py build --reuse-identical-worker",
+      "phase": "after_freeze_source_pass",
+      "purpose": "Build a new source-linked manifest while reusing only identical frozen worker binaries if strict input/toolchain/profile checks pass; stop if reuse fails.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py forecast",
+      "phase": "after_new_successor_graph_review",
+      "purpose": "Refresh ordinary forecast gate if stale.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py inputs",
+      "phase": "after_new_successor_graph_review",
+      "purpose": "Refresh remote input full-verification gate if stale; cloud read, not run in this preparation.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py input-heads",
+      "phase": "after_new_successor_graph_review",
+      "purpose": "Refresh remote input-head gate if stale; cloud read, not run in this preparation.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py deploy",
+      "phase": "after_new_bridge_and_cap_selectors_reviewed",
+      "purpose": "Only after resolver proves active bridge to exact existing runtime99 generation; current bridge branch verifies existing function configuration and must not create a new Lambda/layer/index. Cloud read/normal gate action; not run here.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py qualification --auxiliary-role-manifest evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json",
+      "phase": "after_deploy_and_qualification_evidence_refresh",
+      "purpose": "Refresh ordinary qualification and collect local auxiliary role artifacts; candidate preflight alone is not admission.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": "python3 python/campaign.py operator-mapping",
+      "phase": "only_if_gate_stale",
+      "purpose": "Refresh only if normal gate status requires; no new native/Lambda qualification is implied.",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "current_source_successor": {
+    "build_mode": "ADOPTED_VERIFIED_HOSTED_NATIVE_ARTIFACTS",
+    "canonical_build_manifest_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+    "canonical_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "current_freeze_artifact_count": 46015,
+    "previous_successor_draft_v4": {
+      "build_ref": {
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/build-candidate.json",
+        "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+      },
+      "build_sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c",
+      "freeze_ref": {
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/freeze-candidate.json",
+        "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+      },
+      "freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "reuse_note": "Already-promoted pre-auxiliary successor; preserve it as history, not post-fix successor."
+    }
+  },
+  "existing_emitter_review": {
+    "decision": "The v4 scripts are historical references only; do not rerun unchanged. v4 preparer hardwires old preflight/generation outputs. v4 graph emitter promotes canonical freeze/build, rekeys fixed selectors, and stamps reviewed_by/issued_by root in source/bridge/cap review/activation records. No safe draft-only successor emitter for this new source delta was found. A new Q-only v5 preparer/emitter is needed to write versioned successor drafts and candidate documents only; reviews/activation must remain separate authority steps.",
+    "graph_emitter": "Q/recorder-backpressure-review-20261109-v1/activation-v11/emit_metadata_graph_v4.py",
+    "graph_verifier": "Q/recorder-backpressure-review-20261109-v1/activation-v11/verify_metadata_graph_v4.py",
+    "preparer": "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/executed_prepare.py"
+  },
+  "fixed_v11_selector_paths": [
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json"
+  ],
+  "immutable_native_parent": {
+    "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+    "reuse_rule": "Preserve native99 artifacts and existing qualified deployment identity. A new Python/controller source freeze/build can reuse the worker only when standard strict reuse checks pass; no new Lambda qualification invocation follows from a Python-only change.",
+    "runtime99_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "runtime99_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+    "runtime99_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+  },
+  "live_capture_precondition": {
+    "active_session": 61213,
+    "must_wait_for": "Original overhead action terminal receipt and output; do not change source or fixed selectors while session is live.",
+    "no_reserve_read": true,
+    "source_mutation_now": false,
+    "then_require": "controller.require_no_unresolved_query_dispatches(root, config) passes for every configured non-reserve block before source/freeze/build/selector mutation."
+  },
+  "missing_items_or_blockers": [
+    "Candidate edge script has STARTED but no saved edge-check-result; six malformed-reference and three duplicate-reference cases remain without a completed receipt.",
+    "No safe draft-only v5 source-transition/bridge/cap emitter was found. Existing v4 emitter auto-stamps root review/activation fields and promotes canonical freeze/build; running it unchanged would assign approval semantics and mutate active selector files.",
+    "The candidate-v1 source file is isolated. No new source freeze/build, full suite, fixed-selector transition, gate validation, or campaign admission exists yet."
+  ],
+  "not_claimed": [
+    "No source or gate change has been made.",
+    "No build, freeze, test, cloud access, deploy, Lambda qualification, query, or dispatch was run.",
+    "The saved 191-artifact preflight and 13 checks are isolated evidence only, not campaign admission.",
+    "No scientific/model result or native qualification is claimed."
+  ],
+  "proposed_sequence": [
+    {
+      "action": "Wait until session 61213 original overhead action is terminal; record its exact action terminal/input/output refs.",
+      "status": "NOT_EXECUTED",
+      "step": 1
+    },
+    {
+      "action": "Run the non-reserve unresolved-query-dispatch check above; stop if any pending attempt.",
+      "status": "NOT_EXECUTED",
+      "step": 2
+    },
+    {
+      "action": "Run the isolated candidate edge script; preserve its result. Add regressions only to already allowlisted tests/test_auxiliary_schema.py and tests/test_campaign.py. Cover size typing/size/hash/path guards, duplicate same-path same-hash dedupe, conflicting hash reject, conflicting size reject, resolver purpose=auxiliary/runtime99 identity, and the 191-artifact local preflight.",
+      "status": "NOT_EXECUTED",
+      "step": 3
+    },
+    {
+      "action": "Install only reviewed candidate source/test paths, preserving all current selector, freeze/build and native source preimages. Gate patch map must be exact from immutable native99 parent through current successor, and include no disallowed path.",
+      "status": "NOT_EXECUTED",
+      "step": 4
+    },
+    {
+      "action": "Run verify-local with --reuse-identical-native-tests; stop if pinned native test reuse identity or any normal local validation fails.",
+      "status": "NOT_EXECUTED",
+      "step": 5
+    },
+    {
+      "action": "Run freeze-source and build --reuse-identical-worker; retain results as new versioned successor-draft-v5 and confirm exact unchanged native worker/layer bytes. Do not overwrite successor-draft-v4.",
+      "status": "NOT_EXECUTED",
+      "step": 6
+    },
+    {
+      "action": "Use a new draft-only emitter to produce source-contract/source-transition candidate, bridge candidate and cap candidate refs for the new freeze/build. Preserve pre-v11 selector bytes before any later fixed-path replacement. Do not auto-create root reviews or active selectors.",
+      "status": "NOT_EXECUTED",
+      "step": 7
+    },
+    {
+      "action": "Obtain real independent source/bridge/cap reviews and any required owner review. Only then refresh fixed v11 root-review/activation selector docs; preserve existing cap values and native99 generation.",
+      "status": "NOT_EXECUTED",
+      "step": 8
+    },
+    {
+      "action": "Run existing strict source/bridge/cap verifier and normal local validation. Refresh forecast, inputs, input-heads and deploy gates only if stale; deploy validation may make read-only AWS calls and must resolve through active bridge to same runtime99 identity.",
+      "status": "NOT_EXECUTED",
+      "step": 9
+    },
+    {
+      "action": "Refresh platform/operator mapping and qualify the exact T role manifest using ordinary command. Confirm qualification artifact closure before any future auxiliary dispatch; this proposal does not authorize dispatch.",
+      "status": "NOT_EXECUTED",
+      "step": 10
+    }
+  ],
+  "recorded_utc": "2026-11-10T08:17:40+00:00",
+  "references": {
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py": {
+      "bytes": 12993,
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/candidate.diff": {
+      "bytes": 2859,
+      "sha256": "7d9cb2d0dc17f8ff506b3485eba3f58edd54dad48a2857004640c5cd44e25eac"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/edge-check-STARTED.json": {
+      "bytes": 241,
+      "sha256": "920f1501dfac0211456ab1f106ca174631b042e5e6769711a061ceb2096c6560"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/independent-review-v1.json": {
+      "bytes": 4053,
+      "sha256": "bfb69dfe50fde0ee4a25b072b7f8476046d7232b30459b94f103f1274e499590"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/reproducible-check-result.json": {
+      "bytes": 45661,
+      "sha256": "100cb7dea681c895b0b18daf20d1805db49771f31cddf0e457685a7a7f91d391"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/transition-preparation-review.json": {
+      "bytes": 1402,
+      "sha256": "c3679f99dbba3d74babf0aa434afe140024c2acc106bac567ea7061bf68b81d4"
+    },
+    "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/verify_edge_cases.py": {
+      "bytes": 3649,
+      "sha256": "a413e73ba9e480c8bb0e93838f8a2ec1f882031e417895c17094cbfecb84d6e7"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json": {
+      "bytes": 3872,
+      "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json": {
+      "bytes": 12525,
+      "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json": {
+      "bytes": 3648,
+      "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json": {
+      "bytes": 3787,
+      "sha256": "5f88a773630d7a4ea08dbccec1771378b65ecd9290df18effd9634da37afe05a"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json": {
+      "bytes": 10119,
+      "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json": {
+      "bytes": 4130,
+      "sha256": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/emit_metadata_graph_v4.py": {
+      "bytes": 8142,
+      "sha256": "76e6eab6c754e5a0d2bb5c27f794ef2c13881e152f3840973628a901fec10a08"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/result.json": {
+      "bytes": 2797,
+      "sha256": "67d7ee409e65b927038cb7f86aa8761de0e4e2cb643fca4268d6acdb6ae0f21e"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/build/manifest.json": {
+      "bytes": 12278,
+      "sha256": "949dd23a8c3c714b6e1bf78566304322c320c1ff09e814289a62c1c7e34e214a"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/source/freeze.json": {
+      "bytes": 15148282,
+      "sha256": "e5c85564d676b6537cc5e195f0022f418e4be671fef3876c13c188ad28b51cdf"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json": {
+      "bytes": 30441,
+      "sha256": "93174b3d43ff80beda18bf8e9788f45b12aaf1c12a418e47193920c995222a35"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json": {
+      "bytes": 24157,
+      "sha256": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json": {
+      "bytes": 20866,
+      "sha256": "1bcf61319918323edd094a90d87093e44efa9ef4f836d622b6a706fad8d966b9"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/build-candidate.json": {
+      "bytes": 12278,
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/executed_prepare.py": {
+      "bytes": 2342,
+      "sha256": "aaea48f6cac26c0952fa51c9b192e6ef949cc9f413b81895e12e64c29e4b1a24"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/successor-draft-v4/freeze-candidate.json": {
+      "bytes": 15148868,
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    },
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/verify_metadata_graph_v4.py": {
+      "bytes": 1475,
+      "sha256": "9fbffcca0876509aeb70b0eadc6f7f01258441eae39ea965cd69ea55ad9d9656"
+    },
+    "evidence/build/manifest.json": {
+      "bytes": 12278,
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+    },
+    "evidence/source/freeze.json": {
+      "bytes": 15148868,
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    },
+    "python/auxiliary_roles.py": {
+      "bytes": 12695,
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+    },
+    "python/campaign.py": {
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    },
+    "python/current_native_qualification_transition.py": {
+      "bytes": 81611,
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    "python/readiness_cell_cap_extension.py": {
+      "bytes": 40114,
+      "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+    },
+    "python/runtime99_controller_bridge.py": {
+      "bytes": 32773,
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+    },
+    "tests/test_auxiliary_schema.py": {
+      "bytes": 21642,
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+    },
+    "tests/test_campaign.py": {
+      "bytes": 84869,
+      "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Exact proposed next-step checklist for the isolated auxiliary_roles fix. All proposed commands are NOT_EXECUTED. This artifact is not approval, a source/gate mutation, qualification, or dispatch authority.",
+  "selector_update_rule": "Before any selector change, preserve exact bytes/hashes of all nine fixed source-transition/bridge/cap documents. New refs must bind newly generated freeze/build; never copy old ROOT_REVIEWED or ACTIVE statuses with refs rewritten. Root review and activation must be separately produced only after actual review/authority. Keep cell caps, worker package, layer and native qualification unchanged.",
+  "status": "PREPARATION_PROPOSAL_NOT_EXECUTED"
+}

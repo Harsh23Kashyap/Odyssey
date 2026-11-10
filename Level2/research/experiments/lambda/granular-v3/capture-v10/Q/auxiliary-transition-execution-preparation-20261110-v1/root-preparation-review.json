@@ -1,0 +1,45 @@
+{
+  "status": "REVIEWED_PREPARATION_ONLY_NOT_SOURCE_OR_GATE_AUTHORITY",
+  "utc": "2026-11-10T08:32:54.028948+00:00",
+  "proposal_references": [
+    {
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal.json",
+      "sha256": "6da67837ce53d196044d6e9a4c4e274dae0d09c365c019b1694f25857e94ef4b"
+    },
+    {
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v2.json",
+      "sha256": "c6e8c1fbb93a725320c04a27444b00efd7d9faa721275227f6ad1057b5619c71"
+    },
+    {
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v3.json",
+      "sha256": "53dc68364bbb307dfbf8408b56194ec32afe4e0887b679691dc455ea023e4356"
+    }
+  ],
+  "checks": {
+    "supersession_chain": true,
+    "all_commands_and_steps_not_executed": true,
+    "pinned_python_commands": true,
+    "candidate_and_existing_isolated_results_match": true,
+    "nine_existing_v11_documents_unchanged": true,
+    "source_edits_ordered_before_validation_and_freeze": true
+  },
+  "v11_document_hashes": {
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-contract-candidate-v11.json": "93174b3d43ff80beda18bf8e9788f45b12aaf1c12a418e47193920c995222a35",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-candidate-v11.json": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/source-transition/source-transition-root-review-v11.json": "1bcf61319918323edd094a90d87093e44efa9ef4f836d622b6a706fad8d966b9",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-candidate-v11.json": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-root-review-v11.json": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/bridge/bridge-activation-v11.json": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/candidate-v11.json": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/root-review-v11.json": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32",
+    "Q/recorder-backpressure-review-20261109-v1/activation-v11/cap/activation-v11.json": "5f88a773630d7a4ea08dbccec1771378b65ecd9290df18effd9634da37afe05a"
+  },
+  "clarification": "All installed source bytes must be final before validation/freeze/build. Source-contract/patch-map preparation can begin earlier, but final metadata references must bind actual new freeze/build bytes after they exist. This review does not approve any future metadata candidate or activation.",
+  "live_capture_dependency": "Session61213 original overhead action terminal plus ordinary no-unresolved non-reserve dispatch guard before source mutation.",
+  "missing_implementation": "Versioned draft-only metadata emitter and tracked source/test/selector patch remain to implement/review; no completed transition claimed.",
+  "source_changed": false,
+  "gate_changed": false,
+  "cloud_requests": 0,
+  "query_dispatch": false,
+  "reserve_access": false
+}
