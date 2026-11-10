@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "source_path": "tests/test_auxiliary_schema.py",
+  "before_sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f",
+  "candidate_sha256": "591a20d0e68e5fdc0dc70ba86dcac684c7eed7a7badb63eba7c08151d890fe75",
+  "installed": false
+}

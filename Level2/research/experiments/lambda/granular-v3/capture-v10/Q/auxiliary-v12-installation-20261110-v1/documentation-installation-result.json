@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "ACTUAL_TRANSITION_AND_PENDING_VERIFICATION_DOCUMENTED",
+  "completed_utc": "2026-11-10T15:05:40.866757+00:00",
+  "journal_after_sha256": "222c2678d70722baa780c27324d043086139f9792773e59489c6c9d6994d6408",
+  "verification_session": 62607,
+  "verification_success_claimed": false,
+  "query_invoked": false
+}

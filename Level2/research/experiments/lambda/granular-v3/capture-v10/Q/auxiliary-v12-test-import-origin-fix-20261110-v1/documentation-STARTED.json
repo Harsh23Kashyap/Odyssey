@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T16:05:02.439645+00:00",
+  "action": "Record full-suite failure, exact import-origin correction, explicit preserved prefreeze amendment and live ordinary local pipeline"
+}

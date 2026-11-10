@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-10T14:34:41.481412+00:00",
+  "status": "FAILED_DURING_PREIMAGE_PRESERVATION_BEFORE_SOURCE_MUTATION",
+  "error": "Assumed v11 prefreeze review path is absent; exact seven installed source hashes still equal reviewed parents, and v12 publication absent",
+  "source_changed": false,
+  "query_invoked": false,
+  "recovery": "Use existing preserved v11 metadata package rather than assume an unmaterialized prefreeze review file; retain failed action and preimages"
+}

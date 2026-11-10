@@ -1167,3 +1167,440 @@ class VersionedOperatorMappingTests(unittest.TestCase):
         self.assertNotIn("'--output', 'evidence/validation/operator-mapping.json'", source)
         self.assertNotIn("mapping = root / 'evidence/validation/operator-mapping.json'", source)
 
+
+class QualifiedRuntime99ControllerBuildTests(unittest.TestCase):
+    SCHEMA_FIXTURE_MANIFEST_SHA256 = '2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15'
+    SCHEMA_FIXTURE_FILES = {
+        'Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json': (36969, 'c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923'),
+        'Q/recorder-backpressure-review-20261109-v1/stage-manifest-v11-v3.json': (17940, 'eecfbe85971a688468001084c49db2b5fa09795adde227c3be5f834401787216'),
+        'evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json': (13755, 'ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee'),
+        'evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json': (3769, 'a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9'),
+        'evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json': (12278, '2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b'),
+        'evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084': (15144781, '99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084'),
+        'python/current_native_qualification_transition.py': (81611, 'a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5'),
+        'python/hosted_native_adoption/hosted_native_adoption_candidate.py': (24400, 'fc7fd844caa1831418e8826042551e574c85de5c493b90e24ddf93c3eca23a4b'),
+    }
+    PREFLIGHT_REL = 'Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json'
+    PARENT = {
+        'source_freeze_sha256': '99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084',
+        'build_manifest_sha256': '2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b',
+        'deployment_index_sha256': 'ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee',
+        'worker_package_sha256': 'abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad',
+        'telemetry_layer_sha256': 'eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a',
+        'function_prefix': 'harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75',
+    }
+    AUTHORITY = 'a' * 64
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='qualified-runtime99-controller-build-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+
+    def _parent_build(self):
+        artifact_dir = 'evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d'
+        return {
+            'schema_version': 5, 'architecture': 'x86_64',
+            'source_freeze_sha256': self.PARENT['source_freeze_sha256'],
+            'previous_build_manifest_sha256': 'e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb',
+            'controller_transition': {'authority_sha256': 'f' * 64,
+                                     'parent_build_sha256': 'e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb'},
+            'package_sha256': self.PARENT['worker_package_sha256'],
+            'telemetry_layer_sha256': self.PARENT['telemetry_layer_sha256'],
+            'bootstrap_sha256': 'b' * 64, 'extension_sha256': 'c' * 64,
+            'launcher_sha256': 'd' * 64, 'launcher_source_sha256': 'e' * 64,
+            'launcher_license_sha256': 'f' * 64,
+            'worker_package_path': artifact_dir + '/worker.zip',
+            'telemetry_layer_path': artifact_dir + '/telemetry-layer.zip',
+            'lambda_dir': artifact_dir + '/lambda',
+            'build_toolchain': {'host_target': 'x86_64-unknown-linux-gnu'},
+            'hosted_toolchain_manifest_ref': {
+                'path': 'evidence/qualification/hosted-toolchain.json', 'bytes': 12, 'sha256': '1' * 64},
+        }
+
+    def _parent_freeze(self, source):
+        from actions import digest
+        return {'schema_version': 3, 'status': 'FROZEN', 'artifacts': [{
+            'path': 'src/worker.rs', 'bytes': source.stat().st_size, 'sha256': digest(source),
+            'archived_path': 'evidence/source/objects/' + digest(source)}]}
+
+    def _write_real_schema_prefreeze_fixture(self, root, *, bad_binding=False):
+        import hashlib
+        import shutil
+        from actions import digest
+        cap_root = ROOT
+        q_root = cap_root / 'Q/qualified-runtime99-controller-build-candidate-20261110-v3'
+        manifest_path = q_root / 'fixture-manifest.json'
+        manifest_raw = manifest_path.read_bytes()
+        if hashlib.sha256(manifest_raw).hexdigest() != self.SCHEMA_FIXTURE_MANIFEST_SHA256:
+            raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_MANIFEST_HASH')
+        manifest = json.loads(manifest_raw)
+        if (manifest.get('schema') != 'qualified-runtime99-real-schema-fixture-manifest-v2'
+                or manifest.get('fixture_only') is not True):
+            raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_MANIFEST_STATE')
+        rows = manifest.get('files')
+        expected = [{'path': path, 'bytes': size, 'sha256': sha}
+                    for path, (size, sha) in sorted(self.SCHEMA_FIXTURE_FILES.items())]
+        if rows != expected or len(rows) != 8:
+            raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_FILE_SET')
+        fixture_root = q_root / 'fixtures/source-layout'
+        for row in rows:
+            rel = row['path']
+            parts = Path(rel).parts
+            if (not rel or Path(rel).is_absolute() or '\\' in rel
+                    or any(part in ('', '.', '..') for part in parts)):
+                raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_UNSAFE_PATH:' + rel)
+            source = fixture_root
+            for part in parts:
+                source = source / part
+                if source.is_symlink():
+                    raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_SYMLINK:' + rel)
+            raw = source.read_bytes()
+            if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+                raise AssertionError('RUNTIME99_SCHEMA_FIXTURE_FILE_HASH:' + rel)
+            destination = root / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(raw)
+        preflight_path = root / self.PREFLIGHT_REL
+        preflight_raw = preflight_path.read_bytes()
+        preflight = json.loads(preflight_raw)
+        preflight_ref = {'path': self.PREFLIGHT_REL, 'bytes': len(preflight_raw), 'sha256': digest(preflight_path)}
+        review_rel = 'Q/test-fixtures/prefreeze-review.json'
+        review_path = root / review_rel; review_path.parent.mkdir(parents=True, exist_ok=True)
+        source_paths = list(preflight['source_patch_paths'])
+        review = {
+            'schema': 'runtime99-controller-prefreeze-source-plan-root-review-v1',
+            'status': 'ROOT_REVIEWED_RUNTIME99_CONTROLLER_PREFREEZE_SOURCE_PLAN',
+            'reviewed_by': 'test-fixture-not-an-approval', 'fixture_only': True,
+            'parent_runtime': preflight['runtime_parent'],
+            'allowed_source_paths': source_paths if not bad_binding else [],
+            'source_patch_map': preflight['source_patch_map'],
+            'native_parent_proof_refs': preflight['prior_native_proof_refs'],
+            'staged_manifest_ref': preflight['staged_manifest_ref'],
+            'preflight_result_ref': preflight_ref,
+            'campaign_admission': False, 'deployment_authorized': False,
+            'dispatch_authorized': False, 'query_invoked': False,
+        }
+        review_raw = (json.dumps(review, sort_keys=True, separators=(',', ':')) + '\n').encode()
+        review_path.write_bytes(review_raw)
+        bridge = {
+            'status': 'ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION',
+            'source_patch_paths': source_paths, 'source_patch_map': preflight['source_patch_map'],
+            'review_ref': {'path': review_rel, 'bytes': len(review_raw), 'sha256': digest(review_path)},
+            'campaign_admission': False, 'deployment_authorized': False,
+        }
+        return preflight, bridge, preflight_ref
+
+    def _load_real_schema_prefreeze(self, root, *, bad_binding=False, prepared=None):
+        import importlib.util
+        from unittest.mock import patch
+        from campaign import _load_qualified_runtime99_controller_preflight
+        if prepared is None:
+            preflight, bridge, preflight_ref = self._write_real_schema_prefreeze_fixture(
+                root, bad_binding=bad_binding)
+        else:
+            preflight, bridge, preflight_ref = prepared
+        real_factory = importlib.util.spec_from_file_location
+        def patched_factory(name, location, *args, **kwargs):
+            spec = real_factory(name, location, *args, **kwargs)
+            if name != 'qualified_runtime99_root_adoption_candidate':
+                return spec
+            actual_loader = spec.loader
+            class BridgeOnlyLoader:
+                def create_module(self, module_spec):
+                    create = getattr(actual_loader, 'create_module', None)
+                    return create(module_spec) if create is not None else None
+                def exec_module(self, module):
+                    actual_loader.exec_module(module)
+                    module.runtime99_controller_source_bridge = lambda root_arg: bridge
+            spec.loader = BridgeOnlyLoader()
+            return spec
+        with patch.object(importlib.util, 'spec_from_file_location', side_effect=patched_factory):
+            return _load_qualified_runtime99_controller_preflight(root)
+
+    def test_real_schema_strict_loader_reads_actual_refs_and_index_with_fixture_only_bridge(self):
+        gate, proof = self._load_real_schema_prefreeze(self.root)
+        self.assertEqual(proof['parent_build'], proof['preflight']['native_artifacts'])
+        self.assertEqual(proof['parent_index']['generation']['build_manifest_sha256'],
+                         gate.RUNTIME99_SOURCE_PARENT['build_manifest_sha256'])
+        self.assertEqual(proof['hosted_toolchain_ref'], proof['parent_build']['hosted_toolchain_manifest_ref'])
+        self.assertTrue((self.root / 'Q/test-fixtures/prefreeze-review.json').is_file())
+        self.assertIs(proof['preflight']['campaign_admission'], False)
+
+    def test_real_schema_loader_rejects_tampered_refs_and_review_binding(self):
+        from actions import digest
+        import shutil
+        with tempfile.TemporaryDirectory(prefix='runtime99-loader-tamper-') as tmp:
+            root = Path(tmp)
+            prepared = self._write_real_schema_prefreeze_fixture(root)
+            preflight_path = root / self.PREFLIGHT_REL
+            preflight_path.write_bytes(preflight_path.read_bytes() + b' ')
+            with self.assertRaisesRegex(Exception, 'REF_BYTES'):
+                self._load_real_schema_prefreeze(root, prepared=prepared)
+        with tempfile.TemporaryDirectory(prefix='runtime99-loader-binding-') as tmp:
+            root = Path(tmp)
+            prepared = self._write_real_schema_prefreeze_fixture(root, bad_binding=True)
+            with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_PREFLIGHT_BINDING'):
+                self._load_real_schema_prefreeze(root, bad_binding=True, prepared=prepared)
+        with tempfile.TemporaryDirectory(prefix='runtime99-loader-missing-index-') as tmp:
+            root = Path(tmp)
+            prepared = self._write_real_schema_prefreeze_fixture(root)
+            preflight = json.loads((root / self.PREFLIGHT_REL).read_bytes())
+            (root / preflight['parent_refs']['index']['path']).unlink()
+            with self.assertRaisesRegex(Exception, 'REF_FILE'):
+                self._load_real_schema_prefreeze(root, prepared=prepared)
+
+    def test_rekey_changes_only_three_expected_fields_and_rejects_wrong_parent(self):
+        from campaign import _qualified_runtime99_rekey_manifest
+        parent = self._parent_build()
+        original = copy.deepcopy(parent)
+        result = _qualified_runtime99_rekey_manifest(parent, self.PARENT, '2' * 64, self.AUTHORITY)
+        changed = {key for key in set(parent) | set(result) if parent.get(key) != result.get(key)}
+        self.assertEqual(changed, {'source_freeze_sha256', 'previous_build_manifest_sha256', 'controller_transition'})
+        self.assertEqual(parent, original)
+        self.assertEqual(result['source_freeze_sha256'], '2' * 64)
+        self.assertEqual(result['previous_build_manifest_sha256'], self.PARENT['build_manifest_sha256'])
+        self.assertEqual(result['controller_transition'], {
+            'authority_sha256': self.AUTHORITY, 'parent_build_sha256': self.PARENT['build_manifest_sha256']})
+        wrong = dict(parent, package_sha256='0' * 64)
+        with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_REKEY_IDENTITY'):
+            _qualified_runtime99_rekey_manifest(wrong, self.PARENT, '2' * 64, self.AUTHORITY)
+
+    def test_compiler_input_closure_requires_exact_paths_sizes_and_hashes(self):
+        from actions import digest
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / 'src/worker.rs'
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b'qualified native compiler input')
+            freeze = self._parent_freeze(source)
+            class Gate:
+                @staticmethod
+                def source_rows(value):
+                    return {row['path']: {'path': row['path'], 'bytes': row['bytes'], 'sha256': row['sha256']}
+                            for row in value['artifacts']}
+                @staticmethod
+                def _controller_patch_rows(before, after, patches):
+                    return sorted(path for path in set(before) | set(after) if before.get(path) != after.get(path))
+                @staticmethod
+                def verify_changed_source_bytes(*args):
+                    return None
+            preflight = {'source_patch_map': {}, 'source_patch_paths': []}
+            with patch.object(campaign, 'source_paths', return_value=[source]), \
+                 patch.object(campaign, 'requires_worker_rebuild', return_value=True):
+                inputs, patches = campaign._verify_qualified_runtime99_compiler_closure(
+                    root, Gate, preflight, freeze, freeze)
+                self.assertEqual(inputs, ['src/worker.rs'])
+                self.assertEqual(patches, [])
+                source.write_bytes(b'changed native compiler input')
+                with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_COMPILER_INPUT_CHANGED:src/worker.rs'):
+                    campaign._verify_qualified_runtime99_compiler_closure(root, Gate, preflight, freeze, freeze)
+                source.write_bytes(b'qualified native compiler input')
+                extra = root / 'vendor/new-input.rs'
+                extra.parent.mkdir(parents=True)
+                extra.write_bytes(b'new compiler input')
+                with patch.object(campaign, 'source_paths', return_value=[source, extra]):
+                    with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_COMPILER_INPUT_SET_CHANGED'):
+                        campaign._verify_qualified_runtime99_compiler_closure(root, Gate, preflight, freeze, freeze)
+
+    def test_native_artifact_guard_checks_archives_and_extracted_binaries(self):
+        import zipfile
+        from actions import digest
+        from campaign import _verify_qualified_runtime99_native_artifacts
+        root = self.root
+        artifact = root / 'evidence/build/artifacts/native/lambda'
+        (artifact / 'bootstrap').mkdir(parents=True)
+        (artifact / 'telemetry-extension').mkdir(parents=True)
+        bootstrap = artifact / 'bootstrap/bootstrap'; bootstrap.write_bytes(b'bootstrap-bytes')
+        extension = artifact / 'telemetry-extension/bootstrap'; extension.write_bytes(b'helper-bytes')
+        launcher = artifact.parent / 'telemetry-limit-launcher'; launcher.write_bytes(b'launcher-bytes')
+        worker_zip = artifact.parent / 'worker.zip'
+        with zipfile.ZipFile(worker_zip, 'w') as z:
+            z.writestr('bootstrap', b'bootstrap-bytes')
+        layer_zip = artifact.parent / 'telemetry-layer.zip'
+        with zipfile.ZipFile(layer_zip, 'w') as z:
+            z.writestr('extensions/granular-telemetry', b'launcher-bytes')
+            z.writestr('granular-telemetry/telemetry-extension', b'helper-bytes')
+            z.writestr('granular-telemetry/musl-COPYRIGHT.txt', b'license')
+        launcher_source = root / 'src/bin/telemetry_limit_launcher.c'
+        launcher_source.parent.mkdir(parents=True); launcher_source.write_bytes(b'launcher source')
+        launcher_license = root / 'src/bin/musl-COPYRIGHT.txt'; launcher_license.write_bytes(b'license')
+        parent = {
+            'worker_package_path': str(worker_zip.relative_to(root)), 'package_sha256': digest(worker_zip),
+            'telemetry_layer_path': str(layer_zip.relative_to(root)), 'telemetry_layer_sha256': digest(layer_zip),
+            'lambda_dir': str(artifact.relative_to(root)), 'bootstrap_sha256': digest(bootstrap),
+            'extension_sha256': digest(extension), 'launcher_sha256': digest(launcher),
+            'launcher_source_sha256': digest(launcher_source), 'launcher_license_sha256': digest(launcher_license),
+        }
+        freeze = {'artifacts': [
+            {'path': 'src/bin/telemetry_limit_launcher.c', 'bytes': launcher_source.stat().st_size,
+             'sha256': digest(launcher_source)},
+            {'path': 'src/bin/musl-COPYRIGHT.txt', 'bytes': launcher_license.stat().st_size,
+             'sha256': digest(launcher_license)},
+        ]}
+        verified = _verify_qualified_runtime99_native_artifacts(root, parent, freeze)
+        self.assertEqual(verified['telemetry_helper']['sha256'], digest(extension))
+        self.assertEqual(verified['telemetry_launcher']['sha256'], digest(launcher))
+        launcher.write_bytes(b'tampered launcher')
+        with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_LAUNCHER_HASH'):
+            _verify_qualified_runtime99_native_artifacts(root, parent, freeze)
+
+    def test_special_build_emits_rekey_and_proof_without_compiling(self):
+        from actions import digest
+        from campaign import build, _qualified_runtime99_rekey_manifest
+        root = self.root
+        (root / 'config').mkdir(parents=True)
+        (root / 'config/campaign.json').write_text('{}')
+        source = root / 'src/worker.rs'; source.parent.mkdir(parents=True); source.write_bytes(b'unchanged compiler input')
+        freeze = root / 'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True)
+        freeze_doc = self._parent_freeze(source)
+        freeze.write_text(json.dumps(freeze_doc, sort_keys=True) + '\n')
+        freeze = freeze.resolve()
+        source_freeze_sha = digest(freeze)
+        verified = {'schema_version': 3, 'source_identity': 'fixture'}
+        parent_build = self._parent_build()
+        artifact_root = root / parent_build['worker_package_path']
+        artifact_root.parent.mkdir(parents=True)
+        artifact_root.write_bytes(b'worker package fixture')
+        layer_path = root / parent_build['telemetry_layer_path']
+        layer_path.write_bytes(b'telemetry layer fixture')
+        lambda_root = root / parent_build['lambda_dir']
+        (lambda_root / 'bootstrap').mkdir(parents=True)
+        (lambda_root / 'telemetry-extension').mkdir(parents=True)
+        (lambda_root / 'bootstrap/bootstrap').write_bytes(b'bootstrap fixture')
+        (lambda_root / 'telemetry-extension/bootstrap').write_bytes(b'helper fixture')
+        (lambda_root.parent / 'telemetry-limit-launcher').write_bytes(b'launcher fixture')
+        class Gate:
+            RUNTIME99_SOURCE_PARENT = QualifiedRuntime99ControllerBuildTests.PARENT
+            RUNTIME99_SOURCE_AUTHORITY_SHA256 = QualifiedRuntime99ControllerBuildTests.AUTHORITY
+            @staticmethod
+            def source_rows(value):
+                return {row['path']: {'path': row['path'], 'bytes': row['bytes'], 'sha256': row['sha256']}
+                        for row in value['artifacts']}
+            @staticmethod
+            def _controller_patch_rows(before, after, patches):
+                return sorted(path for path in set(before) | set(after) if before.get(path) != after.get(path))
+            @staticmethod
+            def verify_changed_source_bytes(*args):
+                return None
+            @staticmethod
+            def read_json(root, ref, cap):
+                path = Path(root) / ref['path']; raw = path.read_bytes()
+                if len(raw) != ref['bytes'] or digest(path) != ref['sha256']:
+                    raise AssertionError('strict freeze ref mismatch')
+                return json.loads(raw)
+        proof = {
+            'bridge_status': 'ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION',
+            'bridge_review_ref': {'path': 'Q/prefreeze-review.json', 'bytes': 1, 'sha256': '1' * 64},
+            'staged_manifest_ref': {'path': 'Q/staged.json', 'bytes': 1, 'sha256': '2' * 64},
+            'preflight_result_ref': {'path': 'Q/preflight.json', 'bytes': 1, 'sha256': '3' * 64},
+            'parent_refs': {'freeze': {'path': 'evidence/source/objects/' + self.PARENT['source_freeze_sha256'],
+                                       'bytes': 10, 'sha256': self.PARENT['source_freeze_sha256']},
+                            'build': {'path': 'evidence/qualification/runtime99-parent.json', 'bytes': 10,
+                                      'sha256': self.PARENT['build_manifest_sha256']},
+                            'index': {'path': 'evidence/deployment/generations/index.json', 'bytes': 10,
+                                      'sha256': self.PARENT['deployment_index_sha256']}},
+            'preflight': {'status': 'RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW',
+                          'campaign_admission': False, 'deployment_authorized': False,
+                          'scientific_qualification_reuse': False, 'root_review_pending': True,
+                          'source_patch_map': {}, 'source_patch_paths': [], 'prior_native_proof_refs': [],
+                          'native_artifacts': parent_build},
+            'parent_freeze': freeze_doc, 'parent_build': parent_build,
+            'authority_sha256': self.AUTHORITY, 'hosted_toolchain_ref': parent_build['hosted_toolchain_manifest_ref'],
+        }
+        inventory = {'worker_package': {'path': parent_build['worker_package_path'], 'sha256': parent_build['package_sha256']}}
+        with patch.object(campaign, 'require_verified_sources', return_value=verified), \
+             patch.object(campaign, 'source_identity', return_value=verified), \
+             patch.object(campaign, 'verify_sources', return_value=source_freeze_sha), \
+             patch.object(campaign, 'freeze_sources', return_value=freeze), \
+             patch.object(campaign, 'source_paths', return_value=[source]), \
+             patch.object(campaign, 'requires_worker_rebuild', return_value=True), \
+             patch.object(campaign, '_load_qualified_runtime99_controller_preflight', side_effect=[(Gate, proof), (Gate, proof)]), \
+             patch.object(campaign, '_verify_qualified_runtime99_native_artifacts', side_effect=[inventory, inventory]), \
+             patch.object(campaign, 'subprocess_checked', side_effect=AssertionError('rekey mode must not compile')):
+            receipt = run_action(
+                root, 'build', ['python', 'campaign.py', 'build', '--reuse-qualified-runtime99-controller'],
+                lambda action: build(root, action, reuse_qualified_runtime99_controller=True))
+        manifest_path = root / 'evidence/build/manifest.json'
+        manifest = json.loads(manifest_path.read_bytes())
+        expected = _qualified_runtime99_rekey_manifest(parent_build, self.PARENT, source_freeze_sha, self.AUTHORITY)
+        self.assertEqual(manifest, expected)
+        self.assertEqual(receipt['status'], 'SUCCEEDED')
+        self.assertEqual(Path(receipt['cwd']).resolve(), root.resolve())
+        self.assertEqual(receipt['result']['status'], 'BUILT_NOT_DEPLOYED')
+        self.assertIn(manifest_path.resolve(), [(root / item['path']).resolve() for item in receipt['outputs']])
+        proof_path = root / 'evidence/actions' / receipt['action_id'] / 'qualified-runtime99-controller-rekey-proof.json'
+        self.assertIn(proof_path.resolve(), [(root / item['path']).resolve() for item in receipt['outputs']])
+        proof_doc = json.loads(proof_path.read_bytes())
+        self.assertIs(proof_doc['campaign_admission'], False)
+        self.assertIs(proof_doc['deployment_authorized'], False)
+        self.assertIs(proof_doc['scientific_qualification_reuse'], False)
+        mark_gate(root, 'build', receipt)
+        require_gate(root, 'build')
+        manifest_path.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'GATE_OUTPUT_CHANGED'):
+            require_gate(root, 'build')
+
+    def test_stale_freeze_scalar_refuses_before_loading_proofs_or_writing(self):
+        from campaign import _build_qualified_runtime99_controller_rekey
+        root = self.root
+        freeze = root / 'evidence/source/freeze.json'
+        freeze.parent.mkdir(parents=True)
+        freeze.write_bytes(b'{"artifacts":[]}\n')
+        action_dir = root / 'evidence/actions/build-stale'; action_dir.mkdir(parents=True)
+        verified = {'schema_version': 3, 'source_identity': 'fixture'}
+        with patch.object(campaign, '_load_qualified_runtime99_controller_preflight',
+                          side_effect=AssertionError('stale freeze must fail before proof loading')):
+            with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_FREEZE_DIGEST_MISMATCH'):
+                _build_qualified_runtime99_controller_rekey(root, action_dir, verified, freeze, '0' * 64)
+        self.assertFalse((root / 'evidence/build/manifest.json').exists())
+        self.assertEqual(list(action_dir.iterdir()), [])
+
+    def test_freeze_drift_after_preflight_refuses_before_manifest_write(self):
+        from actions import digest
+        from campaign import _build_qualified_runtime99_controller_rekey
+        root = self.root.resolve()
+        freeze = root / 'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True)
+        freeze.write_text('{"artifacts":[]}\n')
+        original_sha = digest(freeze)
+        action_dir = root / 'evidence/actions/build-drift'; action_dir.mkdir(parents=True)
+        verified = {'schema_version': 3, 'source_identity': 'fixture'}
+        parent_build = self._parent_build()
+        class Gate:
+            RUNTIME99_SOURCE_PARENT = QualifiedRuntime99ControllerBuildTests.PARENT
+            RUNTIME99_SOURCE_AUTHORITY_SHA256 = QualifiedRuntime99ControllerBuildTests.AUTHORITY
+            @staticmethod
+            def read_json(root_arg, ref, cap):
+                return json.loads((Path(root_arg) / ref['path']).read_bytes())
+        proof = {
+            'bridge_review_ref': {'path': 'Q/review.json', 'bytes': 1, 'sha256': '1' * 64},
+            'staged_manifest_ref': {'path': 'Q/staged.json', 'bytes': 1, 'sha256': '2' * 64},
+            'preflight_result_ref': {'path': 'Q/preflight.json', 'bytes': 1, 'sha256': '3' * 64},
+            'parent_refs': {'freeze': {'path': 'evidence/source/objects/parent', 'bytes': 1, 'sha256': '4' * 64},
+                            'build': {'path': 'evidence/build/parent.json', 'bytes': 1, 'sha256': '5' * 64},
+                            'index': {'path': 'evidence/deployment/index.json', 'bytes': 1, 'sha256': '6' * 64}},
+            'preflight': {'native_artifacts': parent_build, 'prior_native_proof_refs': []},
+            'parent_freeze': {'artifacts': []}, 'parent_build': parent_build,
+            'authority_sha256': self.AUTHORITY, 'hosted_toolchain_ref': parent_build['hosted_toolchain_manifest_ref'],
+        }
+        proof['preflight'] = dict(proof['preflight'], native_artifacts=parent_build)
+        def mutate_after_snapshot(*args):
+            freeze.write_text('{"artifacts":[]} \n')
+            return [], []
+        changed_sha = None
+        with patch.object(campaign, '_load_qualified_runtime99_controller_preflight',
+                          side_effect=[(Gate, proof), (Gate, proof)]), \
+             patch.object(campaign, '_verify_qualified_runtime99_compiler_closure', side_effect=mutate_after_snapshot), \
+             patch.object(campaign, '_verify_qualified_runtime99_native_artifacts', return_value={}), \
+             patch.object(campaign, 'source_identity', return_value=verified), \
+             patch.object(campaign, 'verify_sources', side_effect=lambda _: digest(freeze)):
+            with self.assertRaisesRegex(RuntimeError, 'QUALIFIED_RUNTIME99_SOURCE_CHANGED_BEFORE_WRITE'):
+                _build_qualified_runtime99_controller_rekey(root, action_dir, verified, freeze, original_sha)
+        self.assertNotEqual(digest(freeze), original_sha)
+        self.assertFalse((root / 'evidence/build/manifest.json').exists())
+
+    def test_reuse_modes_are_mutually_exclusive_before_any_campaign_io(self):
+        from campaign import build
+        with patch('campaign.require_verified_sources', side_effect=AssertionError('must reject first')):
+            with self.assertRaisesRegex(ValueError, 'BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE'):
+                build(self.root, self.root / 'action', reuse_identical_worker=True,
+                      reuse_qualified_runtime99_controller=True)

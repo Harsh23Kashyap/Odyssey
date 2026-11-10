@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "all_original_identity_and_historical_257_path_assertions_retained": true,
+    "baseline_import_order_error_reproduced": true,
+    "candidate_current_t01_class_passed": true,
+    "candidate_delta_is_only_target_method": true,
+    "candidate_source_hash_matches_result_and_identity": true,
+    "installed_test_source_unchanged": true,
+    "target_method_uses_explicit_production_candidate_for_local_references": true
+  },
+  "decision": "The test-only candidate is suitable for integration preparation. Before installation/freeze, amend the explicit 33-path prefreeze stage manifest and review to bind the new tests/test_auxiliary_schema.py hash; then run the ordinary required local validation and refreshed freeze/build sequence. No verifier relaxation, campaign admission, or scientific evidence is implied.",
+  "findings": [
+    "The test module prepends the staged Python source directory before importing t_witness. Under that ordinary ordering, the historical module has no HISTORICAL_T01_FREEZE_PIN; the saved baseline run reproduces the AttributeError at the original assertion.",
+    "The candidate binds the target method to load_production_t_witness_candidate() and uses that module for candidate identity, validate(), fixed witness refs, and historical freeze/preservation refs. The method retains its current qualification fixture and exact path/hash assertions, including the preserved historical freeze and receipt refs and exclusion of the mutable current freeze path.",
+    "The candidate class log records 9/9 CurrentT01WitnessIntegrationTests passing. This is an isolated source-executed candidate result, not installed full-suite verification."
+  ],
+  "limitations": [
+    "No source files were edited and no tests were run in this review. Candidate/baseline test execution is represented by the pinned saved result and logs.",
+    "The saved harness preserves the real test file origin for CAP-relative fixture lookup and explicitly executes the candidate bytes; it is not an installed full verify-local run.",
+    "No cloud calls, reserve access, gate changes, or scientific admission were performed."
+  ],
+  "not_performed": {
+    "cloud_calls": false,
+    "gate_or_admission_changes": false,
+    "reserve_access": false,
+    "source_mutation": false,
+    "test_execution": false
+  },
+  "pinned_inputs": {
+    "baseline_log": {
+      "bytes": 1173,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/baseline.stderr.log",
+      "sha256": "c3267f711fd0c33b62467d163d5fa6dda9cd0963553879d05e5cfa7180c6be1f"
+    },
+    "candidate_log": {
+      "bytes": 1940,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/candidate.stderr.log",
+      "sha256": "4730b76539eacb9fcc8b7f282910b69d5af818c151eeade82e4a7a460c15fb21"
+    },
+    "candidate_result": {
+      "bytes": 794,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/result.json",
+      "sha256": "83a011f2f8585979dc72e9bb27367dddd25f87a8e7995149cc35b4ad3e4dc5bb"
+    },
+    "candidate_test": {
+      "bytes": 29554,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/test_auxiliary_schema.py",
+      "sha256": "591a20d0e68e5fdc0dc70ba86dcac684c7eed7a7badb63eba7c08151d890fe75"
+    },
+    "installed_production_t_witness": {
+      "path": "python/t_witness.py",
+      "sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+    },
+    "installed_test_at_review": {
+      "bytes": 29491,
+      "path": "tests/test_auxiliary_schema.py",
+      "sha256": "e04e9a2fa01c7a8ebe372dd43f0645f49ea00abda5729222922012465f0cde4f"
+    },
+    "runner": {
+      "bytes": 2965,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/check_origin.py",
+      "sha256": "8d9755abb0af77688ead3feb74bfdc9ce2e3b3e32d6d6f18d837f71fe1efa8d3"
+    },
+    "source_identity": {
+      "bytes": 327,
+      "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/source-identity.json",
+      "sha256": "f31f330ea08a9f58f29ea9db83d9a377bf9f6281e14d814834e1987676f7751c"
+    },
+    "staged_historical_t_witness": {
+      "path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/python/t_witness.py",
+      "sha256": "278946f33cafa41126046a06ac44c13fe1632ba16bf71547440f53298c4e65da"
+    }
+  },
+  "reviewed_utc": "2026-11-10T15:36:20+00:00",
+  "schema_version": 1,
+  "scope": "Read-only review of the single-method t_witness import-origin correction, staged baseline/candidate results, and installed test-source identity.",
+  "status": "INDEPENDENT_REVIEW_PASS_TEST_FIX_CANDIDATE_ONLY"
+}

@@ -1,0 +1,180 @@
+{
+  "allowed_finalization_fields": {
+    "reviewed_by": "Two unique reviewer names.",
+    "reviewed_utc": "Actual timezone-aware UTC timestamp after this review.",
+    "status": {
+      "from": "DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW",
+      "to": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS"
+    }
+  },
+  "attempt_id": "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+  "block": "overhead",
+  "cell_id": "Q3-sf10-m6144-n2-on",
+  "checks": {
+    "closed_prefix_exact_800_800_pair_hash_and_counts": true,
+    "partial_archive_all_declared_objects_full_get_sha": true,
+    "publisher_diff_limited_to_attempt_and_settlement_count": true,
+    "publisher_retains_lock_preconditions_deploy_gate_loader_and_ledger_guard": true,
+    "seven_raw_evidence_bindings_match_proposal": true,
+    "strict_assessor_reproduced_from_exact_local_inputs": true,
+    "trace_remains_excluded_and_no_budget_or_cap_changes": true
+  },
+  "closed_prefix_archive": {
+    "compressed_bytes": 37640805,
+    "compressed_sha256": "a07d8aee6fadfea06b643068c369f2dfc43943c7a71ba8e6a4f62ceaa312f2ad",
+    "dispatches": 800,
+    "outcomes": 800,
+    "raw_bytes": 428879297,
+    "raw_sha256": "77eba1f3733aa904dc8bd5f0ed4b8dc1e8d2aaec7b424284b9040e710e19b700",
+    "record_lines": 1600,
+    "remote_get_provenance": "The archived result reports successful conditional upload and full GET/SHA verification. This review independently hashed and counted the local closed prefix and inspected the saved remote-result record; it did not make a fresh remote request.",
+    "remote_verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED",
+    "version_id": null
+  },
+  "decision": "The draft may be finalized only by changing status from DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW to ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS, and adding reviewed_utc as the actual post-review UTC timestamp and reviewed_by with two unique reviewer names. All other proposal fields and evidence bindings must remain unchanged. Before publication, require the installed strict loader to accept the exact finalized candidate in a disposable root; do not execute the publisher before that preflight. This is an individual acknowledgement only: the failed attempt stays excluded/ineligible and charged; it does not complete or promote the trace, refund budget, change caps, declare infeasibility, authorize dispatch, or auto-acknowledge future losses. Later attempts, if any, must use ordinary budget and existing controls.",
+  "limitations": [
+    "No fresh remote requests were made during this review; remote GET/SHA claims are taken from saved verifier-result records, reconciled against local inventories/hashes/totals.",
+    "Unversioned archived S3 objects have no version ID in the proof record; the checks attest to the returned bytes at verification time.",
+    "No final candidate file existed at review time, and the disposable-root loader preflight has not been run for a finalized candidate.",
+    "No publication or dispatch was performed."
+  ],
+  "not_performed": {
+    "cloud_calls": false,
+    "dispatch": false,
+    "publication": false,
+    "reserve_access": false,
+    "source_gate_ledger_changes": false
+  },
+  "partial_archive": {
+    "all_rows_report": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "bytes": 331394040,
+    "objects": 135,
+    "remote_get_provenance": "The local verifier result records full-object GET and SHA checks for the complete declared inventory. This review inspected and reconciled the local result; it did not make a new cloud request.",
+    "status": "DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE",
+    "trace_chunks": 122,
+    "trace_complete": false
+  },
+  "pinned_inputs": {
+    "active_config": {
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "assessment": {
+      "bytes": 1123,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/assessment.json",
+      "sha256": "9e2e010e8946e64a435bad6fb9f35fba5727e9502853105dedfd3eb92196e3c8"
+    },
+    "closed_prefix_archive_result": {
+      "bytes": 1738,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/historical-prefix-archives-v1/0ec2bb2652a948b584f2216f56b5c9a4/result.json",
+      "sha256": "7f0e9f54698864198b797196d8349469836d4b50dbfcc262304c8f258d56dff3"
+    },
+    "independent_shape_review": {
+      "bytes": 6237,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/independent-shape-review-v1.json",
+      "sha256": "7a6f0fdd387664bd58f61ab43b33f536d36df762a44da16deba6eb249d0b4631"
+    },
+    "installed_controller": {
+      "bytes": 218631,
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "isolation_loader": {
+      "bytes": 2640,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/validate_in_isolation.py",
+      "sha256": "a8be754bbd7668b43850d55de2303a23bf4c1774730f3674fa04f384753684fc"
+    },
+    "partial_archive_proof": {
+      "bytes": 55370,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/archive-check-result.json",
+      "sha256": "2d13cabd80bb201d5ba811fccf7ef485f943891ecdbc36d2102fa7c61f282cda"
+    },
+    "preservation_inputs": {
+      "bytes": 1962,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/preservation-inputs.json",
+      "sha256": "73044d81ea9e9cfcd566aad084100c754fbacbcd69caf7abcc27a8de8a6393e3"
+    },
+    "proposal": {
+      "bytes": 2986,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/proposal.json",
+      "sha256": "48e2d7991688066f442a054ee0f315a1be2b7ebd5d78fdde7c09c84b3a84cbb9"
+    },
+    "publisher": {
+      "bytes": 3089,
+      "path": "Q/settled-recorder-loss-4bef18e4-v1/publish_review_v1.py",
+      "sha256": "1259fee5ea031f9e988413ca4663301e98a697d7104a42c96c0eaac36df001c4"
+    },
+    "source_freeze": {
+      "path": "evidence/source/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    }
+  },
+  "publisher_review": {
+    "candidate_final_exists_at_review": false,
+    "diff_vs_prior_8bb_publisher": "Only target attempt UUID and settled ledger count fields change (635 to 800); campaign lock, launch preconditions, deploy gate, active source/config/freeze pins, excluded-outcome guard, strict loader call, ledger hash invariant, and action input set remain the same.",
+    "isolator_delta_vs_prior": "Same exact-byte disposable-root loader procedure; only target attempt ID and temporary-directory prefix differ.",
+    "publication_guard": "run_action records the publisher/candidate/ledger/review/config/freeze/controller/evidence inputs under the campaign lock; publisher also requires launch preconditions and deploy gate.",
+    "publication_order": "Publisher atomically creates the receipt before invoking the strict loader in its body. Therefore a successful disposable-root exact-byte loader preflight on the finalized candidate is mandatory before executing publisher. The publisher itself remains unexecuted."
+  },
+  "raw_evidence": {
+    "attempted_events": 1916780,
+    "auditor_status": "NOT_RUN",
+    "benchmark_eligible": false,
+    "bindings": {
+      "artifact_index": {
+        "bytes": 22601,
+        "sha256": "549deabd95e84c88e3feade43e7e750162a3e586e8e30f01a94ce26bbd4698b1"
+      },
+      "auditor": {
+        "bytes": 3623,
+        "sha256": "94bfff94482dcbe76b8770eb192ba3da9c0e8a9beef75fc7d06c237c0ce785e6"
+      },
+      "dispatch": {
+        "bytes": 791,
+        "sha256": "6dabbf32ed2738feb6500b728754f4f4837b202649306edf57c427381d622979"
+      },
+      "helper": {
+        "bytes": 1222,
+        "sha256": "fbbb7c9e54500a842a385ccb5ac2d1c4dfe63db272fcba9b6ee54986fe33fa78"
+      },
+      "outcome": {
+        "bytes": 883302,
+        "sha256": "7dc9a32a5523297c0540fcc10819d5e5683091f0063943f0c225ba24db8f6734"
+      },
+      "preservation": {
+        "bytes": 55370,
+        "sha256": "2d13cabd80bb201d5ba811fccf7ef485f943891ecdbc36d2102fa7c61f282cda"
+      },
+      "request": {
+        "bytes": 88100,
+        "sha256": "6dd647b158104c571e6c4cad5317df2d17c9ba054076afcee57940d75f1bc1cd"
+      }
+    },
+    "cleanup_errors": [],
+    "cohort": "excluded",
+    "configured_producer_wait_ms": 100,
+    "counter_balance": true,
+    "hash_convention": "DISPATCH/OUTCOME are exact raw JSON record bytes without line delimiter; other entries are complete raw file bytes.",
+    "helper_partial_capture_and_retention_complete": true,
+    "helper_trace_complete": false,
+    "producer_max_wait_ns": 100054788,
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_correct_and_identity_platform_collector_complete": true,
+    "recorder_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "rejected_events": 66008,
+    "strict_assessor_status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+    "trace_complete": false,
+    "written_events": 1850772
+  },
+  "reviewed_utc": "2026-11-10T14:00:27+00:00",
+  "schema_version": 1,
+  "scope": "Independent bounded final review of the exact settled recorder-loss proposal, assessor inputs, declared partial-object proof, closed 800-pair overhead prefix and publisher/isolator scripts. No publication, cloud call, dispatch, source/gate/ledger mutation, or reserve access.",
+  "status": "INDEPENDENT_FINAL_REVIEW_PASS_DRAFT_MAY_BE_FINALIZED_EXACT_FIELDS_ONLY"
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T14:02:34.967876+00:00",
+  "action": "Publish exact individually reviewed settled-loss acknowledgement through locked receipt-producing publisher; preserve exclusion/charges/caps, no dispatch"
+}

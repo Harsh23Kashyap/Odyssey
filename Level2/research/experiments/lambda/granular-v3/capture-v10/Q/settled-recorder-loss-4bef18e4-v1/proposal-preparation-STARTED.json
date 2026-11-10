@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:56:43.907825+00:00",
+  "action": "Run installed strict assessor against exact raw evidence and full preservation proof; draft only, no publication or query"
+}

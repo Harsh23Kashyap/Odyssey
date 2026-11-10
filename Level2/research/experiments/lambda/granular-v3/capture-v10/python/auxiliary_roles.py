@@ -14,7 +14,9 @@ def sha(path):
 
 
 def bound(root, ref):
-    need(isinstance(ref, dict) and set(ref) == {'path', 'sha256'}, 'T_REFERENCE_FIELDS')
+    need(isinstance(ref, dict) and set(ref) in ({'path', 'sha256'}, {'path', 'sha256', 'bytes'}), 'T_REFERENCE_FIELDS')
+    if 'bytes' in ref:
+        need(type(ref['bytes']) is int and ref['bytes'] >= 0, 'T_REFERENCE_SIZE_INVALID')
     rel = Path(ref['path'])
     need(not rel.is_absolute() and '..' not in rel.parts and not any('reserve' in p or 'confirmation' in p for p in rel.parts), 'T_REFERENCE_SCOPE')
     current = Path(root)
@@ -22,6 +24,8 @@ def bound(root, ref):
         current /= part
         need(not current.is_symlink(), 'T_REFERENCE_SYMLINK')
     need(current.is_file() and sha(current) == ref['sha256'], 'T_REFERENCE_CHANGED')
+    if 'bytes' in ref:
+        need(current.stat().st_size == ref['bytes'], 'T_REFERENCE_SIZE_CHANGED')
     return current
 
 
@@ -141,11 +145,11 @@ def t_witness_artifact_refs(qualification):
 def qualification_artifacts(root, config, manifest_path):
     need(str(manifest_path) == T_MANIFEST, 'T_QUALIFICATION_MANIFEST_PATH')
     from deployment_generation import resolve_generation, load_generation_index
-    from controller import build_artifact_path, resolve_controller_generation, platform_capture_mode
+    from controller import build_artifact_path, resolve_operation_generation, platform_capture_mode
     from worker_roles import load_output_role, select_worker_role
     worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation, _ = resolve_controller_generation(root, config, worker, layer)
+    generation, _ = resolve_operation_generation(root, config, worker, layer, purpose='auxiliary')
     index = load_generation_index(generation, config)
     identity = {'source_freeze_sha256': generation.source_freeze_sha256, 'build_manifest_sha256': generation.build_manifest_sha256, 'worker_package_sha256': generation.worker_package_sha256, 'telemetry_layer_sha256': generation.telemetry_layer_sha256, 'telemetry_layer_arn': (index.get('telemetry_layer') or {}).get('arn')}
     workloads = json.loads((Path(root) / 'config/workloads.json').read_bytes())
@@ -181,7 +185,7 @@ def qualification_artifacts(root, config, manifest_path):
     refs += evidence
     by_path = {}
     for reference in refs:
-        need(isinstance(reference, dict) and set(reference) == {'path', 'sha256'}, 'T_REFERENCE_FIELDS')
+        need(isinstance(reference, dict) and set(reference) in ({'path', 'sha256'}, {'path', 'sha256', 'bytes'}), 'T_REFERENCE_FIELDS')
         key = Path(reference['path']).as_posix()
         previous = by_path.get(key)
         need(previous is None or previous['sha256'] == reference['sha256'],

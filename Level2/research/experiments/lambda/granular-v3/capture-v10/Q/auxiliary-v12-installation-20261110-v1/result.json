@@ -1,0 +1,114 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_build_unchanged": true,
+  "canonical_freeze_unchanged": true,
+  "completed_utc": "2026-11-10T14:34:50.665052+00:00",
+  "deployment_authorized": false,
+  "installed": [
+    "python/auxiliary_roles.py",
+    "python/campaign.py",
+    "python/current_native_qualification_transition.py",
+    "python/readiness_cell_cap_extension.py",
+    "python/runtime99_controller_bridge.py",
+    "tests/test_auxiliary_schema.py",
+    "tests/test_campaign.py"
+  ],
+  "next": "Actual installed bridge replay, full local verification, source freeze, qualified-runtime99 controller build, final source/bridge/cap verifiers and ordinary gates before any dispatch",
+  "preimages": [
+    {
+      "bytes": 12695,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/python/auxiliary_roles.py",
+      "sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d"
+    },
+    {
+      "bytes": 119737,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/python/campaign.py",
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    },
+    {
+      "bytes": 81611,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/python/current_native_qualification_transition.py",
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "bytes": 40114,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/python/readiness_cell_cap_extension.py",
+      "sha256": "d3c7394518ba73a4c6b68ebdd282e3e7e7469127ad1114e01ecbc45b05bb29d6"
+    },
+    {
+      "bytes": 32773,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/python/runtime99_controller_bridge.py",
+      "sha256": "c1d4b700e6eac0ac2af1745de7ef17215cd5177930f0ad489437a3e56cd97e68"
+    },
+    {
+      "bytes": 21642,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/tests/test_auxiliary_schema.py",
+      "sha256": "12139c0af5afe1df2da5d24e2efc7e3de55dd8d8119b7d9203481e88bfa44037"
+    },
+    {
+      "bytes": 84869,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/tests/test_campaign.py",
+      "sha256": "21039c3212a93f20e43eeffac0da8047fffd0d843bea976d8a0efd5e3d3bd899"
+    },
+    {
+      "bytes": 15148868,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/evidence/source/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    },
+    {
+      "bytes": 12278,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/evidence/build/manifest.json",
+      "sha256": "ac9375302948882f61b84f4f32bfc9639458b0b9bf626f2a8a56d4f605e0228c"
+    },
+    {
+      "bytes": 3872,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-activation-v11.json",
+      "sha256": "442a50c5dc3e6cad56cea9417d3575659803c3d3dd5eeeb7dd53a10b27eeebf5"
+    },
+    {
+      "bytes": 12525,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-candidate-v11.json",
+      "sha256": "0265dbd64c474580536f785977c63acf779c9ed0d9c922b5233ecb694b27aa93"
+    },
+    {
+      "bytes": 3648,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/bridge/bridge-root-review-v11.json",
+      "sha256": "86a761db118217f4673b2846b04ded0c56d29f7433c58e610d001ded96fc8e96"
+    },
+    {
+      "bytes": 3787,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/activation-v11.json",
+      "sha256": "5f88a773630d7a4ea08dbccec1771378b65ecd9290df18effd9634da37afe05a"
+    },
+    {
+      "bytes": 10119,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/candidate-v11.json",
+      "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+    },
+    {
+      "bytes": 4130,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/root-review-v11.json",
+      "sha256": "9ecc421ee5be52e0b8cf57788041b87f1b42ce8d73c00f6b61b61142f7249a32"
+    },
+    {
+      "bytes": 30441,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-contract-candidate-v11.json",
+      "sha256": "93174b3d43ff80beda18bf8e9788f45b12aaf1c12a418e47193920c995222a35"
+    },
+    {
+      "bytes": 24157,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-transition-candidate-v11.json",
+      "sha256": "b4fc96997b37c5997c9cf6fa4ce3f6cd0a41f80fa6065a6c653a074e3a8258ee"
+    },
+    {
+      "bytes": 20866,
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/source-transition/source-transition-root-review-v11.json",
+      "sha256": "1bcf61319918323edd094a90d87093e44efa9ef4f836d622b6a706fad8d966b9"
+    }
+  ],
+  "query_invoked": false,
+  "review_path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/prefreeze-source-root-review-v1.json",
+  "review_sha256": "acf786dcf80e93f67ee3b424a99b9f411674af6fd01017cd4988e9c836a75f35",
+  "schema_version": 1,
+  "status": "SEVEN_REVIEWED_SOURCES_INSTALLED_PREFREEZE_REVIEW_PUBLISHED_NOT_ADMITTED"
+}

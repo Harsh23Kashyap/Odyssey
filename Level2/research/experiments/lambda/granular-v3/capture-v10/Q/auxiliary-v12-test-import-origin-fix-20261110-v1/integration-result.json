@@ -1,0 +1,29 @@
+{
+  "bridge_status": "ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_build_changed": false,
+  "canonical_freeze_changed": false,
+  "changed_source_paths": [
+    "tests/test_auxiliary_schema.py"
+  ],
+  "completed_utc": "2026-11-10T16:03:42.129445+00:00",
+  "new_test_ref": {
+    "bytes": 29554,
+    "path": "tests/test_auxiliary_schema.py",
+    "sha256": "591a20d0e68e5fdc0dc70ba86dcac684c7eed7a7badb63eba7c08151d890fe75"
+  },
+  "next": "Ordinary prepare, references and full verify-local before freeze/build and final admission",
+  "query_invoked": false,
+  "review_ref": {
+    "bytes": 22358,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/prefreeze-source-root-review-v1.json",
+    "sha256": "81170ddefb17e69c6a49dd678e0e77efd75b50bfd6c0661849d1d1530575cb97"
+  },
+  "schema_version": 1,
+  "stage_ref": {
+    "bytes": 18909,
+    "path": "Q/auxiliary-v12-test-import-origin-fix-20261110-v1/amended-source-plan/stage-manifest.json",
+    "sha256": "30b298299592909dd15b888ac3c966b95eb10e894d246fdc5019e8581ddae7b8"
+  },
+  "status": "TEST_ORIGIN_FIX_INSTALLED_EXPLICIT_PLAN_AMENDED_BRIDGE_PASSED_NOT_ADMITTED"
+}

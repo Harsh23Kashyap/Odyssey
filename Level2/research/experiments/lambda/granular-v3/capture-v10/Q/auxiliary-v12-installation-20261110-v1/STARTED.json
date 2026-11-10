@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T14:32:44.433429+00:00",
+  "action": "Guarded installation of only seven reviewed controller/test files and exact prepared prefreeze review; preserve preimages, no canonical freeze/build change and no query dispatch"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "FAILED_BEFORE_ACTION_START",
+  "recorded_utc": "2026-11-10T14:36:26.942194+00:00",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/campaign.py",
+    "references"
+  ],
+  "exit_code": 1,
+  "error": "FileNotFoundError: Q/recorder-backpressure-review-20261109-v1/activation-v12/cap (configuration -> approved_absolute_cell_caps -> apply_readiness_cell_cap_extension -> _tri_validate_candidate)",
+  "next_dependency": "Resolve reviewed prefreeze configuration/cap metadata sequencing without fabricating approval, fallback or final build/freeze identities. No new dispatch until ordinary gates pass.",
+  "query_invoked": false,
+  "action_started_receipt_created": false
+}

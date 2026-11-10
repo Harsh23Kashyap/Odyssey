@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "CANDIDATE_FINALIZED_NOT_PUBLISHED",
+  "completed_utc": "2026-11-10T14:02:22.240202+00:00",
+  "changed_fields": [
+    "reviewed_by",
+    "reviewed_utc",
+    "status"
+  ],
+  "candidate_sha256": "34a57dfbad45a08e76c9cf5f551f155fba0552acd03209ad3630c44e7f93dd5d",
+  "live_receipt_written": false,
+  "query_invoked": false
+}

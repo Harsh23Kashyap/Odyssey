@@ -1,0 +1,29 @@
+{
+  "activation_issued": false,
+  "bootstrap_ref": {
+    "bytes": 10119,
+    "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/cap/bootstrap-candidate-v12.json",
+    "sha256": "97841cf2d0e69450bee9348fe95e3926ddf1dd0e2f603b5c317be1b9128d21f2"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "changed_source_pins": [
+    "python/runtime99_controller_bridge.py"
+  ],
+  "changed_top_level_fields": [
+    "source_pins"
+  ],
+  "completed_utc": "2026-11-10T15:03:15.552729+00:00",
+  "dispatch_authorized": false,
+  "existing_owner_consent_verified": true,
+  "new_three_cell_caps_activated": false,
+  "next": "Ordinary references/local verification/freeze/build; future final v12 cap candidate, independent review and activation still required before dispatch",
+  "parent_ref": {
+    "path": "Q/auxiliary-source-transition-v12-preparation-20261110-v1/v11-metadata-preimages/cap/candidate-v11.json",
+    "sha256": "5519ecf2250e391cb54c4a710fde517c96deadbd57daba561e523645dcf259a8"
+  },
+  "query_invoked": false,
+  "returned_cap_map_equals_current_base": true,
+  "review_issued": false,
+  "schema_version": 1,
+  "status": "INERT_BOOTSTRAP_CAP_VALIDATED_AND_PUBLISHED_NO_EXTENSION_ACTIVATED"
+}

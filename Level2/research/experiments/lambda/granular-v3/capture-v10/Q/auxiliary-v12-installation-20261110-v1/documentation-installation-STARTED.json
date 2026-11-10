@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T15:05:40.731690+00:00",
+  "action": "Update canonical current state to actual installed, not yet verified/frozen v12 source and live full verification",
+  "journal_before_sha256": "410a5682d88a82b6f0fcf52c1d524eeae6f2dfff66f7457ea0a44cdcf7d23062"
+}

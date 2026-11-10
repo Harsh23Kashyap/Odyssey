@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T16:02:47.909839+00:00",
+  "action": "Amend exact 33-path prefreeze source plan for independently reviewed single-method test-origin fix; retain prior review/test bytes, install test only, rerun actual bridge; no dispatch or admission"
+}

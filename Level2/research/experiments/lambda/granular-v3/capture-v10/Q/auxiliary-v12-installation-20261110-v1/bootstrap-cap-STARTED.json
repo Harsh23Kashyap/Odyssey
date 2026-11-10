@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T15:02:46.807730+00:00",
+  "action": "Prepare and validate inert v12 bootstrap candidate under installed pending-review path, preserving original owner scope and granting no cap extensions or dispatch authority"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "BASELINE_IMPORT_ORDER_ERROR_REPRODUCED_CANDIDATE_CLASS_PASSED",
+  "completed_utc": "2026-11-10T15:34:40.277296+00:00",
+  "candidate_tests": 9,
+  "baseline_expected_errors": 1,
+  "historical_global_module": {
+    "path": "Q/runtime99-v8-controller-transition-v1/source-contract/staged/python/t_witness.py",
+    "sha256": "278946f33cafa41126046a06ac44c13fe1632ba16bf71547440f53298c4e65da"
+  },
+  "candidate_sha256": "591a20d0e68e5fdc0dc70ba86dcac684c7eed7a7badb63eba7c08151d890fe75",
+  "installed_source_unchanged": true,
+  "cloud_calls": 0,
+  "reserve_accessed": false,
+  "boundary": "Source-executed staged test bytes with original file origin for fixture lookup; not installed full-suite verification"
+}

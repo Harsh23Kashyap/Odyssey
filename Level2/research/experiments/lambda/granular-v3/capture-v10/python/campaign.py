@@ -3,9 +3,10 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import sys
 import stat
@@ -570,13 +571,375 @@ def verify_local(root, directory, reuse_identical_native_tests=False):
     return {'status': status, 'artifact_paths': artifacts}
 
 
-def build(root, directory, reuse_identical_worker=False):
+def _runtime99_regular_path(root, relative, directory=False):
+    """Resolve a campaign relative path without following links or escaping root."""
+    if not isinstance(relative, str) or not relative or "\\" in relative:
+        raise RuntimeError("QUALIFIED_RUNTIME99_PATH_INVALID")
+    rel = PurePosixPath(relative)
+    if rel.is_absolute() or rel.as_posix() != relative or any(part in ("", ".", "..") for part in rel.parts):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PATH_INVALID")
+    root = Path(root).resolve(strict=True)
+    current = root
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            raise RuntimeError("QUALIFIED_RUNTIME99_PATH_SYMLINK:" + relative)
+    if directory:
+        if not current.is_dir():
+            raise RuntimeError("QUALIFIED_RUNTIME99_DIRECTORY_REQUIRED:" + relative)
+    elif not current.is_file() or not stat.S_ISREG(current.stat().st_mode):
+        raise RuntimeError("QUALIFIED_RUNTIME99_REGULAR_FILE_REQUIRED:" + relative)
+    if not current.resolve(strict=True).is_relative_to(root):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PATH_ESCAPE:" + relative)
+    return current
+
+
+def _load_campaign_root_module(root, relative, module_name):
+    path = _runtime99_regular_path(root, relative)
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("QUALIFIED_RUNTIME99_MODULE_SPEC:" + relative)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if Path(module.__file__).resolve(strict=True) != path.resolve(strict=True):
+        raise RuntimeError("QUALIFIED_RUNTIME99_MODULE_ORIGIN:" + relative)
+    return module
+
+
+def _load_qualified_runtime99_controller_preflight(root):
+    """Replay the exact root-reviewed prefreeze proof through root-owned modules."""
+    root = Path(root).resolve(strict=True)
+    adoption = _load_campaign_root_module(
+        root, "python/hosted_native_adoption/hosted_native_adoption_candidate.py",
+        "qualified_runtime99_root_adoption_candidate")
+    gate = _load_campaign_root_module(
+        root, "python/current_native_qualification_transition.py",
+        "qualified_runtime99_root_transition_gate")
+    if not callable(getattr(adoption, "runtime99_controller_source_bridge", None)):
+        raise RuntimeError("QUALIFIED_RUNTIME99_BRIDGE_HELPER_MISSING")
+    bridge = adoption.runtime99_controller_source_bridge(root)
+    if (bridge.get("status") != "ROOT_REVIEWED_RUNTIME99_PREFREEZE_SOURCE_PLAN_VERIFIED_NOT_ADMISSION"
+            or bridge.get("campaign_admission") is not False
+            or bridge.get("deployment_authorized") is not False):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFREEZE_BRIDGE_STATE")
+    review_ref = bridge.get("review_ref")
+    review = gate.read_json(root, review_ref, 2 * 1024 * 1024)
+    if (review.get("schema") != "runtime99-controller-prefreeze-source-plan-root-review-v1"
+            or review.get("status") != "ROOT_REVIEWED_RUNTIME99_CONTROLLER_PREFREEZE_SOURCE_PLAN"
+            or review.get("campaign_admission") is not False
+            or review.get("deployment_authorized") is not False
+            or review.get("dispatch_authorized") is not False
+            or review.get("query_invoked") is not False):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFREEZE_REVIEW_STATE")
+    staged_ref = review.get("staged_manifest_ref")
+    result_ref = review.get("preflight_result_ref")
+    staged_manifest = gate.read_json(root, staged_ref, 4 * 1024 * 1024)
+    preflight = gate.read_json(root, result_ref, 4 * 1024 * 1024)
+    if (preflight.get("status") != "RUNTIME99_CONTROLLER_SUCCESSOR_PREFLIGHT_VALIDATED_PENDING_ROOT_REVIEW"
+            or preflight.get("campaign_admission") is not False
+            or preflight.get("deployment_authorized") is not False
+            or preflight.get("scientific_qualification_reuse") is not False
+            or preflight.get("root_review_pending") is not True):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFLIGHT_STATE")
+    if (review.get("parent_runtime") != gate.RUNTIME99_SOURCE_PARENT
+            or review.get("allowed_source_paths") != preflight.get("source_patch_paths")
+            or review.get("source_patch_map") != preflight.get("source_patch_map")
+            or review.get("native_parent_proof_refs") != preflight.get("prior_native_proof_refs")
+            or bridge.get("source_patch_paths") != preflight.get("source_patch_paths")
+            or bridge.get("source_patch_map") != preflight.get("source_patch_map")):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFLIGHT_BINDING")
+    if (staged_manifest.get("status") != "RUNTIME99_V8_COMPOSITE_SOURCE_CANDIDATE_PENDING_REVIEW"
+            or staged_manifest.get("parent_freeze_sha256") != gate.RUNTIME99_SOURCE_PARENT["source_freeze_sha256"]):
+        raise RuntimeError("QUALIFIED_RUNTIME99_STAGED_MANIFEST_STATE")
+    parent_refs = preflight.get("parent_refs")
+    if not isinstance(parent_refs, dict) or set(parent_refs) != {"freeze", "build", "index"}:
+        raise RuntimeError("QUALIFIED_RUNTIME99_PARENT_REF_SET")
+    parent_identity = gate.RUNTIME99_SOURCE_PARENT
+    expected_index_path = ("evidence/deployment/generations/" + parent_identity["source_freeze_sha256"]
+                           + "/" + parent_identity["build_manifest_sha256"] + "/index.json")
+    expected_build_path = ("evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/"
+                           "candidate-v1/runtime99-parent-v1/build-manifest.json")
+    if (parent_refs["freeze"].get("path") != "evidence/source/objects/" + parent_identity["source_freeze_sha256"]
+            or parent_refs["freeze"].get("sha256") != parent_identity["source_freeze_sha256"]
+            or parent_refs["build"].get("path") != expected_build_path
+            or parent_refs["build"].get("sha256") != parent_identity["build_manifest_sha256"]
+            or parent_refs["index"].get("path") != expected_index_path
+            or parent_refs["index"].get("sha256") != parent_identity["deployment_index_sha256"]
+            or preflight.get("runtime_parent") != parent_identity):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PARENT_IDENTITY")
+    parent_freeze = gate.read_json(root, parent_refs["freeze"], 32 * 1024 * 1024)
+    parent_build = gate.read_json(root, parent_refs["build"], 2 * 1024 * 1024)
+    parent_index = gate.validate_deployment(root, parent_refs["index"], {
+        "source_freeze_sha256": parent_identity["source_freeze_sha256"],
+        "build_manifest_sha256": parent_identity["build_manifest_sha256"],
+        "worker_package_sha256": parent_identity["worker_package_sha256"],
+        "telemetry_layer_sha256": parent_identity["telemetry_layer_sha256"],
+        "function_prefix": parent_identity["function_prefix"],
+    })
+    if (preflight.get("native_artifacts") != parent_build
+            or parent_build.get("source_freeze_sha256") != parent_identity["source_freeze_sha256"]
+            or parent_build.get("package_sha256") != parent_identity["worker_package_sha256"]
+            or parent_build.get("telemetry_layer_sha256") != parent_identity["telemetry_layer_sha256"]
+            or parent_index.get("generation") != {
+                "source_freeze_sha256": parent_identity["source_freeze_sha256"],
+                "build_manifest_sha256": parent_identity["build_manifest_sha256"],
+                "worker_package_sha256": parent_identity["worker_package_sha256"],
+                "telemetry_layer_sha256": parent_identity["telemetry_layer_sha256"],
+                "function_prefix": parent_identity["function_prefix"],
+            }):
+        raise RuntimeError("QUALIFIED_RUNTIME99_NATIVE_PARENT_MISMATCH")
+    hosted_ref = parent_build.get("hosted_toolchain_manifest_ref")
+    hosted_toolchain = gate.read_json(root, hosted_ref, 2 * 1024 * 1024)
+    proof_refs = preflight.get("prior_native_proof_refs")
+    if (not isinstance(hosted_ref, dict) or set(hosted_ref) != {"path", "bytes", "sha256"}
+            or hosted_toolchain.get("schema") != "hosted-native-build-linux-toolchain-v1"
+            or hosted_toolchain.get("status") != "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN"
+            or hosted_toolchain.get("host_target") != "x86_64-unknown-linux-gnu"
+            or (parent_build.get("build_toolchain") or {}).get("host_target") != "x86_64-unknown-linux-gnu"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_HOSTED_TOOLCHAIN_PROOF")
+    gate_raw = _runtime99_regular_path(root, "python/current_native_qualification_transition.py").read_bytes()
+    authority = gate.normalized_runtime99_gate_sha256(gate_raw)
+    if authority != gate.RUNTIME99_SOURCE_AUTHORITY_SHA256:
+        raise RuntimeError("QUALIFIED_RUNTIME99_NORMALIZED_AUTHORITY_MISMATCH")
+    return gate, {
+        "bridge_status": bridge["status"], "bridge_review_ref": review_ref,
+        "staged_manifest_ref": staged_ref, "preflight_result_ref": result_ref,
+        "preflight": preflight, "parent_refs": parent_refs,
+        "parent_freeze": parent_freeze, "parent_build": parent_build,
+        "parent_index": parent_index, "hosted_toolchain_ref": hosted_ref,
+        "authority_sha256": authority,
+    }
+
+
+def _verify_qualified_runtime99_compiler_closure(root, gate, preflight, parent_freeze, current_freeze):
+    parent_rows = gate.source_rows(parent_freeze)
+    current_rows = gate.source_rows(current_freeze)
+    declared = preflight.get("source_patch_map")
+    patch_paths = gate._controller_patch_rows(parent_rows, current_rows, declared)
+    if patch_paths != preflight.get("source_patch_paths"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PATCH_PLAN_CHANGED")
+    for relative in patch_paths:
+        gate.verify_changed_source_bytes(root, [relative], current_rows)
+    root = Path(root).resolve(strict=True)
+    parent_inputs = {relative for relative in parent_rows
+                     if requires_worker_rebuild(root, root / relative)}
+    source_paths_now = source_paths(root, allow_pending_approvals=True)
+    current_inputs_list = [str(Path(path).resolve(strict=True).relative_to(root))
+                           for path in source_paths_now if requires_worker_rebuild(root, path)]
+    current_inputs = set(current_inputs_list)
+    if len(current_inputs_list) != len(current_inputs) or current_inputs != parent_inputs:
+        raise RuntimeError("QUALIFIED_RUNTIME99_COMPILER_INPUT_SET_CHANGED")
+    for relative in sorted(parent_inputs):
+        before = parent_rows[relative]
+        after = current_rows.get(relative)
+        path = _runtime99_regular_path(root, relative)
+        if (after is None or after.get("bytes") != before.get("bytes")
+                or after.get("sha256") != before.get("sha256")
+                or path.stat().st_size != before.get("bytes") or digest(path) != before.get("sha256")):
+            raise RuntimeError("QUALIFIED_RUNTIME99_COMPILER_INPUT_CHANGED:" + relative)
+    return sorted(parent_inputs), patch_paths
+
+
+def _stream_sha256(stream):
+    hasher = hashlib.sha256()
+    while True:
+        chunk = stream.read(1024 * 1024)
+        if not chunk:
+            break
+        hasher.update(chunk)
+    return hasher.hexdigest()
+
+
+def _zip_member_sha256(path, member, archive_label):
+    try:
+        with zipfile.ZipFile(path, "r") as bundle:
+            names = bundle.namelist()
+            if len(names) != len(set(names)) or names.count(member) != 1:
+                raise RuntimeError("QUALIFIED_RUNTIME99_ZIP_MEMBER_SET:" + archive_label)
+            info = bundle.getinfo(member)
+            if info.is_dir():
+                raise RuntimeError("QUALIFIED_RUNTIME99_ZIP_MEMBER_DIRECTORY:" + archive_label)
+            with bundle.open(info, "r") as stream:
+                return _stream_sha256(stream)
+    except (OSError, zipfile.BadZipFile, KeyError) as exc:
+        raise RuntimeError("QUALIFIED_RUNTIME99_ARCHIVE_INVALID:" + archive_label) from exc
+
+
+def _verify_qualified_runtime99_native_artifacts(root, parent_build, parent_freeze):
+    root = Path(root).resolve(strict=True)
+    package = _runtime99_regular_path(root, parent_build.get("worker_package_path"))
+    layer = _runtime99_regular_path(root, parent_build.get("telemetry_layer_path"))
+    if digest(package) != parent_build.get("package_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_WORKER_PACKAGE_HASH")
+    if digest(layer) != parent_build.get("telemetry_layer_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_TELEMETRY_LAYER_HASH")
+    lambda_rel = parent_build.get("lambda_dir")
+    lambda_dir = _runtime99_regular_path(root, lambda_rel, directory=True)
+    bootstrap_rel = (PurePosixPath(lambda_rel) / "bootstrap/bootstrap").as_posix()
+    extension_rel = (PurePosixPath(lambda_rel) / "telemetry-extension/bootstrap").as_posix()
+    launcher_rel = (PurePosixPath(lambda_rel).parent / "telemetry-limit-launcher").as_posix()
+    bootstrap = _runtime99_regular_path(root, bootstrap_rel)
+    extension = _runtime99_regular_path(root, extension_rel)
+    launcher = _runtime99_regular_path(root, launcher_rel)
+    if digest(bootstrap) != parent_build.get("bootstrap_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_BOOTSTRAP_HASH")
+    if digest(extension) != parent_build.get("extension_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_EXTENSION_HELPER_HASH")
+    if digest(launcher) != parent_build.get("launcher_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_LAUNCHER_HASH")
+    if _zip_member_sha256(package, "bootstrap", "worker") != parent_build.get("bootstrap_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_WORKER_BOOTSTRAP_MEMBER_HASH")
+    if _zip_member_sha256(layer, "granular-telemetry/telemetry-extension", "layer") != parent_build.get("extension_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_LAYER_HELPER_MEMBER_HASH")
+    if _zip_member_sha256(layer, "extensions/granular-telemetry", "layer") != parent_build.get("launcher_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_LAYER_LAUNCHER_MEMBER_HASH")
+    if _zip_member_sha256(layer, "granular-telemetry/musl-COPYRIGHT.txt", "layer") != parent_build.get("launcher_license_sha256"):
+        raise RuntimeError("QUALIFIED_RUNTIME99_LAYER_LICENSE_MEMBER_HASH")
+    parent_rows = {row["path"]: row for row in parent_freeze.get("artifacts", [])}
+    for relative, manifest_field in (("src/bin/telemetry_limit_launcher.c", "launcher_source_sha256"),
+                                    ("src/bin/musl-COPYRIGHT.txt", "launcher_license_sha256")):
+        row = parent_rows.get(relative)
+        path = _runtime99_regular_path(root, relative)
+        if (not isinstance(row, dict) or row.get("sha256") != parent_build.get(manifest_field)
+                or row.get("bytes") != path.stat().st_size or digest(path) != row.get("sha256")):
+            raise RuntimeError("QUALIFIED_RUNTIME99_LAUNCHER_INPUT_CHANGED:" + relative)
+    return {
+        "worker_package": {"path": str(package.relative_to(root)), "bytes": package.stat().st_size,
+                           "sha256": digest(package)},
+        "worker_bootstrap": {"path": str(bootstrap.relative_to(root)), "bytes": bootstrap.stat().st_size,
+                             "sha256": digest(bootstrap)},
+        "telemetry_layer": {"path": str(layer.relative_to(root)), "bytes": layer.stat().st_size,
+                            "sha256": digest(layer)},
+        "telemetry_helper": {"path": str(extension.relative_to(root)), "bytes": extension.stat().st_size,
+                             "sha256": digest(extension)},
+        "telemetry_launcher": {"path": str(launcher.relative_to(root)), "bytes": launcher.stat().st_size,
+                               "sha256": digest(launcher)},
+    }
+
+
+def _qualified_runtime99_rekey_manifest(parent_build, parent_identity, successor_freeze_sha256, authority_sha256):
+    if (not isinstance(parent_build, dict)
+            or parent_identity.get("build_manifest_sha256") != "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+            or parent_identity.get("source_freeze_sha256") != "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084"
+            or parent_build.get("source_freeze_sha256") != parent_identity.get("source_freeze_sha256")
+            or parent_build.get("package_sha256") != parent_identity.get("worker_package_sha256")
+            or parent_build.get("telemetry_layer_sha256") != parent_identity.get("telemetry_layer_sha256")
+            or not isinstance(successor_freeze_sha256, str) or len(successor_freeze_sha256) != 64
+            or any(c not in "0123456789abcdef" for c in successor_freeze_sha256)
+            or not isinstance(authority_sha256, str) or len(authority_sha256) != 64
+            or any(c not in "0123456789abcdef" for c in authority_sha256)):
+        raise RuntimeError("QUALIFIED_RUNTIME99_REKEY_IDENTITY")
+    result = dict(parent_build)
+    result["source_freeze_sha256"] = successor_freeze_sha256
+    result["previous_build_manifest_sha256"] = parent_identity["build_manifest_sha256"]
+    result["controller_transition"] = {
+        "authority_sha256": authority_sha256,
+        "parent_build_sha256": parent_identity["build_manifest_sha256"],
+    }
+    return result
+
+
+def _build_qualified_runtime99_controller_rekey(root, directory, verified, freeze, source_freeze_sha256):
+    root_lexical = Path(os.path.abspath(Path(root)))
+    root = Path(root).resolve(strict=True)
+    freeze_arg = Path(freeze)
+    freeze_lexical = (Path(os.path.abspath(freeze_arg)) if freeze_arg.is_absolute()
+                      else root_lexical / freeze_arg)
+    try:
+        freeze_rel = freeze_lexical.relative_to(root_lexical).as_posix()
+    except ValueError as exc:
+        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE") from exc
+    try:
+        freeze_path = _runtime99_regular_path(root, freeze_rel)
+    except RuntimeError as exc:
+        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE") from exc
+    if not freeze_path.is_relative_to(root):
+        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_PATH_SCOPE")
+    if digest(freeze_path) != source_freeze_sha256:
+        raise RuntimeError("QUALIFIED_RUNTIME99_FREEZE_DIGEST_MISMATCH")
+    freeze = freeze_path
+    gate, proof = _load_qualified_runtime99_controller_preflight(root)
+    parent_identity = gate.RUNTIME99_SOURCE_PARENT
+    parent_build = proof["parent_build"]
+    preflight = proof["preflight"]
+    current_freeze = gate.read_json(root, {"path": freeze_rel, "bytes": Path(freeze).stat().st_size,
+                                            "sha256": digest(freeze)}, 32 * 1024 * 1024)
+    compiler_inputs, patch_paths = _verify_qualified_runtime99_compiler_closure(
+        root, gate, preflight, proof["parent_freeze"], current_freeze)
+    native_artifacts = _verify_qualified_runtime99_native_artifacts(
+        root, parent_build, proof["parent_freeze"])
+    successor_build = _qualified_runtime99_rekey_manifest(
+        parent_build, parent_identity, source_freeze_sha256, proof["authority_sha256"])
+    if preflight.get("native_artifacts") != parent_build:
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFLIGHT_NATIVE_BUILD_CHANGED")
+
+    second_gate, second_proof = _load_qualified_runtime99_controller_preflight(root)
+    if (second_proof != proof
+            or second_gate.RUNTIME99_SOURCE_PARENT != parent_identity
+            or second_gate.RUNTIME99_SOURCE_AUTHORITY_SHA256 != proof["authority_sha256"]):
+        raise RuntimeError("QUALIFIED_RUNTIME99_PREFLIGHT_CHANGED_BEFORE_WRITE")
+    if (source_identity(root, allow_pending_approvals=True) != verified
+            or verify_sources(root) != source_freeze_sha256
+            or digest(freeze) != source_freeze_sha256):
+        raise RuntimeError("QUALIFIED_RUNTIME99_SOURCE_CHANGED_BEFORE_WRITE")
+    _verify_qualified_runtime99_native_artifacts(root, parent_build, proof["parent_freeze"])
+    manifest_path = root / "evidence/build/manifest.json"
+    history = root / "evidence/build/history"
+    action_dir_arg = Path(directory)
+    if action_dir_arg.is_symlink():
+        raise RuntimeError("QUALIFIED_RUNTIME99_ACTION_DIRECTORY_SCOPE")
+    action_dir = action_dir_arg.resolve(strict=True)
+    if not action_dir.is_relative_to(root):
+        raise RuntimeError("QUALIFIED_RUNTIME99_ACTION_DIRECTORY_SCOPE")
+    proof_path = action_dir / "qualified-runtime99-controller-rekey-proof.json"
+    if proof_path.is_symlink() or proof_path.exists():
+        raise RuntimeError("QUALIFIED_RUNTIME99_PROOF_OUTPUT_EXISTS")
+    supersede_json(manifest_path, successor_build, history)
+    manifest_ref = {"path": str(manifest_path.relative_to(root)), "bytes": manifest_path.stat().st_size,
+                    "sha256": digest(manifest_path)}
+    proof_doc = {
+        "schema": "qualified-runtime99-controller-build-rekey-proof-v1",
+        "status": "QUALIFIED_RUNTIME99_CONTROLLER_REKEY_BUILT_NOT_DEPLOYED",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "source_freeze_ref": {"path": freeze_rel, "bytes": Path(freeze).stat().st_size,
+                              "sha256": source_freeze_sha256},
+        "successor_build_ref": manifest_ref,
+        "native_parent_runtime": parent_identity,
+        "native_parent_refs": proof["parent_refs"],
+        "prefreeze_review_ref": proof["bridge_review_ref"],
+        "staged_manifest_ref": proof["staged_manifest_ref"],
+        "preflight_result_ref": proof["preflight_result_ref"],
+        "native_parent_proof_refs": preflight["prior_native_proof_refs"],
+        "normalized_source_authority_sha256": proof["authority_sha256"],
+        "source_patch_paths": patch_paths,
+        "compiler_input_paths": compiler_inputs,
+        "native_artifacts": native_artifacts,
+        "hosted_toolchain_manifest_ref": proof["hosted_toolchain_ref"],
+        "campaign_admission": False,
+        "deployment_authorized": False,
+        "scientific_qualification_reuse": False,
+    }
+    atomic_create_json(proof_path, proof_doc)
+    return {"status": "BUILT_NOT_DEPLOYED", "artifact_paths": [
+        root / parent_build["worker_package_path"], root / parent_build["telemetry_layer_path"],
+        root / parent_build["lambda_dir"] / "bootstrap/bootstrap",
+        root / parent_build["lambda_dir"] / "telemetry-extension/bootstrap",
+        root / PurePosixPath(parent_build["lambda_dir"]).parent / "telemetry-limit-launcher",
+        Path(freeze), manifest_path, proof_path,
+    ]}
+
+
+def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False):
+    if reuse_identical_worker and reuse_qualified_runtime99_controller:
+        raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
     verified = require_verified_sources(root)
     root = Path(root).resolve()
     # Artifact names are keyed by the immutable source closure. Keep previous
     # packages intact and let the mutable manifest point at the active build.
     freeze = freeze_sources(root, allow_pending_approvals=True)
     source_freeze_sha = digest(freeze)
+    if reuse_qualified_runtime99_controller:
+        return _build_qualified_runtime99_controller_rekey(root, directory, verified, freeze, source_freeze_sha)
     artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
     artifact_dir_abs = root / artifact_dir
     lambda_dir = artifact_dir / 'lambda'
@@ -1484,7 +1847,8 @@ def dispatch(args, root, config, directory):
         atomic_create_json(output, result)
         return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
     if command == 'build':
-        return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False))
+        return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False),
+                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False))
     if command == 'usage':
         from operations import write_usage_report
         return write_usage_report(root, config, directory / 'observed-usage.json')
@@ -1800,6 +2164,8 @@ def main(argv=None):
                         help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
     parser.add_argument('--reuse-identical-worker', action='store_true',
                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
+    parser.add_argument('--reuse-qualified-runtime99-controller', action='store_true',
+                        help='Emit only the exact reviewed runtime99 native-parent rekey after the strict controller-only preflight and archived-native checks pass; does not compile or claim new native qualification.')
     parser.add_argument('--hosted-native-evidence', type=Path)
     parser.add_argument('--hosted-native-evidence-sha256')
     parser.add_argument('--hosted-native-review', type=Path)
@@ -1811,6 +2177,12 @@ def main(argv=None):
         parser.error('--reuse-identical-native-tests is valid only with verify-local')
     if args.reuse_identical_worker and args.command != 'build':
         parser.error('--reuse-identical-worker is valid only with the build command')
+    if args.reuse_qualified_runtime99_controller and args.command != 'build':
+        parser.error('--reuse-qualified-runtime99-controller is valid only with the build command')
+    if (args.reuse_qualified_runtime99_controller
+            and (args.reuse_identical_worker or args.hosted_native_evidence is not None
+                 or args.hosted_native_review is not None)):
+        parser.error('--reuse-qualified-runtime99-controller cannot be combined with worker reuse or hosted-native adoption inputs')
     if args.limit is not None and args.limit <= 0:
         parser.error('limit must be positive')
     if args.output and not args.output.is_absolute():
