@@ -1,0 +1,24 @@
+{
+  "build_manifest": {
+    "bytes": 12278,
+    "path": "evidence/build/manifest.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "checked_utc": "2026-11-10T22:14:20.750926+00:00",
+  "hardcoded_payload_path": "/opt/granular-telemetry/telemetry-extension",
+  "launcher_binary": {
+    "bytes": 23632,
+    "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+    "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+  },
+  "launcher_source": {
+    "bytes": 10341,
+    "path": "src/bin/telemetry_limit_launcher.c",
+    "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+  },
+  "recompiled_or_modified_launcher": false,
+  "reserve_access": false,
+  "schema_version": 1,
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "status": "EXISTING_LAUNCHER_SOURCE_AND_BINARY_HASH_BOUND_NOT_EXECUTED"
+}

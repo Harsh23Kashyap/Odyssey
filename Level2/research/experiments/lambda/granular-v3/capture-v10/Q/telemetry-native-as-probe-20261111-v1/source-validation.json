@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/telemetry-native-as-probe-20261111-v1/validate_source.py"
+  ],
+  "checks": {
+    "existing_launcher_contract": true,
+    "negative_controls": {
+      "cap_preservation_removed": {
+        "rejected": true
+      },
+      "malloc_errno_removed": {
+        "rejected": true
+      },
+      "mmap_enomem_removed": {
+        "rejected": true
+      },
+      "post_limit_read_removed": {
+        "rejected": true
+      }
+    },
+    "source_contract_missing": []
+  },
+  "compilation_or_execution": "NOT_DONE_LINUX_ONLY",
+  "existing_launcher_source": {
+    "bytes": 10341,
+    "launcher_path": "/opt/granular-telemetry/telemetry-extension",
+    "path": "src/bin/telemetry_limit_launcher.c",
+    "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+  },
+  "probe_component": "standalone C payload under existing launcher; not telemetry helper pressure evidence",
+  "reserve_access": false,
+  "schema_version": 1,
+  "source": {
+    "bytes": 4951,
+    "path": "Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c",
+    "sha256": "ba19aa569549457419531db9b3322cbea742b4bc405f974d40c2bf1005afffe5"
+  },
+  "source_or_gate_changes": false,
+  "status": "SOURCE_CONTRACT_AND_NEGATIVE_CONTROLS_PASS_NO_COMPILE",
+  "validated_utc": "2026-11-10T22:11:46.011478+00:00"
+}

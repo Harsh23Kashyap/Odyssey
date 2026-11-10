@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_PROBE_PREPARED_NOT_LINUX_COMPILED_OR_RUN",
+  "scope": "Standalone C allocation-failure probe payload for later review; does not modify or rebuild the launcher.",
+  "payload_source": "Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c",
+  "source_validation": "Q/telemetry-native-as-probe-20261111-v1/source-validation.json",
+  "launcher_binding_validator": "Q/telemetry-native-as-probe-20261111-v1/validate_launcher_binding.py",
+  "launcher_binding_receipt": "Q/telemetry-native-as-probe-20261111-v1/launcher-binding.json",
+  "payload_install_path_for_later_host_probe": "/opt/granular-telemetry/telemetry-extension",
+  "component_identity": "standalone_c_rlimit_probe_payload",
+  "evidence_boundary": "A successful run measures this standalone probe payload under RLIMIT_AS; it does not establish memory pressure of the Rust telemetry helper.",
+  "linux_compile_only": {
+    "argv_template": [
+      "cc", "-O2", "-Wall", "-Wextra", "-Werror", "-fno-builtin-malloc", "-fno-builtin-free",
+      "-o", "<temporary-stage>/telemetry-extension", "Q/telemetry-native-as-probe-20261111-v1/rlimit_as_probe.c"
+    ],
+    "mac_compile_or_execution": "PROHIBITED",
+    "launcher_rebuild": "PROHIBITED"
+  },
+  "probe_requirements": {
+    "rlimit_resource": "RLIMIT_AS",
+    "effective_and_hard_max_bytes": 41943040,
+    "separate_attempts": ["malloc beyond finite hard cap", "anonymous mmap beyond finite hard cap"],
+    "required_failure": "NULL or MAP_FAILED with errno ENOMEM for each attempt",
+    "before_after_limit_equality": true,
+    "allocation_touch_or_fill": false,
+    "json_output_cap_bytes": 1024,
+    "nonzero_exit_on_missing_check": true
+  },
+  "host_receipt_requirement": "Before any run, independently bind the exact existing launcher binary SHA-256, payload binary SHA-256, launcher argv/path, and observed RLIMIT_AS before/after values in a separate host receipt. The launcher hash is not inferred from the RLIMIT output.",
+  "host_receipt_template": "Q/telemetry-native-as-probe-20261111-v1/host-run-receipt-template.json",
+  "reserve_access": false,
+  "cloud_calls": false,
+  "source_or_gate_changes": false
+}

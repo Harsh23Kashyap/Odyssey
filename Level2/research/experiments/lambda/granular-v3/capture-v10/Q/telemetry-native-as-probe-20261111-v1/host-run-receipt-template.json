@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "NOT_RUN_TEMPLATE",
+  "required_before_run": [
+    "Root review and explicit Linux-host execution decision",
+    "Existing launcher binary SHA-256 matches launcher-binding.json",
+    "Probe payload binary SHA-256 recorded separately",
+    "No launcher rebuild or source/gate mutation"
+  ],
+  "required_fields_after_authorized_run": {
+    "host_os_kernel_arch": "",
+    "launcher_binary_path": "",
+    "launcher_binary_sha256": "",
+    "probe_payload_binary_path": "",
+    "probe_payload_binary_sha256": "",
+    "launcher_argv": [],
+    "launcher_source_freeze_sha256": "",
+    "launcher_build_manifest_sha256": "",
+    "rlimit_probe_json": {},
+    "payload_exit_code": null,
+    "started_utc": "",
+    "finished_utc": ""
+  },
+  "evidence_boundary": "This standalone payload result cannot be described as Rust telemetry-helper allocation-pressure evidence."
+}
