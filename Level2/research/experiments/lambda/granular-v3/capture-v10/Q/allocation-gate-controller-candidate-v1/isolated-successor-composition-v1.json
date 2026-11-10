@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_STAGED_SOURCE_DELTA_AND_REAL_EVIDENCE_COMPATIBLE_IN_ISOLATION",
+  "source_paths": [
+    "python/campaign.py",
+    "python/combined_allocation_qualification.py",
+    "python/expected_fault_accounting.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "tests/test_confirmation_population.py"
+  ],
+  "verified_allocation_dependency_count": 44,
+  "runtime_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+  "candidate_native_worker_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "source_freeze_published": false,
+  "build_published": false,
+  "campaign_admission": false,
+  "scope": "Synthetic successor freeze/build/review file view, real pinned archives and deployed index."
+}
