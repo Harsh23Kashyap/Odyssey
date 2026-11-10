@@ -1,0 +1,8 @@
+{
+  "status": "STRICT_ASSESSOR_PASS_DRAFT_ONLY",
+  "utc": "2026-11-10T05:24:04.695900+00:00",
+  "script_sha256": "8dfce379c0e4efa92759b9bd124bd1f19d1e2fed3821e00d908be3694e76cd35",
+  "proposal_sha256": "3deab0405d3bdf34eea9ead22dd1f1973931eff73c4661df0fceccd028a6c06c",
+  "review_binding": "Exact UUID and all five actual independent shape checks true; prior template status field replaced to match review schema",
+  "acknowledgement_published": false
+}

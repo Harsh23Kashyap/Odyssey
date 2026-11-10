@@ -2,9 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
-AWS access is restored. Reconciliation action `a23af67b6918430b8f221916daea51c9` succeeded for attempt `5e01b708-770d-45b9-953a-685c16bfe658` using its saved final response. The outcome is retained and benchmark eligible with complete trace and archive evidence. The query was not reinvoked and its charge remains counted. The ledger was fully settled at 473 dispatches and 473 outcomes before the normal overhead command was started again; normal admission checks remain in force. Source and native identities remain unchanged.
+Ordinary overhead action `8cfabed394134cf4aa6b48a30bd6d338` stopped after 49 new attempts with PAUSED_RECORDER_FAILURE. Attempt `b7d90a34-dc12-4f59-b6ac-3fce136453ad` completed its query but recorded 409934 of 427813 events, rejecting 17879. It remains excluded; no further query is authorized by this stop state. Exact raw records are preserved under `capture-v10/Q/settled-recorder-loss-b7d90a34-v1/`; all 46 declared partial S3 objects (73984673 bytes) passed full GET/SHA verification. The strict assessor permits explicit review only; final independent review is pending. The complete 522/522 ledger prefix was conditionally archived and fully read back with matching SHA-256. No acknowledgement has been published. The preceding saved-response recovery succeeded without worker reinvocation.
 
-Approximately 35% of the full approved plan is done and 65% remains. The conditional remaining-time estimate is 7–14 days assuming stable access and no major repairs; downtime and failures may extend it. This is a subjective milestone estimate, not attempt consumption. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Auxiliary experiments, discovery, confirmation, unopened reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding.
+Approximately 35% of the full approved plan is done and 65% remains. The conditional remaining-time estimate is 7–14 days assuming stable access and no major repairs; new failures may extend it. Overhead and qualification remain incomplete; no granular v3 model is fitted or frozen. Auxiliary experiments, discovery, confirmation, unopened reserve integrity, archive closure, offline reproduction, reporting and cleanup remain outstanding.
 
 <!-- CURRENT ENGINEERING STATE END -->
 
@@ -633230,3 +633230,9 @@ The ordinary overhead action ended after 28 new dispatches: 27 settled outcomes 
 ### 2026-11-10: Original response reconciled and ordinary overhead command restarted
 
 AWS STS verified account 356764711652. The ordinary `reconcile --block overhead --attempt-id 5e01b708-770d-45b9-953a-685c16bfe658 --proof Q/final-response-recovery-5e01b708-v1/proof.json` action completed SUCCEEDED, retaining the original attempt without worker reinvocation or refund. Its trace/archive and benchmark eligibility passed ordinary settlement. The normal `overhead --limit 500` command was then started using the pinned controller executable. Its pre-dispatch checks remain required; starting the command alone does not establish a new accepted observation. See the [reconciliation receipt](capture-v10/Q/final-response-recovery-5e01b708-v1/reconciliation-result.json).
+
+### 2026-11-10: New settled recorder loss preserved for individual review
+
+The ordinary overhead action stopped automatically after 49 attempts because the Q6/SF5/10240 MB/N1 traced attempt rejected 17879 events. Query success does not establish full-trace success. Exact dispatch/outcome bytes and the UUID-specific bounded partial-archive verifier are preserved, with a STARTED receipt. The verifier is running; independent shape review is requested. No worker reinvocation, budget refund, trace promotion or acknowledgement publication has occurred.
+
+The b7d90a34 partial archive completed full GET/SHA verification for 46 objects (73984673 bytes), retaining incomplete/excluded classification. The 262214630-byte settled ledger prefix was gzip-archived to S3 (23368073 bytes) and fully read back with matching SHA-256; a full local decompression check also passed. These are preservation checks, not full campaign closure or acknowledgement publication.

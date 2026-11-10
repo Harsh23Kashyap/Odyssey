@@ -1,0 +1,11 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T05:20:38.772133+00:00",
+  "purpose": "Preserve exact settled recorder failure and verify only declared partial S3 objects",
+  "attempt_id": "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+  "source_verifier_sha256": "e1c00e128838133e66406ec8109cf1fa243ebd52159d4e0428e634f5c5c263f1",
+  "verifier_sha256": "c4637e0fe642dd21a73a8b8fe7b098fefb006167c1839ea7355c53e320bed137",
+  "change": "Exact attempt UUID only",
+  "worker_reinvoke": false,
+  "review_acknowledgement_published": false
+}

@@ -1,0 +1,10 @@
+{
+  "action_id": "8cfabed394134cf4aa6b48a30bd6d338",
+  "payload_path": "Q/settled-recorder-loss-b7d90a34-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+  "bytes": 262214630,
+  "sha256": "609dcea078186434b61094c953865057f97e52bcbf542054ecafb2bb9854d409",
+  "counts": {
+    "DISPATCH": 522,
+    "OUTCOME": 522
+  }
+}

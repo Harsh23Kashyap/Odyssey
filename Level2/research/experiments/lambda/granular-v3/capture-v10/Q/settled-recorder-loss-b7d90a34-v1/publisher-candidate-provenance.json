@@ -1,0 +1,11 @@
+{
+  "status": "CANDIDATE_NOT_EXECUTED",
+  "utc": "2026-11-10T05:23:00.895539+00:00",
+  "source_sha256": "c942e1ab32faf3e7079cef4bb2e5f5bf5ae5134215c24fdef10ac65459555bdb",
+  "candidate_sha256": "b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f",
+  "changes": [
+    "Exact failed attempt UUID",
+    "Expected settled ledger count 445 to 522"
+  ],
+  "requires": "Completed preservation, exact independent final review and isolated strict-loader validation before publication"
+}

@@ -1,0 +1,93 @@
+{
+  "assessment": "The saved exact pair matches the installed strict recorder-capacity-loss failure shape: the three allowed recorder reasons only, configured 100 ms wait, positive rejected and written counts with attempted=written+rejected, correct query, matching request/build/observation identities, complete platform join, no cleanup error, and only TRACE_ARCHIVE_AUDIT_INCOMPLETE as qualification error. The partial helper reports archive/resources/declared resources and both integrity audits complete, with final cleanup false and trace incomplete; the trace auditor is NOT_RUN. This is conditionally suitable for a separate explicit review only after preservation proof passes the strict assessor. It does not make the trace complete/eligible or authorize retries by itself.",
+  "attempt_id": "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+  "block": "overhead",
+  "cell_id": "Q6-sf5-m10240-n1-on",
+  "checks": {
+    "dispatch_request_path_and_raw_hash_bind": true,
+    "exact_bounded_recorder_reason_set_wait_and_balanced_counters": true,
+    "partial_capture_helper_and_not_run_auditor_shape": true,
+    "query_identity_platform_and_only_archive_qualification_failure": true,
+    "request_observation_identity_and_build_bind": true
+  },
+  "evidence_hashes": {
+    "artifact-index.json": {
+      "bytes": 22585,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/artifact-index.json",
+      "sha256": "9288925ab7022e794077d43ba95c2de2c625a7c88f68c349520d7fca6ef2bd97"
+    },
+    "controller.py": {
+      "bytes": 218631,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "dispatch.raw.json": {
+      "bytes": 792,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/dispatch.raw.json",
+      "sha256": "dd2b2ddb741cc14bb053c4d22494422f0ad619002544e8fd6d75339506400bf3"
+    },
+    "helper-capture-join.json": {
+      "bytes": 1221,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/helper-capture-join.json",
+      "sha256": "ab245ffece1a82e1415568ca4594148d07c2f2a0745e6087ac82bdf4ec29fbe8"
+    },
+    "outcome.raw.json": {
+      "bytes": 215114,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/outcome.raw.json",
+      "sha256": "c76010b633e150725e2bb8022e83f4974c4f4428de5e3c6bfd41f2941d119de4"
+    },
+    "request.json": {
+      "bytes": 16605,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/request.json",
+      "sha256": "2abae7bd2859abce3fa380ff0752928cddce40624642384b386220f81aedb3c0"
+    },
+    "trace-auditor-receipt.json": {
+      "bytes": 3621,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/trace-auditor-receipt.json",
+      "sha256": "07f44c671a0dd7faaaaac08a5c25a4aef2ff67ed7b9a8d648aae21b76dbc91ad"
+    },
+    "verifier.py": {
+      "bytes": 3499,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/verify_partial_archive.py",
+      "sha256": "c4637e0fe642dd21a73a8b8fe7b098fefb006167c1839ea7355c53e320bed137"
+    }
+  },
+  "observed": {
+    "attempted_events": 427813,
+    "cleanup_errors": [],
+    "cohort": "excluded",
+    "configured_producer_wait_ms": 100,
+    "helper_retention_chunks": 33,
+    "helper_status": "INCOMPLETE",
+    "producer_max_wait_ns": 100054539,
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_correct": true,
+    "query_success": true,
+    "recorder_failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "rejected_events": 17879,
+    "resource_samples": 253,
+    "trace_auditor_status": "NOT_RUN",
+    "trace_chunk_count": 33,
+    "written_events": 409934
+  },
+  "pending_blockers": [
+    "Full declared-object GET/SHA preservation verifier is still running; no completed preservation proof was available in this review. Strict assessor requires exact inventory match and full-object verification proof.",
+    "I did not independently verify the attempt pair against the full ledger or batch terminal settlement; this review binds the supplied raw snapshots and request path/hash.",
+    "No acknowledgement has been created or published; the cohort remains excluded and charged."
+  ],
+  "review_policy_reference": {
+    "controller_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+    "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "requirement_summary": "exact raw evidence bindings, request/dispatch binding, identity and correctness flags, only allowed recorder failure reasons, 100ms wait, balanced event counters, helper audits, NOT_RUN auditor, and a completed full GET/SHA preservation inventory; review receipt must remain per-attempt.",
+    "strict_assessor_lines": "3231-3301"
+  },
+  "reviewed_utc": "2026-11-10T05:22:53+00:00",
+  "schema_version": 1,
+  "scope": "Read-only exact-attempt shape review; no receipt creation/publication, cloud invocation/deployment, ledger mutation, or reserve access."
+}
