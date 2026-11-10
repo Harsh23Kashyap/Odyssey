@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_after_execution_utc": "2026-11-10T11:16:55.651164+00:00",
+  "status": "NINE_FOCUSED_TESTS_PASSED",
+  "exit_code": 0,
+  "tests": 9,
+  "test_runtime_seconds": 0.191,
+  "command": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/run_isolated_tests.py"
+  ],
+  "scope": "Disposable CAP; actual class default fixture lookup, no runner fixture setter; not whole installed suite or production qualification replay",
+  "inputs": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/run_isolated_tests.py",
+      "sha256": "903e0e685de391dfcef4745afece473de01a1b7e5294e3ebd14219b0dba6e66e",
+      "bytes": 1514
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/fixture-manifest.json",
+      "sha256": "2e99ea0ff4e7625c3a3226c39e39ad7954b712033bfaeb562adb2403590cdd15",
+      "bytes": 2508
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/python/campaign.py",
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+      "bytes": 143524
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/qualified-runtime99-controller-build-candidate-20261110-v3/staged/tests/test_campaign.py",
+      "sha256": "2825d60374a53dd5cdc8399bc780d0674c922661a05f5cbd7945d64d1d151c7b",
+      "bytes": 114631
+    }
+  ],
+  "receipt_limitation": "Root audit STARTED precedes this check; no separate exact test start timestamp was recorded."
+}

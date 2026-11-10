@@ -1,0 +1,5 @@
+{
+  "status": "INCORRECT_AUDIT_BASE_PATH",
+  "error": "Root audit assumed fixtures/ rather than actual fixtures/source-layout/; failed before reading fixture bytes",
+  "candidate_defect_established": false
+}

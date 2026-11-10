@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "NARRATIVE_CONSOLIDATED_WITH_EXACT_HISTORY_PRESERVED",
+  "old_capture_journal_sha256": "54d0c16dc79be59c6d948123605fd79d198bd1c87f61868e06e9f5604ea34112",
+  "backup_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/documentation/history/capture-local-journal-before-consolidation-54d0c16dc79be59c6d948123605fd79d198bd1c87f61868e06e9f5604ea34112.md",
+  "canonical_before_sha256": "dc1191b23f68fabc34bd84980c9b8743eada3e0a77f6d0e667630db89ff50bfe",
+  "canonical_after_sha256": "a255effecf0a5294ff7dffb6fa080d06632fa0dd9611220a26fa807253ebe387",
+  "source_freeze_includes_journal": false,
+  "scientific_evidence_changed": false,
+  "finished_utc": "2026-11-10T11:18:39.247131+00:00"
+}
