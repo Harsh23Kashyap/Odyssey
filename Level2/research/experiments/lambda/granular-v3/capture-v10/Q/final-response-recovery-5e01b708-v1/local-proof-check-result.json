@@ -1,0 +1,20 @@
+{
+  "status": "LOCAL_FINAL_RESPONSE_IDENTITY_AND_HASH_PASS",
+  "utc": "2026-11-10T03:08:59.043827+00:00",
+  "attempt_id": "5e01b708-770d-45b9-953a-685c16bfe658",
+  "request_sha256": "6766fb294f3d4d2cca8b04231e5634a067133bd05d89aa6d84c067eb6cf9ad13",
+  "proof_sha256": "7290587c92b90058a86f83bafa705c92097093ee944f1aa33f9438545f5b230f",
+  "response_claims": {
+    "query_success": true,
+    "correctness_success": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "benchmark_eligible": false
+  },
+  "response_claims_independently_remote_verified": false,
+  "remote_artifact_bytes": 315066,
+  "remote_artifact_sha256": "67c4479740f618b1ac48bef3d68e7e9acf64f74cfd2cd37c1063addc49bb29b6",
+  "ledger_outcome_written": false,
+  "worker_reinvoked": false,
+  "scope": "Local identity and byte checks only; remote capture and final eligibility require ordinary reconciliation."
+}
