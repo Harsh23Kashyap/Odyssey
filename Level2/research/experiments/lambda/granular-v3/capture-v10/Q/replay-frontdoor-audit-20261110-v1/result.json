@@ -1,0 +1,62 @@
+{
+  "status": "READ_ONLY_INTERFACE_GAP_CONFIRMED_NOT_REPLAY_EXECUTED",
+  "utc": "2026-11-10T06:33:23.740469+00:00",
+  "sources": [
+    {
+      "path": "python/campaign.py",
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5",
+      "bytes": 119737
+    },
+    {
+      "path": "python/offline_replay.py",
+      "sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4",
+      "bytes": 8601
+    },
+    {
+      "path": "python/model_production_adapter/operations_hook.py",
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+      "bytes": 3616
+    }
+  ],
+  "findings": [
+    {
+      "source": "python/campaign.py",
+      "lines": [
+        1560,
+        1565
+      ],
+      "fact": "Generic replay dispatches to offline_replay.replay."
+    },
+    {
+      "source": "python/offline_replay.py",
+      "lines": [
+        27,
+        113,
+        118,
+        120
+      ],
+      "fact": "Generic implementation uses legacy models, reports schema 3, denies Python socket/subprocess APIs only, and explicitly does not refit discovery."
+    },
+    {
+      "source": "python/model_production_adapter/operations_hook.py",
+      "lines": [
+        6,
+        25,
+        30
+      ],
+      "fact": "Schema4 model-replay4 and model-refit4 are separate gated commands; a future full replay must cover both prediction/report reproduction and discovery refitting."
+    }
+  ],
+  "required_acceptance": [
+    "Run after real discovery fit and confirmation with exact archived source/config/input/model/report identities.",
+    "Reconcile documented single-entrypoint replay interface with schema4 operations without weakening their admission gates.",
+    "Regenerate declared derived tables and frozen predictions/report; reproduce discovery fit and compare declared deterministic identities/tolerances.",
+    "Execute under OS-enforced network denial; Python monkeypatch guards alone do not prove network-disabled acceptance.",
+    "Use approved S3 raw-evidence plus bounded-local-analysis arrangement; distinguish remote raw closure audit from local offline analysis closure.",
+    "Never derive or analyze sealed reserve outcomes."
+  ],
+  "live_source_changed": false,
+  "gate_published": false,
+  "cloud_dispatch": false,
+  "reserve_access": false
+}

@@ -633240,3 +633240,8 @@ The b7d90a34 partial archive completed full GET/SHA verification for 46 objects 
 ### 2026-11-10: Exact b7d90a34 review published and ordinary overhead command restarted
 
 The exact settled recorder failure b7d90a34 was independently reviewed, validated by the installed loader in isolation, and acknowledged by guarded action `1109835be2d74e1c969fafd8aee78b54`. The original trace remains incomplete and excluded; all charges and caps are unchanged. All 46 partial objects and the complete 522/522 ledger prefix passed full S3 readback/SHA verification. Ordinary `overhead --limit 500` has restarted with normal admission checks, without source/native changes or automatic future recovery. The publication retained ledger SHA-256 `609dcea078186434b61094c953865057f97e52bcbf542054ecafb2bb9854d409`. The acknowledgement is restricted to this attempt and does not establish campaign admission or full-trace success.
+
+
+### Replay interface audit, 2026-11-10
+
+A read-only audit confirmed that the generic `replay` command still follows the legacy schema-3 model path. Schema-4 prediction/report replay and discovery refitting are exposed as separate gated commands. This is an outstanding end-to-end acceptance dependency, not a completed replay. The audit records source hashes and exact acceptance checks, including OS-enforced network denial and the approved S3/raw versus local/analysis storage distinction. No running measurement source, gate, or reserve evidence was changed. Receipts: [STARTED](capture-v10/Q/replay-frontdoor-audit-20261110-v1/STARTED.json), [result](capture-v10/Q/replay-frontdoor-audit-20261110-v1/result.json).

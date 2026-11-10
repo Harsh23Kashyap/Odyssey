@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:32:53.457225+00:00",
+  "purpose": "Read-only generic and schema4 replay interface audit; preserve acceptance gap before later source transition",
+  "live_measurement_source_mutation": false,
+  "cloud_dispatch": false,
+  "reserve_access": false
+}
