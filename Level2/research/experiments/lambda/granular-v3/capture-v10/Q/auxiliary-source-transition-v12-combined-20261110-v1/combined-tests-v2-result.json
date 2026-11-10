@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "exit_code": 1,
+  "status": "FAILED",
+  "finished_utc": "2026-11-10T11:23:59.495549+00:00",
+  "scope": "Two full modified test modules only, disposable root; not full installed suite or production preflight",
+  "stderr_sha256": "9e12829e42eb74a08656d92e503975b0732cd20b2ce64ad562c895afab4f4d82",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
