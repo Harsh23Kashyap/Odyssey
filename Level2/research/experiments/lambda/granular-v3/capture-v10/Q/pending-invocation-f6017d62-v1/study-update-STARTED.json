@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T06:55:49.384178+00:00",
+  "path": "Level2/reports/study-guide/edinburgh-study-guide.html",
+  "before_sha256": "a2c2e5ce98316f5c41db157487ddb30bfd340c7dafcec2d361d58a6d9ce0f75e",
+  "old_paragraph": "<p id=\"current-recorder-progress-20261110\">Current capture remains incomplete. The latest batch stopped after 49 attempts with one recorder-loss outcome. All 46 declared partial objects and the settled 522/522 ledger prefix passed full S3 readback and hash verification. Independent review, isolated strict-loader validation and guarded acknowledgement completed; the original trace remains excluded and charged. The ordinary overhead command has restarted with normal admission checks. Approximately 35% of the full plan is complete and 65% remains. The conditional estimate is 7\u201314 days assuming stable access and no major repairs. Qualification, auxiliary experiments, discovery, model fitting and freezing, confirmation, unopened reserve capture, archive/replay/report and scoped cleanup remain outstanding.</p>",
+  "scope": "Replace only current progress paragraph; no source/gate/measurement change"
+}
