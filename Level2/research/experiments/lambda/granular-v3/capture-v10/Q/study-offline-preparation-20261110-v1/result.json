@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STUDY_OFFLINE_PREPARATION_LINKS_AND_STRUCTURE_CHECKED",
+  "completed_utc": "2026-11-10T13:44:18.601834+00:00",
+  "study_before_sha256": "b3f89fe1956b52bb4bdf10cff6ccc9d8c10fa288d77e8410ee0eb9d065d09911",
+  "study_after_sha256": "6bcdaa5739fceda4d0a226c30ddfd181c17896a55b91c0db4514eeeb0c6ab608",
+  "source_links": [
+    {
+      "href": "../../research/experiments/lambda/granular-v3/capture-v10/Q/offline-replay-refit-alias-candidate-20261110-v1/independent-review-result.json",
+      "bytes": 5204,
+      "sha256": "051ba989981e7ade812e5819e4c54fe485f991a20b01dc00fcd960c9683e966e"
+    },
+    {
+      "href": "../../research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/result.json",
+      "bytes": 4020,
+      "sha256": "5f867e3cdbfa27be8efa078abf9591a78d04b47a3619068f0b1b69e30427b745"
+    },
+    {
+      "href": "../../research/experiments/lambda/granular-v3/capture-v10/Q/os-network-denial-qualification-20261110-v1/numerical-runtime-v1/result.json",
+      "bytes": 1487,
+      "sha256": "7d198c9900febe38fda4d4539288515b65bfcaa7fa48ae88288fa463f83559b5"
+    }
+  ],
+  "visual_render_verified": false,
+  "scientific_replay_claimed": false,
+  "installed_source_changed": false
+}

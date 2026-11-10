@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:44:18.592222+00:00",
+  "action": "Add source-linked offline reproduction preparation to the engineering study guide without claiming actual campaign fit or replay",
+  "study_before_sha256": "b3f89fe1956b52bb4bdf10cff6ccc9d8c10fa288d77e8410ee0eb9d065d09911"
+}
