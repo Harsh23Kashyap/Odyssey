@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-10T11:50:52.517288+00:00",
+  "scope": "Post-check input identities; no claim these replace per-read guards",
+  "inputs": [
+    {
+      "path": "evidence/source/freeze.json",
+      "bytes": 15148868,
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    },
+    {
+      "path": "python/current_native_qualification_transition.py",
+      "bytes": 81611,
+      "sha256": "a0dfef7f96a617f6e7f53fdbb42c23dc4051c5172fe88123ef1fcd2dc96fc4d5"
+    },
+    {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/strict-preflight-result-v3.json",
+      "bytes": 36969,
+      "sha256": "c85993c33958d90f7e29e380da768d1b7e7b1ece11ba8316b8c27e8c1b541923"
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/staged/python/campaign.py",
+      "bytes": 143524,
+      "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+    },
+    {
+      "path": "Q/auxiliary-source-transition-v12-combined-20261110-v2/result.json",
+      "bytes": 9220,
+      "sha256": "7fbac4dd7ee451bfd1b326d97417e7bd4311e48869beb9a61c04215169fdf5f5"
+    }
+  ]
+}
