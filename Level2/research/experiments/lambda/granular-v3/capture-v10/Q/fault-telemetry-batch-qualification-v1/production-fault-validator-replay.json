@@ -1,0 +1,184 @@
+{
+  "status": "ALL_CAPTURED_FAULT_VALIDATION_RECEIPTS_RECOMPUTED",
+  "ledger_sha256": "59ace980787fc5ff8f2bf82e3bbc8587f2177f3dafde82b9faf8826435101210",
+  "results": [
+    {
+      "attempt_id": "3f2cdea2-3bd6-468e-9f09-9d75ccb7efcc",
+      "cell_id": "FAULT-input_corruption-n1",
+      "validation": {
+        "case": "input_corruption",
+        "passed": true,
+        "stage_observed": "input_verify",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "764a363f-d1bf-4311-8083-be1acd22d50c",
+      "cell_id": "FAULT-trace_cap-n2",
+      "validation": {
+        "case": "trace_cap",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "5e2e6506-82db-4842-a450-03b4baf8311a",
+      "cell_id": "FAULT-checksum_mismatch-n2",
+      "validation": {
+        "case": "checksum_mismatch",
+        "passed": true,
+        "stage_observed": "input_verify",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "a5909db9-376c-4af7-a896-58e986956a86",
+      "cell_id": "FAULT-checksum_mismatch-n1",
+      "validation": {
+        "case": "checksum_mismatch",
+        "passed": true,
+        "stage_observed": "input_verify",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "bcff81a5-251e-46a5-8097-6e6dd413e584",
+      "cell_id": "FAULT-missing_object-n2",
+      "validation": {
+        "case": "missing_object",
+        "passed": true,
+        "stage_observed": "s3_transfer",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "454b63b8-3deb-42bb-9ca3-24e18dd3b7a8",
+      "cell_id": "FAULT-reference_hash_mismatch-n2",
+      "validation": {
+        "case": "reference_hash_mismatch",
+        "passed": true,
+        "stage_observed": "reference_load",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "b2e8c118-3590-4521-aff6-accfd575f30d",
+      "cell_id": "FAULT-storage_guard-n2",
+      "validation": {
+        "case": "storage_guard",
+        "passed": true,
+        "stage_observed": "setup",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "0828fef0-98b2-493e-88c2-0bd13b3a86e9",
+      "cell_id": "FAULT-collector_sink_failure-n1",
+      "validation": {
+        "case": "collector_sink_failure",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "02a7d2fa-7ae5-4da7-a958-456e76083381",
+      "cell_id": "FAULT-reference_hash_mismatch-n1",
+      "validation": {
+        "case": "reference_hash_mismatch",
+        "passed": true,
+        "stage_observed": "reference_load",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "139e03dc-2192-4cef-83b3-e130d1bfaa4d",
+      "cell_id": "FAULT-incorrect_reference-n2",
+      "validation": {
+        "case": "incorrect_reference",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "ccd575d3-e1b7-4fe4-8adf-d9853414a54e",
+      "cell_id": "FAULT-collector_sink_failure-n2",
+      "validation": {
+        "case": "collector_sink_failure",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "182d6bf4-a16c-4eb9-bb5c-fcc78fc8f8ea",
+      "cell_id": "FAULT-incorrect_reference-n1",
+      "validation": {
+        "case": "incorrect_reference",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "a87aad53-3cda-49bf-b1b3-8bee6cb54499",
+      "cell_id": "FAULT-trace_cap-n1",
+      "validation": {
+        "case": "trace_cap",
+        "passed": true,
+        "stage_observed": "",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "6f1bd8b0-1172-400e-986f-9612c6da930d",
+      "cell_id": "FAULT-input_corruption-n2",
+      "validation": {
+        "case": "input_corruption",
+        "passed": true,
+        "stage_observed": "input_verify",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "906d2257-8629-4364-b335-dc755eac448a",
+      "cell_id": "FAULT-missing_object-n1",
+      "validation": {
+        "case": "missing_object",
+        "passed": true,
+        "stage_observed": "s3_transfer",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    },
+    {
+      "attempt_id": "5f053134-2b4b-4b43-a4a1-685db79161a3",
+      "cell_id": "FAULT-storage_guard-n1",
+      "validation": {
+        "case": "storage_guard",
+        "passed": true,
+        "stage_observed": "setup",
+        "classification": "INJECTED_CONTRACT_VALIDATION",
+        "benchmark_sample": false
+      }
+    }
+  ],
+  "gate_written": false,
+  "campaign_admission": false
+}
