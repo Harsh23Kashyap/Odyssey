@@ -1,14 +1,43 @@
 --- a/python/campaign.py
 +++ b/python/campaign.py
-@@ -1566,9 +1566,28 @@
-         'platform_gate_written': False,
+@@ -929,7 +929,10 @@
+     ]}
+
+
+-def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False):
++def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False,
++          combined_allocation_review=None):
++    if combined_allocation_review is not None and (reuse_identical_worker or reuse_qualified_runtime99_controller):
++        raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
+     if reuse_identical_worker and reuse_qualified_runtime99_controller:
+         raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
+     verified = require_verified_sources(root)
+@@ -940,6 +943,17 @@
+     source_freeze_sha = digest(freeze)
+     if reuse_qualified_runtime99_controller:
+         return _build_qualified_runtime99_controller_rekey(root, directory, verified, freeze, source_freeze_sha)
++    if combined_allocation_review is not None:
++        from combined_allocation_qualification import file_ref, prepare_successor_manifest
++
++        review = file_ref(root, combined_allocation_review)
++        manifest = prepare_successor_manifest(root, review, hashlib.sha256(json_bytes(verified)).hexdigest())
++        manifest_path = root / 'evidence/build/manifest.json'
++        supersede_json(manifest_path, manifest, root / 'evidence/build/history')
++        return {'status': 'BUILT_NOT_DEPLOYED', 'artifact_paths': [
++            manifest_path, freeze, root / review['path'],
++            root / manifest['worker_package_path'], root / manifest['telemetry_layer_path'],
++        ]}
+     artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
+     artifact_dir_abs = root / artifact_dir
+     lambda_dir = artifact_dir / 'lambda'
+@@ -1567,8 +1581,27 @@
      }
 
-+
+
 +def qualification_allocation_evidence(root):
 +    """Require combined allocation proof at the scientific admission boundary."""
 +    from combined_allocation_qualification import qualify_controller_successor
-
++
 +    require_gate(root, 'freeze-source')
 +    require_gate(root, 'build')
 +    verify_sources(root)
@@ -29,7 +58,7 @@
      platform_evidence = qualification_platform_evidence(root)
      require_gate(root, 'operator-mapping')
      from controller import deployment_generation_cohort, scientific_attempt_ids
-@@ -1666,6 +1685,7 @@
+@@ -1666,6 +1699,7 @@
                                          'current_attempt_count': len(cohort['current_attempt_ids']),
                                      } if cohort else None) for block, cohort in generation_cohorts.items()},
                                      telemetry_resource_admission={'contract': resource_contract,
@@ -37,7 +66,7 @@
                                          'observed_remote_trace_limits': [
                                              {'producer_arena_bytes': arena,
                                               'shared_ring_mapping_bytes': ring,
-@@ -1688,6 +1708,13 @@
+@@ -1688,6 +1722,13 @@
      from qualification import write_admission_supplement
      supplement = write_admission_supplement(root, config)
      accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
@@ -51,3 +80,34 @@
      artifact_paths = []
      seen_paths = set()
      for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
+@@ -1848,7 +1889,8 @@
+         return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
+     if command == 'build':
+         return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False),
+-                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False))
++                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False),
++                     combined_allocation_review=getattr(args, 'combined_allocation_review', None))
+     if command == 'usage':
+         from operations import write_usage_report
+         return write_usage_report(root, config, directory / 'observed-usage.json')
+@@ -2164,6 +2206,7 @@
+                         help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
+     parser.add_argument('--reuse-identical-worker', action='store_true',
+                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
++    parser.add_argument('--combined-allocation-review', type=Path)
+     parser.add_argument('--reuse-qualified-runtime99-controller', action='store_true',
+                         help='Emit only the exact reviewed runtime99 native-parent rekey after the strict controller-only preflight and archived-native checks pass; does not compile or claim new native qualification.')
+     parser.add_argument('--hosted-native-evidence', type=Path)
+@@ -2177,6 +2220,12 @@
+         parser.error('--reuse-identical-native-tests is valid only with verify-local')
+     if args.reuse_identical_worker and args.command != 'build':
+         parser.error('--reuse-identical-worker is valid only with the build command')
++    if args.combined_allocation_review is not None:
++        if args.command != 'build':
++            parser.error('--combined-allocation-review is valid only with the build command')
++        if (args.reuse_identical_worker or args.reuse_qualified_runtime99_controller
++                or args.hosted_native_evidence is not None or args.hosted_native_review is not None):
++            parser.error('--combined-allocation-review cannot be combined with other build modes')
+     if args.reuse_qualified_runtime99_controller and args.command != 'build':
+         parser.error('--reuse-qualified-runtime99-controller is valid only with the build command')
+     if (args.reuse_qualified_runtime99_controller

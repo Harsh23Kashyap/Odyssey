@@ -182,15 +182,9 @@ def source_rows(freeze):
     return rows
 
 
-def verify_successor(root, pins, parent, expected_patch):
-    """Transfer measured evidence only across an exact reviewed controller patch."""
-    root = root.resolve()
-    evidence = verify(root, pins, parent=parent)
-    freeze_path = "evidence/source/freeze.json"
-    build_path = "evidence/build/manifest.json"
-    freeze_ref = file_ref(root, freeze_path)
-    build_ref = file_ref(root, build_path)
-    parent_rows = source_rows(read_ref(root, parent[freeze_path]))
+def verify_controller_patch(root, parent_freeze_ref, freeze_ref, expected_patch):
+    """Check the exact reviewed changes against frozen rows and live files."""
+    parent_rows = source_rows(read_ref(root, parent_freeze_ref))
     successor_rows = source_rows(read_ref(root, freeze_ref))
     changes = {
         path: {"before": parent_rows.get(path), "after": successor_rows.get(path)}
@@ -205,6 +199,18 @@ def verify_successor(root, pins, parent, expected_patch):
         require(after is not None and file_ref(root, path)
                 == {key: after[key] for key in ("path", "bytes", "sha256")},
                 "successor patch source differs from freeze: " + path)
+    return sorted(changes)
+
+
+def verify_successor(root, pins, parent, expected_patch):
+    """Transfer measured evidence only across an exact reviewed controller patch."""
+    root = root.resolve()
+    evidence = verify(root, pins, parent=parent)
+    freeze_path = "evidence/source/freeze.json"
+    build_path = "evidence/build/manifest.json"
+    freeze_ref = file_ref(root, freeze_path)
+    build_ref = file_ref(root, build_path)
+    changed_paths = verify_controller_patch(root, parent[freeze_path], freeze_ref, expected_patch)
     old = read_ref(root, parent[build_path])
     new = read_ref(root, build_ref)
     require(new["source_freeze_sha256"] == freeze_ref["sha256"]
@@ -231,7 +237,7 @@ def verify_successor(root, pins, parent, expected_patch):
         "parent_build_manifest_sha256": evidence["build_manifest_sha256"],
         "source_freeze_sha256": freeze_ref["sha256"],
         "build_manifest_sha256": build_ref["sha256"],
-        "reviewed_controller_patch_paths": sorted(changes),
+        "reviewed_controller_patch_paths": changed_paths,
     }
 
 
@@ -248,8 +254,7 @@ PARENT_INDEX_REF = {
 }
 
 
-def qualify_controller_successor(root, reviewed_patch_ref):
-    """Recompute allocation evidence with the exact prefreeze-reviewed patch."""
+def reviewed_inputs(root, reviewed_patch_ref):
     root = Path(root).resolve()
     pins = read_ref(root, PINS_REF)
     parent = read_ref(root, PARENT_INDEX_REF)["references"]
@@ -257,6 +262,37 @@ def qualify_controller_successor(root, reviewed_patch_ref):
     require(review["status"] == "REVIEWED_COMBINED_ALLOCATION_CONTROLLER_PATCH"
             and review["parent"] == PARENT_INDEX_REF,
             "combined allocation successor review has the wrong scope or parent")
+    return pins, parent, review
+
+
+def prepare_successor_manifest(root, reviewed_patch_ref, verified_source_identity_sha256):
+    """Derive a controller-only manifest from the verified hosted native parent."""
+    root = Path(root).resolve()
+    pins, parent, review = reviewed_inputs(root, reviewed_patch_ref)
+    verify(root, pins, parent=parent)
+    freeze_path = "evidence/source/freeze.json"
+    build_path = "evidence/build/manifest.json"
+    freeze_ref = file_ref(root, freeze_path)
+    require(file_ref(root, build_path)["sha256"] == parent[build_path]["sha256"],
+            "allocation rekey requires the preserved manifest as active parent")
+    verify_controller_patch(root, parent[freeze_path], freeze_ref, review["source_patch"])
+    parent_build = read_ref(root, parent[build_path])
+    return {
+        **parent_build,
+        "source_freeze_sha256": freeze_ref["sha256"],
+        "previous_build_manifest_sha256": parent[build_path]["sha256"],
+        "verified_source_identity_sha256": verified_source_identity_sha256,
+        "controller_transition": {
+            "parent_build_sha256": parent[build_path]["sha256"],
+            "combined_allocation_review_ref": reviewed_patch_ref,
+        },
+    }
+
+
+def qualify_controller_successor(root, reviewed_patch_ref):
+    """Recompute allocation evidence with the exact prefreeze-reviewed patch."""
+    root = Path(root).resolve()
+    pins, parent, review = reviewed_inputs(root, reviewed_patch_ref)
     evidence = verify_successor(root, pins, parent, review["source_patch"])
     return {**evidence, "prefreeze_review_ref": reviewed_patch_ref,
             "allocation_pins_ref": PINS_REF, "allocation_parent_ref": PARENT_INDEX_REF}

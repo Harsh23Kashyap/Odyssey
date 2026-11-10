@@ -1,0 +1,86 @@
+{
+  "status": "STAGED_SOURCE_COMPOSITION_NOT_FINAL_PREFREEZE_REVIEW",
+  "source_patch": {
+    "python/campaign.py": {
+      "before": {
+        "path": "python/campaign.py",
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+        "bytes": 143524,
+        "archived_path": "evidence/source/objects/18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      },
+      "after": {
+        "path": "python/campaign.py",
+        "bytes": 146410,
+        "sha256": "b9a3c8023953d88e5e9b0ca0c5146bbf0b7434c596c7b4991c5d9b2238dc5a40",
+        "archived_path": "evidence/source/objects/b9a3c8023953d88e5e9b0ca0c5146bbf0b7434c596c7b4991c5d9b2238dc5a40"
+      }
+    },
+    "python/combined_allocation_qualification.py": {
+      "before": null,
+      "after": {
+        "path": "python/combined_allocation_qualification.py",
+        "bytes": 16776,
+        "sha256": "415edd9d8efde6f32978d5b37757b6c0a70ba1bd979261db73a9ba2fc0f0a24f",
+        "archived_path": "evidence/source/objects/415edd9d8efde6f32978d5b37757b6c0a70ba1bd979261db73a9ba2fc0f0a24f"
+      }
+    },
+    "python/model_production_adapter/population.py": {
+      "before": {
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+        "bytes": 4249,
+        "archived_path": "evidence/source/objects/4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+      },
+      "after": {
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97",
+        "bytes": 5011,
+        "archived_path": "evidence/source/objects/5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+      }
+    },
+    "python/model_production_adapter/population_assembler.py": {
+      "before": {
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+        "bytes": 6851,
+        "archived_path": "evidence/source/objects/057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+      },
+      "after": {
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d",
+        "bytes": 8047,
+        "archived_path": "evidence/source/objects/79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+      }
+    },
+    "python/model_production_adapter/issuer-pins.json": {
+      "before": {
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+        "bytes": 689,
+        "archived_path": "evidence/source/objects/11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      },
+      "after": {
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829",
+        "bytes": 689,
+        "archived_path": "evidence/source/objects/3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+      }
+    },
+    "tests/test_confirmation_population.py": {
+      "before": null,
+      "after": {
+        "path": "tests/test_confirmation_population.py",
+        "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3",
+        "bytes": 15659,
+        "archived_path": "evidence/source/objects/2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+      }
+    }
+  },
+  "source_frozen": false,
+  "campaign_admission": false,
+  "checks": {
+    "missing_review_rejected_before_platform_processing": true,
+    "changed_review_reference_rejected_by_loader": true,
+    "synthetic_successor_manifest_binds_review_and_rejects_missing_patch": true
+  }
+}
