@@ -1,0 +1,894 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "inventory_version": 2,
+  "status": "BOUNDED_CONTINUATION_ARTIFACT_IDENTITIES_RECORDED",
+  "utc": "2026-11-10T09:05:48.213384+00:00",
+  "previous_inventory": {
+    "path": "Q/continuation-artifact-identities-20261110-v1/artifact-identities.json",
+    "sha256": "51846ca15c996c844d6162d68fdedee6e1acdf5af6f5d806ad5e15851d91ffc2"
+  },
+  "files": [
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/STARTED.json",
+      "sha256": "b8fa05bad62e32bc87c7009e442a05f64b737e20645d856a1bfb0d032ede2491",
+      "bytes": 296,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v2.json",
+      "sha256": "c6e8c1fbb93a725320c04a27444b00efd7d9faa721275227f6ad1057b5619c71",
+      "bytes": 16436,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 2
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal-v3.json",
+      "sha256": "53dc68364bbb307dfbf8408b56194ec32afe4e0887b679691dc455ea023e4356",
+      "bytes": 17655,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 2
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/proposal.json",
+      "sha256": "6da67837ce53d196044d6e9a4c4e274dae0d09c365c019b1694f25857e94ef4b",
+      "bytes": 21719,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/root-preparation-review-STARTED.json",
+      "sha256": "482466dcfea766cd97dd0944696c057a1df70cddf4d15c866da5aa0d8cfe408a",
+      "bytes": 226,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/auxiliary-transition-execution-preparation-20261110-v1/root-preparation-review.json",
+      "sha256": "7eb3835c1098d42d3449d90ce04f023f9fa3469527b97fbc672102bfcaf6eb56",
+      "bytes": 3352,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/STARTED.json",
+      "sha256": "ac59f2c719c2f3744c33941a3341400ce45d6f71d9fa79b4cececb83dd6218cb",
+      "bytes": 336,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/final-worker-proof-candidate.json",
+      "sha256": "962a70077a8b4f221b81f78954fdc641a77e719777d2398b884a75479ad33091",
+      "bytes": 94,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/journal-panel-update-STARTED.json",
+      "sha256": "52c7ea8881f7b416de27e7a8c4f117ce074c82ed0e0175f3903211e1550db811",
+      "bytes": 1253,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/journal-panel-update-result.json",
+      "sha256": "dfbd8f7f21fda0d540feeba969096036e9f1e3522b65e972b35641e335bb690d",
+      "bytes": 252,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation-fetch-STARTED.json",
+      "sha256": "b13d3820ccbca3916b05ee1fc86cb9522ff9a9e27d9d43ffe067111bc3debd25",
+      "bytes": 303,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation-fetch-result.json",
+      "sha256": "cd8d2bf744b5dc7eba57a5afd98e5f77439907cfa497921f9b2bb34bd102e5a6",
+      "bytes": 924,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/observation.raw.json",
+      "sha256": "86939530543646e94189c7435fe6e36f1996da257336bf2cd94609feab0b763e",
+      "bytes": 327406,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/original-action-result.json",
+      "sha256": "09c36bbc6ebbf570425c7fde6977f060fcdb90e5a291eb2293defa1cd30b9ffd",
+      "bytes": 983,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/reconciliation-STARTED.json",
+      "sha256": "450787a00d6069ac0bb4f59f38adb088ed9c8f1d70f10a1d6c56378e5c8b2907",
+      "bytes": 1157,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/reconciliation-result.json",
+      "sha256": "3e34871e0725c05bcc402821d7264f1f3a78bbe34c2ab36cf6940332d89ce0e4",
+      "bytes": 1061,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/recovery-preparation.json",
+      "sha256": "fcf7f94148260a463bdc02e8a11df5c7239a4dadfee345f65a5a549bc1ae5856",
+      "bytes": 957,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/result.json",
+      "sha256": "c73a73022a73aa1791dd1398a5ec17d21f195b5ac18c31856ce020643bd6a006",
+      "bytes": 33389,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/resumption-STARTED.json",
+      "sha256": "e90ff734af12f3e793c38c6db5e2682bc748a51bd09fb4df0aa3bd8580d06142",
+      "bytes": 696,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/study-update-STARTED.json",
+      "sha256": "4a0d2a5446e0c8d416c157abe4808d215c2b8c117a26c0e04bf8eebba90858d5",
+      "bytes": 1159,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/pending-invocation-f6017d62-v1/study-update-result.json",
+      "sha256": "61ec4fa0ff4ff9a8e229befc5550888cc061a6b21f6c072792248d98cf4562f4",
+      "bytes": 306,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/replay-frontdoor-audit-20261110-v1/STARTED.json",
+      "sha256": "950aa4a5ed1aff57cd96aee02f70b350995472447d9a6f7eed5c63e12d0cc06a",
+      "bytes": 295,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/replay-frontdoor-audit-20261110-v1/result.json",
+      "sha256": "2e1227c326ac5744bec2aeb4a2f72ae4654226c4e59a499c95adbd1b377afe70",
+      "bytes": 2316,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/STARTED.json",
+      "sha256": "03713fe011277da393345e88a1ca2050ff4e86d99f1c34af3c04861c43bf1dbd",
+      "bytes": 355,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/archive-check-result.json",
+      "sha256": "b6a8f571c69b4146f140586b317d8b00444aee314569e0e37269b9a89b8022ac",
+      "bytes": 23780,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/archive-check-started.json",
+      "sha256": "e2b8c9063517ff336de9ca1dcc46fd32278aec8ed67fa0e69bb9f3c57beee1de",
+      "bytes": 219,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/archive_closed_ledger_prefix.py",
+      "sha256": "52d349ea44f069cc52c11ab02b4195c59a5b0a363c3514ab5183144ff1aee224",
+      "bytes": 6187,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/assessment.json",
+      "sha256": "b9a799bcb1e7bc286c3bd75a3fbf7a17b7643e003d884bddd21c0689ea9fde30",
+      "bytes": 1123,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/candidate-final.json",
+      "sha256": "6f0a510c22494fe4e4df8e3a16f37c1d9a29067dabb58a09b97f3ac2b360c8d3",
+      "bytes": 3064,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/STARTED.json",
+      "sha256": "f0015ffde0f75b11ba1409e6af08e68d64c46c0385b1e5e6451ef8a128b2b6c0",
+      "bytes": 360,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+      "sha256": "5dddec74475cfab5b7d29f8c4eb9d7b06fa539746e02256bfefa49d2b13720fb",
+      "bytes": 324903707,
+      "payload_kind": "jsonl",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/closed-ledger-prefix/source-proof.json",
+      "sha256": "af033068e5dce67d3eae43acb017a256cb69a3aeade3f6ba1ded77c850148cf3",
+      "bytes": 396,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/dispatch.raw.json",
+      "sha256": "267265b8addd439d616e82729d4e0ca1c62030af0baaefce5a0358e2cc2337df",
+      "bytes": 792,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/documentation-paused-STARTED.json",
+      "sha256": "0d225875dfba6c727096a4cf6ae22fcc3fdd1e99493d48d8b5a14958c3288f1b",
+      "bytes": 2731,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/documentation-paused-result.json",
+      "sha256": "b33a0ad6085b1f3cff4fb954ee73b8e772df69bcb407023d71aaab028f2251b0",
+      "bytes": 491,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/documentation-resumption-STARTED.json",
+      "sha256": "6b6a4db9d753c5827f77dfb3164769277aa9122cfd4d5d9dd6609b4d993ab6f7",
+      "bytes": 2741,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/documentation-resumption-result.json",
+      "sha256": "ae1c8e17bc2f3387755215e56f3f04993e25ca77d205f71c122919c6246ef0e2",
+      "bytes": 479,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/finalization-STARTED.json",
+      "sha256": "f726b896a959f596de384aca6e082010d3a211e858b024c14932fd20bebcf5bf",
+      "bytes": 637,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/finalization-result.json",
+      "sha256": "0f7394b05eaf9ac77b1b29670b9b6afd1ae285f83857d52b7c30029d568c9efd",
+      "bytes": 399,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/git-staging-recovery.json",
+      "sha256": "197b6e85d042093956890a1d2285a7971f0f42b9f0c15c66cc18999673cc512d",
+      "bytes": 437,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/STARTED.json",
+      "sha256": "e24ce90f173d2f5b28871547e4dc0e7acb6575977f5e6c75c3ba9c3f74def017",
+      "bytes": 277,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/overhead-ledger-prefix.jsonl.gz",
+      "sha256": "7608731aa4b0126e4fa11ffd3e4cc7933c3cc66844eb639271913e4573b8fd68",
+      "bytes": 28785882,
+      "payload_kind": "gzip",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/result.json",
+      "sha256": "fe8053cb0150077f8ad155504e6d2021fe8be7758f8ce047a0a4f3c8c70fcf7e",
+      "bytes": 1745,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/historical-prefix-archives-v1/e7aef140c74c44b58906f952dec51f76/upload-started.json",
+      "sha256": "ec8315db4505e5f00249cb84f2e28b321f3e917f58d1618906f3b94b2f6e7199",
+      "bytes": 595,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/independent-final-review-addendum.json",
+      "sha256": "015312b03c52e7be3643f396fdb8409aacb2e4cdb78d5dbcd48f9b6efee72461",
+      "bytes": 1747,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/independent-final-review.json",
+      "sha256": "8763b8d2e8cd5efc02fde132400ab4878d696d3d455fe64979a58d73224e3b6a",
+      "bytes": 8925,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/independent-shape-review-v1.json",
+      "sha256": "dbc6c183fd4c08fc8a353a686dc3256e27f38d56b26f4b278b5cd76dfc2e893a",
+      "bytes": 5809,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/ledger-backup-provenance.json",
+      "sha256": "61e099253143021f4a85d73e4bfe93d6c64e414fadfd72289b0ddca335325954",
+      "bytes": 1006,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/loader-preflight-result.json",
+      "sha256": "482c6892b755e6cf815b44d318f4751de24482a086cb6a519c7d6a2e3e352e25",
+      "bytes": 376,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/loader-preflight-started.json",
+      "sha256": "a4ed58f7a89756f05237a301ea7a224dc67b6bb6a037ecd3892b06a4e5c41589",
+      "bytes": 283,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/outcome.raw.json",
+      "sha256": "54da425b95058007ec1e977f4a0f1b4a94a1d0ae896dd9ac24ebcc8a4101d09d",
+      "bytes": 717626,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/prepare_proposal.py",
+      "sha256": "426b1bee81047aa345ac1ed0cc43a6e8bbb420f827913ea4e9d74bca11716d13",
+      "bytes": 3204,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/preservation-inputs.json",
+      "sha256": "492906407ecb41c20b5d6a05e0acb8aef59aec3bb2619eaec9cc8676cdfe690c",
+      "bytes": 978,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/proposal-preparation-STARTED.json",
+      "sha256": "24930957326ba4a5b6f36fcfd54d6e31e8ad864cd85addaf1c063975ee3121fc",
+      "bytes": 489,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/proposal.json",
+      "sha256": "d38eed0bb2df30c8340ec6d5aa7de5a5acc877fdbc18e6f6325ab861c1b789c3",
+      "bytes": 2986,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/publication-invocation-STARTED.json",
+      "sha256": "add77bd241a8d5c7b1a0ef34d4ad1ca20a77583bd84fac6535f73def1e47b10f",
+      "bytes": 767,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/publish_review_v1.py",
+      "sha256": "c96aed23e517691d1f9131a58da3099891d59ce7b84bbaadae2fcbb3b0e9393e",
+      "bytes": 3089,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/recovery-candidates-provenance.json",
+      "sha256": "9c8a8439f34d0651eb6911cbe04b23a15c9ef7e58663d4210effd8bba85587d1",
+      "bytes": 1242,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/resumption-STARTED.json",
+      "sha256": "cdc89e8f89aeebbc2f3c521f89d893944caa34e9d3702e01faa3da9f7adee2da",
+      "bytes": 840,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/validate_in_isolation.py",
+      "sha256": "9e34197ae4f73aac4acc98f3e3bae46ff4c5c08c80ce6e5d622629bb6486da07",
+      "bytes": 2640,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/settled-recorder-loss-8bb88a27-v1/verify_partial_archive.py",
+      "sha256": "9bdaf4650e603a28e0b2a580a3c0fbb34a90855daaf05df838da1d3419e6f176",
+      "bytes": 3499,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/STARTED.json",
+      "sha256": "ac01c2894e6107430cb179c1fbb452484a86ab90ea2676cc6c7e6c2cbd81e794",
+      "bytes": 476,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/first-check-failure.json",
+      "sha256": "a3f8a56846c936e2d93a7234faa5787bd20ee3dd87fd2566026aafd2290de365",
+      "bytes": 292,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/STARTED.json",
+      "sha256": "e818dfd45bfa4618f96b717713eef558bc79fe27f1c90fcd24cee914bfca9d75",
+      "bytes": 1040,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/result.json",
+      "sha256": "a1e08da340f5a79ae2fda94aea0c0f56138928c018cbc85cd76b87281944da0c",
+      "bytes": 157,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/visual-inspection-result.json",
+      "sha256": "196605917d4463ba906a27729524c21e43a1f59dfc2b4658f65db1125819d213",
+      "bytes": 443,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/render-v1/worked-examples.png",
+      "sha256": "97d6351d8153d07bae050c6b695374f372a947dd37b9e27d774ceda5c44767ed",
+      "bytes": 11616,
+      "payload_kind": "png_image",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/study-worked-examples-20261110-v1/result.json",
+      "sha256": "d2926133d7d17f4949cd6f6d7d17f3a916e7ba804859387d09b05bbd0e35e0fa",
+      "bytes": 643,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-examples-independent-review-20261110-v1/STARTED.json",
+      "sha256": "2adf89076ef3694528110ff6fde5b179474ed5f9e2eff462b688d5953d94b50c",
+      "bytes": 242,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-examples-independent-review-20261110-v1/independent-review.json",
+      "sha256": "d4bbb071a4dff7ebfeb6f7bab2cf32903947d228d6750e735ab7761b1fad1024",
+      "bytes": 7579,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/STARTED.json",
+      "sha256": "11e1abec833d8ccb249c5e07185cf3f8c770e1caa366d889a137216b58943ad1",
+      "bytes": 430,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/direct-probe-v1/STARTED.json",
+      "sha256": "499d3519a8b2c12af7d763e6a6f6c08b3cb3e9fb1f53c0bb73186a4c8a8956e2",
+      "bytes": 369,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/direct-probe-v1/result.json",
+      "sha256": "263e8c0873712b3f1b7137e554bc5c1c4210c4cf14bac57e915eaf47ed545fe5",
+      "bytes": 11705,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/node-9-native-metrics.json",
+      "sha256": "b23eb4e1e772ec3cd8f2e771a899ad139689f96150aa93f134da5183fbc76ee8",
+      "bytes": 8341,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/outcome.raw.json",
+      "sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5",
+      "bytes": 1477831,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-join-example-20261110-v1/result.json",
+      "sha256": "620d0698a9fbace1b12e72e88c650cc69842048ec0315353859e038f9f5fd2e2",
+      "bytes": 2230,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/STARTED.json",
+      "sha256": "16bbd5b8369eb42eaa6b0fb198a08143d05ba4975451b5915b820390cb1cd98b",
+      "bytes": 509,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-00000000.gtrace",
+      "sha256": "9f92e0b17d2e2bb631d33b48ff1ed288caeb48108b22f0fd8109a9f232b7bee7",
+      "bytes": 1521352,
+      "payload_kind": "granular_binary_trace_v3",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/STARTED.json",
+      "sha256": "0488305f0416bf33eca7b3253ca506cd7edb8352275017a01901afcc035ad5ab",
+      "bytes": 345,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/chunk-00000107.gtrace",
+      "sha256": "3caa1ba3588b533078fd186e295a00f41475c48d0a6aee1414b58c6d851adde0",
+      "bytes": 4194264,
+      "payload_kind": "granular_binary_trace_v3",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/first-launch-result.json",
+      "sha256": "15ca5c8cfb44e92c84f68826cc5525e61b2781472c7ac47e01eda814f05e4fa3",
+      "bytes": 464,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/result.json",
+      "sha256": "7ac955c78379e19dbc5e473ce209364095c127f05b797f1f2f59892fcbaec72b",
+      "bytes": 7587,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/retry-STARTED.json",
+      "sha256": "733b57e5237d9f7a49a71c9239158931eda8284cd9257dee80112c859296a903",
+      "bytes": 632,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/chunk-107-v1/trace-index-subset.json",
+      "sha256": "976feb3a6f9a90d2009ce768541b7bb90a7e2d8f917c4dab0a4fb653a1ba6c61",
+      "bytes": 453435,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/fetch_middle.py",
+      "sha256": "bd52c951e6148eb64a273303535c7d8826e0b46eb37882a481784b6a187a38bf",
+      "bytes": 3028,
+      "payload_kind": "python_source",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-provenance-STARTED.json",
+      "sha256": "74e73cb9c178e817277a5805fb556696c552dc18bdb54adc417e5cc3ddb0b9ad",
+      "bytes": 241,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-provenance-result.json",
+      "sha256": "73e0e44c9b7129163383ef1bd8702333c68501468e211100fbe5c5589d90bb14",
+      "bytes": 1459,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-resolution-STARTED.json",
+      "sha256": "394a7d114c1441bb9b4ed123b46e5eee3bdf63517fbd4a5449b5155d88486df7",
+      "bytes": 340,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/identity-resolution-result.json",
+      "sha256": "5cf747919183bd5fde90bb9635d06c1c9132e27ea5274862585f168da9bebf08",
+      "bytes": 1024,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/page-summary.json",
+      "sha256": "00ff8ce0106176582d54a1dc1f19822a8ed9521047bcac0e30b922b3c6891bf4",
+      "bytes": 1913,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/result.json",
+      "sha256": "dcbe2ffe3a517ff0abea198dec605b73fb76ad7e42b3bccf3f587e7bb10adc57",
+      "bytes": 1675,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "Q/worked-parquet-page-20261110-v1/trace-index-subset.json",
+      "sha256": "2bc40d7da33d3fc29b1fdcafb250265866047107d7782975de5084ce6bc8ef98",
+      "bytes": 453423,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "evidence/actions/c2d96c6bcf334f15a196dce090dcd9f9/input-snapshots.json",
+      "sha256": "2a50b1577844e8bf04cb9d6b0f63da519c43a8a47c12379d416a1d11becb7736",
+      "bytes": 4927,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "evidence/actions/c2d96c6bcf334f15a196dce090dcd9f9/publication-proof.json",
+      "sha256": "acd5e6b7bef6e13713f567314270b413ef28bd31ad25f145b4d93f3664089042",
+      "bytes": 462,
+      "payload_kind": "json",
+      "payload_declared_schema_version": null
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "evidence/actions/c2d96c6bcf334f15a196dce090dcd9f9/started.json",
+      "sha256": "c53e66871400fb9537726a4802a70fd2365c66ce760fc0e42d3f1aca622f1edd",
+      "bytes": 4389,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "evidence/actions/c2d96c6bcf334f15a196dce090dcd9f9/terminal.json",
+      "sha256": "95fe0e6d0ecd2330d293c5aeef74f3d75309fef3dee72a48377d873ccb60870b",
+      "bytes": 5421,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 3
+    },
+    {
+      "artifact_identity_schema_version": 1,
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "sha256": "6f0a510c22494fe4e4df8e3a16f37c1d9a29067dabb58a09b97f3ac2b360c8d3",
+      "bytes": 3064,
+      "payload_kind": "json",
+      "payload_declared_schema_version": 1
+    }
+  ],
+  "file_count": 97,
+  "logical_bytes": 363107822,
+  "scope": "Eight explicit Q directories and five exact publication metadata files only. Not a full campaign archive, remote-object inventory, upload claim or Git-closure claim.",
+  "payload_schema_policy": "Null denotes no single internal schema declaration in this payload; version1 belongs to external identity envelope. Original payload bytes and previous inventory are unchanged.",
+  "hash_buffer_bytes": 1048576,
+  "cloud_requests": 0,
+  "query_dispatch": false,
+  "reserve_access": false
+}

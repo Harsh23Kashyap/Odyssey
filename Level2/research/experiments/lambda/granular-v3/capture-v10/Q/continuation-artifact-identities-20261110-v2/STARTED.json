@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "inventory_version": 2,
+  "status": "STARTED",
+  "utc": "2026-11-10T09:05:48.040277+00:00",
+  "operation": "External artifact identities for eight explicit Q directories plus five exact publication metadata files",
+  "previous_inventory": "Q/continuation-artifact-identities-20261110-v1/artifact-identities.json",
+  "bounded_hash_buffer_bytes": 1048576,
+  "cloud_requests": 0,
+  "reserve_access": false
+}

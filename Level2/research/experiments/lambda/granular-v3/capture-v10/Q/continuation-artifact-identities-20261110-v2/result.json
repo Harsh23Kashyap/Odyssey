@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "inventory_version": 2,
+  "status": "IDENTITY_MANIFEST_WRITTEN",
+  "utc": "2026-11-10T09:05:48.213968+00:00",
+  "manifest_sha256": "a1ef679d21391a18ac2d7fe1931a73bc598a39a6ba606701460391bb64dd8121",
+  "file_count": 97,
+  "logical_bytes": 363107822,
+  "payloads_rewritten": false,
+  "archive_closure_claimed": false
+}
