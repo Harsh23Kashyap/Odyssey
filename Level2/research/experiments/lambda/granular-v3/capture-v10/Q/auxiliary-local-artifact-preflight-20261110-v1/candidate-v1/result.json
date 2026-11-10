@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-10T00:51:52.055097+00:00",
+  "status": "ISOLATED_CANDIDATE_CHECKS_ONLY_NOT_ADMISSION",
+  "focused_checks_passed": [
+    "hash-only",
+    "with-size",
+    "wrong-size",
+    "negative",
+    "bool",
+    "float",
+    "bad-hash",
+    "extra",
+    "absolute",
+    "traversal",
+    "reserve",
+    "confirmation",
+    "symlink rejected"
+  ],
+  "full_existing_artifact_preflight": {
+    "status": "FAILED",
+    "error": "T_WITNESS_MODULE_ORIGIN_CHANGED",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py\", line 158, in qualification_artifacts\n    role = load_t_role(root, ref, workloads, identity, output)\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py\", line 57, in load_t_role\n    need(Path(t_witness.__file__).resolve()==Path(__file__).with_name(\"t_witness.py\").resolve(), \"T_WITNESS_MODULE_ORIGIN_CHANGED\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py\", line 9, in need\n    raise ValueError(code)\nValueError: T_WITNESS_MODULE_ORIGIN_CHANGED\n"
+  },
+  "candidate_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+  "live_source_changed": false,
+  "cloud_dispatch": false,
+  "reserve_access": false
+}

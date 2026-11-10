@@ -1,0 +1,73 @@
+{
+  "candidate": {
+    "bytes": 12993,
+    "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/auxiliary_roles.py",
+    "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+  },
+  "copied_t_witness": {
+    "bytes": 31805,
+    "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/t_witness.py",
+    "sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+  },
+  "diff": {
+    "bytes": 2859,
+    "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/candidate.diff",
+    "sha256": "7d9cb2d0dc17f8ff506b3485eba3f58edd54dad48a2857004640c5cd44e25eac"
+  },
+  "findings": [
+    "Candidate combines the correct R10 operation resolver with purpose=auxiliary and strict support for exactly the path+sha256 or path+sha256+bytes reference shapes.",
+    "Size-bearing references reject bool/float/negative values and compare declared size with file size; all references still go through SHA validation and current relative/traversal/protected-scope/symlink checks.",
+    "The collected-reference loop detects same-normalized-path hash conflicts before deduplicating and validates each retained reference through bound().",
+    "Saved full preflight retry reports 191 unique artifacts passed, not admission; copied t_witness.py hash matches live unchanged module. The earlier module-origin failure was due to isolation layout and is addressed by the adjacent byte-identical copy.",
+    "The focused result reports 13 inline checks passed, but the reproducible test script itself is not present in the staged folder."
+  ],
+  "focused_result": {
+    "bytes": 1875,
+    "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/result.json",
+    "sha256": "87758dfe71e0671d591f9ee8aa713584ae12c784080501dcaae12b8715c69083"
+  },
+  "full_preflight_retry_result": {
+    "bytes": 21030,
+    "path": "Q/auxiliary-local-artifact-preflight-20261110-v1/candidate-v1/full-preflight-retry-result.json",
+    "sha256": "0468a702f9968889e6ee2de368af07cfe0cfb573fcdeeb91a75ae73ba21228d0"
+  },
+  "limitations": [
+    "Candidate remains isolated and does not establish a refreshed source freeze/build graph or qualification admission.",
+    "No live source mutation, gate publication, cloud dispatch, reserve access, or full test suite was performed."
+  ],
+  "live_t_witness_sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61",
+  "remaining_focused_tests_before_source_transition": [
+    "Add and preserve a reproducible isolated test script for the reported 13 checks.",
+    "Add duplicate-reference tests: same path+same hash deduplicates; same path+different hash rejects; size-bearing duplicate with wrong bytes rejects.",
+    "Add malformed path/reference type cases (non-string path, empty/non-canonical path, backslash path) and malformed SHA type/format cases; confirm they fail closed with a controlled validation error.",
+    "Retain existing wrong-size, bool, float, negative, extra-field, absolute, traversal, protected-scope, symlink and hash-mismatch negatives, and the 191-artifact end-to-end preflight."
+  ],
+  "result_refs": {
+    "cloud_dispatch": false,
+    "focused_checks": [
+      "hash-only",
+      "with-size",
+      "wrong-size",
+      "negative",
+      "bool",
+      "float",
+      "bad-hash",
+      "extra",
+      "absolute",
+      "traversal",
+      "reserve",
+      "confirmation",
+      "symlink rejected"
+    ],
+    "focused_status": "ISOLATED_CANDIDATE_CHECKS_ONLY_NOT_ADMISSION",
+    "full_preflight_artifact_count": 191,
+    "full_preflight_status": "ISOLATED_FULL_ARTIFACT_PREFLIGHT_PASSED_NOT_ADMISSION",
+    "gate_published": false,
+    "live_source_changed": false,
+    "reserve_access": false
+  },
+  "reviewed_utc": "2026-11-10T00:53:40+00:00",
+  "schema_version": 1,
+  "scope": "Read-only review of isolated auxiliary_roles candidate and saved focused/full preflight results; no live source, gates, dispatch, cloud, or reserve interaction.",
+  "status": "STAGED_CANDIDATE_REVIEW_PASS_WITH_FOCUSED_TEST_GAPS"
+}

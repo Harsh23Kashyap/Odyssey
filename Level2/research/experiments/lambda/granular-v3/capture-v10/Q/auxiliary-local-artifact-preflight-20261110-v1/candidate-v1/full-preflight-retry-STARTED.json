@@ -1,0 +1,6 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T00:52:22.399266+00:00",
+  "change": "Copy exact unchanged t_witness.py next to isolated candidate, preserving module-origin check",
+  "t_witness_sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+}

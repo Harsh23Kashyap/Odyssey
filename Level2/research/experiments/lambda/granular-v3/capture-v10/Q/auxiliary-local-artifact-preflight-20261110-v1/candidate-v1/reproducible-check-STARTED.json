@@ -1,0 +1,8 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T00:53:49.890729+00:00",
+  "candidate_sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+  "test_script_sha256": "e4b66f26ba02ce8ee7f9f6eda44f95442eb527d529f137936a89da9975790367",
+  "live_source_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+  "scope": "Local isolated loader validation only; no gate publication or cloud dispatch"
+}

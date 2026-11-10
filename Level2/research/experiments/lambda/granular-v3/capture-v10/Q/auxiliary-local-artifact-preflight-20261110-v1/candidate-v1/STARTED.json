@@ -1,0 +1,6 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T00:51:29.972024+00:00",
+  "base_sha256": "27eabfa090526252abe331cc1768443cb4bcfb8cf9d1dd4541aef2354466939d",
+  "scope": "Isolated candidate only; live source, gates and controller unchanged"
+}

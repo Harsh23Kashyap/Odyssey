@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_LOCAL_PREFLIGHT_NOT_ADMISSION",
+  "utc": "2026-11-10T00:48:03.103469+00:00",
+  "error": "DEPLOYMENT_GENERATION_INDEX_MISSING",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py\", line 149, in qualification_artifacts\n    index = load_generation_index(generation, config)\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/deployment_generation.py\", line 190, in load_generation_index\n    raise ValueError('DEPLOYMENT_GENERATION_INDEX_MISSING')\nValueError: DEPLOYMENT_GENERATION_INDEX_MISSING\n",
+  "reserve_access": false,
+  "cloud_dispatch": false
+}
