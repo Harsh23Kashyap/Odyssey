@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T05:29:35.954112+00:00",
+  "script_sha256": "b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f",
+  "purpose": "Publish exactly independently reviewed and isolated-loader-validated settled-loss acknowledgement",
+  "query_invoked": false
+}

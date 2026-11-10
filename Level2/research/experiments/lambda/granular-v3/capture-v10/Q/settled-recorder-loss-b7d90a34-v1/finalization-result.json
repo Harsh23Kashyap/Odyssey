@@ -1,0 +1,12 @@
+{
+  "status": "FINALIZED_ONLY_REVIEW_FIELDS",
+  "review_sha256": "b37ee9527566e46b654f28705763ab589bea6ae0da535ede1b5bd850ed1f35fe",
+  "proposal_sha256": "3deab0405d3bdf34eea9ead22dd1f1973931eff73c4661df0fceccd028a6c06c",
+  "candidate_sha256": "2dcea933ea792f59150817dbc93840158d6d22e19ab680cd97e40aaaa39d1347",
+  "changed_fields": [
+    "status",
+    "reviewed_utc",
+    "reviewed_by"
+  ],
+  "published": false
+}

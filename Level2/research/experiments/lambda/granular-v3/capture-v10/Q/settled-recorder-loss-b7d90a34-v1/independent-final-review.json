@@ -1,0 +1,85 @@
+{
+  "action_terminal_sha256": "557fa82373bc83998805b38e62797bdb2b07c0d30231e77912b7e9c06334f4c2",
+  "active_pins": {
+    "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  "assessment_sha256": "17a41db138c2c952f1c0a57081353ff52dea8fe38228d0bbe6b5f401e466f8c3",
+  "attempt_id": "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+  "block": "overhead",
+  "cell_id": "Q6-sf5-m10240-n1-on",
+  "evidence_raw_sha256": {
+    "artifact_index": "9288925ab7022e794077d43ba95c2de2c625a7c88f68c349520d7fca6ef2bd97",
+    "auditor": "07f44c671a0dd7faaaaac08a5c25a4aef2ff67ed7b9a8d648aae21b76dbc91ad",
+    "dispatch": "dd2b2ddb741cc14bb053c4d22494422f0ad619002544e8fd6d75339506400bf3",
+    "helper": "ab245ffece1a82e1415568ca4594148d07c2f2a0745e6087ac82bdf4ec29fbe8",
+    "outcome": "c76010b633e150725e2bb8022e83f4974c4f4428de5e3c6bfd41f2941d119de4",
+    "preservation": "a26d93e66dc0a442937451c9f6dbcea4d8ec2dacdc83922b06637e9e60e4f06f",
+    "request": "2abae7bd2859abce3fa380ff0752928cddce40624642384b386220f81aedb3c0"
+  },
+  "ledger": {
+    "bytes": 262214630,
+    "dispatches": 522,
+    "historical_archive_bytes": 262214630,
+    "historical_archive_sha256": "609dcea078186434b61094c953865057f97e52bcbf542054ecafb2bb9854d409",
+    "historical_archive_status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED",
+    "historical_full_get_archive_result_sha256": "297c881fbe26e67330ebb4fc557c4b61750727c13a4dcc6dc0e7c3eb05233497",
+    "matching_terminal_output_ref": true,
+    "outcomes": 522,
+    "path": "evidence/raw/overhead.jsonl",
+    "settlement_order_and_pairing_verified": true,
+    "sha256": "609dcea078186434b61094c953865057f97e52bcbf542054ecafb2bb9854d409",
+    "unique_attempt_ids": 522
+  },
+  "limitations": [
+    "The preservation result and historical ledger archive are local verifier records; this reviewer did not issue fresh remote GETs. The result records all 46 objects as DOWNLOADED_FULL_OBJECT_SHA256, and the exact declaration/proof inventory matched.",
+    "The proposal is still DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW. Finalization must preserve every substantive field and change only status, reviewed_utc, and reviewed_by.",
+    "Publisher remains unexecuted. Any candidate-final receipt must be rechecked against these pins and the strict installed loader before publication; this review does not execute or authorize that action.",
+    "A settled-loss acknowledgement leaves the original outcome excluded and charged, trace incomplete, caps unchanged, and future failures on fail-stop behavior."
+  ],
+  "preservation": {
+    "all_objects_marked_full_get_sha_verified": true,
+    "benchmark_eligible": false,
+    "declared_inventory_matches_exactly": true,
+    "objects": 46,
+    "query_invoked": false,
+    "status": "DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE",
+    "total_bytes": 73984673,
+    "trace_chunks": 33,
+    "trace_complete": false
+  },
+  "preservation_result_sha256": "a26d93e66dc0a442937451c9f6dbcea4d8ec2dacdc83922b06637e9e60e4f06f",
+  "proposal_sha256": "3deab0405d3bdf34eea9ead22dd1f1973931eff73c4661df0fceccd028a6c06c",
+  "proposal_status_at_review": "DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW",
+  "publisher_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/publish_review_v1.py",
+  "publisher_review": {
+    "522_dispatch_and_522_outcome_count_guard": true,
+    "active_config_freeze_controller_pins_checked": true,
+    "asserts_ledger_hash_unchanged": true,
+    "candidate_final_exists_at_review": false,
+    "creates_only_per_attempt_review_receipt_plus_action_proof": true,
+    "excluded_cohort_guard": true,
+    "publisher_executed": false,
+    "query_invoked": false,
+    "reports_no_trace_promotion_refund_cap_change_or_future_auto_recovery": true,
+    "requires_launch_preconditions_and_deploy_gate": true,
+    "reruns_installed_strict_receipt_loader": true,
+    "uuid_pinned": true
+  },
+  "publisher_sha256": "b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f",
+  "review_status": "INDEPENDENT_REVIEW_ACCEPTED_FOR_NARROW_PER_ATTEMPT_ACK_FINALIZATION",
+  "reviewed_utc": "2026-11-10T05:28:04+00:00",
+  "schema_version": 1,
+  "scope": "Independent read-only verification of exact proposal, installed strict assessor result, seven raw evidence documents, full declared-object preservation inventory, closed overhead ledger settlement, active source/config pins, and publisher code. No cloud calls, source/gate/ledger writes, reserve access, or publication.",
+  "shape_review_sha256": "0e345628b0fb81d85a127d6573a698fcbbb131ad09783291f53ca7cd5c4be3ad",
+  "strict_assessment": {
+    "benchmark_eligible": false,
+    "caps_changed": false,
+    "dispatch_authorized": false,
+    "raw_hashes_match_proposal_and_files": true,
+    "status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+    "trace_complete": false
+  },
+  "verdict": "Eligible for a separate explicit acknowledgement after the proposal is finalized by changing only status, reviewed_utc, and reviewed_by. No publication or dispatch authorization is granted by this review."
+}

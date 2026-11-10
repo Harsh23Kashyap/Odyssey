@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T05:29:27.254547+00:00",
+  "candidate_sha256": "2dcea933ea792f59150817dbc93840158d6d22e19ab680cd97e40aaaa39d1347",
+  "operation": "Installed strict loader in disposable exact-byte root; no live receipt",
+  "query_invoked": false
+}

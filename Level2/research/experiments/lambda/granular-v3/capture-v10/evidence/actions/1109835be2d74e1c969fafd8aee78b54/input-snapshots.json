@@ -1,0 +1,57 @@
+[
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/publish_review_v1.py",
+    "sha256": "b8c71b3a79dcb69851c246070af26e0303f53c7f5dee27ddc198abcbb987bc1f"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/2dcea933ea792f59150817dbc93840158d6d22e19ab680cd97e40aaaa39d1347",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/candidate-final.json",
+    "sha256": "2dcea933ea792f59150817dbc93840158d6d22e19ab680cd97e40aaaa39d1347"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/b37ee9527566e46b654f28705763ab589bea6ae0da535ede1b5bd850ed1f35fe",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/independent-final-review.json",
+    "sha256": "b37ee9527566e46b654f28705763ab589bea6ae0da535ede1b5bd850ed1f35fe"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+    "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+    "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/9288925ab7022e794077d43ba95c2de2c625a7c88f68c349520d7fca6ef2bd97",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/artifact-index.json",
+    "sha256": "9288925ab7022e794077d43ba95c2de2c625a7c88f68c349520d7fca6ef2bd97"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/07f44c671a0dd7faaaaac08a5c25a4aef2ff67ed7b9a8d648aae21b76dbc91ad",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/trace-auditor-receipt.json",
+    "sha256": "07f44c671a0dd7faaaaac08a5c25a4aef2ff67ed7b9a8d648aae21b76dbc91ad"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/ab245ffece1a82e1415568ca4594148d07c2f2a0745e6087ac82bdf4ec29fbe8",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/helper-capture-join.json",
+    "sha256": "ab245ffece1a82e1415568ca4594148d07c2f2a0745e6087ac82bdf4ec29fbe8"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/a26d93e66dc0a442937451c9f6dbcea4d8ec2dacdc83922b06637e9e60e4f06f",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-b7d90a34-v1/archive-check-result.json",
+    "sha256": "a26d93e66dc0a442937451c9f6dbcea4d8ec2dacdc83922b06637e9e60e4f06f"
+  },
+  {
+    "archived_path": "evidence/actions/1109835be2d74e1c969fafd8aee78b54/input-snapshots/2abae7bd2859abce3fa380ff0752928cddce40624642384b386220f81aedb3c0",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q6-sf5-m10240-n1-on/b7d90a34-dc12-4f59-b6ac-3fce136453ad/request.json",
+    "sha256": "2abae7bd2859abce3fa380ff0752928cddce40624642384b386220f81aedb3c0"
+  }
+]
