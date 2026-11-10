@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T12:15:28.220679+00:00",
+  "purpose": "Bounded later-phase search: decoded early ordinals1,2,3,4,8,16 were dominated by S3 body/read/write and contained no join events; probe is already known at107",
+  "ordinals": [
+    64,
+    80,
+    96
+  ],
+  "maximum_download_bytes": 12582912,
+  "lambda_invocations": 0
+}

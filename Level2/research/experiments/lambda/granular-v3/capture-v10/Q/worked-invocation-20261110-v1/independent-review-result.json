@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T12:36:24+00:00",
+  "reviewer": "recorder_timeout_review",
+  "scope": "Independent local-only review of Q/worked-invocation-20261110-v1: derive.py, result.json, referenced raw outcome and original application completion, and study subsection granular-invocation-walkthrough-20261110. No network, reserve, or visual-render work.",
+  "verdict": "BOUNDED_INVOCATION_ACCOUNTING_REVIEW_PASS",
+  "arithmetic": {
+    "prefix_stage_count": 15,
+    "prefix_stage_names_unique": true,
+    "prefix_sum_ns": 83603676547,
+    "measured_prefix_handler_ns": 83603676547,
+    "suffix_stage_ns": 15443581343,
+    "full_application_future_ns": 99047257890,
+    "prefix_plus_suffix_equals_full": true,
+    "offset_deltas_ns": {
+      "prefix": 83603676547,
+      "suffix": 15443581343,
+      "full": 99047257890
+    },
+    "application_contract": "application-future-wall-v1",
+    "model_stage_names_partition": "Exactly the 15 disjoint outer-prefix names plus finalization_suffix_ns; 16 unique names total."
+  },
+  "evidence_checks": {
+    "raw_outcome_ref_matches_bytes_sha": true,
+    "same_attempt_and_cell_retained_cohort": true,
+    "qualification_all_true": true,
+    "qualification_errors_empty": true,
+    "original_completion_exact_9247_bytes_sha_and_json_equal": true,
+    "later_completion_audit_measurement_complete": true,
+    "remote_archive_complete_per_saved_audit": true,
+    "model_partition_complete": true,
+    "audit_errors_empty": true,
+    "original_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+    "aws_report_duration_ms": 101279.31,
+    "aws_billed_duration_ms": 101280.0,
+    "aws_report_and_application_future_have_separate_boundaries": true,
+    "report_future_difference_attributed_to_cause": false
+  },
+  "study_check": {
+    "subsection_id": "granular-invocation-walkthrough-20261110",
+    "saved_html_matches_update_receipt_sha": true,
+    "saved_result_matches_update_receipt_sha": true,
+    "component_and_total_labels_match_values": true,
+    "fetch_labeled_outer_path_not_pure_network": true,
+    "query_collect_and_nested_work_not_double_counted": true,
+    "trace_seal_and_helper_wait_diagnostics_not_added": true,
+    "report_and_billing_shown_separately_without_gap_attribution": true,
+    "visual_render_verified": false
+  },
+  "limitations": [
+    "This is one fully instrumented overhead invocation, not an aggregate, model fit, prediction, or accuracy claim.",
+    "The input fetch figure is an outer fetch-path wall duration, not pure network-transfer service time.",
+    "Query-collect timing already contains nested operator and codec work. Trace-seal and helper-finalize-wait measurements overlap the workflow and are not additive.",
+    "I checked the saved raw outcome and original completion bytes and the completion audit fields; I did not repeat full-trace archive verification.",
+    "The study HTML values and links were checked locally from the saved receipt; visual rendering was not performed.",
+    "No cloud calls, reserve access, dispatch, model fitting, or source changes were performed."
+  ],
+  "artifact_hashes": {
+    "derive.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-invocation-20261110-v1/derive.py",
+      "bytes": 5251,
+      "sha256": "2c998cc4aaf05cb262b6d12d2c7b840edb06332b1f56ef413a7df0efcea11264"
+    },
+    "result.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-invocation-20261110-v1/result.json",
+      "bytes": 5937,
+      "sha256": "d41e84864c3e7995f60985d1568c4f608760383809179e481d7f975460ecb083"
+    },
+    "outcome.raw.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/outcome.raw.json",
+      "bytes": 1477831,
+      "sha256": "fdaf3d0329b9889dcfff521f24b204205b15d720e9dd18c9254b07f8d68c89d5"
+    },
+    "application-completion.original.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q9-sf10-m10240-n2-on/2d37cd04-8c0b-4faf-888e-cca79ad7e1a9/application-completion.original.json",
+      "bytes": 9247,
+      "sha256": "1b1e1cace81d86759dcc3ed3a884942408f7760fb07bb1cd9c3f5f1532203729"
+    },
+    "study-update-result.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-invocation-20261110-v1/study-update-result.json",
+      "bytes": 1128,
+      "sha256": "859edc48c236f6d21f9ae7ca0f6bfd20ae9c64c595001fa2675ae99249197869"
+    },
+    "update_study.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-invocation-20261110-v1/update_study.py",
+      "bytes": 3801,
+      "sha256": "da535574fc795aec0a000374532f17d5cba265372dd2e539dd0ec5b130842e4d"
+    },
+    "study-guide.html": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html",
+      "bytes": 315953,
+      "sha256": "b3f89fe1956b52bb4bdf10cff6ccc9d8c10fa288d77e8410ee0eb9d065d09911"
+    },
+    "independent-review-STARTED.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-invocation-20261110-v1/independent-review-STARTED.json",
+      "bytes": 248,
+      "sha256": "4f290ee66f5b1aa1947958abbb4e33bc5fb2057c149cdfa3b4ae24a9dd594a59"
+    }
+  }
+}

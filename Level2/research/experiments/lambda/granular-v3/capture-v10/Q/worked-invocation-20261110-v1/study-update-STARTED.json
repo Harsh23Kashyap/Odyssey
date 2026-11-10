@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:34:17.931262+00:00",
+  "html_before_sha256": "4f12777eeb5f9c42ed87b60f0eaa5d1066548b233dd078770d229c90035493e5",
+  "purpose": "Add actual invocation outer-stage walkthrough; exact values from verified saved evidence; no visual-render claim"
+}

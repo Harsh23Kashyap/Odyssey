@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T12:28:27+00:00",
+  "reviewer": "recorder_timeout_review",
+  "scope": "Bounded local-only independent review of the paired direct build example result-v3, its source-semantics note and extraction code, exactly two selected local chunks, the referenced direct probe result, and its study subsection/value receipt.",
+  "verdict": "BOUNDED_EXAMPLE_REVIEW_PASS",
+  "checks": {
+    "both_selected_chunks_redecoded_with_trace_reader_and_identity_checked": {
+      "pass": true,
+      "events": 47662,
+      "details": "Both local raw chunks matched the pinned size and SHA, and trace_reader.events validated record framing, boundary IDs, event counts, byte counts, and chunk hashes."
+    },
+    "build_roots": {
+      "pass": true,
+      "node_id": 33,
+      "partition0": {
+        "span_id": 130595,
+        "parent_span_id": 130594,
+        "task_id": 130528,
+        "begin_sequence": 623861,
+        "end_sequence": 651903,
+        "begin_thread_id": 9,
+        "end_thread_id": 9,
+        "outcome": 1,
+        "elapsed_ns": 122012470,
+        "thread_cpu_ns": null
+      },
+      "partition1": {
+        "span_id": 130613,
+        "parent_span_id": 130612,
+        "task_id": 130532,
+        "begin_sequence": 623892,
+        "end_sequence": 651924,
+        "begin_thread_id": 9,
+        "end_thread_id": 10,
+        "outcome": 1,
+        "elapsed_ns": 121990305,
+        "thread_cpu_ns": null
+      }
+    },
+    "row_counter_and_native_metric": {
+      "pass": true,
+      "trace_rows_partition_0": 54573,
+      "trace_rows_partition_1": 54209,
+      "native_partition0_build_input_rows": 54573
+    },
+    "same_invocation_probe_order": {
+      "pass": true,
+      "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+      "cell_id": "Q9-sf10-m10240-n2-on",
+      "node_id": 33,
+      "partition_id": 0,
+      "probe_root_span_id": 330274,
+      "batch_id": 826,
+      "p0_build_end_offset_ns": 67538163578,
+      "probe_begin_offset_ns": 70573176696,
+      "probe_output_materialize_end_offset_ns": 70573538936
+    },
+    "synchronous_sample_cpu_labels": {
+      "pass": true,
+      "spans": [
+        {
+          "boundary": "join.build.hash_and_insert",
+          "elapsed_ns": 114525,
+          "thread_cpu_ns": 113431
+        },
+        {
+          "boundary": "join.build.evaluate_keys",
+          "elapsed_ns": 8184,
+          "thread_cpu_ns": 7140
+        },
+        {
+          "boundary": "join.build.hash_keys",
+          "elapsed_ns": 12169,
+          "thread_cpu_ns": 10829
+        },
+        {
+          "boundary": "join.build.table_insert",
+          "elapsed_ns": 87812,
+          "thread_cpu_ns": 86458
+        }
+      ],
+      "note": "These synchronous spans are nested; their durations must not be added to one another or to the enclosing async/root/probe durations."
+    },
+    "source_semantics": {
+      "pass": true,
+      "freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "native99_frozen_files_checked": 4,
+      "files": [
+        "vendor/datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+        "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+        "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+        "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs"
+      ],
+      "interpretation": "The native partition-0 build_time sample is 2936725 ns (2.936725 ms); its timer starts for each synchronous poll of the shared build future and records that poll duration. The direct async collect_and_construct root is 122012470 ns (122.012470 ms), covering input collection and waiting. The async root has no thread CPU delta; measured CPU is available for the four selected synchronous spans."
+    },
+    "portable_probe_reference_and_study_values": {
+      "pass": true,
+      "probe_ref_resolves_and_hash_matches": true,
+      "study_values_match_saved_result_v3": true,
+      "local_links_checked_by_update_receipt": 2,
+      "visual_render_verified": false
+    },
+    "no_external_or_reserve_access": {
+      "pass": true,
+      "result_cloud_dispatch": false,
+      "result_reserve_access": false
+    }
+  },
+  "artifact_hashes": {
+    "result-v3.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v3.json",
+      "bytes": 88273,
+      "sha256": "7af066ef43a7058b764a11006565431921b132d02c03ef4d1d12e54703792d54"
+    },
+    "source-semantics.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/source-semantics.json",
+      "bytes": 2305,
+      "sha256": "e86483eeae8042c0a82dd2c34d5352c5597ac11136727ef2454703786316c205"
+    },
+    "extract.py": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/extract.py",
+      "bytes": 5621,
+      "sha256": "16c45b4333bf399b939f524ea0582bd68a9f87eb19c62801e3a754fa9176cf8f"
+    },
+    "trace-index-subset.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/trace-index-subset.json",
+      "bytes": 453701,
+      "sha256": "283baa44b84c019812044a78e5c8569bd25bc666b9fc9094226b7008ee012ae7"
+    },
+    "chunk-00000079.gtrace": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/chunk-00000079.gtrace",
+      "bytes": 4194264,
+      "sha256": "97a3d9a0ca2e77559bb95cc65a22c22076969b659483e8e38222e201b3faadaa"
+    },
+    "chunk-00000080.gtrace": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/chunk-00000080.gtrace",
+      "bytes": 4194264,
+      "sha256": "ac4fab6f890fedcb052347061357264c3ddcba8b3b1a3d0679ead835b97d25df"
+    },
+    "direct-probe-result.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-probe-v1/result.json",
+      "bytes": 11705,
+      "sha256": "263e8c0873712b3f1b7137e554bc5c1c4210c4cf14bac57e915eaf47ed545fe5"
+    },
+    "study-update-result.json": {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/study-update-result.json",
+      "bytes": 1322,
+      "sha256": "0aba17a39c102c797a494f03c45822506d7ca8d75a3b10769c40d938c6c2b0cf"
+    }
+  },
+  "limitations": [
+    "The review decoded only the two declared local chunks, not the full trace or its archive. It did not repeat full-archive verification.",
+    "The example supports a same-invocation sequence and instrumentation illustration; it is not an aggregate performance estimate, model result, or campaign completion claim.",
+    "The study guide HTML values and local links were checked from the saved receipt and actual subsection bytes; visual rendering was not performed.",
+    "No S3, AWS, reserve, deployment, or dispatch action was performed."
+  ],
+  "started_receipt_sha256": "10a145e7f7f76a2dd0254932a61258ab16d5851299d9e7977b34db1be2f79c61"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-10T12:23:22.534773+00:00",
+  "sources_match_native99_freeze": true,
+  "sources": [
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "bytes": 101692,
+      "sha256": "1b3a020d8c07fdf3c1f7039448345d2dc248fb2f9fe5bb4a47d7c0bb0fa09aa5",
+      "relevant_lines": [
+        1666,
+        1706
+      ]
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "bytes": 159513,
+      "sha256": "c363b61db759f6958dca2acd155435ccbaf86c70041282206aff3f39e70beb8a",
+      "relevant_lines": [
+        1245,
+        1355
+      ]
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "bytes": 22601,
+      "sha256": "1c017746fcdd43d143222bb157dc36a176ed7206b549882adaa52fe832a38e6b",
+      "relevant_lines": [
+        366,
+        378
+      ]
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "bytes": 31366,
+      "sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+      "relevant_lines": [
+        321,
+        392
+      ]
+    }
+  ],
+  "interpretation": [
+    "Direct collect_and_construct wraps the async input collection, hash table construction and concat future, including suspension intervals.",
+    "Native build_time starts inside synchronous collect_build_side before polling the shared build future; its guard records elapsed time on done or drop. It does not include elapsed intervals while that poll is suspended.",
+    "Both native build_time and async elapsed are wall/elapsed measurements with different boundaries; neither is thread CPU.",
+    "Synchronous hash/evaluate/hash-key/insert example END records carry separate measured thread CPU.",
+    "Partition1 async root begins on thread9 and ends on10, reinforcing why it has no single-thread CPU delta.",
+    "Rows_keys is batch.num_rows plus key-expression count; partition0 summed rows agree with native build_input_rows."
+  ],
+  "result_ref": {
+    "path": "Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v3.json",
+    "sha256": "7af066ef43a7058b764a11006565431921b132d02c03ef4d1d12e54703792d54",
+    "bytes": 88273
+  }
+}

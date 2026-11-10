@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STUDY_BUILD_PROBE_VALUES_AND_LINKS_VERIFIED_VISUAL_UNVERIFIED",
+  "finished_utc": "2026-11-10T12:26:21.470939+00:00",
+  "html_sha256": "4f12777eeb5f9c42ed87b60f0eaa5d1066548b233dd078770d229c90035493e5",
+  "build_evidence_sha256": "7af066ef43a7058b764a11006565431921b132d02c03ef4d1d12e54703792d54",
+  "rows_from_saved_evidence": [
+    [
+      "Async collect and construct, partition 0",
+      "122.012470 ms",
+      "Unavailable for this async span"
+    ],
+    [
+      "One build batch: hash and insert",
+      "114.525 \u00b5s",
+      "113.431 \u00b5s"
+    ],
+    [
+      "Nested key evaluation",
+      "8.184 \u00b5s",
+      "7.140 \u00b5s"
+    ],
+    [
+      "Nested key hashing",
+      "12.169 \u00b5s",
+      "10.829 \u00b5s"
+    ],
+    [
+      "Nested hash-table insertion",
+      "87.812 \u00b5s",
+      "86.458 \u00b5s"
+    ]
+  ],
+  "local_links_checked": [
+    "../../research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v3.json",
+    "../../research/experiments/lambda/granular-v3/capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/source-semantics.json"
+  ],
+  "visual_render_verified": false,
+  "native_or_controller_source_changed": false
+}

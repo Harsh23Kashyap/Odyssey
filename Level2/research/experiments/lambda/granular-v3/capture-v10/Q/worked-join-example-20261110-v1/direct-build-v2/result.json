@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "attempt_id": "2d37cd04-8c0b-4faf-888e-cca79ad7e1a9",
+  "cell_id": "Q9-sf10-m10240-n2-on",
+  "chunks": [
+    {
+      "chunk": {
+        "bytes": 973464,
+        "events": 5531,
+        "filename": "chunk-00000004.gtrace",
+        "first_sequence": 29096,
+        "last_sequence": 34626,
+        "ordinal": 4,
+        "sha256": "5cb4d0f9d29ec7b38fadfeb7aaf026a52a65dc4e72d630ae2007f9deaf65f4fa"
+      },
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 973464,
+        "etag": "\"daf2700715691746dbaa3fcd258c0dff\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q9-sf10-m10240-n2-on/2d37cd04-8c0b-4faf-888e-cca79ad7e1a9/trace/chunk-00000004.gtrace",
+        "sha256": "5cb4d0f9d29ec7b38fadfeb7aaf026a52a65dc4e72d630ae2007f9deaf65f4fa",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "verification_service": {
+          "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+          "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+          "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+          "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+          "version": "1"
+        },
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "events_decoded": 5531,
+      "join_build_events": 0
+    },
+    {
+      "chunk": {
+        "bytes": 828264,
+        "events": 4706,
+        "filename": "chunk-00000008.gtrace",
+        "first_sequence": 49039,
+        "last_sequence": 53744,
+        "ordinal": 8,
+        "sha256": "43d0cff3b302ad58ad4a1b6eee0e4e3a077e2942f75f1f8c25c59f796225d6da"
+      },
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 828264,
+        "etag": "\"1fd837e0700eb68b754f14b7d350af87\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q9-sf10-m10240-n2-on/2d37cd04-8c0b-4faf-888e-cca79ad7e1a9/trace/chunk-00000008.gtrace",
+        "sha256": "43d0cff3b302ad58ad4a1b6eee0e4e3a077e2942f75f1f8c25c59f796225d6da",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "verification_service": {
+          "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+          "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+          "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+          "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+          "version": "1"
+        },
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "events_decoded": 4706,
+      "join_build_events": 0
+    },
+    {
+      "chunk": {
+        "bytes": 814712,
+        "events": 4629,
+        "filename": "chunk-00000016.gtrace",
+        "first_sequence": 84490,
+        "last_sequence": 89118,
+        "ordinal": 16,
+        "sha256": "15e129c5651ca3a6b965a4814657de37761cc9aed53e52382bcbdc88eb74f7db"
+      },
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 814712,
+        "etag": "\"8f123b7bc7781d6546422f0dd47883bf\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q9-sf10-m10240-n2-on/2d37cd04-8c0b-4faf-888e-cca79ad7e1a9/trace/chunk-00000016.gtrace",
+        "sha256": "15e129c5651ca3a6b965a4814657de37761cc9aed53e52382bcbdc88eb74f7db",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "verification_service": {
+          "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+          "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+          "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+          "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+          "version": "1"
+        },
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      },
+      "events_decoded": 4629,
+      "join_build_events": 0
+    }
+  ],
+  "join_build_events": [],
+  "lambda_invocations": 0,
+  "whole_trace_reverified": false,
+  "status": "NO_BUILD_EVENTS_IN_BOUNDED_SEARCH",
+  "finished_utc": "2026-11-10T12:14:01.381085+00:00"
+}

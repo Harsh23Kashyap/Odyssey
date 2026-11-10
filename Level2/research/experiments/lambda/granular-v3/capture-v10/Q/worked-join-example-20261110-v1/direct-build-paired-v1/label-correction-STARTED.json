@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:20:11.547105+00:00",
+  "purpose": "Correct overbroad CPU-availability limitation; async roots have null CPU, synchronous build spans carry measured thread CPU",
+  "original_result_sha256": "cb0c6cb6abb208cbd71cde9231b8094b08bcf037d06f81b70ac8cab46096c7d3",
+  "raw_events_changed": false
+}

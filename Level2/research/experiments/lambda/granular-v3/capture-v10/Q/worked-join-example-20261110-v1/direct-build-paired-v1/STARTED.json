@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T12:17:47.713092+00:00",
+  "purpose": "Pair exact node33 build spans ending in verified chunk80 with begins in adjacent79; reuse local80; one fullGET at most4MiB; same saved invocation",
+  "root_span_ids": [
+    130595,
+    130613
+  ],
+  "maximum_download_bytes": 4194304,
+  "lambda_invocations": 0
+}

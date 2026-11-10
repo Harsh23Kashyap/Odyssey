@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "OUTER_STAGE_DISPLAY_VALUES_AND_LINK_VERIFIED_VISUAL_UNVERIFIED",
+  "finished_utc": "2026-11-10T12:34:17.932255+00:00",
+  "html_sha256": "b3f89fe1956b52bb4bdf10cff6ccc9d8c10fa288d77e8410ee0eb9d065d09911",
+  "result_sha256": "d41e84864c3e7995f60985d1568c4f608760383809179e481d7f975460ecb083",
+  "rows": [
+    [
+      "Input fetch outer stage",
+      "48.241731231 s",
+      "Component"
+    ],
+    [
+      "Input verification",
+      "15.865385782 s",
+      "Component"
+    ],
+    [
+      "Query collect outer stage",
+      "18.806400877 s",
+      "Component"
+    ],
+    [
+      "Other declared prefix stages, including cleanup",
+      "0.690158657 s",
+      "Component"
+    ],
+    [
+      "Application prefix total",
+      "83.603676547 s",
+      "Total"
+    ],
+    [
+      "Measured finalization suffix",
+      "15.443581343 s",
+      "Component"
+    ],
+    [
+      "Full application future",
+      "99.047257890 s",
+      "Total"
+    ]
+  ],
+  "report_seconds": "101.27931",
+  "billed_seconds": "101.28",
+  "visual_render_verified": false
+}

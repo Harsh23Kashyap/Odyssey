@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-10T12:13:44.791956+00:00",
+  "purpose": "Bounded follow-up for real direct build example after early chunks1-3 contained none; same saved invocation, not new measurement",
+  "ordinals": [
+    4,
+    8,
+    16
+  ],
+  "maximum_download_bytes": 12582912,
+  "previous_search_preserved": true
+}

@@ -633473,3 +633473,35 @@ The saved real v12 staged preflight package passed independent bounded review at
 Reviewed the exact final 33-path staged plan, its real preflight and independent review, the passing 94-test result, real native archives and current compiler-input precheck. Prepared the bounded root prefreeze source-plan review at a Q-only path, outside the active v11 and future v12 selector locations. Its expected schema/status records this actual review; campaign/deployment/dispatch/scientific-reuse flags remain false. The installed-source bridge has not replayed it and no authority was published. Future publication requires the current overhead action to be terminal, no unresolved non-reserve attempt, all bound identities still matching, only the seven reviewed source/test changes installed, and normal full verification/freeze/build/transition gates. [Prepared review and exact identity](capture-v10/Q/auxiliary-v12-prefreeze-root-review-20261110-v1/result.json).
 
 Related legacy selector tests load preserved staged epochs, so their pass counts must not be described as new-v12 selector validation. New selectors have direct AST/pin checks and bounded bootstrap evidence; actual installed bridge/cap/source verification remains required. The current overhead action is 0ec2bb2652a948b584f2216f56b5c9a4 and still lacks a terminal receipt while its process is live. No source or canonical metadata was changed by this review preparation.
+
+
+### Real paired build, probe and output example from one saved invocation
+
+Completed the direct build-to-probe walkthrough for qualified overhead invocation `2d37cd04-8c0b-4faf-888e-cca79ad7e1a9`, Q9/SF10/10,240 MB/N2, node 33. Earlier bounded searches are retained: chunks 1–16 examined there contained S3 transfer activity, and the later search found build ends in chunk 80. One adjacent chunk (79) supplied matching begins. Both complete chunk byte sequences passed their declared SHA-256 and the existing reader; no new query ran. Partition-0 build counters sum to 54,573 rows, exactly matching its native metric; partition 1 has 54,209 traced rows.
+
+| Selected boundary | Elapsed ns | Thread CPU ns |
+|---|---:|---:|
+| Async collect-and-construct, partition 0 | 122,012,470 | Unavailable for this async span |
+| One synchronous build batch, inclusive hash-and-insert | 114,525 | 113,431 |
+| Nested key evaluation | 8,184 | 7,140 |
+| Nested key hashing | 12,169 | 10,829 |
+| Nested table insertion | 87,812 | 86,458 |
+| Later probe process-batch, batch 826 | 364,887 | 213,490 |
+| Nested output materialization | 13,518 | 12,415 |
+
+Paired build completion precedes the saved probe/output tree in the same invocation, node, partition 0 and task 130528. The two partition build roots overlap; partition 1 begins on thread 9 and ends on thread 10. Nested durations and concurrent partition durations must not be summed as latency.
+
+Why does the direct async build show 122.012470 ms while native build_time is 2.936725 ms? The frozen source places the direct span around the async collect-and-construct future, including input collection and suspension. The native timer surrounds each synchronous poll of the shared build future, with elapsed recorded on guard completion/drop. They measure different boundaries; their difference is not assigned entirely to waiting, and neither elapsed value is labeled CPU. The synchronous inner build spans do have separately recorded thread CPU.
+
+The first derived result incorrectly generalized null CPU on the async roots to all build spans. Its raw synchronous records already contained CPU. V2 corrected that text; V3 also makes its original-result provenance path campaign-relative. All versions remain available and raw event values are unchanged. The corrected V3 example and four native99-pinned source files passed independent bounded review. [Corrected paired evidence](capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/result-v3.json), [source semantics](capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/source-semantics.json), [review](capture-v10/Q/worked-join-example-20261110-v1/direct-build-paired-v1/independent-review-result.json). This reverified selected chunks, not the whole trace archive. Study values and links pass structural checks; visual rendering remains unverified.
+
+### One invocation explained from input fetch through application completion
+
+The same saved invocation has an exact additive outer accounting: input fetch 48.241731231 s, input verification 15.865385782 s, query collect 18.806400877 s, and all other declared prefix stages (including cleanup) 0.690158657 s. These sum exactly to the measured application prefix, 83.603676547 s. The separately measured finalization suffix is 15.443581343 s, giving full application-future wall time 99.047257890 s. The original 9,247-byte completion artifact was hash-verified and exactly matches the merged completion document and monotonic interval offsets.
+
+AWS REPORT separately records 101.27931 s duration and 101.280 s billed duration; those boundaries are not collapsed into the application timer or assigned a single explanation for their difference. Query collect already includes nested codec, decoder and operator work. Trace seal and helper wait are overlapping diagnostics, not extra additive stages. The original worker prefix retains its awaiting-completion status; the later validated completion artifact proves the future finished without rewriting the earlier bytes. [Exact outer accounting and provenance](capture-v10/Q/worked-invocation-20261110-v1/result.json). This is one fully instrumented overhead example, not an aggregate performance claim or a fitted prediction.
+
+Meeting questions now answerable from these examples: “Why are native and direct build times different?” → their timer boundaries differ; “Which timings are CPU?” → only fields explicitly recording thread CPU; “Can the numbers be added?” → disjoint outer components tile their declared total, while nested and concurrent work does not; “Is the application timer the AWS bill?” → platform and billing timers are separately preserved. A complete fitted worked prediction still awaits discovery and model freeze.
+
+
+The complete invocation-accounting example passed independent bounded review: original outcome/completion hashes, all 15 prefix stages, the 16-component full model partition, exact monotonic deltas, qualification flags, and displayed study values match. The reviewer did not rerun whole-trace archive verification or browser rendering. [Review](capture-v10/Q/worked-invocation-20261110-v1/independent-review-result.json).

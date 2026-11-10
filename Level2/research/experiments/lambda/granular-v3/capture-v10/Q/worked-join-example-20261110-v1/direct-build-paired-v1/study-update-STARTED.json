@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-10T12:25:45.264938+00:00",
+  "purpose": "Add actual paired build/probe walkthrough and correct historical/current estimate presentation",
+  "html_before_sha256": "e3daa84733055c6b5b170a3a302895d53ca3c43105238a731c82b1f5a173003e",
+  "visual_render_planned": false,
+  "structural_and_value_checks_planned": true
+}
