@@ -1,0 +1,41 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "canonical_ledger_mutated": false,
+  "compressed_ref": {
+    "bytes": 40378723,
+    "path": "overhead-ledger-prefix.jsonl.gz",
+    "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7"
+  },
+  "finished_utc": "2026-11-10T20:17:42.793213+00:00",
+  "lambda_invoked": false,
+  "local_gzip_roundtrip": "FULL_DECOMPRESSED_BYTES_SHA256_MATCH",
+  "put_status": "CREATED_CONDITIONALLY",
+  "query_invoked": false,
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 40378723,
+    "etag": "\"51ac962da70c5b764eeced5bdb56837b\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-371dc6b5-v1/ledger-prefix/1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3/overhead-ledger-prefix.jsonl.gz",
+    "sha256": "6e4bc4f2b4ca3b8e476e75359843aabb6d659c1941133423f9996b1a3b6ea3c7",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "One exact overhead ledger prefix through the 854th settled pair; no campaign closure or trace promotion.",
+  "source_proof_ref": {
+    "path": "source-proof.json",
+    "sha256": "7e46bcc9e00158e07f39e0e4783fefd6549870acbd625e77a8a834d029791df1"
+  },
+  "source_ref": {
+    "bytes": 456874959,
+    "path": "evidence/raw/overhead.jsonl",
+    "record_counts": {
+      "DISPATCH": 854,
+      "OUTCOME": 854
+    },
+    "settled_unique_pairs": 854,
+    "sha256": "1050e2233f7e4668e740fea3dbd47d698d28938da48602c35c5b4f93dc72a7c3"
+  },
+  "status": "CLOSED_OVERHEAD_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+}

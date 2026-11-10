@@ -1,0 +1,132 @@
+{
+  "actions_performed": {
+    "cloud_calls": false,
+    "query_or_dispatch": false,
+    "receipt_creation_or_publication": false,
+    "reserve_access": false,
+    "source_gate_ledger_changes": false
+  },
+  "attempt_id": "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+  "block": "overhead",
+  "cell_id": "Q3-sf10-m10240-n2-on",
+  "checks": {
+    "dispatch_request_path_and_raw_hash_bind": true,
+    "exact_bounded_recorder_reason_set_wait_and_balanced_counters": true,
+    "partial_capture_helper_and_not_run_auditor_shape": true,
+    "query_identity_platform_and_only_archive_qualification_failure": true,
+    "request_observation_identity_and_build_bind": true
+  },
+  "evidence_hashes": {
+    "STARTED.json": {
+      "bytes": 242,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/STARTED.json",
+      "sha256": "b532a53ccba747b3f1e1bc3b41b5d11d5d56a16a11c98cb44f41372a3dcaa7ae"
+    },
+    "artifact-index.json": {
+      "bytes": 22641,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/artifact-index.json",
+      "sha256": "32ca02459d01506487f5797ef5e7e5c5d28b0dc9d0e864aa499b0474945811a8"
+    },
+    "controller.py": {
+      "bytes": 218631,
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "dispatch.raw.json": {
+      "bytes": 796,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/dispatch.raw.json",
+      "sha256": "70439054c5c1b36305ba4c3f638095345160f5553322bd10a7e23967cc8d3f6e"
+    },
+    "helper-capture-join.json": {
+      "bytes": 1222,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/helper-capture-join.json",
+      "sha256": "d1abeee5482469db0922cfd618383f2700815b63104b73c47dbc23a7c1a458e4"
+    },
+    "outcome.raw.json": {
+      "bytes": 823874,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/outcome.raw.json",
+      "sha256": "a64cfb4a4a9d551be3849c5e3463cba897afd87005883fb8837ff7a79fb09d1e"
+    },
+    "preservation-inputs.json": {
+      "bytes": 49715,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/preservation-inputs.json",
+      "sha256": "c3dc63dda44ccfa5cb4155912fee4eca19495652368e52d7696f0d15611ac52a"
+    },
+    "request.json": {
+      "bytes": 88105,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/request.json",
+      "sha256": "56206bc53ff0ee03aa901c9deac9d582ff4fde91a2598dcc21d44ead4d22ed7d"
+    },
+    "trace-audit.json": {
+      "bytes": 363,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/trace-audit.json",
+      "sha256": "d9400804ec3dc6bfb28cf4432f5b4807970cba9eac4c613bcd16339572f89507"
+    },
+    "trace-auditor-receipt.json": {
+      "bytes": 3624,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/trace-auditor-receipt.json",
+      "sha256": "c5ee1679cd4b9d6c7fb3759206d37985fad7bb07f62afce335718d7990cd4da2"
+    }
+  },
+  "observed": {
+    "archive_complete": false,
+    "attempted_equals_written_plus_rejected": true,
+    "attempted_events": 916178,
+    "benchmark_eligible": false,
+    "cleanup_errors": [],
+    "cleanup_success": false,
+    "cohort": "excluded",
+    "collector_s3_capture_complete": true,
+    "configured_producer_wait_ms": 100,
+    "correctness_success": true,
+    "dispatch_build_sha": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "expected_build_sha": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "final_workspace_cleanup": false,
+    "helper_archive_complete": true,
+    "helper_declared_resources_complete": true,
+    "helper_resource_identity_audit_complete": true,
+    "helper_resource_identity_sample_count": 656,
+    "helper_resources_complete": true,
+    "helper_retention_chunk_count": 80,
+    "helper_retention_integrity_complete": true,
+    "helper_status": "INCOMPLETE",
+    "helper_worker_prefix_unchanged": true,
+    "identity_complete": true,
+    "index_auditor_receipt_sha_matches": true,
+    "platform_join_complete": true,
+    "producer_max_wait_ns": 100055340,
+    "producer_wait_max_ns_caveat": "Measured producer_max_wait_ns is 100055340 ns, about 55 microseconds above the configured 100 ms bound; configured setting is 100 ms and assessor predicate binds that configured value.",
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_correct": true,
+    "query_success": true,
+    "recorder_failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "rejected_events": 161438,
+    "request_trace_enabled": true,
+    "trace_audit_status": "NOT_RUN",
+    "trace_auditor_byte_verification_complete": false,
+    "trace_auditor_status": "NOT_RUN",
+    "trace_chunk_count": 80,
+    "trace_complete": false,
+    "written_events": 754740
+  },
+  "pending_blockers": [
+    "Preservation/full declared-object GET and SHA verification is not complete; no final recorder receipt eligibility determination.",
+    "Preservation input notes remote expected_artifact_count=5 vs artifact_count=6; exact terminal artifact-set accounting must reconcile before any final acknowledgement.",
+    "Trace remains incomplete; trace-audit and auditor both report NOT_RUN, so no trace promotion or benchmark eligibility."
+  ],
+  "review_findings": [
+    "The five local shape predicates pass: request/outcome identity and build binding; dispatch request path/hash; correct query/platform with only TRACE_ARCHIVE_AUDIT_INCOMPLETE qualification failure; exact three recorder reasons with configured 100 ms wait and balanced counters; retained partial helper plus NOT_RUN auditor.",
+    "Counters: 916178 attempted = 754740 written + 161438 rejected; configured producer wait 100 ms, observed maximum 100055340 ns.",
+    "This attempt remains excluded and charged. Initial shape review does not authorize retries, alter caps, or grant a campaign admission."
+  ],
+  "reviewed_utc": "2026-11-10T20:15:00.649698+00:00",
+  "schema_version": 1,
+  "scope": "Initial local shape review only. Compared this attempt-specific dispatch/outcome and listed local request/index/helper/auditor refs with installed _recorder_review_assess identity, correctness, bounded recorder-loss, retained-workspace, and NOT_RUN auditor predicates. Full-GET preservation verification remains pending; no eligibility or acknowledgement decision.",
+  "status": "INITIAL_SHAPE_PASS_PRESERVATION_VERIFICATION_PENDING"
+}

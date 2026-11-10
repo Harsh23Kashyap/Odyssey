@@ -1,0 +1,210 @@
+{
+  "actions_performed": {
+    "cloud_calls": false,
+    "live_ledger_modified": false,
+    "query_or_dispatch": false,
+    "receipt_creation_or_publication": false,
+    "reserve_access": false,
+    "source_or_gate_modified": false
+  },
+  "artifact_count_reconciliation": {
+    "actual_flat_manifest_entries": 6,
+    "additional_entry": "trace/finalization.json",
+    "incomplete_trace_required_control_entries": 5,
+    "interpretation": "Frozen worker validator requires the five control keys as a subset for incomplete captures; it reports actual entries separately. finalization.json is present and full-GET verified, and its presence does not mark the trace complete."
+  },
+  "assessment": {
+    "canonical_outcome_sha256": "600d0fdf1137e52f5bce20814901f0d9edcaf7122dfe404cb8acaa0cd33ccc2e",
+    "hash_convention": "Dispatch/outcome raw JSON record bytes excluding line delimiter; other evidence complete raw file bytes. Canonical hashes explicitly labelled separately.",
+    "status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY"
+  },
+  "attempt_id": "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+  "block": "overhead",
+  "cell_id": "Q3-sf10-m10240-n2-on",
+  "checks": {
+    "854_pair_closed_overhead_prefix_archived_and_source_hash_bound": true,
+    "all_93_declared_partial_objects_have_full_get_sha_proofs_and_exact_inventory": true,
+    "controller_config_and_freeze_match_current_proposal_pins": true,
+    "draft_only_status_no_signature_and_no_trace_promotion_refund_cap_or_auto_recovery": true,
+    "exact_dispatch_outcome_pair_and_attempt_order_assessed": true,
+    "exact_timeout_reasons_configured_wait_and_event_accounting_match": true,
+    "query_correctness_identity_platform_and_collector_join_pass_while_trace_remains_excluded": true,
+    "request_index_helper_auditor_and_preservation_raw_hash_bindings_passed_installed_assessor": true,
+    "six_manifest_artifacts_reconciled_as_five_required_incomplete_keys_plus_optional_finalization": true
+  },
+  "decision_recommendation": "The unsigned draft may be finalized by the designated root process only as ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS with reviewed_by containing the actual reviewers and reviewed_utc set at issuance. Preserve every other field and require the publisher isolated hardlink-mirror strict-loader validation before live writes. The review supports only separately charged ordinary-budgeted attempts under unchanged limits; it grants no campaign admission.",
+  "inputs": {
+    "archive_check": {
+      "bytes": 38429,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/archive-check-result.json",
+      "sha256": "32f793952532f47350caf9cf48e5af95b481653ecc5d3c39e3069a5883f7b1be"
+    },
+    "artifact_count_semantics": {
+      "bytes": 1123,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/root-artifact-count-check.json",
+      "sha256": "da88bf24c0e3d2216f7fcd661b24ddff63eb30b1116f09e36934233cd9cb9d03"
+    },
+    "artifact_index": {
+      "bytes": 22641,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/artifact-index.json",
+      "sha256": "32ca02459d01506487f5797ef5e7e5c5d28b0dc9d0e864aa499b0474945811a8"
+    },
+    "assessment": {
+      "bytes": 1123,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/assessment.json",
+      "sha256": "7c72aca17f9ee586d680e8ba769eed0037b71b78df2940a59b472047c3806643"
+    },
+    "auditor": {
+      "bytes": 3624,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/trace-auditor-receipt.json",
+      "sha256": "c5ee1679cd4b9d6c7fb3759206d37985fad7bb07f62afce335718d7990cd4da2"
+    },
+    "campaign_config": {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "closed_overhead_prefix_archive_result": {
+      "bytes": 1672,
+      "path": "Q/overhead-prefix-archive-20261111-v1-retry1/result.json",
+      "sha256": "c85ccd9d2ac0b490f3b8be825c8fdbbc96c951da4088f7b50823a4aa074dabd2"
+    },
+    "closed_overhead_prefix_source_proof": {
+      "bytes": 1543,
+      "path": "Q/overhead-prefix-archive-20261111-v1-retry1/source-proof.json",
+      "sha256": "7e46bcc9e00158e07f39e0e4783fefd6549870acbd625e77a8a834d029791df1"
+    },
+    "controller": {
+      "bytes": 218631,
+      "path": "python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    "dispatch_snapshot": {
+      "bytes": 796,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/dispatch.raw.json",
+      "sha256": "70439054c5c1b36305ba4c3f638095345160f5553322bd10a7e23967cc8d3f6e"
+    },
+    "final_review_started": {
+      "bytes": 273,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/independent-final-review-STARTED.json",
+      "sha256": "d3c15fcc5a3631dc70b8e5fac13cdd70b2d54449eae49043fd984b1af9a85ed6"
+    },
+    "helper": {
+      "bytes": 1222,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/helper-capture-join.json",
+      "sha256": "d1abeee5482469db0922cfd618383f2700815b63104b73c47dbc23a7c1a458e4"
+    },
+    "outcome_snapshot": {
+      "bytes": 823874,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/outcome.raw.json",
+      "sha256": "a64cfb4a4a9d551be3849c5e3463cba897afd87005883fb8837ff7a79fb09d1e"
+    },
+    "prepare_script": {
+      "bytes": 3204,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/prepare_proposal.py",
+      "sha256": "51e073081e6504ec026af21ff8d1df2f7ed1d47435f69d3476ea4e735d96474b"
+    },
+    "preservation_inputs": {
+      "bytes": 49715,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/preservation-inputs.json",
+      "sha256": "c3dc63dda44ccfa5cb4155912fee4eca19495652368e52d7696f0d15611ac52a"
+    },
+    "proposal": {
+      "bytes": 2990,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/proposal.json",
+      "sha256": "626c0e797e51467d76710551fa3a91afd4bcfe2bac8c17ac329105e5b4e27b2f"
+    },
+    "request": {
+      "bytes": 88105,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/request.json",
+      "sha256": "56206bc53ff0ee03aa901c9deac9d582ff4fde91a2598dcc21d44ead4d22ed7d"
+    },
+    "shape_review": {
+      "bytes": 6561,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/independent-shape-review-v1.json",
+      "sha256": "bcd79c534d8b70635064f8c50a89d40e0a3af693d782728da4c3b7fb85a5a7f2"
+    },
+    "source_freeze": {
+      "bytes": 15148869,
+      "path": "evidence/source/freeze.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    "started": {
+      "bytes": 242,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/STARTED.json",
+      "sha256": "b532a53ccba747b3f1e1bc3b41b5d11d5d56a16a11c98cb44f41372a3dcaa7ae"
+    },
+    "trace_audit": {
+      "bytes": 363,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/trace-audit.json",
+      "sha256": "d9400804ec3dc6bfb28cf4432f5b4807970cba9eac4c613bcd16339572f89507"
+    },
+    "worker_remote_trace_source": {
+      "bytes": 41773,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    }
+  },
+  "limitations": [
+    "This review consumed the archived full-GET/SHA result as evidence and did not issue new remote GETs.",
+    "Trace remains incomplete, auditor status remains NOT_RUN, and benchmark eligibility is false; no trace promotion is supported.",
+    "No receipt was finalized or published by this reviewer; no live ledger, source, gate, cloud state, or reserve was changed or accessed."
+  ],
+  "observed": {
+    "archive_complete": false,
+    "attempted_events": 916178,
+    "auditor_byte_verification_complete": false,
+    "auditor_status": "NOT_RUN",
+    "benchmark_eligible": false,
+    "cleanup_errors": [],
+    "cleanup_success": false,
+    "collector_s3_capture_complete": true,
+    "configured_producer_wait_ms": 100,
+    "correctness_success": true,
+    "failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "helper_archive_complete": true,
+    "helper_declared_resources_complete": true,
+    "helper_final_workspace_cleanup": false,
+    "helper_resources_complete": true,
+    "helper_status": "INCOMPLETE",
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "producer_max_wait_note": "Measured maximum 100055340 ns, 55.34 microseconds above configured 100 ms; configured wait is 100 ms. Installed reviewer predicate checks configured wait, exact reason set and balanced counts, not observed max <= 100 ms. No policy value is changed.",
+    "producer_max_wait_ns": 100055340,
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_success": true,
+    "rejected_events": 161438,
+    "trace_complete": false,
+    "written_events": 754740
+  },
+  "preservation": {
+    "all_declared_objects_full_get_sha_verified": true,
+    "benchmark_eligible": false,
+    "objects": 93,
+    "query_invoked": false,
+    "remote_get_independently_repeated_by_reviewer": false,
+    "status": "DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE",
+    "total_bytes": 137773691,
+    "trace_chunks": 80,
+    "trace_complete": false
+  },
+  "raw_evidence_sha256": {
+    "artifact_index": "32ca02459d01506487f5797ef5e7e5c5d28b0dc9d0e864aa499b0474945811a8",
+    "auditor": "c5ee1679cd4b9d6c7fb3759206d37985fad7bb07f62afce335718d7990cd4da2",
+    "dispatch": "69ee2b43ab2c670b6fb52168d2a97e4834ec2ff618f51d0153139ea165527119",
+    "helper": "d1abeee5482469db0922cfd618383f2700815b63104b73c47dbc23a7c1a458e4",
+    "outcome": "187bf2dc11d44dad994cdcc51f94ab9b755f04b195c8a998b4d8a004ace9aaed",
+    "preservation": "32f793952532f47350caf9cf48e5af95b481653ecc5d3c39e3069a5883f7b1be",
+    "request": "56206bc53ff0ee03aa901c9deac9d582ff4fde91a2598dcc21d44ead4d22ed7d"
+  },
+  "reviewed_utc": "2026-11-10T20:18:03+00:00",
+  "schema_version": 1,
+  "scope": "Independent local review of attempt 371dc6b5-19c4-4c92-8faa-67af30e9380f after declared partial archive proof; exact raw bindings, installed assessor output, proof inventory and unsigned proposal. No receipt issuance or publication.",
+  "status": "INDEPENDENT_FINAL_REVIEW_PASS_DRAFT_REMAINS_UNSIGNED"
+}

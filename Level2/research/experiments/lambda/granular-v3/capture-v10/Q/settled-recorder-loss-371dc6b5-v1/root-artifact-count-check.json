@@ -1,0 +1,33 @@
+{
+  "status": "ROOT_CHECKED_CONTROL_ARTIFACT_COUNT_SEMANTICS_NOT_TRACE_PROMOTION",
+  "recorded_utc": "2026-11-10T20:16:27.993757+00:00",
+  "actual_names": [
+    "chunks.jsonl",
+    "collector-s3.jsonl",
+    "finalization.json",
+    "retained-chunks.jsonl",
+    "trace-index.json",
+    "uploads.jsonl"
+  ],
+  "required_names_for_incomplete": [
+    "chunks.jsonl",
+    "collector-s3.jsonl",
+    "retained-chunks.jsonl",
+    "trace-index.json",
+    "uploads.jsonl"
+  ],
+  "additional_name": "finalization.json",
+  "interpretation": "Frozen validator requires the five control keys as a subset when trace is incomplete; it reports entries.len separately. The sixth finalization artifact is present and full-GET verified. The count difference does not explain away event loss or make the trace complete.",
+  "source_ref": {
+    "path": "src/bin/worker_remote_trace.rs",
+    "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+    "read_lines": [
+      515,
+      650
+    ]
+  },
+  "all_six_refs_full_get_verified": true,
+  "trace_complete": false,
+  "query_invoked": false,
+  "source_modified": false
+}

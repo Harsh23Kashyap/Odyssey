@@ -1,0 +1,13 @@
+{
+  "canonical_ledger_mutated": false,
+  "error": "Missing Dependency: Using the login credential provider requires an additional dependency. You will need to pip install \"botocore[crt]\" before proceeding.",
+  "error_type": "MissingDependencyException",
+  "finished_utc": "2026-11-10T20:13:26.543315+00:00",
+  "lambda_invoked": false,
+  "query_invoked": false,
+  "reserve_access": false,
+  "schema_version": 1,
+  "status": "FAILED",
+  "temporary_archive": "overhead-ledger-prefix.jsonl.gz.tmp",
+  "temporary_archive_bytes": 40378723
+}

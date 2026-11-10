@@ -1,0 +1,10 @@
+{
+  "expected_settled_pairs": 854,
+  "lambda_invoked": false,
+  "operation": "stream exact canonical overhead prefix to deterministic gzip; conditional archive and full GET",
+  "query_invoked": false,
+  "reserve_access": false,
+  "source": "evidence/raw/overhead.jsonl",
+  "started_utc": "2026-11-10T20:13:22.141644+00:00",
+  "status": "STARTED"
+}
