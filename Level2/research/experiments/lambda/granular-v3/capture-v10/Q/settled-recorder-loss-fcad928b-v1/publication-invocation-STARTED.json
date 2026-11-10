@@ -1,0 +1,7 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T02:24:41.233727+00:00",
+  "publisher_sha256": "c942e1ab32faf3e7079cef4bb2e5f5bf5ae5134215c24fdef10ac65459555bdb",
+  "candidate_sha256": "1d6d8b963c47b82a04cf8eb6c4e7fe1859dab637d4f54097cbeddc426bbcde8b",
+  "purpose": "Exact reviewed settled-loss receipt publication; no query/retry/source/cap changes"
+}

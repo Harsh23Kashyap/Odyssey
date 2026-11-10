@@ -1,0 +1,6 @@
+{
+  "source": "Q/settled-recorder-loss-82ed40f0-v1/verify_partial_archive.py",
+  "source_sha256": "f722290dcac671ff0607596bcb8014d93d3e40a80e5e7cd7b4427bce2adf8781",
+  "derived_sha256": "e1c00e128838133e66406ec8109cf1fa243ebd52159d4e0428e634f5c5c263f1",
+  "only_change": "Exact attempt UUID; verification bounds and behavior unchanged"
+}

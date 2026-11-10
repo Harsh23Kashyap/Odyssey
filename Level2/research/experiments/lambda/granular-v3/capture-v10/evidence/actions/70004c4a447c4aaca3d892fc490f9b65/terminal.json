@@ -1,0 +1,91 @@
+{
+  "action_id": "70004c4a447c4aaca3d892fc490f9b65",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/publish_review_v1.py"
+  ],
+  "completed_utc_ns": 1794277553666286000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 32937029834,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/publish_review_v1.py",
+      "sha256": "c942e1ab32faf3e7079cef4bb2e5f5bf5ae5134215c24fdef10ac65459555bdb"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/candidate-final.json",
+      "sha256": "1d6d8b963c47b82a04cf8eb6c4e7fe1859dab637d4f54097cbeddc426bbcde8b"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/overhead.jsonl",
+      "sha256": "c5326b1a85c5dd450a28a78f655750ec7fa6b6cdcf107403f2cde375c20ed4dd"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/independent-final-review.json",
+      "sha256": "5367fccacc99fe885a4899e0f822adccf3b61c9bd2ab29b3244df9a591fd5559"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q3-sf10-m1769-n1-on/fcad928b-9cfb-41ca-ad0b-42a646d647f5/artifact-index.json",
+      "sha256": "57bfe039379deda16dceb54dc86c5fea06f176e61c36bf7eb94774da5f6c0a68"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q3-sf10-m1769-n1-on/fcad928b-9cfb-41ca-ad0b-42a646d647f5/trace-auditor-receipt.json",
+      "sha256": "27955af2d75941ba499f42db17f98adee913d0ecb9534a4dd99b87a147cf77af"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q3-sf10-m1769-n1-on/fcad928b-9cfb-41ca-ad0b-42a646d647f5/helper-capture-join.json",
+      "sha256": "2f2fbe543027488d3a11e95530b8ea13015c7bbefb813965819f8824550cf8bc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fcad928b-v1/archive-check-result.json",
+      "sha256": "30301123534980de0021a6fc9564760fed194556a55151b9911648ffb888f63a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/attempts/overhead/Q3-sf10-m1769-n1-on/fcad928b-9cfb-41ca-ad0b-42a646d647f5/request.json",
+      "sha256": "70374037fa5bea83c4f700457c599ca185eabc1d37b2e51cd6c37d233eb478d9"
+    }
+  ],
+  "operation": "publish-reviewed-settled-recorder-loss",
+  "outputs": [
+    {
+      "bytes": 3063,
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "sha256": "1d6d8b963c47b82a04cf8eb6c4e7fe1859dab637d4f54097cbeddc426bbcde8b"
+    },
+    {
+      "bytes": 462,
+      "path": "evidence/actions/70004c4a447c4aaca3d892fc490f9b65/publication-proof.json",
+      "sha256": "4b689fe3802b6bbd0e10311c8930c43d0e4988e35e06cec2d08cd311b21ac190"
+    }
+  ],
+  "result": {
+    "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+    "automatic_future_recovery": false,
+    "budget_refunded": false,
+    "caps_changed": false,
+    "dispatches": 445,
+    "ledger_sha256": "c5326b1a85c5dd450a28a78f655750ec7fa6b6cdcf107403f2cde375c20ed4dd",
+    "outcomes": 445,
+    "published_utc": "2026-11-10T02:25:53.665140+00:00",
+    "query_invoked": false,
+    "status": "EXACT_SETTLED_LOSS_REVIEW_PUBLISHED_ORIGINAL_REMAINS_EXCLUDED",
+    "trace_promoted": false
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794277520612877000,
+  "status": "SUCCEEDED",
+  "why": "Acknowledge one fully preserved settled recorder timeout after verified admission. Preserve exclusion, charges, caps and all future fail-stop behavior; do not dispatch."
+}

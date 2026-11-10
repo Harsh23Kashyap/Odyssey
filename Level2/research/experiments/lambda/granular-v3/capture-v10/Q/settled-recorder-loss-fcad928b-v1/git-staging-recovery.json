@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-10T02:28:12.698327+00:00",
+  "initial_result": "git add rejected newly selected ignored evidence metadata; no commit occurred",
+  "recovery": "Force-add only explicitly selected already-scanned small owned receipts; retain raw payload exclusions",
+  "scope": "No .gitignore or unrelated staging changes"
+}

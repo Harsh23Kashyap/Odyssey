@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_REVIEW_FIELDS_FINALIZED_AFTER_INDEPENDENT_REVIEW",
+  "utc": "2026-11-10T02:24:27.790559+00:00",
+  "changed_fields": [
+    "reviewed_by",
+    "reviewed_utc",
+    "status"
+  ],
+  "independent_review_sha256": "5367fccacc99fe885a4899e0f822adccf3b61c9bd2ab29b3244df9a591fd5559",
+  "candidate_sha256": "1d6d8b963c47b82a04cf8eb6c4e7fe1859dab637d4f54097cbeddc426bbcde8b",
+  "published": false
+}

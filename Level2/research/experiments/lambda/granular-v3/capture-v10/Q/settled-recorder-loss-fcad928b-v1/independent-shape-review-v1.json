@@ -1,0 +1,112 @@
+{
+  "assessment": {
+    "current_flags_preserved": {
+      "automatic_future_recovery": false,
+      "budget_refunded": false,
+      "caps_changed": false,
+      "cell_declared_infeasible": false,
+      "query_invoked": false,
+      "trace_promoted": false
+    },
+    "installed_assessor_execution": false,
+    "matches_installed_assessor_semantic_shape": true,
+    "reason": "Strict _recorder_review_assess also requires exact raw preservation proof and total inventory closure, which are not yet available; independent GET/SHA verification is still in progress."
+  },
+  "attempt": {
+    "archive_complete": false,
+    "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+    "benchmark_eligible": false,
+    "block": "overhead",
+    "cell_id": "Q3-sf10-m1769-n1-on",
+    "cleanup_errors": [],
+    "cleanup_success": false,
+    "cohort": "excluded",
+    "correctness_success": true,
+    "failure": null,
+    "qualification_errors": [
+      "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+    ],
+    "query_correct": true,
+    "query_success": true,
+    "trace_complete": false
+  },
+  "evidence_sha256": {
+    "artifact-index.json": "57bfe039379deda16dceb54dc86c5fea06f176e61c36bf7eb94774da5f6c0a68",
+    "helper-capture-join.json": "2f2fbe543027488d3a11e95530b8ea13015c7bbefb813965819f8824550cf8bc",
+    "request.json": "70374037fa5bea83c4f700457c599ca185eabc1d37b2e51cd6c37d233eb478d9",
+    "trace-audit.json": "d9400804ec3dc6bfb28cf4432f5b4807970cba9eac4c613bcd16339572f89507",
+    "trace-auditor-receipt.json": "27955af2d75941ba499f42db17f98adee913d0ecb9534a4dd99b87a147cf77af"
+  },
+  "helper": {
+    "archive_complete": true,
+    "declared_resources_complete": true,
+    "final_workspace_cleanup": false,
+    "resource_identity_complete": true,
+    "resource_identity_errors": [],
+    "resources_complete": true,
+    "retention_chunk_count": 70,
+    "retention_errors": [],
+    "retention_integrity_complete": true,
+    "status": "INCOMPLETE",
+    "trace_complete": false,
+    "worker_prefix_unchanged": true
+  },
+  "identity": {
+    "artifact_index_auditor_path_bound": true,
+    "configured_wait_ms": 100,
+    "dispatch_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "request_expected_build_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "request_expected_config_sha256_matches_current_config": true,
+    "request_path_sha256_matches_dispatch": true
+  },
+  "ledger_pair": {
+    "both_snapshots_byte_match_unique_current_ledger_record": true,
+    "dispatch_raw_sha256": "35c1f969dc02bbf6d6b2d74a885ff986b7bf92cd96b22d55dafd4b0cf8a502bb",
+    "ledger_dispatches": 445,
+    "ledger_outcomes": 445,
+    "outcome_raw_sha256": "2f8b6cfb428425ac161b4310103e72b0288f63056f25c1d5d5bdebf73e424f30",
+    "pair_order": [
+      "DISPATCH",
+      "OUTCOME"
+    ]
+  },
+  "limitations": [
+    "Not acknowledgement or dispatch authority.",
+    "Does not independently verify remote full-GET/SHA preservation; the separate live verifier must complete and its result must be rebound by the strict assessor.",
+    "Attempt must stay excluded and charged with trace/archive incomplete regardless of any later review.",
+    "No cloud access, reserve access, ledger/gate/source/review publication, or retry performed."
+  ],
+  "recorder_shape": {
+    "attempted_events": 342578,
+    "chunk_count": 70,
+    "complete": false,
+    "counter_balance": true,
+    "declared_chunk_bytes": 46528624,
+    "failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "producer_max_wait_ns": 100704638,
+    "producer_wait_configured_ms": 100,
+    "producer_wait_count": 30,
+    "queue_capacity": 4096,
+    "queue_high_water_events": 4096,
+    "rejected_events": 78214,
+    "written_events": 264364
+  },
+  "reviewed_utc": "2026-11-10T02:20:29+00:00",
+  "schema_version": 1,
+  "scope": "Read-only independent inspection of exact saved dispatch/outcome pair and attempt-local request/index/helper/audit/auditor evidence. The separate full declared-object verifier remains live and was not duplicated.",
+  "status": "LOCAL_RECORDER_LOSS_SHAPE_MATCH_PRESERVATION_PENDING",
+  "trace_audit": {
+    "auditor_object_count": 3,
+    "byte_verification_complete": false,
+    "complete": false,
+    "errors": [
+      "TRACE_AUDIT_NOT_RUN"
+    ],
+    "trace_index_chunks": 70,
+    "trace_integrity_status": "NOT_RUN"
+  }
+}

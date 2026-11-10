@@ -1,0 +1,102 @@
+{
+  "actions_performed": [
+    "Read-only evidence inspection.",
+    "Re-ran the installed strict assessor against exact raw ledger and evidence bytes without writing files.",
+    "Wrote this independent review artifact only."
+  ],
+  "attempt": {
+    "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+    "block": "overhead",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cell_id": "Q3-sf10-m1769-n1-on"
+  },
+  "blocking_publisher_issue": {
+    "detail": "publish_review_v1.py reads candidate-final.json, but the reviewed draft is proposal.json and candidate-final.json is absent. The script will fail before admission checks unless a final candidate file is materialized at the expected path or the publisher is revised and re-reviewed. The independent-final-review.json input required by the publisher is now being created as this artifact.",
+    "publisher_reads": "candidate-final.json",
+    "status": "BLOCKED_AS_STAGED"
+  },
+  "bound_inputs": {
+    "assessment_path": "Q/settled-recorder-loss-fcad928b-v1/assessment.json",
+    "assessment_sha256": "ef705465862a4c62930220a38d0a0f8a19a5c7d1c9a2459f9fcd34796a4ddb88",
+    "preservation_bytes": 34262,
+    "preservation_path": "Q/settled-recorder-loss-fcad928b-v1/archive-check-result.json",
+    "preservation_sha256": "30301123534980de0021a6fc9564760fed194556a55151b9911648ffb888f63a",
+    "proposal_bytes": 2985,
+    "proposal_path": "Q/settled-recorder-loss-fcad928b-v1/proposal.json",
+    "proposal_sha256": "2db9af741ed05b6489380d8d9aa6f8e255fd519bd8c2aca72fe9d0631eb43a9a",
+    "publisher_bytes": 3089,
+    "publisher_path": "Q/settled-recorder-loss-fcad928b-v1/publish_review_v1.py",
+    "publisher_sha256": "c942e1ab32faf3e7079cef4bb2e5f5bf5ae5134215c24fdef10ac65459555bdb"
+  },
+  "independent_assessment": {
+    "assessor_output_matches_recomputed": true,
+    "attempted_events": 342578,
+    "benchmark_eligible": false,
+    "configured_wait_ms": 100,
+    "counter_balance": true,
+    "dispatch_and_outcome_snapshots_match_unique_ledger_rows": true,
+    "dispatch_precedes_outcome": true,
+    "failure_reasons": [
+      "REMOTE_PRODUCER_INCOMPLETE",
+      "PRODUCER_BACKPRESSURE_TIMEOUT",
+      "EVENT_COUNT_MISMATCH"
+    ],
+    "five_reference_hashes_and_sizes_match_proposal": true,
+    "installed_assessor_status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+    "ledger_dispatches": 445,
+    "ledger_outcomes": 445,
+    "preservation_bytes": 51573143,
+    "preservation_objects": 83,
+    "preservation_query_invoked": false,
+    "preservation_status": "DECLARED_PARTIAL_EVIDENCE_BYTES_VERIFIED_TRACE_STILL_INCOMPLETE",
+    "producer_max_wait_ns": 100704638,
+    "rejected_events": 78214,
+    "seven_raw_evidence_sha256": {
+      "artifact_index": "57bfe039379deda16dceb54dc86c5fea06f176e61c36bf7eb94774da5f6c0a68",
+      "auditor": "27955af2d75941ba499f42db17f98adee913d0ecb9534a4dd99b87a147cf77af",
+      "dispatch": "35c1f969dc02bbf6d6b2d74a885ff986b7bf92cd96b22d55dafd4b0cf8a502bb",
+      "helper": "2f2fbe543027488d3a11e95530b8ea13015c7bbefb813965819f8824550cf8bc",
+      "outcome": "2f8b6cfb428425ac161b4310103e72b0288f63056f25c1d5d5bdebf73e424f30",
+      "preservation": "30301123534980de0021a6fc9564760fed194556a55151b9911648ffb888f63a",
+      "request": "70374037fa5bea83c4f700457c599ca185eabc1d37b2e51cd6c37d233eb478d9"
+    },
+    "trace_chunks": 70,
+    "trace_complete": false,
+    "written_events": 264364
+  },
+  "limitations": [
+    "Trace remains explicitly incomplete and excluded; full GET/SHA preservation does not complete or promote trace.",
+    "Preservation proves the declared bytes at the audit time only.",
+    "Current proposal remains DRAFT_PENDING_FINAL_INDEPENDENT_REVIEW; this review does not itself finalize or publish it.",
+    "Current publisher is unexecuted."
+  ],
+  "protected_semantics": {
+    "automatic_future_recovery": false,
+    "benchmark_eligible": false,
+    "budget_refunded": false,
+    "caps_changed": false,
+    "cell_declared_infeasible": false,
+    "query_invoked": false,
+    "trace_complete": false,
+    "trace_promoted": false
+  },
+  "review_decision": {
+    "all_other_proposal_fields": "Must remain byte-for-byte semantically unchanged, including rationale, attempt identity, evidence refs, raw hashes, and all protected false flags.",
+    "permitted_finalization_changes_only": [
+      "status",
+      "reviewed_utc",
+      "reviewed_by"
+    ],
+    "required_final_status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
+    "reviewed_by_must_be": [
+      "root",
+      "recorder_timeout_review"
+    ],
+    "reviewed_utc_rule": "Set to the actual UTC time after this independent review.",
+    "semantic_disposition": "Individually scoped acknowledgement is justified for this exact settled failure after the stated review fields are finalized; it may permit only separate ordinary-budgeted attempts under unchanged caps."
+  },
+  "review_scope": "Read-only final evidence and publisher review for one settled recorder-capacity loss. No finalization, publication, cloud, gate/source/ledger change, dispatch, retry, or reserve access.",
+  "reviewed_utc": "2026-11-10T02:22:55+00:00",
+  "schema_version": 1,
+  "status": "INDEPENDENT_REVIEW_ACKNOWLEDGEMENT_ELIGIBLE_PUBLISHER_PATH_BLOCKED"
+}

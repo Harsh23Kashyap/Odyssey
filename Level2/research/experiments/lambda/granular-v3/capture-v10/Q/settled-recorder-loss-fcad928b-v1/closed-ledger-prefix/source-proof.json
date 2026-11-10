@@ -1,0 +1,12 @@
+{
+  "action_id": "644346d0c4bc40359b3128b8053dc86d",
+  "kind": "CLOSED_SETTLED_LEDGER_PREFIX",
+  "payload_path": "Q/settled-recorder-loss-fcad928b-v1/closed-ledger-prefix/overhead-ledger-prefix.jsonl",
+  "bytes": 223487637,
+  "sha256": "c5326b1a85c5dd450a28a78f655750ec7fa6b6cdcf107403f2cde375c20ed4dd",
+  "counts": {
+    "DISPATCH": 445,
+    "OUTCOME": 445
+  },
+  "pending_attempts": 0
+}

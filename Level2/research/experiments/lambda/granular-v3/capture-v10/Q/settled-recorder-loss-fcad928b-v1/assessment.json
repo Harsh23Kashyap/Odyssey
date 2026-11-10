@@ -1,0 +1,19 @@
+{
+  "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+  "benchmark_eligible": false,
+  "canonical_outcome_sha256": "6114a8536c93351126de105f666aa7ebf7237c88d87611352ec238b49e2e7f56",
+  "caps_changed": false,
+  "dispatch_authorized": false,
+  "hash_convention": "Dispatch/outcome raw JSON record bytes excluding line delimiter; other evidence complete raw file bytes. Canonical hashes explicitly labelled separately.",
+  "raw_evidence_sha256": {
+    "artifact_index": "57bfe039379deda16dceb54dc86c5fea06f176e61c36bf7eb94774da5f6c0a68",
+    "auditor": "27955af2d75941ba499f42db17f98adee913d0ecb9534a4dd99b87a147cf77af",
+    "dispatch": "35c1f969dc02bbf6d6b2d74a885ff986b7bf92cd96b22d55dafd4b0cf8a502bb",
+    "helper": "2f2fbe543027488d3a11e95530b8ea13015c7bbefb813965819f8824550cf8bc",
+    "outcome": "2f8b6cfb428425ac161b4310103e72b0288f63056f25c1d5d5bdebf73e424f30",
+    "preservation": "30301123534980de0021a6fc9564760fed194556a55151b9911648ffb888f63a",
+    "request": "70374037fa5bea83c4f700457c599ca185eabc1d37b2e51cd6c37d233eb478d9"
+  },
+  "status": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "trace_complete": false
+}
