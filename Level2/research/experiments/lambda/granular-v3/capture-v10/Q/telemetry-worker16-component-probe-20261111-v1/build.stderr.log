@@ -1,0 +1,4 @@
+     Locking 1 package to latest compatible version
+   Compiling libc v0.2.189
+   Compiling telemetry-fixed-heap v0.1.0 (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/edinburgh-worker16-component-8wmn_mqi)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.72s

@@ -1,0 +1,40 @@
+{
+  "schema": "worker16-component-probe-source-v1",
+  "created_utc": "2026-11-10T22:09:25.979817+00:00",
+  "status": "STAGED_NOT_COMPILED_OR_EXECUTED",
+  "files": [
+    {
+      "path": "crates/telemetry-fixed-heap/src/bin/heap_qualify.rs",
+      "bytes": 8502,
+      "sha256": "94fbc519d79845e00742bd79877ce683155e812bb79c96d2333b03c5b055afda"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "bytes": 109,
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "path": "Q/telemetry-worker16-component-probe-20261111-v1/heap_qualify_worker16.rs",
+      "bytes": 8503,
+      "sha256": "f91ee5b7a54d4c62c8c7d6c2f6866ab57ee193e8d527cf19be550adaa995d96a"
+    }
+  ],
+  "changes": [
+    "Probe capacity8MiB ->16MiB, matching actual worker fixed heap contract.",
+    "Fixed stack pointer-array capacity1024 ->2048 to reach exhaustion at16MiB using8KiB blocks. No allocator/library implementation change."
+  ],
+  "expected_checks": [
+    "Scoped allocations belong to fixedheap; unscoped baseline remainsSystem.",
+    "ScopedFuture poll and cross-thread frees remain tracked.",
+    "Oversized allocation returnsNULL, denied counterincrements, noSystemfallback.",
+    "Eight saturation/recovery rounds reach at least90percent chargedcapacity; zero final livebytes."
+  ],
+  "evidence_scope": "Different qualification payload compiled with exact current allocator library; not actual worker ELF saturation proof. Pair with separately bound current worker/helper pressure observations and launcher/native probes.",
+  "production_source_modified": false,
+  "reserve_access": false
+}
