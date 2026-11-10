@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "path": "python/model_production_adapter/cli.py",
+  "before_sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+  "after_sha256": "0bff94b9528b580a4377864495e5a947ebbc46fc5ab66d2fea6f22924f948041",
+  "installed": false
+}

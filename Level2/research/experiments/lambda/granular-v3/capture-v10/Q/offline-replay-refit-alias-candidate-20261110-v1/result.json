@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STAGED_REPLAY_REFIT_COMPOSITION_PLANNER_CHECKS_PASSED",
+  "completed_utc": "2026-11-10T13:29:55.327829+00:00",
+  "corrects": {
+    "path": "Q/replay-frontdoor-audit-20261110-v1/result.json",
+    "sha256": "2e1227c326ac5744bec2aeb4a2f72ae4654226c4e59a499c95adbd1b377afe70"
+  },
+  "sources": {
+    "python/model_production_adapter/cli.py": {
+      "bytes": 12216,
+      "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+    },
+    "python/operations.py": {
+      "bytes": 25103,
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    "python/model_production_adapter/operations_hook.py": {
+      "bytes": 3616,
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    "python/model_production_adapter/refit.py": {
+      "bytes": 2345,
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    "python/campaign.py": {
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    }
+  },
+  "candidate_cli_sha256": "0bff94b9528b580a4377864495e5a947ebbc46fc5ab66d2fea6f22924f948041",
+  "checks": [
+    {
+      "case": "pinned_schema4_offline_alias",
+      "status": "PASS",
+      "planned": [
+        [
+          "model-replay4",
+          "--manifest",
+          "evidence/qualification/replay.json",
+          "--model-runbook",
+          "evidence/qualification/runbook.json",
+          "--model-runbook-sha256",
+          "b1d61c4ee97d266b120c6d87542615863e31dd6f47efacf0c145ba6bd7e92114"
+        ],
+        [
+          "model-refit4",
+          "--model-runbook",
+          "evidence/qualification/runbook.json",
+          "--model-runbook-sha256",
+          "b1d61c4ee97d266b120c6d87542615863e31dd6f47efacf0c145ba6bd7e92114"
+        ]
+      ]
+    },
+    {
+      "case": "explicit_root_preserved_for_both_children",
+      "status": "PASS"
+    },
+    {
+      "case": "existing_runner_stops_before_refit_on_replay_failure",
+      "status": "PASS"
+    },
+    {
+      "case": "existing_runner_preserves_success_order",
+      "status": "PASS"
+    },
+    {
+      "case": "missing_runbook_rejected",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit_legacy_route",
+      "status": "PASS",
+      "planned": [
+        [
+          "replay",
+          "--legacy-model-schema3"
+        ]
+      ]
+    },
+    {
+      "case": "manifest_override_rejected",
+      "status": "PASS"
+    }
+  ],
+  "historical_audit_correction": "Generic replay without --offline has a legacy implementation, but the documented replay --offline command already requires a pinned schema4 runbook and routes to model-replay4 unless explicit legacy mode is selected. The v1 audit omitted frontdoor_plan and must not be used to claim the documented command always invokes schema3.",
+  "remaining": [
+    "Candidate schedules both ordinary gated children but is not installed or tested through campaign main. Actual end-to-end integration remains pending.",
+    "Python socket/subprocess guards do not establish OS-enforced network denial.",
+    "Actual discovery model, confirmation report and final archive do not yet exist; real end-to-end replay remains unexecuted."
+  ],
+  "validation_boundary": "Seven isolated source-extracted planner/runner fixtures; no campaign main, pipeline execution, scientific gate, numerical replay or refit tested.",
+  "live_source_changed": false,
+  "reserve_accessed": false,
+  "cloud_calls": 0
+}

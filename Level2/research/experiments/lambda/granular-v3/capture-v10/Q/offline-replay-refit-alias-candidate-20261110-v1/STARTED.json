@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "status": "STARTED",
+  "started_utc": "2026-11-10T13:29:31.770822+00:00",
+  "action": "Stage minimal documented offline replay alias composition, retaining ordinary gated model-replay4 then model-refit4; no installed source or admission changes"
+}

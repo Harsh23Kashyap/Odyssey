@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-10T13:36:17+00:00",
+  "reviewer": "recorder_timeout_review",
+  "scope": "Read-only review of the isolated eight-line CLI candidate diff, check_candidate.py and saved result.json, plus existing campaign runner and model operation gate paths. No campaign execution, model fit, network, reserve access, or source installation.",
+  "verdict": "BOUNDED_STAGED_CANDIDATE_REVIEW_PASS_WITH_REMAINING_INTEGRATION_LIMITS",
+  "artifact_hashes": {
+    "source-identity.json": {
+      "path": "Q/offline-replay-refit-alias-candidate-20261110-v1/source-identity.json",
+      "bytes": 324,
+      "sha256": "4afc923abcb1a2953c0618289611ac0daf201d82d4879a2bc2ed20c97ed32736"
+    },
+    "result.json": {
+      "path": "Q/offline-replay-refit-alias-candidate-20261110-v1/result.json",
+      "bytes": 3574,
+      "sha256": "e1b0dd68eae78f0e48e1a3ec3fa06d54ccbc909c6b0a5151ee06bd16b69b689d"
+    },
+    "check_candidate.py": {
+      "path": "Q/offline-replay-refit-alias-candidate-20261110-v1/check_candidate.py",
+      "bytes": 7857,
+      "sha256": "9dc9aac5c0f2d0e1858109ca039d2cb109e4a559362ea5d511c068bf41efec30"
+    },
+    "staged_cli.py": {
+      "path": "Q/offline-replay-refit-alias-candidate-20261110-v1/staged/python/model_production_adapter/cli.py",
+      "bytes": 12666,
+      "sha256": "0bff94b9528b580a4377864495e5a947ebbc46fc5ab66d2fea6f22924f948041"
+    },
+    "installed_parent_cli.py": {
+      "path": "python/model_production_adapter/cli.py",
+      "bytes": 12216,
+      "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+    },
+    "campaign.py": {
+      "path": "python/campaign.py",
+      "bytes": 119737,
+      "sha256": "8367bf84e4578cb35c918f666bfb167ac045fd58991c423c3cdde83df320a9c5"
+    },
+    "operations_hook.py": {
+      "path": "python/model_production_adapter/operations_hook.py",
+      "bytes": 3616,
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    "operations.py": {
+      "path": "python/operations.py",
+      "bytes": 25103,
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    "independent-review-STARTED.json": {
+      "path": "Q/offline-replay-refit-alias-candidate-20261110-v1/independent-review-STARTED.json",
+      "bytes": 288,
+      "sha256": "7a1dd407e87180e1370554498ff7b6e2c9085b65da9cef4c4f98094971ae5ddb"
+    }
+  },
+  "checks": {
+    "candidate_identity": {
+      "pass": true,
+      "installed_parent_sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10",
+      "candidate_sha256": "0bff94b9528b580a4377864495e5a947ebbc46fc5ab66d2fea6f22924f948041",
+      "installed_source_matches_recorded_before": true,
+      "staged_source_matches_recorded_after": true,
+      "installed_flag": false
+    },
+    "diff_scope": {
+      "pass": true,
+      "summary": "The only staged CLI delta adds model-refit4 after the planned replay child when frontdoor_plan receives nonlegacy replay --offline. It forwards the resolved explicit root when present and the validated runbook path/SHA."
+    },
+    "recorded_isolated_checks": {
+      "pass": true,
+      "count": 7,
+      "names": [
+        "pinned_schema4_offline_alias",
+        "explicit_root_preserved_for_both_children",
+        "existing_runner_stops_before_refit_on_replay_failure",
+        "existing_runner_preserves_success_order",
+        "missing_runbook_rejected",
+        "explicit_legacy_route",
+        "manifest_override_rejected"
+      ],
+      "note": "Read from saved result; not rerun."
+    },
+    "gate_and_order_path": {
+      "pass": true,
+      "basis": "Existing campaign main executes each planned child sequentially through main; _run_alias_commands propagates a child exception before advancing. model_production_adapter.operations_hook retains COMMAND_GATES for model-replay4 (freeze-source, freeze, report) and model-refit4 (freeze-source, freeze), calls require_gate for each and verify_sources before operation. campaign main also lists both commands as unconditionally gated."
+    },
+    "no_authority_or_external_actions": {
+      "pass": true,
+      "saved_result_status": "STAGED_REPLAY_REFIT_COMPOSITION_PLANNER_CHECKS_PASSED",
+      "live_source_changed": false,
+      "cloud_calls": 0,
+      "reserve_accessed": false
+    }
+  },
+  "limitations": [
+    "The saved seven checks extract planner/runner functions into isolated fixtures. They do not call campaign main, dispatch actual child campaign actions, verify gate creation, run numerical offline replay/refit, or produce a scientific result.",
+    "The saved result explicitly does not establish OS-enforced network denial; Python socket/subprocess guards are insufficient to claim that boundary.",
+    "The real discovery model, confirmation report and final archive are not present, so end-to-end reproducibility remains untested.",
+    "This review did not execute the candidate checker or any campaign/model operation; it inspected the saved checks, staged diff and existing gate/runner source only.",
+    "Live overhead PID 75737 was left untouched."
+  ],
+  "started_receipt_sha256": "7a1dd407e87180e1370554498ff7b6e2c9085b65da9cef4c4f98094971ae5ddb"
+}
