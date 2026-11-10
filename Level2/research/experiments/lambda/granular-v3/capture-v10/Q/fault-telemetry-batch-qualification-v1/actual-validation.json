@@ -1,0 +1,6 @@
+{
+  "status": "ACTUAL_PLATFORM_BATCH_CHECK_PASSED_FAULT_ARCHIVE_BODY_MISSING",
+  "missing_path": "evidence/attempts/faults/FAULT-reference_hash_mismatch-n2/454b63b8-3deb-42bb-9ca3-24e18dd3b7a8/objects/d63323a0da959a4a0d8713cde00467694b09faced2894ba243cebe95e8ec3a36.gz",
+  "candidate_sha256": "43845d48e802b1220ff347c6baa1c0a0b95476d0bdbbe932610cb817233591d1",
+  "campaign_admission": false
+}
