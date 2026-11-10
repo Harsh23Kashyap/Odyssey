@@ -1,0 +1,11 @@
+{
+  "updated_utc": "2026-11-10T18:28:22.267540+00:00",
+  "acknowledgement_action": "e03036e4952847309b566006bdf4ea0f",
+  "status": "RENEWED_ACKS_STRICT_VALIDATED_ORDINARY_OVERHEAD_COMMAND_STARTED",
+  "exec_session": 31472,
+  "limit": 100,
+  "dispatches_at_start": 800,
+  "first_new_dispatch_observed": false,
+  "query_invoked_by_review": false,
+  "all_caps_and_charges_unchanged": true
+}

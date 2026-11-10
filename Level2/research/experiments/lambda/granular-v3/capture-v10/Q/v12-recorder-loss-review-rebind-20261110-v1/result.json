@@ -1,0 +1,53 @@
+{
+  "automatic_future_recovery": false,
+  "budget_refunded": false,
+  "campaign_admission": false,
+  "caps_changed": false,
+  "completed_utc": "2026-11-10T18:27:50.285830+00:00",
+  "independent_review_ref": {
+    "bytes": 18031,
+    "path": "Q/v12-recorder-loss-review-rebind-20261110-v1/independent-review-result.json",
+    "sha256": "54725fe0abf1528ae1c78e34be3e86fbeeb3248d2a55e70dd545498ddcf034d9"
+  },
+  "ledger_sha256": "77eba1f3733aa904dc8bd5f0ed4b8dc1e8d2aaec7b424284b9040e710e19b700",
+  "published_refs": [
+    {
+      "bytes": 3062,
+      "path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "sha256": "19b71b5bda60b6e22427577476018b613eef28f42612b3ac7a61ae4a0eac78af"
+    },
+    {
+      "bytes": 3059,
+      "path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "sha256": "b88001881daba754b8053fea924e26474bbe19f723fb159f7e2177521df94706"
+    },
+    {
+      "bytes": 3069,
+      "path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "sha256": "7a84c920f8567d3e934b7e5b806d898a21c3e010fce9a0b441b588b81aa88c74"
+    },
+    {
+      "bytes": 3063,
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "sha256": "5687dd8fe1fc1f65c97ef24ae1fd6cd8c158f87ee849d9427b10b33d0cda0afe"
+    },
+    {
+      "bytes": 3063,
+      "path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "sha256": "acdbdcd9e9da1a7bedfeb9a796c9a5b88acd4506688640b4d035e4cbe27321f7"
+    },
+    {
+      "bytes": 3064,
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "sha256": "7bc0b90188c71f0a9f8b29e5e82858605ec6f33182a33d6756cff38508260df6"
+    },
+    {
+      "bytes": 3064,
+      "path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "sha256": "66a0bd9cdd78dda123f159ae0cad83072066433fb586f3d53950613063735def"
+    }
+  ],
+  "query_invoked": false,
+  "status": "SEVEN_EXISTING_SETTLED_LOSS_REVIEWS_RENEWED_STRICT_LOADERS_PASSED",
+  "trace_promoted": false
+}

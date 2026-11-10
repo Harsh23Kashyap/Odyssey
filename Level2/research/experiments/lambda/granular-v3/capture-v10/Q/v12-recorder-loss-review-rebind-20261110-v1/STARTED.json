@@ -1,0 +1,71 @@
+{
+  "started_utc": "2026-11-10T18:21:38.816379+00:00",
+  "purpose": "Renew exact settled-loss acknowledgement bindings under reviewed controller successor only; no new recovery authority, refund or promotion",
+  "reviews": [
+    {
+      "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+      "target_path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "old_review_sha256": "371a3544eff8fb110d1ade96c1178c6b202d34587a2717a64966eb471726b343",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+      "target_path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "old_review_sha256": "062690f9bfef959df53e5ff8001cfddc4492ff78cef167994500e46983b1a9ca",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+      "target_path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "old_review_sha256": "3a840f3e2186bddbe0169e35e3460e76d3c0c5ea148c1b69ec8ad06cd53bed6c",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+      "target_path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "old_review_sha256": "1d6d8b963c47b82a04cf8eb6c4e7fe1859dab637d4f54097cbeddc426bbcde8b",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+      "target_path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "old_review_sha256": "2dcea933ea792f59150817dbc93840158d6d22e19ab680cd97e40aaaa39d1347",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "8bb88a27-e892-4867-bedc-722d0058fcfa",
+      "target_path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "old_review_sha256": "6f0a510c22494fe4e4df8e3a16f37c1d9a29067dabb58a09b97f3ac2b360c8d3",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    },
+    {
+      "attempt_id": "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+      "target_path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "old_review_sha256": "34a57dfbad45a08e76c9cf5f551f155fba0552acd03209ad3630c44e7f93dd5d",
+      "old_source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "new_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+      "controller_unchanged": true,
+      "config_unchanged": true
+    }
+  ],
+  "overhead_dispatches": 800,
+  "query_invoked": false
+}

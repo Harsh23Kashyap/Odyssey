@@ -51,9 +51,9 @@
     "root",
     "recorder_timeout_review"
   ],
-  "reviewed_utc": "2026-11-10T02:24:27.790559+00:00",
+  "reviewed_utc": "2026-11-10T18:27:17.851064+00:00",
   "schema_version": 1,
-  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
   "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
   "trace_promoted": false
 }
