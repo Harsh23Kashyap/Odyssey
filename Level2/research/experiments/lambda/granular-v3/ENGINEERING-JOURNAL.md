@@ -633224,3 +633224,8 @@ The new ordinary controller remained CPU-bound before dispatch. A one-second mac
 ### Predispatch scan diagnosis and resumed first attempt
 
 Independent read-only review found that run_block loads the ledger once, while reviewed_recorder_capacity_loss reparses it in strict mode per historical acknowledged loss. This is consistent with the one-second JSON-decoder sample but is not caller-level profiling attribution. A future invocation-local raw-line/parsed-row index could preserve exact uniqueness/order/raw hashes and every evidence check; no such optimization is installed. The existing controller completed its checks without intervention and dispatched a separately charged Q3 attempt d6410a20-8047-4ddd-9f60-440c7fe3b478. The failed fcad928b trace remains excluded. [Bounded diagnosis](capture-v10/Q/resumption-preflight-cpu-20261110-v1/diagnosis.json).
+
+
+### First ordinary post-fcad-review capture passed
+
+New budgeted attempt d6410a20-8047-4ddd-9f60-440c7fe3b478 for Q3-sf10-m1769-n1-on settled as conditioning with all capture qualification flags true. The failed fcad928b trace remains incomplete/excluded/charged. The same action8d2f25f0dd624a4e9e90cd405ddc8ace continues under unchanged limits. [Exact outcome](capture-v10/Q/settled-recorder-loss-fcad928b-v1/first-post-review-capture.json).
