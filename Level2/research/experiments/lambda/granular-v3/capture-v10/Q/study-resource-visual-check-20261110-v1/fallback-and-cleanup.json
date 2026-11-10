@@ -1,0 +1,13 @@
+{
+  "status": "VISUAL_CHECK_UNVERIFIED_ENVIRONMENT_BLOCKED",
+  "recorded_utc": "2026-11-10T00:12:53.416016+00:00",
+  "file_navigation": "BLOCKED_FILE_PROTOCOL",
+  "localhost_navigation": "ERR_BLOCKED_BY_CLIENT",
+  "preview_scope": "Only study-guide directory on 127.0.0.1:64432",
+  "preview_server_stopped": true,
+  "isolated_render_profile_processes_terminated": [],
+  "normal_user_browser_profile_touched": false,
+  "source_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

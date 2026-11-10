@@ -1,0 +1,11 @@
+{
+  "status": "RENDER_TIMEOUT_BLANK_SCREENSHOT_NOT_VISUAL_PASS",
+  "finished_utc": "2026-11-10T00:11:16.981176+00:00",
+  "exit_code": 1,
+  "error": "Chrome subprocess timed out after 60 seconds; screenshot visually inspected and blank",
+  "screenshot_sha256": "cb9c3b8047859412e8abcaed51ad9ecefb4bd820c8849af4992e593d500d1836",
+  "visual_pass": false,
+  "source_changed": false,
+  "query_invoked": false,
+  "reserve_access": false
+}

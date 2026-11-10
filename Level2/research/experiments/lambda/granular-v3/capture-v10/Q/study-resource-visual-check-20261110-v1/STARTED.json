@@ -1,0 +1,24 @@
+{
+  "status": "STARTED",
+  "started_utc": "2026-11-10T00:10:08.257681+00:00",
+  "operation": "Render the changed study-guide resource-failure section in an isolated local Chrome profile",
+  "command": [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "--headless=new",
+    "--disable-gpu",
+    "--disable-background-networking",
+    "--disable-extensions",
+    "--disable-sync",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-component-update",
+    "--user-data-dir=/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/edinburgh-study-render-ihfuewf3",
+    "--window-size=1440,1000",
+    "--virtual-time-budget=1500",
+    "--screenshot=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/study-resource-visual-check-20261110-v1/resource-failure.png",
+    "file:///Users/harshkashyap/Projects/Research/University%20of%20Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html#resource-failure-example-20261109"
+  ],
+  "source_sha256": "bc94640ea6c2a5831d7ed546a3200ec49e30bdbd38f41be04d3a78a70f815471",
+  "query_invoked": false,
+  "reserve_access": false
+}
