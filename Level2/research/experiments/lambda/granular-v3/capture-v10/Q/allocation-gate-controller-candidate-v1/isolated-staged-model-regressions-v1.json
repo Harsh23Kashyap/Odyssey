@@ -1,0 +1,22 @@
+{
+  "status": "PASSED",
+  "tests": 49,
+  "modules": [
+    "test_models",
+    "test_model_reporting_v3",
+    "test_model_source_pin",
+    "test_confirmation_population"
+  ],
+  "exact_nonsealed_fixture_paths": [
+    "evidence/sources/pricing/regional-price-index.json",
+    "evidence/sources/pricing/refresh-20261109-v1/AWSLambda-294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2.json",
+    "config/historical-v2-frozen.json",
+    "python/historical_v2_inference.py",
+    "config/historical-v2-frozen.json",
+    "evidence/historical/model-transfer-sources/lib.rs",
+    "evidence/historical/model-transfer-sources/bootstrap.rs",
+    "evidence/historical/model-transfer-sources/plan_walk.rs",
+    "evidence/historical/model-transfer-sources/source-freeze-original.json"
+  ],
+  "campaign_admission": false
+}
