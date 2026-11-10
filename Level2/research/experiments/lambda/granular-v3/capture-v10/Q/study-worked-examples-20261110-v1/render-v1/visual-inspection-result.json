@@ -1,0 +1,10 @@
+{
+  "status": "BLANK_SCREENSHOT_NOT_ACCEPTED_AS_VISUAL_VERIFICATION",
+  "utc": "2026-11-10T08:18:46.350120+00:00",
+  "screenshot_sha256": "97d6351d8153d07bae050c6b695374f372a947dd37b9e27d774ceda5c44767ed",
+  "screenshot_bytes": 11616,
+  "observed": "Viewed output is blank; does not establish study-guide layout or content visibility.",
+  "profile_remaining": false,
+  "matching_profile_processes": "",
+  "measurement_source_changed": false
+}

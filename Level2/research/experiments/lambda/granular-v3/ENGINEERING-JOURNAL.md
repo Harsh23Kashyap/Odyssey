@@ -633308,3 +633308,8 @@ The bounded independent review found no substantive value mismatch. It reverifie
 ### Study guide worked examples, 2026-11-10
 
 The existing HTML study guide now includes the independently reviewed page and direct join-probe examples with exact values, provenance links and overlap/scope limitations. It distinguishes the historical 564/564 recovery checkpoint from the continuing live capture. The HTML parser passed; a visual rendering has not yet been verified. No measurement source, gate or reserve evidence changed. [Update receipt](capture-v10/Q/study-worked-examples-20261110-v1/result.json).
+
+
+### Study-guide render attempt, 2026-11-10
+
+A bounded 60-second headless Chrome attempt used an isolated temporary profile and disabled external hostname resolution. It timed out. A screenshot existed, but visual inspection showed a blank image, so it is explicitly not accepted as layout/content verification. The temporary profile was removed and no matching browser processes remained. Source-value, link and parser checks remain valid; visual rendering remains outstanding. The live overhead capture was not changed or stopped. [Failure and visual-inspection evidence](capture-v10/Q/study-worked-examples-20261110-v1/render-v1/visual-inspection-result.json).

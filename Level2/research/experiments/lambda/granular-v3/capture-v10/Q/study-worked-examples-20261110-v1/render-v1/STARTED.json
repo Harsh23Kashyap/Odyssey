@@ -1,0 +1,21 @@
+{
+  "status": "STARTED",
+  "utc": "2026-11-10T08:16:27.956611+00:00",
+  "argv": [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "--headless",
+    "--disable-gpu",
+    "--disable-background-networking",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--host-resolver-rules=MAP * ~NOTFOUND",
+    "--user-data-dir=/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/edinburgh-study-render-7mhtavs9",
+    "--window-size=1440,1800",
+    "--virtual-time-budget=3000",
+    "--screenshot=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/study-worked-examples-20261110-v1/render-v1/worked-examples.png",
+    "file:///Users/harshkashyap/Projects/Research/University%20of%20Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html#granular-worked-examples-20261110"
+  ],
+  "page_sha256": "d522d679c3a455c988f3943b31fef220139961bfbf46ec42548f3530eb71b93d",
+  "isolated_temporary_profile": true,
+  "measurement_source_changed": false
+}
