@@ -1,0 +1,25 @@
+{
+  "status": "IMMUTABLE_LEDGER_PREFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED",
+  "source_ref": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 538178096,
+    "sha256": "1f914908dce2ab6e19bfc089c14487cf7403efe1657c21200a3654d1decd9150"
+  },
+  "terminal_receipt": {
+    "path": "evidence/actions/642b04c4f1744f838e3142211c3f1d8c/terminal.json",
+    "bytes": 19825,
+    "sha256": "c290c1661f351ea4982aa77b922bc4fecd60c712e8f4460b1cb7ee210fc4c7ef"
+  },
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-c7bf902c-v1/ledger-prefix/9c405fc4eb29ae06d6e1f8115526590b93df26f92588865ba432eb3ce42247d7/overhead-ledger-prefix.jsonl.gz",
+    "bytes": 47520248,
+    "sha256": "9c405fc4eb29ae06d6e1f8115526590b93df26f92588865ba432eb3ce42247d7",
+    "etag": "\"ceecf2c018c1f7f3e973ea9aaeed17d2\"",
+    "version_id": null,
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256"
+  },
+  "local_decode_verification": "FULL_DECOMPRESSED_BYTES_SHA256_MATCH",
+  "query_invoked": false,
+  "reserve_access": false
+}
