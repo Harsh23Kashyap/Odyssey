@@ -1,0 +1,55 @@
+{
+  "campaign_admission": false,
+  "can_classify_infeasible_if_only_future_resource_failures": false,
+  "crash_is_current_generation": true,
+  "ledger_ref": {
+    "bytes": 538178096,
+    "path": "evidence/raw/overhead.jsonl",
+    "sha256": "1f914908dce2ab6e19bfc089c14487cf7403efe1657c21200a3654d1decd9150"
+  },
+  "reason": "Production classifier requires every current-generation terminal outcome to be a resource failure. The preserved extension crash is outside that set.",
+  "remaining_off_attempt_slots": 4,
+  "status": "STOPPED_LEDGER_FEASIBILITY_IMPACT_VERIFIED",
+  "treatments": {
+    "Q18-sf10-m1769-n2-off": {
+      "attempts": 4,
+      "current_generation_attempts": 4,
+      "failure_counts": {
+        "ENGINE_MEMORY_EXHAUSTED": 2,
+        "OOM": 1,
+        "TELEMETRY_EXTENSION_FAILURE": 1
+      },
+      "feasibility_status": "UNKNOWN",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 0,
+      "spec": {
+        "base_cell_id": "Q18-sf10-m1769-n2",
+        "cell_id": "Q18-sf10-m1769-n2-off",
+        "memory_mb": 1769,
+        "query": "Q18",
+        "scale_factor": 10,
+        "target_partitions": 2,
+        "treatment": "off"
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q18-sf10-m1769-n2-on": {
+      "attempts": 0,
+      "current_generation_attempts": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "retained": 0,
+      "spec": {
+        "base_cell_id": "Q18-sf10-m1769-n2",
+        "cell_id": "Q18-sf10-m1769-n2-on",
+        "memory_mb": 1769,
+        "query": "Q18",
+        "scale_factor": 10,
+        "target_partitions": 2,
+        "treatment": "on"
+      },
+      "terminal_status": "INCOMPLETE"
+    }
+  }
+}
