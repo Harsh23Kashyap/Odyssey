@@ -1,0 +1,26 @@
+{
+  "status": "REMOTE_VERIFIED_LOCAL_PREFIX_COPY_REVIEWED_NO_EVICTION",
+  "checked_utc": "2026-11-11T00:36:07.469355+00:00",
+  "source_ref": {
+    "bytes": 109505939,
+    "path": "Q/settled-recorder-loss-56763f9a-v1/overhead-ledger-prefix/1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c.jsonl",
+    "sha256": "1d03a61be2b89c26a36e6d1693b73c6f6330d54a2990206236837e148c138b3c"
+  },
+  "verified_s3_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 9086834,
+    "etag": "\"84058395c855577b83389e979831bccf\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-recorder-loss-56763f9a-v1/ledger-prefix/780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8/overhead-ledger-prefix.jsonl.gz",
+    "sha256": "780bf2ecacc746cc47df41430507f776bf384db3e518ff7ddf30e2dd781f0ff8",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "prior_proof": {
+    "path": "Q/settled-recorder-loss-56763f9a-v1/overhead-ledger-prefix/remote-preservation-v1/result.json",
+    "sha256": "0a7a7cd85047656934e3111c74c1c1afb0b47da3bcb78b9d0cb77e6e1e6b6ff3"
+  },
+  "fresh_full_get": true,
+  "fresh_decompressed_sha256_verified": true,
+  "matches_live_ledger_prefix": true,
+  "recoverable_bytes": 109505939
+}
