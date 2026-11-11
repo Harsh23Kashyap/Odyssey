@@ -1,0 +1,19 @@
+{
+  "campaign_admission": false,
+  "cap": 8,
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "charged_attempts": 4,
+  "conditioning_successes_required": 2,
+  "evidence_policy_changed": false,
+  "infeasibility_under_current_rule_possible": false,
+  "ledger_ref": {
+    "bytes": 538178096,
+    "path": "evidence/raw/overhead.jsonl",
+    "sha256": "1f914908dce2ab6e19bfc089c14487cf7403efe1657c21200a3654d1decd9150"
+  },
+  "minimum_further_successes": 5,
+  "remaining_attempts": 4,
+  "retained_successes_now": 0,
+  "retained_successes_required": 3,
+  "status": "CURRENT_CELL_CAP_CANNOT_COMPLETE_SUCCESS_COHORT_AFTER_SETTLED_CRASH"
+}
