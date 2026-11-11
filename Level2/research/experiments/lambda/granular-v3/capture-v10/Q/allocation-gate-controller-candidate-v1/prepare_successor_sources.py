@@ -56,6 +56,40 @@ def prepare():
         return {relative: (overlay / relative).read_bytes() for relative in changes}
 
 
+def prepare_revision():
+    revision = STAGE / "readiness-compatibility-successor-v12/overlay.json"
+    plan = json.loads(revision.read_text())
+    if (plan["parent_overlay"] != PLAN.name
+            or plan["replacement_patch_apply"] != "git apply --unidiff-zero"):
+        raise ValueError("Unexpected readiness compatibility revision")
+    payload = prepare()
+    with tempfile.TemporaryDirectory(prefix="readiness-successor-revision-") as directory:
+        mirror = Path(directory)
+        for relative, patch_path in plan["replacement_patches"].items():
+            source = ROOT / relative
+            patch = STAGE / patch_path
+            if (source.resolve() != source or not source.is_relative_to(ROOT)
+                    or patch.resolve() != patch or not patch.is_relative_to(revision.parent)):
+                raise ValueError("Invalid compatibility revision path: " + relative)
+            raw = source.read_bytes()
+            if source_identity(relative, raw) != plan["source_patch"][relative]["before"]:
+                raise ValueError("Compatibility revision preimage changed: " + relative)
+            target = mirror / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            subprocess.run(["git", "apply", "--unidiff-zero", str(patch)], cwd=mirror,
+                           capture_output=True, check=True)
+            payload[relative] = target.read_bytes()
+    if payload.keys() != plan["source_patch"].keys():
+        raise ValueError("Compatibility revision paths differ from manifest")
+    for relative, raw in payload.items():
+        if source_identity(relative, raw) != plan["source_patch"][relative]["after"]:
+            raise ValueError("Compatibility revision postimage changed: " + relative)
+        if relative.endswith(".py"):
+            compile(raw, relative, "exec")
+    return payload, plan["source_patch"]
+
+
 def replace_source(path, raw, mode):
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".successor-", delete=False) as stream:
         temporary = Path(stream.name)
@@ -117,12 +151,15 @@ def verify_install_review(review, plan):
         raise ValueError("Prefreeze review does not authorize the exact staged patch and parent")
 
 
-def install(review_path, expected_review_sha):
+def install(review_path, expected_review_sha, readiness_compatibility_revision=False):
     from controller import ledger_path, read_records
 
     with campaign_lock(ROOT):
-        payload = prepare()
-        plan = json.loads(PLAN.read_text())["source_patch"]
+        if readiness_compatibility_revision:
+            payload, plan = prepare_revision()
+        else:
+            payload = prepare()
+            plan = json.loads(PLAN.read_text())["source_patch"]
         review_path = review_path.resolve(strict=True)
         if not review_path.is_relative_to(STAGE):
             raise ValueError("Prefreeze review must be in the staged successor directory")
@@ -150,22 +187,21 @@ def main():
     parser.add_argument("--output", type=Path, help="Write verified candidate bytes into a new staging directory")
     parser.add_argument("--install-review", type=Path)
     parser.add_argument("--install-review-sha256")
+    parser.add_argument("--readiness-compatibility-revision", action="store_true")
     args = parser.parse_args()
     if args.install_review is not None:
         if args.output is not None or not args.install_review_sha256:
             parser.error("Installation requires the review checksum and has no output directory option")
-        payload = install(args.install_review, args.install_review_sha256)
+        payload = install(args.install_review, args.install_review_sha256, args.readiness_compatibility_revision)
         print(json.dumps({"status": "SOURCE_INSTALLED_NOT_VERIFIED", "paths": sorted(payload)}))
         return
-    if args.output is None:
-        payload = prepare()
-    else:
+    payload = prepare_revision()[0] if args.readiness_compatibility_revision else prepare()
+    if args.output is not None:
         output = args.output.absolute()
         if output.resolve().is_relative_to(ROOT) and not output.resolve().is_relative_to(STAGE):
             raise ValueError("Candidate output inside project must stay in staging")
         if output.exists() or output.is_symlink():
             raise ValueError("Candidate output must be a new directory")
-        payload = prepare()
         for relative, raw in payload.items():
             atomic_create(output / relative, raw)
     print(json.dumps({"status": "EXACT_SUCCESSOR_SOURCES_VERIFIED", "paths": sorted(payload)}))
