@@ -12,7 +12,7 @@ from pathlib import Path
 
 STAGE = Path(__file__).resolve().parent
 ROOT = STAGE.parents[1]
-PLAN = STAGE / "combined-model-allocation-overlay-v10.json"
+PLAN = STAGE / "combined-model-allocation-overlay-v11.json"
 MODEL = ROOT / "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3"
 sys.path.insert(0, str(ROOT / "python"))
 

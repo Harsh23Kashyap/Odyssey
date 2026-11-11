@@ -1,19 +1,23 @@
 --- a/python/runtime99_controller_bridge.py
 +++ b/python/runtime99_controller_bridge.py
-@@ -401,6 +401,26 @@
+@@ -401,6 +401,30 @@
            "BRIDGE_SOURCE_GATE_PARENT_NOT_RUNTIME99")
      return result
 
 +def _allocation_successor_runtime(root, config, worker_package, layer_package):
++    manifest = root / "evidence/build/manifest.json"
++    if not manifest.exists() and not manifest.is_symlink():
++        return None
++    build = _json(_read(root, "evidence/build/manifest.json", 2 * 1024 * 1024), "ACTIVE_BUILD")
++    transition = build.get("controller_transition") or {}
++    if "combined_allocation_review_ref" not in transition:
++        return None
++
 +    from allocation_runtime_continuity import (
 +        PARENT_CLOSURE_REF, locked_runtime_provenance, replay_parent_runtime, validated_runtime_baseline,
 +    )
 +    from combined_allocation_qualification import qualify_controller_successor
 +
-+    build = _json(_read(root, "evidence/build/manifest.json", 2 * 1024 * 1024), "ACTIVE_BUILD")
-+    transition = build.get("controller_transition") or {}
-+    if "combined_allocation_review_ref" not in transition:
-+        return None
 +    evidence = qualify_controller_successor(root, transition["combined_allocation_review_ref"])
 +    predecessor = replay_parent_runtime(root)
 +    generation = validated_runtime_baseline(root, config, worker_package, layer_package, evidence)
@@ -27,7 +31,7 @@
  def resolve_runtime99(root, config, worker_package, layer_package=None, *, purpose=None):
      """Use the legacy current resolver unless a bridge authority chain is selected."""
      if config.get("campaign_id") != "lambda-granular-v3-capture-r10":
-@@ -409,6 +429,10 @@
+@@ -409,6 +433,10 @@
      if not runtime99_bridge_authority_selected(root):
          from deployment_generation import resolve_generation
          return resolve_generation(root, config, worker_package, layer_package), None
@@ -38,7 +42,7 @@
      _verify_source_transition(root)
      bridge = _load_active_bridge(root, None, None, None)
      from deployment_generation import _file_sha
-@@ -426,7 +450,6 @@
+@@ -426,7 +454,6 @@
  def current_auditor_runtime_view(root, config):
      """Return runtime99 auditor view while keeping controller successor separate."""
      root = Path(root).resolve(strict=True)
@@ -46,7 +50,7 @@
      from controller import build_artifact_path
      worker = build_artifact_path(root, "worker_package_path", "worker.zip")
      layer = build_artifact_path(root, "telemetry_layer_path", "telemetry-layer.zip")
-@@ -446,12 +469,9 @@
+@@ -446,12 +473,9 @@
                      "telemetry_layer_sha256": generation.telemetry_layer_sha256,
                      "function_prefix": generation.function_prefix}
          return config, identity, _sha(index_raw), by_memory
