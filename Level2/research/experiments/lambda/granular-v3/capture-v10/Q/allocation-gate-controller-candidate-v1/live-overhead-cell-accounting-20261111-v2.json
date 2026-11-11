@@ -1,0 +1,23 @@
+{
+  "campaign_admission": false,
+  "cell_feasibility_status": {
+    "CONFIRMED_INFEASIBLE_IN_CAPTURE": 1,
+    "FEASIBLE_COMPLETE": 182,
+    "UNKNOWN": 137
+  },
+  "cell_terminal_status": {
+    "CAP_EXHAUSTED": 1,
+    "COMPLETE": 182,
+    "INCOMPLETE": 136,
+    "PENDING_TRANSPORT_OR_ARCHIVE": 1
+  },
+  "checked_utc": "2026-11-11T00:37:15.018742+00:00",
+  "exhausted_unknown_cells": [],
+  "prefix_bytes": 534659384,
+  "prefix_sha256": "c3a3deb373a94db818dfca344c7c94d7a7b98a812150f0b8e861aa9cd23f2a24",
+  "records": {
+    "DISPATCH": 986,
+    "OUTCOME": 985
+  },
+  "status": "LIVE_OVERHEAD_PREFIX_CELL_ACCOUNTING"
+}
