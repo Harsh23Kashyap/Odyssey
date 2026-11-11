@@ -1,0 +1,34 @@
+{
+  "status": "ALL_AVAILABLE_INDEXED_OBJECTS_FULL_GET_VERIFIED",
+  "artifact_index": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-off/c7bf902c-0b1d-44f6-b077-7c3bbaeae70f/artifact-index.json",
+    "bytes": 2021,
+    "sha256": "b1116f1919342acb750287415572494950e7bf71e1f0608d5b3e6fea7fcfaaed"
+  },
+  "verified": [
+    {
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "b526e7dbc3897dccc9f2d43e23ffe8642c9edd61e36e40fa961e88dab60c60bc",
+        "etag": "\"435bff34eb72ba48d2554b23fe5b4e32\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n2-off/c7bf902c-0b1d-44f6-b077-7c3bbaeae70f/platform/aed09bdf-837a-4426-814b-13f09628cd43-1eba3817-c379-4d40-ab8c-fd0526a5b285.json",
+        "version_id": null
+      },
+      "bytes": 643,
+      "sha256": "b526e7dbc3897dccc9f2d43e23ffe8642c9edd61e36e40fa961e88dab60c60bc"
+    },
+    {
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "f2d5fd6d6d8a600979b056afdaea75b4b727a4f85a86d87dfc18a1a68de5c54c",
+        "etag": "\"ae2cff99c5bc7bed8dbaab5250c75a62\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n2-off/c7bf902c-0b1d-44f6-b077-7c3bbaeae70f/pre-collection.json",
+        "version_id": null
+      },
+      "bytes": 98728,
+      "sha256": "f2d5fd6d6d8a600979b056afdaea75b4b727a4f85a86d87dfc18a1a68de5c54c"
+    }
+  ],
+  "complete_worker_archive": false,
+  "review_authorized": false
+}
