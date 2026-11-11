@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-09T17:19:29.497420+00:00",
+  "checked_at_utc": "2026-11-11T08:39:59.861691+00:00",
   "schema_version": 2,
   "scope": "PUBLIC_AWS_PRICING_INDEX_HEAD_AND_STREAMING_GET_CHECK; NO_AWS_ACCOUNT_API_CALL",
   "sources": [
@@ -75,25 +75,25 @@
     {
       "bytes": 1545107,
       "content_length": 1545107,
-      "etag": "\"47e1fc97fd51062eaa8ff75118f8d9e7\"",
+      "etag": "\"46939722cda0426cbdb2f0e0e178e84a\"",
       "get_bytes_read": 1545107,
       "get_content_length": 1545107,
-      "get_etag": "\"47e1fc97fd51062eaa8ff75118f8d9e7\"",
+      "get_etag": "\"46939722cda0426cbdb2f0e0e178e84a\"",
       "get_http_status": 200,
-      "get_last_modified": "Tue, 03 Nov 2026 13:33:21 GMT",
-      "get_sha256": "03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203",
-      "get_version_id": "WfmiLQ4zDvQKOJjI0.9Mxbff8cx3rq3j",
+      "get_last_modified": "Tue, 10 Nov 2026 23:30:28 GMT",
+      "get_sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
+      "get_version_id": "_iiqhYSMiaA6AqEi4Z2.bFRxlyTE9P8Q",
       "http_status": 200,
-      "last_modified": "Tue, 03 Nov 2026 13:33:21 GMT",
+      "last_modified": "Tue, 10 Nov 2026 23:30:28 GMT",
       "limitation": "The current public endpoint body was fully streamed and SHA-256 matched the archived payload; HEAD and conditional GET headers bind the observed current version metadata.",
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AWSDataTransfer-03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203.json",
-      "publication_date": "2026-11-03T13:31:47Z",
+      "path": "evidence/sources/pricing/AWSDataTransfer-172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff.json",
+      "publication_date": "2026-11-10T23:29:36Z",
       "saved_bytes_match_current_index_body": true,
       "saved_bytes_match_current_index_length": true,
-      "sha256": "03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203",
+      "sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json",
       "verification_mode": "HEAD_AND_STREAMING_GET_SHA256_V1",
-      "version_id": "WfmiLQ4zDvQKOJjI0.9Mxbff8cx3rq3j"
+      "version_id": "_iiqhYSMiaA6AqEi4Z2.bFRxlyTE9P8Q"
     }
   ]
 }

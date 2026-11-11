@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-11-09T17:19:33.215699+00:00",
+  "created_utc": "2026-11-11T08:40:02.521583+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 59035213824,
+  "local_disk_free_bytes_at_forecast": 54243221504,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1018,9 +1018,9 @@
   },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-11-09T17:19:29.497420+00:00",
+    "checked_at_utc": "2026-11-11T08:39:59.861691+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "1f12be49c865b88803eee90601105e60dc91db3139621202c144b49287490f15"
+    "sha256": "e1b14fdc1d22c1d8a84aeb4472f559d0e0ab399675f9c43077c743ae2f895156"
   },
   "price_sources": [
     {
@@ -1042,9 +1042,9 @@
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AWSDataTransfer-03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203.json",
-      "publication_date": "2026-11-03T13:31:47Z",
-      "sha256": "03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203",
+      "path": "evidence/sources/pricing/AWSDataTransfer-172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff.json",
+      "publication_date": "2026-11-10T23:29:36Z",
+      "sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
     }
   ],
@@ -1095,7 +1095,7 @@
           "confirmation": 0,
           "discovery": 0,
           "faults": 16,
-          "overhead": 108,
+          "overhead": 997,
           "readiness": 121,
           "reserve": 0,
           "stress": 36
@@ -1195,8 +1195,8 @@
     },
     "attempt_ceiling": 15584,
     "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
-    "auditor_job_assignments": 714,
-    "auditor_session_dispatches": 157,
+    "auditor_job_assignments": 1182,
+    "auditor_session_dispatches": 247,
     "blocks": {
       "auxiliary": {
         "allocation": 992,
@@ -1225,8 +1225,8 @@
       },
       "overhead": {
         "allocation": 2291,
-        "dispatches": 456,
-        "remaining": 1835
+        "dispatches": 1345,
+        "remaining": 946
       },
       "readiness": {
         "allocation": 231,
@@ -1268,7 +1268,7 @@
           "confirmation": 0,
           "discovery": 0,
           "faults": 16,
-          "overhead": 108,
+          "overhead": 997,
           "readiness": 121,
           "reserve": 0,
           "stress": 36
@@ -1411,11 +1411,11 @@
         "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
       }
     ],
-    "query_dispatches": 1525,
-    "remaining_global": 13902,
+    "query_dispatches": 2414,
+    "remaining_global": 12923,
     "schema_version": 4,
     "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
-    "total_dispatches": 1682
+    "total_dispatches": 2661
   },
   "storage_arrangement": {
     "contract": "complete-s3-raw-bounded-local-v1",

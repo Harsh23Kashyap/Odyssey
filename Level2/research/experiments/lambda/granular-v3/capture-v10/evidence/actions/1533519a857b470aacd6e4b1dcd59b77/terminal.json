@@ -1,0 +1,36 @@
+{
+  "action_id": "1533519a857b470aacd6e4b1dcd59b77",
+  "argv": [],
+  "completed_utc_ns": 1794386389208847000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 5299459,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/sources/pricing/data-transfer-index.json",
+      "sha256": "581a6c2d80dd690e352576cb5f3e34a3aeeecd31cf0564fe123141b44c2865c7"
+    }
+  ],
+  "operation": "refresh-official-transfer-pricing",
+  "outputs": [
+    {
+      "bytes": 1545107,
+      "path": "evidence/sources/pricing/AWSDataTransfer-172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff.json",
+      "sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff"
+    },
+    {
+      "bytes": 839994,
+      "path": "evidence/sources/pricing/data-transfer-index.json",
+      "sha256": "2948470d6877d16a161baa66780fe097ca195bc8f6b5f618ea059c1c81967317"
+    }
+  ],
+  "result": {
+    "current_sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
+    "prior_sha256": "03bc7cf2b51e16a954f71a6e45c3659076e06bdbb5487e5ff13ce05de9afb203",
+    "status": "OFFICIAL_TRANSFER_PRICE_INDEX_REFRESHED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794386389200428000,
+  "status": "SUCCEEDED",
+  "why": "Forecast live-byte check detected a changed official transfer price index."
+}
