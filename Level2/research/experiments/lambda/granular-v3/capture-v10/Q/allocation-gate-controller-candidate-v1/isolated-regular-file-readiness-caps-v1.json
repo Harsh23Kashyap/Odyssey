@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_SUCCESSOR_CONFIGURATION_MATCHES_PARENT",
+  "approved_readiness_cell_count": 40,
+  "global_ceiling": 15584,
+  "configuration_sha256": "6daeff89c49c4c22c88040b0399eeadff46ac191b1308d382952c5f614ba7603",
+  "negative_control": "MODIFIED_CAP_CLOSURE_REJECTED",
+  "canonical_sources_changed": false,
+  "campaign_admission": false
+}
