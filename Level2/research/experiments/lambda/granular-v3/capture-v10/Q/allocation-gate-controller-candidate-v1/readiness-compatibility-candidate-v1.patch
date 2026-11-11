@@ -1,0 +1,21 @@
+--- a/python/campaign.py
++++ b/python/campaign.py
+@@ -196,8 +196,16 @@
+     from budget_policy import approved_cell_caps
+     overrides = approved_cell_caps(root, value)
+     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+-        from allocation_runtime_continuity import replay_readiness_caps
+-        overrides, _ = replay_readiness_caps(root, value, overrides)
++        from allocation_runtime_continuity import READINESS_CLOSURE_REF, replay_readiness_caps
++        from readiness_budget_epoch_admission import approved_absolute_cell_caps
++        from readiness_cell_cap_extension import TRI_ACTIVATION_REL
++
++        readiness_proofs = (READINESS_CLOSURE_REF['path'], TRI_ACTIVATION_REL)
++        if any((Path(root) / path).exists() or (Path(root) / path).is_symlink()
++               for path in readiness_proofs):
++            overrides, _ = replay_readiness_caps(root, value, overrides)
++        else:
++            overrides = approved_absolute_cell_caps(root, value, overrides)
+     if overrides:
+         value['blocks']['readiness']['approved_cell_caps'] = overrides
+     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
