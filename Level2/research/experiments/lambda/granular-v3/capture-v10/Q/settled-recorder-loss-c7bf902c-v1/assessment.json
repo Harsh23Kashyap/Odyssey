@@ -1,0 +1,45 @@
+{
+  "status": "SETTLED_EXTENSION_CRASH_REQUIRES_REVIEW",
+  "checked_utc": "2026-11-11T00:51:42.493771+00:00",
+  "terminal_receipt": {
+    "path": "evidence/actions/642b04c4f1744f838e3142211c3f1d8c/terminal.json",
+    "bytes": 19825,
+    "sha256": "c290c1661f351ea4982aa77b922bc4fecd60c712e8f4460b1cb7ee210fc4c7ef"
+  },
+  "ledger": {
+    "path": "evidence/raw/overhead.jsonl",
+    "bytes": 538178096,
+    "sha256": "1f914908dce2ab6e19bfc089c14487cf7403efe1657c21200a3654d1decd9150"
+  },
+  "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "failure": {
+    "category": "TELEMETRY_EXTENSION_FAILURE",
+    "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+    "raw_lambda_payload": {
+      "errorType": "Extension.Crash",
+      "errorMessage": "RequestId: 1eba3817-c379-4d40-ab8c-fd0526a5b285 Error: signal: killed"
+    },
+    "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+  },
+  "qualification": {
+    "benchmark_eligible": false,
+    "query_correct": false,
+    "trace_complete": false,
+    "archive_complete": false,
+    "identity_complete": false,
+    "failure_identity_complete": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "missing_worker_observation": true
+  },
+  "artifact_index": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-off/c7bf902c-0b1d-44f6-b077-7c3bbaeae70f/artifact-index.json",
+    "bytes": 2021,
+    "sha256": "b1116f1919342acb750287415572494950e7bf71e1f0608d5b3e6fea7fcfaaed"
+  },
+  "dispatch_row_sha256": "cba59bd210233161001e5e8aab3d1e302cc3b62880b7a555149874eecddf9b5d",
+  "outcome_row_sha256": "f749d43ae3e3033fd6754490857ca616807445cace7bd072b95b32ca9c17b01f",
+  "retry_allowed": false,
+  "resource_exhaustion_proven": false
+}
