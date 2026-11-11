@@ -41,7 +41,23 @@
      artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
      artifact_dir_abs = root / artifact_dir
      lambda_dir = artifact_dir / 'lambda'
-@@ -1336,7 +1350,7 @@
+@@ -1223,6 +1237,15 @@
+
+
+ def require_telemetry_allocation_qualification(root, allocation):
++    build_path = Path(root) / 'evidence/build/manifest.json'
++    if build_path.is_file():
++        build = json.loads(build_path.read_text())
++        transition_data = build.get('controller_transition') or {}
++        if 'combined_allocation_review_ref' in transition_data:
++            if allocation.get('contract_id') != 'lambda-granular-v3-remote-helper-telemetry-allocation-v1':
++                raise ValueError('COMBINED_ALLOCATION_CONTRACT_MISMATCH')
++            qualification_allocation_evidence(root)
++            return
+     import current_native_qualification_transition as transition
+     if (Path(root) / transition.REVIEW_PATH).is_file():
+         transition.verify(root, allocation)
+@@ -1336,7 +1359,7 @@
 
 
  EXPECTED_STRESS_ACCOUNTING_SHA256 = 'bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9'
@@ -50,7 +66,7 @@
  EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
  HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
  HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
-@@ -1567,7 +1581,37 @@
+@@ -1567,7 +1590,37 @@
      }
 
 
@@ -89,7 +105,7 @@
      """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
      platform_evidence = qualification_platform_evidence(root)
      require_gate(root, 'operator-mapping')
-@@ -1666,6 +1710,7 @@
+@@ -1666,6 +1719,7 @@
                                          'current_attempt_count': len(cohort['current_attempt_ids']),
                                      } if cohort else None) for block, cohort in generation_cohorts.items()},
                                      telemetry_resource_admission={'contract': resource_contract,
@@ -97,7 +113,7 @@
                                          'observed_remote_trace_limits': [
                                              {'producer_arena_bytes': arena,
                                               'shared_ring_mapping_bytes': ring,
-@@ -1688,6 +1733,11 @@
+@@ -1688,6 +1742,11 @@
      from qualification import write_admission_supplement
      supplement = write_admission_supplement(root, config)
      accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
@@ -109,7 +125,7 @@
      artifact_paths = []
      seen_paths = set()
      for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
-@@ -1848,7 +1898,8 @@
+@@ -1848,7 +1907,8 @@
          return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
      if command == 'build':
          return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False),
@@ -119,7 +135,7 @@
      if command == 'usage':
          from operations import write_usage_report
          return write_usage_report(root, config, directory / 'observed-usage.json')
-@@ -1872,7 +1923,8 @@
+@@ -1872,7 +1932,8 @@
              require_gate(root, prerequisites[block])
          return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
      if command == 'qualification':
@@ -129,7 +145,7 @@
          if getattr(args, 'auxiliary_role_manifest', None):
              from auxiliary_roles import qualification_artifacts
              result['artifact_paths'] = [*result.get('artifact_paths', []),
-@@ -2164,6 +2216,7 @@
+@@ -2164,6 +2225,7 @@
                          help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
      parser.add_argument('--reuse-identical-worker', action='store_true',
                          help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
@@ -137,7 +153,7 @@
      parser.add_argument('--reuse-qualified-runtime99-controller', action='store_true',
                          help='Emit only the exact reviewed runtime99 native-parent rekey after the strict controller-only preflight and archived-native checks pass; does not compile or claim new native qualification.')
      parser.add_argument('--hosted-native-evidence', type=Path)
-@@ -2177,6 +2230,12 @@
+@@ -2177,6 +2239,12 @@
          parser.error('--reuse-identical-native-tests is valid only with verify-local')
      if args.reuse_identical_worker and args.command != 'build':
          parser.error('--reuse-identical-worker is valid only with the build command')
