@@ -1,0 +1,46 @@
+{
+  "status": "PREPARED_FOR_OWNER_REVIEW_NOT_ACTIVATED",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block": "overhead",
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+  "source_verifier": {
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/verify_recovery_evidence.py",
+    "bytes": 5102,
+    "sha256": "d6fa4a65be7a9b107d7ea73ff43bdabdc38f3be4fdcb588dc07af881b8f0f9d5"
+  },
+  "proposal_ref": {
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/minimum-recovery-amendment-proposal.json",
+    "sha256": "baf43939a4cfc10a368b4a494b7f8ff465210c4baf339037cfaccd262fdc793e"
+  },
+  "required_before_activation": [
+    "Owner approval recorded for exact cell cap 8 to 9 and crash-specific ordinary recovery",
+    "Hash-pinned controller review validates original stopped ledger and both available artifacts",
+    "Current controller source, build, config and deployment identity bound in review",
+    "Original outcome remains excluded and charged",
+    "No future failure receives automatic recovery"
+  ],
+  "controller_integration": {
+    "entrypoint": "reviewed_recorder_capacity_loss",
+    "new_branch": "Accept only this exact settled extension failure through its separately pinned terminal-failure review. Existing recorder review remains unchanged.",
+    "fallback": "Missing review returns false; malformed or mismatched review raises.",
+    "feasibility": "Extension crash remains outside the resource-failure classifier. A later incomplete cell remains unknown."
+  },
+  "budget_integration": {
+    "old_cell_cap": 8,
+    "new_cell_cap": 9,
+    "shared_overhead_ceiling": 2291,
+    "global_ceiling": 15584,
+    "minimum_required_new_successes": 5,
+    "refunds": false
+  },
+  "required_regressions": [
+    "Missing or altered approval rejects",
+    "Wrong attempt, cell, treatment, request or evidence hash rejects",
+    "Five simulated valid same-process successes complete only under cap 9",
+    "All four original attempts remain charged",
+    "No automatic acknowledgement of another extension failure",
+    "Unchanged malformed trace or correctness failures still stop capture"
+  ],
+  "dispatch_authorized": false
+}
