@@ -1,0 +1,108 @@
+{
+  "status": "CURRENT_LAUNCH_GATES_CHECKED_AGAINST_STAGED_SOURCE_DELTA",
+  "gates": {
+    "prepare": {
+      "current_receipt_path": "evidence/actions/6e9187965d6845fb9e84faf5df86bc77/terminal.json",
+      "current_receipt_sha256": "1f241cc61b783e850318c122ed6ec25c38237a0772df50b9cee9ed2894bc70d8",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    },
+    "references": {
+      "current_receipt_path": "evidence/actions/7c573395350345bebae84f3975f3629f/terminal.json",
+      "current_receipt_sha256": "76ae2d510905f9c091a79bf5f8e064e55fc3a8132095001cd899cd36f597a4a7",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    },
+    "verify-local": {
+      "current_receipt_path": "evidence/actions/15e448f2924348718e8616cb647fc746/terminal.json",
+      "current_receipt_sha256": "6879fe892e313642861a32bc64d9491bfe88d42ffeff5a2b54936a30a5451965",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    },
+    "freeze-source": {
+      "current_receipt_path": "evidence/actions/ccc757ba231a46568f71a3879dd63feb/terminal.json",
+      "current_receipt_sha256": "e9548221f11ea95ff8f3e8335433ebe78408349ab46036220d2f57352e225244",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": [
+          "evidence/source/freeze.json"
+        ]
+      }
+    },
+    "build": {
+      "current_receipt_path": "evidence/actions/652b0a97d89a4f9dbdc7fa5b863ba5fc/terminal.json",
+      "current_receipt_sha256": "04b6deee9aab7907275e734c55b501001a99d136be96e0270be518700b5006d9",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": [
+          "evidence/build/manifest.json",
+          "evidence/source/freeze.json"
+        ]
+      }
+    },
+    "deploy": {
+      "current_receipt_path": "evidence/actions/834f26b88f52429b8439f5875c54648e/terminal.json",
+      "current_receipt_sha256": "33a6dfa3f7df8cffd2e6a2339b1a0b7684d3b9218b1090975c7d77eeb2a65631",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    },
+    "forecast": {
+      "current_receipt_path": "evidence/actions/ed3b978539ba4579ac59d1a5b8b7b69f/terminal.json",
+      "current_receipt_sha256": "0c11adc69b529a33b99e9b7094b62ffaed75c02b00006fa330809555da765686",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    },
+    "inputs": {
+      "current_receipt_path": "evidence/actions/fc4d916088f54efc80a5080ac31f216a/terminal.json",
+      "current_receipt_sha256": "d3da52cc5df1d4cbda0c0eb52efec383b09a721f985322e872d422c9d6cb111d",
+      "known_successor_changes_in_receipt": {
+        "inputs": [],
+        "outputs": []
+      }
+    },
+    "input-heads": {
+      "current_receipt_path": "evidence/actions/2a08f2a3e9734e5faddbfaeec63046bd/terminal.json",
+      "current_receipt_sha256": "e7a158301c5366c54ae77bbbd825ba908985d418c5c5ff3da5e2b226e29b5f3f",
+      "known_successor_changes_in_receipt": {
+        "inputs": [
+          "python/campaign.py",
+          "python/expected_fault_accounting.py"
+        ],
+        "outputs": []
+      }
+    }
+  },
+  "scope": "Exact paths directly bound by each terminal. Downstream gates also require current prerequisites and deployment continuity.",
+  "campaign_admission": false
+}
