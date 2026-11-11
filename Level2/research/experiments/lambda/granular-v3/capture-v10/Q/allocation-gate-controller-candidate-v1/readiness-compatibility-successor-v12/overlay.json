@@ -1,0 +1,175 @@
+{
+  "campaign_admission": false,
+  "checks": {
+    "changed_review_reference_rejected_by_loader": true,
+    "dispatch_rejects_invalid_allocation_review_before_qualification": true,
+    "fault_accounting_regressions_passed": 5,
+    "isolated_overlay_capture_tests_passed": 3,
+    "isolated_overlay_model_tests_passed": 8,
+    "real_archived_fault_attempts_revalidated": 16,
+    "synthetic_successor_manifest_binds_review_and_rejects_missing_patch": true
+  },
+  "parent_overlay": "combined-model-allocation-overlay-v11.json",
+  "replacement_patch_apply": "git apply --unidiff-zero",
+  "replacement_patches": {
+    "python/campaign.py": "readiness-compatibility-successor-v12/campaign.patch",
+    "tests/test_readiness_budget_epoch_admission.py": "readiness-compatibility-successor-v12/test_readiness_budget_epoch_admission.patch"
+  },
+  "source_frozen": false,
+  "source_patch": {
+    "python/allocation_runtime_continuity.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/da02a21fb19bab9561684630c15b017bc3113e3949cc6482af59b409af53aad9",
+        "bytes": 9564,
+        "path": "python/allocation_runtime_continuity.py",
+        "sha256": "da02a21fb19bab9561684630c15b017bc3113e3949cc6482af59b409af53aad9"
+      },
+      "before": null
+    },
+    "python/campaign.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/5b18e6f6f2f1c5eb2e2fa69bf81e773d51d350b768545121e479e671c1fe90be",
+        "bytes": 148222,
+        "path": "python/campaign.py",
+        "sha256": "5b18e6f6f2f1c5eb2e2fa69bf81e773d51d350b768545121e479e671c1fe90be"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+        "bytes": 143524,
+        "path": "python/campaign.py",
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      }
+    },
+    "python/combined_allocation_qualification.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83",
+        "bytes": 17595,
+        "path": "python/combined_allocation_qualification.py",
+        "sha256": "18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83"
+      },
+      "before": null
+    },
+    "python/controller.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/920a4ba5e3a9e9953b7c64f88c94be64a3d5bd8ef615ccfd659264a6d2658970",
+        "bytes": 218990,
+        "path": "python/controller.py",
+        "sha256": "920a4ba5e3a9e9953b7c64f88c94be64a3d5bd8ef615ccfd659264a6d2658970"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+        "bytes": 218631,
+        "path": "python/controller.py",
+        "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+      }
+    },
+    "python/expected_failure_accounting.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/7451b45cdd5453bbcd0d65706e7fd194f68f6dc1165343ec803ba073eb000630",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "7451b45cdd5453bbcd0d65706e7fd194f68f6dc1165343ec803ba073eb000630"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+      }
+    },
+    "python/expected_fault_accounting.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/0cdc4d5c49e1083b6f49b834baaab8422175dd5ff19b7ef97152579803d3dc46",
+        "bytes": 37201,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "0cdc4d5c49e1083b6f49b834baaab8422175dd5ff19b7ef97152579803d3dc46"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+        "bytes": 34621,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+      }
+    },
+    "python/model_production_adapter/issuer-pins.json": {
+      "after": {
+        "archived_path": "evidence/source/objects/3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829",
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      }
+    },
+    "python/model_production_adapter/population.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97",
+        "bytes": 5011,
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+        "bytes": 4249,
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+      }
+    },
+    "python/model_production_adapter/population_assembler.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d",
+        "bytes": 8047,
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+        "bytes": 6851,
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+      }
+    },
+    "python/runtime99_controller_bridge.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6",
+        "bytes": 34137,
+        "path": "python/runtime99_controller_bridge.py",
+        "sha256": "83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+        "bytes": 32773,
+        "path": "python/runtime99_controller_bridge.py",
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      }
+    },
+    "tests/test_confirmation_population.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3",
+        "bytes": 15659,
+        "path": "tests/test_confirmation_population.py",
+        "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+      },
+      "before": null
+    },
+    "tests/test_readiness_budget_epoch_admission.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/75778291ca4c1d4c61fde906ba647b783721936b8ecf709e995371e63446bd19",
+        "bytes": 65802,
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "sha256": "75778291ca4c1d4c61fde906ba647b783721936b8ecf709e995371e63446bd19"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef",
+        "bytes": 65655,
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
+      }
+    }
+  },
+  "status": "STAGED_SOURCE_COMPOSITION_PENDING_COMPLETE_SUITE_AND_PREFREEZE_REVIEW"
+}

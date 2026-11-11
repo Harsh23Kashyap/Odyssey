@@ -1,0 +1,8 @@
+--- a/tests/test_readiness_budget_epoch_admission.py
++++ b/tests/test_readiness_budget_epoch_admission.py
+@@ -255 +255,4 @@
+-        caps=approved_absolute_cell_caps(ROOT,config,approved_legacy_cell_caps(ROOT,config))
++        from allocation_runtime_continuity import replay_readiness_caps
++        prior_caps = approved_legacy_cell_caps(ROOT, config)
++        caps, consumed = replay_readiness_caps(ROOT, config, prior_caps)
++        self.assertTrue(consumed)

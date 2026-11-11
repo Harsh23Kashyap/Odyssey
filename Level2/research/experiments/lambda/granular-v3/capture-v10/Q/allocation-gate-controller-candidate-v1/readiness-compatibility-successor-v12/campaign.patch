@@ -1,0 +1,105 @@
+--- a/python/campaign.py
++++ b/python/campaign.py
+@@ -198,0 +199 @@
++        from allocation_runtime_continuity import READINESS_CLOSURE_REF, replay_readiness_caps
+@@ -200 +201,8 @@
+-        overrides = approved_absolute_cell_caps(root, value, overrides)
++        from readiness_cell_cap_extension import TRI_ACTIVATION_REL
++
++        readiness_proofs = (READINESS_CLOSURE_REF['path'], TRI_ACTIVATION_REL)
++        if any((Path(root) / path).exists() or (Path(root) / path).is_symlink()
++               for path in readiness_proofs):
++            overrides, _ = replay_readiness_caps(root, value, overrides)
++        else:
++            overrides = approved_absolute_cell_caps(root, value, overrides)
+@@ -932 +940,4 @@
+-def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False):
++def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False,
++          combined_allocation_review=None):
++    if combined_allocation_review is not None and (reuse_identical_worker or reuse_qualified_runtime99_controller):
++        raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
+@@ -942,0 +954,11 @@
++    if combined_allocation_review is not None:
++        from combined_allocation_qualification import file_ref, prepare_successor_manifest
++
++        review = file_ref(root, combined_allocation_review)
++        manifest = prepare_successor_manifest(root, review, hashlib.sha256(json_bytes(verified)).hexdigest())
++        manifest_path = root / 'evidence/build/manifest.json'
++        supersede_json(manifest_path, manifest, root / 'evidence/build/history')
++        return {'status': 'BUILT_NOT_DEPLOYED', 'artifact_paths': [
++            manifest_path, freeze, root / review['path'],
++            root / manifest['worker_package_path'], root / manifest['telemetry_layer_path'],
++        ]}
+@@ -1225,0 +1248,9 @@
++    build_path = Path(root) / 'evidence/build/manifest.json'
++    if build_path.is_file():
++        build = json.loads(build_path.read_text())
++        transition_data = build.get('controller_transition') or {}
++        if 'combined_allocation_review_ref' in transition_data:
++            if allocation.get('contract_id') != 'lambda-granular-v3-remote-helper-telemetry-allocation-v1':
++                raise ValueError('COMBINED_ALLOCATION_CONTRACT_MISMATCH')
++            qualification_allocation_evidence(root)
++            return
+@@ -1338,2 +1369,2 @@
+-EXPECTED_STRESS_ACCOUNTING_SHA256 = 'bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9'
+-EXPECTED_FAULT_ACCOUNTING_SHA256 = '2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13'
++EXPECTED_STRESS_ACCOUNTING_SHA256 = '7451b45cdd5453bbcd0d65706e7fd194f68f6dc1165343ec803ba073eb000630'
++EXPECTED_FAULT_ACCOUNTING_SHA256 = '0cdc4d5c49e1083b6f49b834baaab8422175dd5ff19b7ef97152579803d3dc46'
+@@ -1570 +1601,31 @@
+-def qualify_capture(root, config):
++def qualification_allocation_evidence(root):
++    """Require combined allocation proof at the scientific admission boundary."""
++    from allocation_runtime_continuity import (
++        BASELINE_REF, PARENT_CLOSURE_REF, replay_parent_runtime, validated_runtime_baseline,
++    )
++    from combined_allocation_qualification import qualify_controller_successor
++
++    require_gate(root, 'freeze-source')
++    require_gate(root, 'build')
++    verify_sources(root)
++    manifest = Path(root) / 'evidence/build/manifest.json'
++    build = json.loads(manifest.read_text())
++    transition = build.get('controller_transition', {})
++    review = transition.get('combined_allocation_review_ref')
++    if not isinstance(review, dict):
++        raise ValueError('COMBINED_ALLOCATION_PREFREEZE_REVIEW_REQUIRED')
++    evidence = qualify_controller_successor(root, review)
++    predecessor = replay_parent_runtime(root)
++    config = json.loads((Path(root) / 'config/campaign.json').read_text())
++    worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
++    layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
++    generation = validated_runtime_baseline(root, config, worker, layer, evidence)
++    if generation.function_prefix != predecessor['runtime_prefix']:
++        raise ValueError('COMBINED_ALLOCATION_RUNTIME_CONTINUITY_MISMATCH')
++    return {**evidence, 'runtime_function_prefix': generation.function_prefix,
++            'runtime_deployment_index_sha256': predecessor['runtime_index_sha256'],
++            'consumed_refs': [*evidence['consumed_refs'], BASELINE_REF, PARENT_CLOSURE_REF,
++                              *predecessor['consumed_refs']]}
++
++
++def qualify_capture(root, config, *, allocation_evidence=None):
+@@ -1668,0 +1730 @@
++                                        'combined_allocation_evidence': allocation_evidence,
+@@ -1690,0 +1753,5 @@
++    if allocation_evidence is not None:
++        accounting_artifacts.extend(Path(root) / path for path in (
++            'evidence/source/freeze.json', 'evidence/build/manifest.json',
++            *(ref['path'] for ref in allocation_evidence['consumed_refs']),
++        ))
+@@ -1851 +1918,2 @@
+-                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False))
++                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False),
++                     combined_allocation_review=getattr(args, 'combined_allocation_review', None))
+@@ -1875 +1943,2 @@
+-        result = qualify_capture(root, config)
++        allocation_evidence = qualification_allocation_evidence(root)
++        result = qualify_capture(root, config, allocation_evidence=allocation_evidence)
+@@ -2166,0 +2236 @@
++    parser.add_argument('--combined-allocation-review', type=Path)
+@@ -2179,0 +2250,6 @@
++    if args.combined_allocation_review is not None:
++        if args.command != 'build':
++            parser.error('--combined-allocation-review is valid only with the build command')
++        if (args.reuse_identical_worker or args.reuse_qualified_runtime99_controller
++                or args.hosted_native_evidence is not None or args.hosted_native_review is not None):
++            parser.error('--combined-allocation-review cannot be combined with other build modes')
