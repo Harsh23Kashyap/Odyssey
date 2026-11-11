@@ -1,0 +1,29 @@
+{
+  "status": "STAGED_PREDICATE_FIXTURE_CHECKS_PASSED",
+  "checks": [
+    "exact preserved evidence with synthetic fixture approval",
+    "missing approval rejected",
+    "unrelated attempt rejected",
+    "reject altered new_cell_cap",
+    "reject altered budget_refunded",
+    "reject altered automatic_future_recovery",
+    "reject altered global_ceiling",
+    "reject altered cell_id",
+    "reject altered old_cell_cap",
+    "reject changed outcome",
+    "reject forged active identity",
+    "reject mismatched review identity",
+    "reject changed owner evidence",
+    "reject changed active source"
+  ],
+  "count": 14,
+  "actual_owner_approval": false,
+  "controller_integrated": false,
+  "dispatch_authorized": false,
+  "checked_utc": "2026-11-11T17:13:46.859543+00:00",
+  "sources": {
+    "staged_recovery_predicate.py": "e061cd292794154a39644ff895fe3b79f52e180a2f4eee5f7b7a52eb6e052735",
+    "test_staged_recovery_predicate.py": "0d9dc8eee165d794af324ed89a40b2a474f8cbc2911b25b446af0f486896c665",
+    "verify_recovery_evidence.py": "d6fa4a65be7a9b107d7ea73ff43bdabdc38f3be4fdcb588dc07af881b8f0f9d5"
+  }
+}
