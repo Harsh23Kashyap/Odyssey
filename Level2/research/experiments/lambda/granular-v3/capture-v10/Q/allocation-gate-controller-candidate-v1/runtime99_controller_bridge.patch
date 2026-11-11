@@ -34,7 +34,7 @@
 +    successor = _allocation_successor_runtime(root, config, worker_package, layer_package)
 +    if successor is not None:
 +        generation, provenance = successor
-+        return generation, {**provenance, "purpose": purpose}
++        return generation, {**provenance, "purpose": purpose, "combined_allocation_successor": True}
      _verify_source_transition(root)
      bridge = _load_active_bridge(root, None, None, None)
      from deployment_generation import _file_sha

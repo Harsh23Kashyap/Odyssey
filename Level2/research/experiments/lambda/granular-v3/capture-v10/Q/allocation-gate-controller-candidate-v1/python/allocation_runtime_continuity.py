@@ -118,7 +118,8 @@ def archived_parent_view(root, references):
     frozen = source_rows(read_ref(root, parent["evidence/source/freeze.json"]))
     locations = {path: ref["path"] for path, ref in parent.items()}
     for path in ("python/campaign.py", "python/expected_fault_accounting.py",
-                 "python/runtime99_controller_bridge.py"):
+                 "python/runtime99_controller_bridge.py", "python/controller.py",
+                 "python/expected_failure_accounting.py"):
         locations[path] = frozen[path]["archived_path"]
     checked = []
     with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:
@@ -169,3 +170,30 @@ def replay_readiness_caps(root, config, prior_caps):
         effective = approved_absolute_cell_caps(mirror, config, prior)
     require(effective == closure["effective_caps"], "readiness effective cap authority changed")
     return effective, checked
+
+
+READINESS_TERMINAL_REF = {
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-terminal-authority-read-closure.json",
+    "bytes": 28914,
+    "sha256": "39f502315ea3e06b04a9f6d8b19ee4acc593c831a9bb918ab0fe8661bc00b06f",
+}
+
+
+def replay_completed_readiness(root, config, order, records, runtime_provenance):
+    """Recover only the completed readiness cohort through its original authority."""
+    from controller import block_ledger_binding, deployment_generation_cohort, read_records
+    import json
+
+    root = Path(root).resolve()
+    closure = read_ref(root, READINESS_TERMINAL_REF)
+    with archived_parent_view(root, closure["refs"]) as (mirror, checked):
+        binding = block_ledger_binding(mirror, config, "readiness")
+        require(binding == closure["binding"] and binding["terminal_full_block"] is True,
+                "completed readiness terminal binding changed")
+        archived_order = json.loads((mirror / binding["order_path"]).read_text())
+        archived_records = read_records(mirror / binding["ledger_path"])
+        require(archived_order == order and archived_records == records,
+                "readiness replay caller data differs from the terminal archive")
+        cohort = deployment_generation_cohort(
+            mirror, config, "readiness", archived_order, archived_records, require_restart_review=True)
+    return {**cohort, "controller_generation_bridge": runtime_provenance}
