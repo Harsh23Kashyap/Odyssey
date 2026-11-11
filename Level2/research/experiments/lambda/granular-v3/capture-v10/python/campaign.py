@@ -196,8 +196,16 @@ def configuration(root):
     from budget_policy import approved_cell_caps
     overrides = approved_cell_caps(root, value)
     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from allocation_runtime_continuity import READINESS_CLOSURE_REF, replay_readiness_caps
         from readiness_budget_epoch_admission import approved_absolute_cell_caps
-        overrides = approved_absolute_cell_caps(root, value, overrides)
+        from readiness_cell_cap_extension import TRI_ACTIVATION_REL
+
+        readiness_proofs = (READINESS_CLOSURE_REF['path'], TRI_ACTIVATION_REL)
+        if any((Path(root) / path).exists() or (Path(root) / path).is_symlink()
+               for path in readiness_proofs):
+            overrides, _ = replay_readiness_caps(root, value, overrides)
+        else:
+            overrides = approved_absolute_cell_caps(root, value, overrides)
     if overrides:
         value['blocks']['readiness']['approved_cell_caps'] = overrides
     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
@@ -929,7 +937,10 @@ def _build_qualified_runtime99_controller_rekey(root, directory, verified, freez
     ]}
 
 
-def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False):
+def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime99_controller=False,
+          combined_allocation_review=None):
+    if combined_allocation_review is not None and (reuse_identical_worker or reuse_qualified_runtime99_controller):
+        raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
     if reuse_identical_worker and reuse_qualified_runtime99_controller:
         raise ValueError("BUILD_REUSE_MODES_MUTUALLY_EXCLUSIVE")
     verified = require_verified_sources(root)
@@ -940,6 +951,17 @@ def build(root, directory, reuse_identical_worker=False, reuse_qualified_runtime
     source_freeze_sha = digest(freeze)
     if reuse_qualified_runtime99_controller:
         return _build_qualified_runtime99_controller_rekey(root, directory, verified, freeze, source_freeze_sha)
+    if combined_allocation_review is not None:
+        from combined_allocation_qualification import file_ref, prepare_successor_manifest
+
+        review = file_ref(root, combined_allocation_review)
+        manifest = prepare_successor_manifest(root, review, hashlib.sha256(json_bytes(verified)).hexdigest())
+        manifest_path = root / 'evidence/build/manifest.json'
+        supersede_json(manifest_path, manifest, root / 'evidence/build/history')
+        return {'status': 'BUILT_NOT_DEPLOYED', 'artifact_paths': [
+            manifest_path, freeze, root / review['path'],
+            root / manifest['worker_package_path'], root / manifest['telemetry_layer_path'],
+        ]}
     artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
     artifact_dir_abs = root / artifact_dir
     lambda_dir = artifact_dir / 'lambda'
@@ -1223,6 +1245,15 @@ def launch_preconditions(root):
 
 
 def require_telemetry_allocation_qualification(root, allocation):
+    build_path = Path(root) / 'evidence/build/manifest.json'
+    if build_path.is_file():
+        build = json.loads(build_path.read_text())
+        transition_data = build.get('controller_transition') or {}
+        if 'combined_allocation_review_ref' in transition_data:
+            if allocation.get('contract_id') != 'lambda-granular-v3-remote-helper-telemetry-allocation-v1':
+                raise ValueError('COMBINED_ALLOCATION_CONTRACT_MISMATCH')
+            qualification_allocation_evidence(root)
+            return
     import current_native_qualification_transition as transition
     if (Path(root) / transition.REVIEW_PATH).is_file():
         transition.verify(root, allocation)
@@ -1335,8 +1366,8 @@ def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
     return identity_rows, sorted(archive_incomplete_attempt_ids)
 
 
-EXPECTED_STRESS_ACCOUNTING_SHA256 = 'bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9'
-EXPECTED_FAULT_ACCOUNTING_SHA256 = '2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13'
+EXPECTED_STRESS_ACCOUNTING_SHA256 = '7451b45cdd5453bbcd0d65706e7fd194f68f6dc1165343ec803ba073eb000630'
+EXPECTED_FAULT_ACCOUNTING_SHA256 = '0cdc4d5c49e1083b6f49b834baaab8422175dd5ff19b7ef97152579803d3dc46'
 EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
 HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
 HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
@@ -1567,7 +1598,37 @@ def qualification_platform_evidence(root):
     }
 
 
-def qualify_capture(root, config):
+def qualification_allocation_evidence(root):
+    """Require combined allocation proof at the scientific admission boundary."""
+    from allocation_runtime_continuity import (
+        BASELINE_REF, PARENT_CLOSURE_REF, replay_parent_runtime, validated_runtime_baseline,
+    )
+    from combined_allocation_qualification import qualify_controller_successor
+
+    require_gate(root, 'freeze-source')
+    require_gate(root, 'build')
+    verify_sources(root)
+    manifest = Path(root) / 'evidence/build/manifest.json'
+    build = json.loads(manifest.read_text())
+    transition = build.get('controller_transition', {})
+    review = transition.get('combined_allocation_review_ref')
+    if not isinstance(review, dict):
+        raise ValueError('COMBINED_ALLOCATION_PREFREEZE_REVIEW_REQUIRED')
+    evidence = qualify_controller_successor(root, review)
+    predecessor = replay_parent_runtime(root)
+    config = json.loads((Path(root) / 'config/campaign.json').read_text())
+    worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    generation = validated_runtime_baseline(root, config, worker, layer, evidence)
+    if generation.function_prefix != predecessor['runtime_prefix']:
+        raise ValueError('COMBINED_ALLOCATION_RUNTIME_CONTINUITY_MISMATCH')
+    return {**evidence, 'runtime_function_prefix': generation.function_prefix,
+            'runtime_deployment_index_sha256': predecessor['runtime_index_sha256'],
+            'consumed_refs': [*evidence['consumed_refs'], BASELINE_REF, PARENT_CLOSURE_REF,
+                              *predecessor['consumed_refs']]}
+
+
+def qualify_capture(root, config, *, allocation_evidence=None):
     """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
     platform_evidence = qualification_platform_evidence(root)
     require_gate(root, 'operator-mapping')
@@ -1666,6 +1727,7 @@ def qualify_capture(root, config):
                                         'current_attempt_count': len(cohort['current_attempt_ids']),
                                     } if cohort else None) for block, cohort in generation_cohorts.items()},
                                     telemetry_resource_admission={'contract': resource_contract,
+                                        'combined_allocation_evidence': allocation_evidence,
                                         'observed_remote_trace_limits': [
                                             {'producer_arena_bytes': arena,
                                              'shared_ring_mapping_bytes': ring,
@@ -1688,6 +1750,11 @@ def qualify_capture(root, config):
     from qualification import write_admission_supplement
     supplement = write_admission_supplement(root, config)
     accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
+    if allocation_evidence is not None:
+        accounting_artifacts.extend(Path(root) / path for path in (
+            'evidence/source/freeze.json', 'evidence/build/manifest.json',
+            *(ref['path'] for ref in allocation_evidence['consumed_refs']),
+        ))
     artifact_paths = []
     seen_paths = set()
     for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
@@ -1848,7 +1915,8 @@ def dispatch(args, root, config, directory):
         return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
     if command == 'build':
         return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False),
-                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False))
+                     reuse_qualified_runtime99_controller=getattr(args, 'reuse_qualified_runtime99_controller', False),
+                     combined_allocation_review=getattr(args, 'combined_allocation_review', None))
     if command == 'usage':
         from operations import write_usage_report
         return write_usage_report(root, config, directory / 'observed-usage.json')
@@ -1872,7 +1940,8 @@ def dispatch(args, root, config, directory):
             require_gate(root, prerequisites[block])
         return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
     if command == 'qualification':
-        result = qualify_capture(root, config)
+        allocation_evidence = qualification_allocation_evidence(root)
+        result = qualify_capture(root, config, allocation_evidence=allocation_evidence)
         if getattr(args, 'auxiliary_role_manifest', None):
             from auxiliary_roles import qualification_artifacts
             result['artifact_paths'] = [*result.get('artifact_paths', []),
@@ -2164,6 +2233,7 @@ def main(argv=None):
                         help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
     parser.add_argument('--reuse-identical-worker', action='store_true',
                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
+    parser.add_argument('--combined-allocation-review', type=Path)
     parser.add_argument('--reuse-qualified-runtime99-controller', action='store_true',
                         help='Emit only the exact reviewed runtime99 native-parent rekey after the strict controller-only preflight and archived-native checks pass; does not compile or claim new native qualification.')
     parser.add_argument('--hosted-native-evidence', type=Path)
@@ -2177,6 +2247,12 @@ def main(argv=None):
         parser.error('--reuse-identical-native-tests is valid only with verify-local')
     if args.reuse_identical_worker and args.command != 'build':
         parser.error('--reuse-identical-worker is valid only with the build command')
+    if args.combined_allocation_review is not None:
+        if args.command != 'build':
+            parser.error('--combined-allocation-review is valid only with the build command')
+        if (args.reuse_identical_worker or args.reuse_qualified_runtime99_controller
+                or args.hosted_native_evidence is not None or args.hosted_native_review is not None):
+            parser.error('--combined-allocation-review cannot be combined with other build modes')
     if args.reuse_qualified_runtime99_controller and args.command != 'build':
         parser.error('--reuse-qualified-runtime99-controller is valid only with the build command')
     if (args.reuse_qualified_runtime99_controller

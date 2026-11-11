@@ -22,10 +22,10 @@ SCHEMA = "EXPECTED_FAILURE_ACCOUNTING_CANDIDATE_V4"
 STATUS = "ACCOUNTED_WITH_PLATFORM_COMPLETENESS_PRESERVED_NOT_ADMITTED"
 CAMPAIGN_ID = "lambda-granular-v3-capture-r10"
 CONFIG_REF = ("config/campaign.json", "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da")
-CONTROLLER_REF = ("python/controller.py", "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a")
+CONTROLLER_REF = ("python/controller.py", "920a4ba5e3a9e9953b7c64f88c94be64a3d5bd8ef615ccfd659264a6d2658970")
 ORDER_REF = ("evidence/orders/faults.json", "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d")
 V2_ACCOUNTING_REF = ("python/expected_failure_accounting.py",
-                     "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9")
+                     "7451b45cdd5453bbcd0d65706e7fd194f68f6dc1165343ec803ba073eb000630")
 BINDING_PATH = "evidence/qualification/current-expected-failure-accounting-v1/fault-capture-binding-v1.json"
 LEDGER_PATH = "evidence/raw/faults.jsonl"
 MAX_ORDER_BYTES = 1 * 1024 * 1024
@@ -286,7 +286,7 @@ def verify_index_ledger_binding(index: dict, ledger_ref: dict, order_ref: dict,
 
 
 def _verify_index_objects(root: Path, index_path: Path, index: dict,
-                          expected_attempts: dict[str, dict]) -> dict[str, dict]:
+                          expected_attempts: dict[str, dict]) -> list[dict]:
     base_rel = index_path.parent.relative_to(root).as_posix() + "/"
     raw_pages = index.get("raw_pages")
     global_objects = index.get("global_objects")
@@ -297,7 +297,8 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
     need(len(raw_pages) + len(global_objects) + len(telemetry_objects) <= MAX_PLATFORM_OBJECTS,
          "FAULT_PLATFORM_OBJECT_COUNT_CAP")
     total_bytes = 0
-    event_ids: set[str] = set()
+    raw_events: dict[str, str] = {}
+    object_refs = []
     seen_paths: set[str] = set()
     for row in raw_pages:
         need(isinstance(row, dict), "FAULT_RAW_PAGE_ROW")
@@ -316,8 +317,10 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
         need(isinstance(body, dict) and isinstance(body.get("response"), dict), "FAULT_RAW_PAGE_SCHEMA")
         for event in body["response"].get("events", []):
             if isinstance(event, dict) and isinstance(event.get("eventId"), str):
-                event_ids.add(event["eventId"])
-    telemetry_by_attempt: dict[str, dict] = {}
+                raw_events[event["eventId"]] = event.get("message", "")
+        object_refs.append({"path": relative, "sha256": digest, "bytes": size})
+    telemetry_attempts = set()
+    telemetry_reports = set()
     for kind, rows in (("global", global_objects), ("telemetry", telemetry_objects)):
         for row in rows:
             need(isinstance(row, dict), "FAULT_PLATFORM_OBJECT_ROW")
@@ -339,13 +342,13 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
                 attempt_id = row.get("attempt_id")
                 need(isinstance(attempt_id, str) and attempt_id in expected_attempts,
                      "FAULT_TELEMETRY_ATTEMPT_UNEXPECTED")
-                need(attempt_id not in telemetry_by_attempt, "FAULT_TELEMETRY_DUPLICATE_ATTEMPT")
                 expected_request = expected_attempts[attempt_id]["request_id"]
-                need(row.get("request_id") == expected_request, "FAULT_TELEMETRY_REQUEST_ID_MISMATCH")
+                need(row.get("request_id", expected_request) == expected_request,
+                     "FAULT_TELEMETRY_REQUEST_ID_MISMATCH")
                 events = body.get("events")
                 need(isinstance(events, list), "FAULT_TELEMETRY_EVENTS_MISSING")
-                matched_report = False
                 observed_types = set()
+                bound_event = False
                 for event in events:
                     if not isinstance(event, dict):
                         continue
@@ -353,20 +356,32 @@ def _verify_index_objects(root: Path, index_path: Path, index: dict,
                     record = event.get("record") or {}
                     if isinstance(event_type, str):
                         observed_types.add(event_type)
-                    if event_type == "platform.report" and record.get("requestId") == expected_request:
-                        matched_report = True
-                need(matched_report, "FAULT_TELEMETRY_REPORT_NOT_BOUND_TO_REQUEST")
+                    if isinstance(record, dict) and "requestId" in record:
+                        need(record["requestId"] == expected_request,
+                             "FAULT_TELEMETRY_REQUEST_ID_MISMATCH")
+                        bound_event = True
+                        if event_type == "platform.report":
+                            telemetry_reports.add(attempt_id)
+                need(bound_event, "FAULT_TELEMETRY_BATCH_NOT_BOUND_TO_REQUEST")
                 need(set(row.get("event_types", [])) <= observed_types, "FAULT_TELEMETRY_EVENT_TYPE_MISMATCH")
-                telemetry_by_attempt[attempt_id] = {"path": relative, "sha256": digest,
-                                                      "bytes": size, "request_id": expected_request}
+                telemetry_attempts.add(attempt_id)
+            object_refs.append({"path": relative, "sha256": digest, "bytes": size})
     need(total_bytes <= MAX_PLATFORM_BYTES_TOTAL, "FAULT_PLATFORM_TOTAL_BYTES_CAP")
-    need(set(telemetry_by_attempt) == set(expected_attempts), "FAULT_TELEMETRY_COVERAGE_MISMATCH")
+    need(telemetry_attempts == set(expected_attempts), "FAULT_TELEMETRY_COVERAGE_MISMATCH")
     for attempt_id, expected in expected_attempts.items():
         join = expected["join"]
         referenced = join.get("event_ids")
         need(isinstance(referenced, list) and referenced, "FAULT_JOIN_EVENT_IDS_MISSING")
-        need(set(referenced) <= event_ids, "FAULT_JOIN_RAW_PLATFORM_EVENTS_MISMATCH")
-    return telemetry_by_attempt
+        need(set(referenced) <= raw_events.keys(), "FAULT_JOIN_RAW_PLATFORM_EVENTS_MISMATCH")
+        if attempt_id in telemetry_reports:
+            continue
+        report = (join.get("platform") or {}).get("raw_report")
+        prefix = "REPORT RequestId: " + expected["request_id"] + "\t"
+        need(isinstance(report, str) and report.startswith(prefix)
+             and any(isinstance(raw_events[event_id], str) and raw_events[event_id].strip() == report.strip()
+                     for event_id in referenced),
+             "FAULT_JOIN_RAW_REPORT_NOT_BOUND_TO_REQUEST")
+    return object_refs
 
 
 def _verify_dispatch_request(root: Path, dispatch: dict, cell: dict) -> tuple[Path, dict]:
@@ -463,7 +478,26 @@ def _verify_attempt_receipt(root: Path, outcome: dict, dispatch_info: dict,
         expected_prefix = base.relative_to(root).as_posix() + "/objects/"
         need(relative.startswith(expected_prefix), "FAULT_ARTIFACT_OUTSIDE_ATTEMPT")
         path = safe_path(root, relative, allowed_prefix=expected_prefix)
-        size, digest = sha_file(path, entry.get("bytes"), MAX_RECEIPT_BYTES)
+        compression = entry.get("compression")
+        if compression is None:
+            size, digest = sha_file(path, entry.get("bytes"), MAX_RECEIPT_BYTES)
+            local_ref = {"path": relative, "bytes": size, "sha256": digest}
+        else:
+            from archive import verify_compressed
+
+            need(isinstance(compression, dict) and compression.get("format") == "gzip"
+                 and type(compression.get("decoded_bytes")) is int
+                 and 0 <= compression["decoded_bytes"] <= MAX_RECEIPT_BYTES
+                 and compression["decoded_bytes"] == entry.get("bytes")
+                 and compression.get("decoded_sha256") == entry.get("sha256"),
+                 "FAULT_ARTIFACT_COMPRESSION_BINDING_MISMATCH")
+            compressed_size, compressed_digest = sha_file(
+                path, compression.get("compressed_bytes"), MAX_RECEIPT_BYTES)
+            need(compressed_digest == compression.get("compressed_sha256"),
+                 "FAULT_ARTIFACT_COMPRESSED_HASH_MISMATCH")
+            verify_compressed(path, compression)
+            size, digest = compression["decoded_bytes"], compression["decoded_sha256"]
+            local_ref = {"path": relative, "bytes": compressed_size, "sha256": compressed_digest}
         need(digest == entry.get("sha256"), "FAULT_ARTIFACT_BODY_HASH_MISMATCH")
         for proof_name in ("remote_verification", "source"):
             proof = entry.get(proof_name)
@@ -473,7 +507,7 @@ def _verify_attempt_receipt(root: Path, outcome: dict, dispatch_info: dict,
                 if proof.get("bytes") is not None:
                     need(proof.get("bytes") == size, "FAULT_ARTIFACT_REMOTE_RECEIPT_LENGTH_MISMATCH")
         total += size
-        verified.append({"path": relative, "bytes": size, "sha256": digest})
+        verified.append(local_ref)
     need(total <= MAX_RECEIPTS_TOTAL, "FAULT_ARTIFACT_RECEIPT_TOTAL_CAP")
     timing_files = _verify_timing_receipts(root, binding_row, dispatch_info["timing_path"])
     return {"attempt_id": attempt_id,
@@ -584,8 +618,19 @@ def load_fault_capture_inputs(root: Path, binding_path: str = BINDING_PATH) -> d
              row.get("schema_version") == 3, "FAULT_OUTCOME_SCHEMA_OR_BLOCK")
         receipt_proofs.append(_verify_attempt_receipt(root, row, dispatch_info[aid], receipt_by_attempt[aid]))
 
+    semantic_outcomes = []
+    for row in outcomes:
+        observation = row["observation"]
+        fault_case = observation.get("fault_case", row.get("fault_case"))
+        expected_case = dispatch_info[row["attempt_id"]]["request"]["fault_case"]
+        need(fault_case == expected_case and row.get("fault_case", fault_case) == fault_case,
+             "FAULT_CASE_PLAN_MISMATCH")
+        eligible = row.get("qualification", {}).get("benchmark_eligible", row.get("benchmark_eligible"))
+        need(eligible is False and row.get("benchmark_eligible", eligible) is False,
+             "FAULT_CANNOT_BE_BENCHMARK_SAMPLE")
+        semantic_outcomes.append({**row, "fault_case": fault_case, "benchmark_eligible": eligible})
     v2 = _load_v2_accounting(root)
-    result = v2.audit_fault_accounting(config, order, outcomes, joins, root)
+    result = v2.audit_fault_accounting(config, order, semantic_outcomes, joins, root)
     consumed_refs = [static_refs["config_ref"], static_refs["order_ref"], static_refs["controller_ref"],
                      static_refs["child_module_ref"],
                      {"path": binding_path, "bytes": len(manifest_bytes), "sha256": sha_bytes(manifest_bytes)},
@@ -596,7 +641,7 @@ def load_fault_capture_inputs(root: Path, binding_path: str = BINDING_PATH) -> d
         consumed_refs.append(receipt_proof["artifact_index"])
         consumed_refs.extend(receipt_proof["artifact_bodies"])
         consumed_refs.extend(receipt_proof["controller_timing_files"])
-    consumed_refs.extend(telemetry.values())
+    consumed_refs.extend(telemetry)
     child_path = Path(__file__).resolve().with_name("expected_failure_accounting.py")
     child_source = child_path.read_bytes()
     result.update({

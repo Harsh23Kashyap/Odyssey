@@ -252,7 +252,10 @@ class ReadinessEpochAdmissionTests(unittest.TestCase):
     def test_effective_caps_preserve_baseline_and_exact_approved_owner_amendment(self):
         config=json.loads((ROOT/"config/campaign.json").read_text())
         from budget_policy import approved_cell_caps as approved_legacy_cell_caps
-        caps=approved_absolute_cell_caps(ROOT,config,approved_legacy_cell_caps(ROOT,config))
+        from allocation_runtime_continuity import replay_readiness_caps
+        prior_caps = approved_legacy_cell_caps(ROOT, config)
+        caps, consumed = replay_readiness_caps(ROOT, config, prior_caps)
+        self.assertTrue(consumed)
         base=CONTRACT["scope"]["baseline_current_campaign_dispatches"]
         self.assertEqual(set(caps),set(base))
         expected={cell:count+2 for cell,count in base.items()}

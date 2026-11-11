@@ -305,6 +305,10 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
         generation, generation_bridge = resolve_operation_generation(root, config, worker, layer, purpose=block)
     else:
         generation = generation_override
+    if (block == 'readiness' and require_restart_review and generation_override is None
+            and generation_bridge and generation_bridge.get('combined_allocation_successor') is True):
+        from allocation_runtime_continuity import replay_completed_readiness
+        return replay_completed_readiness(root, config, order, records, generation_bridge)
     index = load_generation_index(generation, config)
     if role_bindings is None and block == 'auxiliary':
         role_bindings = _output_role_bindings_for_cohort(root, config, order, generation, index)
