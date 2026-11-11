@@ -1,0 +1,39 @@
+{
+  "status": "SUCCEEDED",
+  "removed": [
+    {
+      "bytes": 215197638,
+      "path": "Q/live-ledger-preservation-20261110-v1/ddc5ac9613104a2587c1de26571ad391/overhead-ledger-prefix.jsonl",
+      "sha256": "452068d53e47ce74b66cebb6f80349fa6c1156fb9de1e0ab25d1a7bfb5416557"
+    },
+    {
+      "bytes": 53643389,
+      "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/27cb8b01560949399bb66a086bb25fcc/overhead-prefix.jsonl",
+      "sha256": "00975e1c95cfd1bf8b1eea6c51e658ceb2620ebeb479be086625e38d3e92e83c"
+    },
+    {
+      "bytes": 65416245,
+      "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/6548401becb64eaa8e1464cf96803e86/overhead-prefix.jsonl",
+      "sha256": "aa6111636293448e6f54166d92b6a0dccc38805eee3ae91210f90241394e9470"
+    },
+    {
+      "bytes": 179450862,
+      "path": "Q/settled-recorder-loss-56763f9a-v1/live-prefix-snapshots-v1/9a986dc6ff3d4adeab0ee1d5357a19d9/overhead-ledger-prefix.jsonl",
+      "sha256": "e35010fc390c78167daaea9088aa81bbe2fa5239c92a80b96e1672158c97cc59"
+    },
+    {
+      "bytes": 161273051,
+      "path": "Q/settled-recorder-loss-56763f9a-v1/new-prefix-ea4df928-v1/overhead-ledger-prefix.jsonl",
+      "sha256": "cc3a282f1537cfc96c8aa916b44e34b7d41d92eb59dfe4aed82038517e951056"
+    },
+    {
+      "bytes": 53268572,
+      "path": "Q/settled-recorder-loss-56763f9a-v1/historical-prefix-inputs-v1/ef78a09f447f446dafb5505c4f82c01d/overhead-prefix.jsonl",
+      "sha256": "cd80745be23e6fc137bad706f607161b09b36238850179398683fe358929c7fc"
+    }
+  ],
+  "evicted_bytes": 728249757,
+  "available_before": 51715579904,
+  "available_after": 52445331456,
+  "live_ledger_mutated": false
+}
