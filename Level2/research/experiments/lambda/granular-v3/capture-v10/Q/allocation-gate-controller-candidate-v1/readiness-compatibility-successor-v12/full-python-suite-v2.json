@@ -1,0 +1,21 @@
+{
+  "status": "PASSED",
+  "tests": 913,
+  "failures": 0,
+  "errors": 0,
+  "exit_code": 0,
+  "overlay": {
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/overlay.json",
+    "bytes": 8204,
+    "sha256": "06c3f3f537f0977aab93c8a4f5ff636f90606697571987491fd3204d88979fef"
+  },
+  "log": {
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/full-python-suite-v2.log",
+    "bytes": 157141,
+    "sha256": "6cef4c30a2d99a36acf49d6b7b9f178542dd229c46dbd58fcff55f48abffe078"
+  },
+  "regular_file_fixture": true,
+  "historical_fixtures_present": true,
+  "network_denied_by_os": true,
+  "canonical_qualification_gate_written": false
+}
