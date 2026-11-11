@@ -1,0 +1,13 @@
+{
+  "accounted_base_cells": 54,
+  "eligible_retained_rows": 547,
+  "expected_base_cells": 160,
+  "known_feasibility_transitions": [],
+  "missing_timing_pairs": [],
+  "paired_cells": 54,
+  "prefix_bytes": 534659384,
+  "prefix_sha256": "c3a3deb373a94db818dfca344c7c94d7a7b98a812150f0b8e861aa9cd23f2a24",
+  "qualification_coverage_complete": false,
+  "status": "LIVE_PREFIX_PRODUCTION_OVERHEAD_COVERAGE_VERIFIED",
+  "unaccounted_base_cells": 106
+}
