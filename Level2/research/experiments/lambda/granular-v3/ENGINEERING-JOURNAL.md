@@ -2,6 +2,8 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+At 00:14 UTC on November 11 the live overhead controller remained active. The exact eleven-path staged successor passed all 13 isolated fault-binding and confirmation-closure regressions together. Earlier targeted checks verified all sixteen archived fault attempts, real deployment readback, the 124-file readiness terminal replay, and the 191-artifact W/T qualification closure. Local revalidation has not refreshed the production gates. The full approved plan remains approximately 35% complete, conditional 7-14 days remaining.
+
 At 23:26 UTC the staged controller patch passed all 70 campaign unit tests using existing non-reserve fixtures. The combined source overlay also passed eight model closure tests and three targeted capture tests, and invalid allocation evidence was rejected at the qualification command entry point. The active overhead controller remained live and recorded a benchmark-eligible Q9/SF5/3072/N1/off outcome. The staged build remains uninstalled; actual successor verification, deployment identity continuity, and formal admission remain open.
 
 At 23:13 UTC AWS STS verified account 356764711652 after sign-in. The existing overhead controller remained live with 926 dispatches and 925 settled outcomes. Local combined allocation verification bound the hosted production pressure fixture and component denial evidence to the current exact package and source freeze. Five negative controls rejected invalid evidence. The result records a 56 MiB accounting envelope with 8 MiB headroom and does not grant campaign admission or assert a physical RSS hard cap. See `capture-v10/Q/combined-telemetry-allocation-20261111-v1/verification-v1.json`.
