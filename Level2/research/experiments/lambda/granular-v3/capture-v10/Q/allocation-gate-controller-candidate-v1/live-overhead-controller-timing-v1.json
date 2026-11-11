@@ -1,0 +1,458 @@
+{
+  "status": "SEALED_RECENT_OVERHEAD_CONTROLLER_TIMINGS_SUMMARIZED",
+  "samples": [
+    {
+      "attempt_id": "9351c8d7-1430-4512-b5ef-8f7b49306e2f",
+      "total_ns": 94639329250,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 607164667,
+        "request_prepare": 37189750,
+        "request_persist": 601000,
+        "combined_budget_capacity_preflight": 3413650000,
+        "auditor_capacity_preflight": 12821375,
+        "runtime99_controller_bridge_dispatch_lock": 2346291,
+        "current_generation_auditor_dispatch_selector": 3472689458,
+        "shared_budget_validation": 3726847375,
+        "dispatch_ledger_fsync": 197458,
+        "request_json_encode": 227792,
+        "invocation_and_payload_drain": 44866742500,
+        "invoke_response_persist": 1416333,
+        "response_settlement": 38494248584
+      }
+    },
+    {
+      "attempt_id": "d26c8d4e-eab7-45b4-87c5-5763bf80effb",
+      "total_ns": 92574477333,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 633936958,
+        "request_prepare": 38032542,
+        "request_persist": 634583,
+        "combined_budget_capacity_preflight": 3976036625,
+        "auditor_capacity_preflight": 13274833,
+        "runtime99_controller_bridge_dispatch_lock": 2824333,
+        "current_generation_auditor_dispatch_selector": 3649204334,
+        "shared_budget_validation": 3400887333,
+        "dispatch_ledger_fsync": 258750,
+        "request_json_encode": 208375,
+        "invocation_and_payload_drain": 43126307125,
+        "invoke_response_persist": 1427084,
+        "response_settlement": 37727928125
+      }
+    },
+    {
+      "attempt_id": "460921c9-2386-4c2c-a95d-1396c304fde1",
+      "total_ns": 95619913500,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 650972791,
+        "request_prepare": 38999750,
+        "request_persist": 651500,
+        "combined_budget_capacity_preflight": 4001520084,
+        "auditor_capacity_preflight": 13744792,
+        "runtime99_controller_bridge_dispatch_lock": 2771041,
+        "current_generation_auditor_dispatch_selector": 3655604291,
+        "shared_budget_validation": 3583765667,
+        "dispatch_ledger_fsync": 230916,
+        "request_json_encode": 208708,
+        "invocation_and_payload_drain": 43209881917,
+        "invoke_response_persist": 1361167,
+        "response_settlement": 40455413708
+      }
+    },
+    {
+      "attempt_id": "e78701fb-60d1-43bc-a7e7-a3b5dfc7079f",
+      "total_ns": 92173084583,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 628579250,
+        "request_prepare": 37440625,
+        "request_persist": 660166,
+        "combined_budget_capacity_preflight": 3562669792,
+        "auditor_capacity_preflight": 13494917,
+        "runtime99_controller_bridge_dispatch_lock": 2432000,
+        "current_generation_auditor_dispatch_selector": 3580876750,
+        "shared_budget_validation": 3807245416,
+        "dispatch_ledger_fsync": 242000,
+        "request_json_encode": 229875,
+        "invocation_and_payload_drain": 43011309417,
+        "invoke_response_persist": 1312958,
+        "response_settlement": 37522990167
+      }
+    },
+    {
+      "attempt_id": "dc525c1b-5084-401e-a2d9-60724a317634",
+      "total_ns": 159390079584,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 1126597334,
+        "request_prepare": 39950375,
+        "request_persist": 611292,
+        "combined_budget_capacity_preflight": 3487788750,
+        "auditor_capacity_preflight": 13377791,
+        "runtime99_controller_bridge_dispatch_lock": 2519708,
+        "current_generation_auditor_dispatch_selector": 3727606333,
+        "shared_budget_validation": 3648907375,
+        "dispatch_ledger_fsync": 196375,
+        "request_json_encode": 234333,
+        "invocation_and_payload_drain": 79383259542,
+        "invoke_response_persist": 1233708,
+        "response_settlement": 67954689000
+      }
+    },
+    {
+      "attempt_id": "521b92af-6ae2-4c2a-b204-8fa7c0a24f25",
+      "total_ns": 158323841458,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 630930000,
+        "request_prepare": 36919000,
+        "request_persist": 637375,
+        "combined_budget_capacity_preflight": 4014241292,
+        "auditor_capacity_preflight": 13963250,
+        "runtime99_controller_bridge_dispatch_lock": 2357875,
+        "current_generation_auditor_dispatch_selector": 3675702125,
+        "shared_budget_validation": 3562954625,
+        "dispatch_ledger_fsync": 241084,
+        "request_json_encode": 210750,
+        "invocation_and_payload_drain": 78500189375,
+        "invoke_response_persist": 1441791,
+        "response_settlement": 67880782042
+      }
+    },
+    {
+      "attempt_id": "dd99e7ff-db90-40fe-a692-8d761f1677e0",
+      "total_ns": 153860799417,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 613481000,
+        "request_prepare": 35466292,
+        "request_persist": 575500,
+        "combined_budget_capacity_preflight": 3751338417,
+        "auditor_capacity_preflight": 12788375,
+        "runtime99_controller_bridge_dispatch_lock": 2395500,
+        "current_generation_auditor_dispatch_selector": 3466732000,
+        "shared_budget_validation": 3396809250,
+        "dispatch_ledger_fsync": 252125,
+        "request_json_encode": 211708,
+        "invocation_and_payload_drain": 77625419584,
+        "invoke_response_persist": 1291375,
+        "response_settlement": 64950637667
+      }
+    },
+    {
+      "attempt_id": "6073955c-6584-4750-b219-11b3d09e8321",
+      "total_ns": 161752108250,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 624398125,
+        "request_prepare": 50146583,
+        "request_persist": 908000,
+        "combined_budget_capacity_preflight": 4015090792,
+        "auditor_capacity_preflight": 13157917,
+        "runtime99_controller_bridge_dispatch_lock": 2455208,
+        "current_generation_auditor_dispatch_selector": 3847839750,
+        "shared_budget_validation": 3610902750,
+        "dispatch_ledger_fsync": 173375,
+        "request_json_encode": 197542,
+        "invocation_and_payload_drain": 79383198417,
+        "invoke_response_persist": 1617000,
+        "response_settlement": 70198663375
+      }
+    },
+    {
+      "attempt_id": "3e36343c-6403-417b-8ee0-5c6517c26e90",
+      "total_ns": 161295076875,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 612261292,
+        "request_prepare": 34781167,
+        "request_persist": 571875,
+        "combined_budget_capacity_preflight": 3407837750,
+        "auditor_capacity_preflight": 12805750,
+        "runtime99_controller_bridge_dispatch_lock": 2299459,
+        "current_generation_auditor_dispatch_selector": 3550553916,
+        "shared_budget_validation": 3766777542,
+        "dispatch_ledger_fsync": 201458,
+        "request_json_encode": 247291,
+        "invocation_and_payload_drain": 79953970834,
+        "invoke_response_persist": 1431667,
+        "response_settlement": 69948262708
+      }
+    },
+    {
+      "attempt_id": "1a6c2be2-6d9f-408e-ba7c-98f3b7ebd04b",
+      "total_ns": 38505614125,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 633531750,
+        "request_prepare": 36299042,
+        "request_persist": 672333,
+        "runtime99_controller_bridge_dispatch_lock": 2115958,
+        "current_generation_auditor_dispatch_selector": 3723947084,
+        "shared_budget_validation": 3631488666,
+        "dispatch_ledger_fsync": 258583,
+        "request_json_encode": 245708,
+        "invocation_and_payload_drain": 17593094709,
+        "invoke_response_persist": 4565917,
+        "response_settlement": 12876318416
+      }
+    },
+    {
+      "attempt_id": "7b469489-3f57-412e-89b0-9a42b6d2b7ec",
+      "total_ns": 39021275667,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 604495625,
+        "request_prepare": 32020083,
+        "request_persist": 649959,
+        "runtime99_controller_bridge_dispatch_lock": 1499041,
+        "current_generation_auditor_dispatch_selector": 3387615041,
+        "shared_budget_validation": 3393549500,
+        "dispatch_ledger_fsync": 266833,
+        "request_json_encode": 221459,
+        "invocation_and_payload_drain": 15830959083,
+        "invoke_response_persist": 4681375,
+        "response_settlement": 15761690125
+      }
+    },
+    {
+      "attempt_id": "98a4b34f-80d7-46ae-a772-005d4f8809b0",
+      "total_ns": 43553965209,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 604763708,
+        "request_prepare": 31340875,
+        "request_persist": 705917,
+        "runtime99_controller_bridge_dispatch_lock": 1550209,
+        "current_generation_auditor_dispatch_selector": 3534037000,
+        "shared_budget_validation": 3517051833,
+        "dispatch_ledger_fsync": 252416,
+        "request_json_encode": 229458,
+        "invocation_and_payload_drain": 16465899667,
+        "invoke_response_persist": 1208584,
+        "response_settlement": 19393974417
+      }
+    },
+    {
+      "attempt_id": "2ba1bb6f-7bf8-4555-a148-5455a5bf1500",
+      "total_ns": 36774079292,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 605575125,
+        "request_prepare": 33043584,
+        "request_persist": 677917,
+        "runtime99_controller_bridge_dispatch_lock": 2054625,
+        "current_generation_auditor_dispatch_selector": 3440230417,
+        "shared_budget_validation": 3891697792,
+        "dispatch_ledger_fsync": 230250,
+        "request_json_encode": 249666,
+        "invocation_and_payload_drain": 16062082291,
+        "invoke_response_persist": 1280334,
+        "response_settlement": 12734368708
+      }
+    },
+    {
+      "attempt_id": "ec348c49-150a-4814-8869-692fc61928c8",
+      "total_ns": 37368763375,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 631137750,
+        "request_prepare": 37208333,
+        "request_persist": 953916,
+        "runtime99_controller_bridge_dispatch_lock": 2388625,
+        "current_generation_auditor_dispatch_selector": 3676143583,
+        "shared_budget_validation": 3521920208,
+        "dispatch_ledger_fsync": 251708,
+        "request_json_encode": 256458,
+        "invocation_and_payload_drain": 16158358042,
+        "invoke_response_persist": 1380000,
+        "response_settlement": 13336360917
+      }
+    },
+    {
+      "attempt_id": "8124ff8e-9e9b-4207-a482-adfb8113438d",
+      "total_ns": 93692067417,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 657224750,
+        "request_prepare": 34845958,
+        "request_persist": 668584,
+        "combined_budget_capacity_preflight": 3705896625,
+        "auditor_capacity_preflight": 14107125,
+        "runtime99_controller_bridge_dispatch_lock": 1999041,
+        "current_generation_auditor_dispatch_selector": 3695096083,
+        "shared_budget_validation": 4030161666,
+        "dispatch_ledger_fsync": 244416,
+        "request_json_encode": 238958,
+        "invocation_and_payload_drain": 38054676709,
+        "invoke_response_persist": 1225792,
+        "response_settlement": 43492829708
+      }
+    },
+    {
+      "attempt_id": "bda3f824-0073-4ae1-9185-a048db7d10d7",
+      "total_ns": 88158263292,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 723200584,
+        "request_prepare": 34295084,
+        "request_persist": 709833,
+        "combined_budget_capacity_preflight": 3432349708,
+        "auditor_capacity_preflight": 13803208,
+        "runtime99_controller_bridge_dispatch_lock": 1692000,
+        "current_generation_auditor_dispatch_selector": 3582087875,
+        "shared_budget_validation": 3940518583,
+        "dispatch_ledger_fsync": 201625,
+        "request_json_encode": 239875,
+        "invocation_and_payload_drain": 36872691625,
+        "invoke_response_persist": 1288333,
+        "response_settlement": 39551554125
+      }
+    },
+    {
+      "attempt_id": "b7abffa4-a80a-4586-9397-9f9a1ada10b5",
+      "total_ns": 98935742292,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 611971083,
+        "request_prepare": 34586208,
+        "request_persist": 685375,
+        "combined_budget_capacity_preflight": 3609914584,
+        "auditor_capacity_preflight": 13099292,
+        "runtime99_controller_bridge_dispatch_lock": 2420875,
+        "current_generation_auditor_dispatch_selector": 3725473500,
+        "shared_budget_validation": 3995411750,
+        "dispatch_ledger_fsync": 256166,
+        "request_json_encode": 260292,
+        "invocation_and_payload_drain": 40555728458,
+        "invoke_response_persist": 1648416,
+        "response_settlement": 46380267209
+      }
+    },
+    {
+      "attempt_id": "d5394db9-b9c3-4f45-8b3a-94ee31b7f64a",
+      "total_ns": 88484528375,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 635042250,
+        "request_prepare": 33026959,
+        "request_persist": 1173250,
+        "combined_budget_capacity_preflight": 4197821417,
+        "auditor_capacity_preflight": 13456042,
+        "runtime99_controller_bridge_dispatch_lock": 1964250,
+        "current_generation_auditor_dispatch_selector": 3479067292,
+        "shared_budget_validation": 3433136792,
+        "dispatch_ledger_fsync": 259958,
+        "request_json_encode": 224125,
+        "invocation_and_payload_drain": 37630938417,
+        "invoke_response_persist": 1215166,
+        "response_settlement": 39052588041
+      }
+    },
+    {
+      "attempt_id": "f3fb6f03-6b10-4b0d-a5e5-e204961af94e",
+      "total_ns": 98976894625,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 598553667,
+        "request_prepare": 31688041,
+        "request_persist": 659250,
+        "combined_budget_capacity_preflight": 3407072917,
+        "auditor_capacity_preflight": 12732583,
+        "runtime99_controller_bridge_dispatch_lock": 1757041,
+        "current_generation_auditor_dispatch_selector": 3463112458,
+        "shared_budget_validation": 3995412375,
+        "dispatch_ledger_fsync": 243625,
+        "request_json_encode": 228792,
+        "invocation_and_payload_drain": 39773473000,
+        "invoke_response_persist": 4217708,
+        "response_settlement": 47684067917
+      }
+    },
+    {
+      "attempt_id": "ee6ff361-6082-4ea4-9f3c-957ed57c6a35",
+      "total_ns": 104010534250,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 765030750,
+        "request_prepare": 36256750,
+        "request_persist": 704042,
+        "runtime99_controller_bridge_dispatch_lock": 2283041,
+        "current_generation_auditor_dispatch_selector": 3663276417,
+        "shared_budget_validation": 3636608708,
+        "dispatch_ledger_fsync": 328334,
+        "request_json_encode": 327042,
+        "invocation_and_payload_drain": 73414398542,
+        "invoke_response_persist": 1175584,
+        "response_settlement": 22487630500
+      }
+    },
+    {
+      "attempt_id": "396f6282-2e02-47ec-8ae1-f04107752d2f",
+      "total_ns": 102047452292,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 649607625,
+        "request_prepare": 35877292,
+        "request_persist": 737083,
+        "runtime99_controller_bridge_dispatch_lock": 1841375,
+        "current_generation_auditor_dispatch_selector": 3618411250,
+        "shared_budget_validation": 3636746833,
+        "dispatch_ledger_fsync": 182875,
+        "request_json_encode": 253500,
+        "invocation_and_payload_drain": 71772627250,
+        "invoke_response_persist": 1231625,
+        "response_settlement": 22328027417
+      }
+    },
+    {
+      "attempt_id": "0f552085-9589-4572-b25b-43853bb621b1",
+      "total_ns": 97887786125,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 611013250,
+        "request_prepare": 35304584,
+        "request_persist": 702667,
+        "runtime99_controller_bridge_dispatch_lock": 3395250,
+        "current_generation_auditor_dispatch_selector": 3508963500,
+        "shared_budget_validation": 3442922584,
+        "dispatch_ledger_fsync": 244083,
+        "request_json_encode": 256875,
+        "invocation_and_payload_drain": 72270873666,
+        "invoke_response_persist": 1269875,
+        "response_settlement": 18010493042
+      }
+    },
+    {
+      "attempt_id": "21c83203-e2b9-448d-860f-4f57cf38fedb",
+      "total_ns": 105097989333,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 638159667,
+        "request_prepare": 36706167,
+        "request_persist": 674542,
+        "runtime99_controller_bridge_dispatch_lock": 2251667,
+        "current_generation_auditor_dispatch_selector": 3684261292,
+        "shared_budget_validation": 3811954125,
+        "dispatch_ledger_fsync": 266625,
+        "request_json_encode": 251500,
+        "invocation_and_payload_drain": 75795115958,
+        "invoke_response_persist": 1293000,
+        "response_settlement": 21124731000
+      }
+    },
+    {
+      "attempt_id": "73d51b28-af22-40ee-b3fd-36e2eff34549",
+      "total_ns": 103303756041,
+      "direct_stage_ns": {
+        "remote_cache_predispatch": 634910542,
+        "request_prepare": 37744000,
+        "request_persist": 781625,
+        "runtime99_controller_bridge_dispatch_lock": 3127042,
+        "current_generation_auditor_dispatch_selector": 3764545375,
+        "shared_budget_validation": 3958520875,
+        "dispatch_ledger_fsync": 165083,
+        "request_json_encode": 238042,
+        "invocation_and_payload_drain": 76781949417,
+        "invoke_response_persist": 1221500,
+        "response_settlement": 18118566542
+      }
+    }
+  ],
+  "median_total_s": 96.754,
+  "direct_stage_median_s": {
+    "auditor_capacity_preflight": 0.013,
+    "combined_budget_capacity_preflight": 3.411,
+    "current_generation_auditor_dispatch_selector": 3.634,
+    "dispatch_ledger_fsync": 0.0,
+    "invocation_and_payload_drain": 43.168,
+    "invoke_response_persist": 0.001,
+    "remote_cache_predispatch": 0.631,
+    "request_json_encode": 0.0,
+    "request_persist": 0.001,
+    "request_prepare": 0.036,
+    "response_settlement": 38.111,
+    "runtime99_controller_bridge_dispatch_lock": 0.002,
+    "shared_budget_validation": 3.637
+  },
+  "campaign_admission": false
+}
