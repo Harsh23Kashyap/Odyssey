@@ -112,8 +112,12 @@
     "2"
   ],
   "controller_transition": {
-    "authority_sha256": "1a025228d1a779fba77e98f935b040f6b13b32a2664b3a03054a354512a3f700",
-    "parent_build_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b"
+    "combined_allocation_review_ref": {
+      "bytes": 8762,
+      "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/prefreeze-review-v12.json",
+      "sha256": "05749bbcab0e66f272c502f399b43b47203f007ed27f64ab202cd6bd73144ca5"
+    },
+    "parent_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
   },
   "extension_build_profile": {
     "codegen_units": 1,
@@ -249,7 +253,7 @@
   "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
   "pending_approval_references": [],
   "platform_capture_mode": "telemetry_api",
-  "previous_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+  "previous_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
   "remote_trace_memory_identity": {
     "helper_rlimit_as_bytes": 41943040,
     "helper_rust_global_alloc_cap_bytes": 32505856,
@@ -264,9 +268,9 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+  "source_freeze_sha256": "92acc23ab3344cd78ac87e54651f3971664fae9e10bb159d5632a3ffe1aa34cf",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
-  "verified_source_identity_sha256": "cbfa131d921bf82b71e944ca3d5c80f4427eda79fcf56bb246fb4fa82c238d8d",
+  "verified_source_identity_sha256": "061e14833e9ce3ec58440adf81cc94dacce6d992250256a9ec73f90c919b3497",
   "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
 }
