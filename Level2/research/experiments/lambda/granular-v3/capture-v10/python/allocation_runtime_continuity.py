@@ -187,6 +187,14 @@ def replay_completed_readiness(root, config, order, records, runtime_provenance)
 
     root = Path(root).resolve()
     closure = read_ref(root, READINESS_TERMINAL_REF)
+    from budget_policy import approved_cell_caps
+
+    effective_caps, _ = replay_readiness_caps(root, config, approved_cell_caps(root, config))
+    supplied_caps = config["blocks"]["readiness"].get("approved_cell_caps")
+    require(supplied_caps is None or supplied_caps == effective_caps,
+            "readiness caller cap overrides differ from approved authority")
+    config = json.loads(json.dumps(config))
+    config["blocks"]["readiness"]["approved_cell_caps"] = effective_caps
     with archived_parent_view(root, closure["refs"]) as (mirror, checked):
         binding = block_ledger_binding(mirror, config, "readiness")
         require(binding == closure["binding"] and binding["terminal_full_block"] is True,
