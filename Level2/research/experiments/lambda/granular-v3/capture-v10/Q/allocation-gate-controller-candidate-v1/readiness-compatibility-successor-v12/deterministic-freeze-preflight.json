@@ -1,0 +1,23 @@
+{
+  "canonical_freeze_written": false,
+  "changed_paths": [
+    "python/allocation_runtime_continuity.py",
+    "python/campaign.py",
+    "python/combined_allocation_qualification.py",
+    "python/controller.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/runtime99_controller_bridge.py",
+    "tests/test_confirmation_population.py",
+    "tests/test_readiness_budget_epoch_admission.py"
+  ],
+  "parent_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "source_freeze_sha256": "92acc23ab3344cd78ac87e54651f3971664fae9e10bb159d5632a3ffe1aa34cf",
+  "source_identity_sha256": "061e14833e9ce3ec58440adf81cc94dacce6d992250256a9ec73f90c919b3497",
+  "source_paths": 46018,
+  "status": "REVISED_SOURCE_FREEZE_PREFLIGHT_DERIVED",
+  "worker_rebuild_inputs_changed": false
+}
