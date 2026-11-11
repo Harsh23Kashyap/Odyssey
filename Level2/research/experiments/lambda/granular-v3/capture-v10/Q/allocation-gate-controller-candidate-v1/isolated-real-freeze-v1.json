@@ -1,0 +1,19 @@
+{
+  "status": "REAL_ISOLATED_SOURCE_FREEZE_VERIFIED",
+  "source_paths": 46018,
+  "changed_paths": [
+    "python/allocation_runtime_continuity.py",
+    "python/campaign.py",
+    "python/combined_allocation_qualification.py",
+    "python/controller.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/runtime99_controller_bridge.py",
+    "tests/test_confirmation_population.py"
+  ],
+  "isolated_freeze_sha256": "5bea09804a9d490c82bdf6dcca2c5b360a37f8d8cd82fd0253575f2d0a77ed26",
+  "campaign_admission": false
+}
