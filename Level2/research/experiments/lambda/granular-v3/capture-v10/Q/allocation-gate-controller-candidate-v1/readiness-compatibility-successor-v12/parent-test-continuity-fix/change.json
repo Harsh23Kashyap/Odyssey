@@ -1,0 +1,6 @@
+{
+  "path": "python/allocation_runtime_continuity.py",
+  "before_sha256": "da02a21fb19bab9561684630c15b017bc3113e3949cc6482af59b409af53aad9",
+  "after_sha256": "b6118f9e85aa5b284318aad36a77fb805e27382859319e00f3362026ce212a5f",
+  "scope": "Resolve the changed historical test through its frozen predecessor bytes."
+}

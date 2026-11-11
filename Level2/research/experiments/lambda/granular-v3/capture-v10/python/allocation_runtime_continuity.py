@@ -119,7 +119,8 @@ def archived_parent_view(root, references):
     locations = {path: ref["path"] for path, ref in parent.items()}
     for path in ("python/campaign.py", "python/expected_fault_accounting.py",
                  "python/runtime99_controller_bridge.py", "python/controller.py",
-                 "python/expected_failure_accounting.py"):
+                 "python/expected_failure_accounting.py",
+                 "tests/test_readiness_budget_epoch_admission.py"):
         locations[path] = frozen[path]["archived_path"]
     checked = []
     with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:
