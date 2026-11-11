@@ -39,13 +39,16 @@
  EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
  HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
  HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
-@@ -1567,7 +1581,23 @@
+@@ -1567,7 +1581,37 @@
      }
 
 
 -def qualify_capture(root, config):
 +def qualification_allocation_evidence(root):
 +    """Require combined allocation proof at the scientific admission boundary."""
++    from allocation_runtime_continuity import (
++        BASELINE_REF, PARENT_CLOSURE_REF, replay_parent_runtime, validated_runtime_baseline,
++    )
 +    from combined_allocation_qualification import qualify_controller_successor
 +
 +    require_gate(root, 'freeze-source')
@@ -57,14 +60,25 @@
 +    review = transition.get('combined_allocation_review_ref')
 +    if not isinstance(review, dict):
 +        raise ValueError('COMBINED_ALLOCATION_PREFREEZE_REVIEW_REQUIRED')
-+    return qualify_controller_successor(root, review)
++    evidence = qualify_controller_successor(root, review)
++    predecessor = replay_parent_runtime(root)
++    config = json.loads((Path(root) / 'config/campaign.json').read_text())
++    worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
++    layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
++    generation = validated_runtime_baseline(root, config, worker, layer, evidence)
++    if generation.function_prefix != predecessor['runtime_prefix']:
++        raise ValueError('COMBINED_ALLOCATION_RUNTIME_CONTINUITY_MISMATCH')
++    return {**evidence, 'runtime_function_prefix': generation.function_prefix,
++            'runtime_deployment_index_sha256': predecessor['runtime_index_sha256'],
++            'consumed_refs': [*evidence['consumed_refs'], BASELINE_REF, PARENT_CLOSURE_REF,
++                              *predecessor['consumed_refs']]}
 +
 +
 +def qualify_capture(root, config, *, allocation_evidence=None):
      """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
      platform_evidence = qualification_platform_evidence(root)
      require_gate(root, 'operator-mapping')
-@@ -1666,6 +1696,7 @@
+@@ -1666,6 +1710,7 @@
                                          'current_attempt_count': len(cohort['current_attempt_ids']),
                                      } if cohort else None) for block, cohort in generation_cohorts.items()},
                                      telemetry_resource_admission={'contract': resource_contract,
@@ -72,7 +86,7 @@
                                          'observed_remote_trace_limits': [
                                              {'producer_arena_bytes': arena,
                                               'shared_ring_mapping_bytes': ring,
-@@ -1688,6 +1719,11 @@
+@@ -1688,6 +1733,11 @@
      from qualification import write_admission_supplement
      supplement = write_admission_supplement(root, config)
      accounting_artifacts = [Path(root) / ref['path'] for ref in platform_evidence.get('consumed_refs', [])]
@@ -84,7 +98,7 @@
      artifact_paths = []
      seen_paths = set()
      for artifact_path in [evidence, *supplement['artifact_paths'], *accounting_artifacts]:
-@@ -1848,7 +1884,8 @@
+@@ -1848,7 +1898,8 @@
          return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
      if command == 'build':
          return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False),
@@ -94,7 +108,7 @@
      if command == 'usage':
          from operations import write_usage_report
          return write_usage_report(root, config, directory / 'observed-usage.json')
-@@ -1872,7 +1909,8 @@
+@@ -1872,7 +1923,8 @@
              require_gate(root, prerequisites[block])
          return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
      if command == 'qualification':
@@ -104,7 +118,7 @@
          if getattr(args, 'auxiliary_role_manifest', None):
              from auxiliary_roles import qualification_artifacts
              result['artifact_paths'] = [*result.get('artifact_paths', []),
-@@ -2164,6 +2202,7 @@
+@@ -2164,6 +2216,7 @@
                          help='Reuse the exact pinned successful parent Rust-test evidence; Python and reference checks still run locally.')
      parser.add_argument('--reuse-identical-worker', action='store_true',
                          help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
@@ -112,7 +126,7 @@
      parser.add_argument('--reuse-qualified-runtime99-controller', action='store_true',
                          help='Emit only the exact reviewed runtime99 native-parent rekey after the strict controller-only preflight and archived-native checks pass; does not compile or claim new native qualification.')
      parser.add_argument('--hosted-native-evidence', type=Path)
-@@ -2177,6 +2216,12 @@
+@@ -2177,6 +2230,12 @@
          parser.error('--reuse-identical-native-tests is valid only with verify-local')
      if args.reuse_identical_worker and args.command != 'build':
          parser.error('--reuse-identical-worker is valid only with the build command')
