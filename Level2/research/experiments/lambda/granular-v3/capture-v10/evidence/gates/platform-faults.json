@@ -1,0 +1,22 @@
+{
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "ledger_binding": {
+    "block": "faults",
+    "deployment_cohort": {
+      "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+      "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+      "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    "ledger_path": "evidence/raw/faults.jsonl",
+    "ledger_sha256": "59ace980787fc5ff8f2bf82e3bbc8587f2177f3dafde82b9faf8826435101210",
+    "order_path": "evidence/orders/faults.json",
+    "order_sha256": "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d",
+    "restart_review_sha256": null,
+    "terminal_full_block": true
+  },
+  "name": "platform-faults",
+  "receipt_path": "evidence/actions/461084c546d84a58973782da114ce3fa/terminal.json",
+  "receipt_sha256": "82dc5018cb229c73df1fe6fe06e84e48b0221b7626c0a77a34be9ed084461732"
+}
