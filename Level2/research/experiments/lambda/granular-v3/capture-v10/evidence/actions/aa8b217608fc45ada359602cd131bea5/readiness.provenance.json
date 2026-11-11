@@ -1,0 +1,92 @@
+{
+  "configuration": {
+    "bytes": 11084,
+    "path": "config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "inputs": [
+    {
+      "bytes": 71338915,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    {
+      "bytes": 5519,
+      "path": "evidence/orders/readiness.json",
+      "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+    },
+    {
+      "bytes": 15149741,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8a5fbe4b30343d71eb8751c847e9289bbca614c1767ebf1e3167c85c7349c65b"
+    },
+    {
+      "bytes": 12487,
+      "path": "evidence/build/manifest.json",
+      "sha256": "e48eb5bfdaffc9a3fa7f360384a81a790a731428dcc90f84d4672fe598e91e56"
+    },
+    {
+      "bytes": 29822158,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    },
+    {
+      "bytes": 5855993,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    {
+      "bytes": 29297,
+      "path": "evidence/reviews/deployment-generation-restarts/readiness.json",
+      "sha256": "438bbaceaa09c94171fd5680e476ab54e44c6d8b0bedc6b85aae7786871e2445"
+    }
+  ],
+  "operation": "export_block",
+  "outputs": [
+    {
+      "bytes": 45824065,
+      "path": "evidence/actions/aa8b217608fc45ada359602cd131bea5/readiness.jsonl",
+      "sha256": "9f3d06238e113cdf540bc30f5494b637254bfd7e4d0b387ffba7af3c9ac4591a"
+    },
+    {
+      "bytes": 21316,
+      "path": "evidence/actions/aa8b217608fc45ada359602cd131bea5/readiness.cells.json",
+      "sha256": "c8dd22ea036fc990a5997eb389a62e68a7b5a0550930b88e3955c6672b700692"
+    }
+  ],
+  "schema_version": 3,
+  "semantics": "Raw observations are unchanged; every derived output is reproducible from these explicit bytes.",
+  "source_freeze": {
+    "bytes": 15149741,
+    "path": "evidence/source/freeze.json",
+    "sha256": "8a5fbe4b30343d71eb8751c847e9289bbca614c1767ebf1e3167c85c7349c65b"
+  },
+  "source_freeze_status": "BOUND",
+  "transform_sources": [
+    {
+      "bytes": 218990,
+      "path": "python/controller.py",
+      "sha256": "920a4ba5e3a9e9953b7c64f88c94be64a3d5bd8ef615ccfd659264a6d2658970"
+    },
+    {
+      "bytes": 10030,
+      "path": "python/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "bytes": 9060,
+      "path": "python/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "bytes": 25103,
+      "path": "python/operations.py",
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "bytes": 17402,
+      "path": "python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    }
+  ]
+}

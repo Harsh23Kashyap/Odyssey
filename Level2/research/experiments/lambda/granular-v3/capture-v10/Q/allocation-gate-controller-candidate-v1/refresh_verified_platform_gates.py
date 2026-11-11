@@ -24,11 +24,24 @@ CAPTURE_COMMANDS = {"readiness-capture": "readiness", "fault-capture": "faults",
                     "calibration-capture": "calibration"}
 
 
+def gate_preserves_historical_receipt(root, gate, historical_ref):
+    if (gate["receipt_path"] == historical_ref["path"]
+            and gate["receipt_sha256"] == historical_ref["sha256"]):
+        return True
+    current = root / gate["receipt_path"]
+    if (current.resolve() != current or not current.is_relative_to(root / "evidence/actions")
+            or not current.is_file() or digest(current) != gate["receipt_sha256"]):
+        return False
+    receipt = json.loads(current.read_text())
+    return (receipt.get("status") == "SUCCEEDED" and not receipt.get("sealed_receipt")
+            and receipt.get("result", {}).get("historical_receipt_ref") == historical_ref)
+
+
 def verify_archived_platform(root, config, block, recorded):
     gate_name = "platform-" + block
     gate = json.loads(gate_path(root, gate_name).read_text())
     terminal_ref = recorded["historical_receipt_ref"]
-    if gate["receipt_path"] != terminal_ref["path"] or gate["receipt_sha256"] != terminal_ref["sha256"]:
+    if not gate_preserves_historical_receipt(root, gate, terminal_ref):
         raise ValueError("Historical platform receipt changed: " + block)
     terminal = root / terminal_ref["path"]
     if not terminal.resolve().is_relative_to(root) or digest(terminal) != terminal_ref["sha256"]:
@@ -62,7 +75,7 @@ def verify_fault_capture(root, config):
     baseline = json.loads(FAULT_BASELINE.read_text())["gates"]["faults"]["historical_terminal_ref"]
     gate = json.loads(gate_path(root, "faults").read_text())
     terminal = root / baseline["path"]
-    if (gate["receipt_path"] != baseline["path"] or gate["receipt_sha256"] != baseline["sha256"]
+    if (not gate_preserves_historical_receipt(root, gate, baseline)
             or digest(terminal) != baseline["sha256"]
             or gate["config_sha256"] != digest(root / "config/campaign.json")):
         raise ValueError("Historical fault capture receipt changed")
@@ -102,7 +115,7 @@ def verify_terminal_capture(root, config, block, recorded):
     reference = recorded["terminal_receipt_ref"]
     gate = json.loads(gate_path(root, block).read_text())
     terminal = root / reference["path"]
-    if (gate["receipt_path"] != reference["path"] or gate["receipt_sha256"] != reference["sha256"]
+    if (not gate_preserves_historical_receipt(root, gate, reference)
             or terminal.resolve() != terminal or not terminal.is_relative_to(root / "evidence/actions")
             or digest(terminal) != reference["sha256"]
             or gate["config_sha256"] != digest(root / "config/campaign.json")):

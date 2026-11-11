@@ -113,9 +113,9 @@
   ],
   "controller_transition": {
     "combined_allocation_review_ref": {
-      "bytes": 9309,
-      "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/parent-test-continuity-fix/prefreeze-review-v13.json",
-      "sha256": "c8fc2f923ce44fbe0a2d585256bd8f97712af38d4723d1a30383fef8859021c5"
+      "bytes": 9542,
+      "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/parent-test-continuity-fix/prefreeze-review-v14.json",
+      "sha256": "57ca0434c4bd84619b3e5da9b236ed27b3f717b394191bde2afb6d608330289c"
     },
     "parent_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
   },
@@ -268,9 +268,9 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "109f3f2ccb1efc722211e61e93e3fd9e8ecf8fccf21da85c1062240cc84459a2",
+  "source_freeze_sha256": "8a5fbe4b30343d71eb8751c847e9289bbca614c1767ebf1e3167c85c7349c65b",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
-  "verified_source_identity_sha256": "07a4ff12f0ab3280859f814cb70d188faab7878704d555fa9a673149352a717f",
+  "verified_source_identity_sha256": "5c7d18df61a126738c2d42bf0a63acfa8200763eebbc647e3c20dbfa29f13c9d",
   "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
 }
