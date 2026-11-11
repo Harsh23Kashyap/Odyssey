@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -14,7 +16,7 @@ PLAN = STAGE / "combined-model-allocation-overlay-v10.json"
 MODEL = ROOT / "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3"
 sys.path.insert(0, str(ROOT / "python"))
 
-from actions import atomic_create
+from actions import atomic_create, atomic_create_json, campaign_lock
 
 
 def source_identity(path, raw):
@@ -54,10 +56,99 @@ def prepare():
         return {relative: (overlay / relative).read_bytes() for relative in changes}
 
 
+def replace_source(path, raw, mode):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".successor-", delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            os.fchmod(stream.fileno(), mode)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def install_sources(root, payload, before, receipt_directory):
+    """Preserve every preimage before replacing any active source file."""
+    previous = {}
+    for relative in payload:
+        path = root / relative
+        raw = path.read_bytes() if path.exists() else None
+        observed = source_identity(relative, raw) if raw is not None else None
+        if observed != before[relative]:
+            raise ValueError("Successor preimage changed before install: " + relative)
+        mode = stat.S_IMODE(path.stat().st_mode) if raw is not None else 0o644
+        previous[relative] = (raw, mode)
+    receipt_directory.mkdir(parents=True)
+    for relative, (raw, _) in previous.items():
+        if raw is not None:
+            atomic_create(receipt_directory / "before" / relative, raw)
+    atomic_create_json(receipt_directory / "intent.json", {"before": before,
+        "after": {relative: source_identity(relative, raw) for relative, raw in payload.items()}})
+    changed = []
+    try:
+        for relative, raw in payload.items():
+            path = root / relative
+            changed.append(relative)
+            replace_source(path, raw, previous[relative][1])
+        for relative, raw in payload.items():
+            if (root / relative).read_bytes() != raw:
+                raise ValueError("Successor source readback changed: " + relative)
+    except BaseException:
+        for relative in reversed(changed):
+            raw, mode = previous[relative]
+            path = root / relative
+            if raw is None:
+                path.unlink(missing_ok=True)
+            else:
+                replace_source(path, raw, mode)
+        atomic_create_json(receipt_directory / "terminal.json", {"status": "ROLLED_BACK"})
+        raise
+    atomic_create_json(receipt_directory / "terminal.json", {"status": "SOURCE_INSTALLED_NOT_VERIFIED"})
+
+
+def install(review_path, expected_review_sha):
+    from controller import ledger_path, read_records
+
+    with campaign_lock(ROOT):
+        payload = prepare()
+        plan = json.loads(PLAN.read_text())["source_patch"]
+        review_path = review_path.resolve(strict=True)
+        if not review_path.is_relative_to(STAGE):
+            raise ValueError("Prefreeze review must be in the staged successor directory")
+        raw = review_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected_review_sha:
+            raise ValueError("Prefreeze review checksum differs")
+        review = json.loads(raw)
+        if review["status"] != "REVIEWED_COMBINED_ALLOCATION_CONTROLLER_PATCH" or review["source_patch"] != plan:
+            raise ValueError("Prefreeze review does not authorize the exact staged patch")
+        config = json.loads((ROOT / "config/campaign.json").read_text())
+        for block in config["blocks"]:
+            if block == "reserve":
+                continue
+            records = read_records(ledger_path(ROOT, block))
+            pending = {row["attempt_id"] for row in records if row["record_type"] == "DISPATCH"}
+            pending -= {row["attempt_id"] for row in records if row["record_type"] in ("OUTCOME", "RESOLUTION")}
+            if pending:
+                raise ValueError("Unresolved non-reserve dispatches: " + block)
+        install_sources(ROOT, payload, {path: row["before"] for path, row in plan.items()},
+                        STAGE / ("installation-" + expected_review_sha[:16]))
+    return payload
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, help="Write verified candidate bytes into a new staging directory")
+    parser.add_argument("--install-review", type=Path)
+    parser.add_argument("--install-review-sha256")
     args = parser.parse_args()
+    if args.install_review is not None:
+        if args.output is not None or not args.install_review_sha256:
+            parser.error("Installation requires the review checksum and has no output directory option")
+        payload = install(args.install_review, args.install_review_sha256)
+        print(json.dumps({"status": "SOURCE_INSTALLED_NOT_VERIFIED", "paths": sorted(payload)}))
+        return
     if args.output is None:
         payload = prepare()
     else:
