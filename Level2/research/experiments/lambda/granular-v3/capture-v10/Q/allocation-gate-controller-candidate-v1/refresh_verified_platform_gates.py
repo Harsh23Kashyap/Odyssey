@@ -19,7 +19,8 @@ BLOCKS = ("readiness", "calibration", "faults")
 BASELINE = Path(__file__).with_name("platform-revalidation-baseline-v1.json")
 FAULT_BASELINE = Path(__file__).with_name("qualification-gate-refresh-baseline.json")
 TERMINAL_BASELINE = Path(__file__).with_name("stress-calibration-terminal-revalidation-v1.json")
-CAPTURE_COMMANDS = {"fault-capture": "faults", "stress-capture": "stress",
+READINESS_BASELINE = Path(__file__).with_name("readiness-capture-revalidation-v1.json")
+CAPTURE_COMMANDS = {"readiness-capture": "readiness", "fault-capture": "faults", "stress-capture": "stress",
                     "calibration-capture": "calibration"}
 
 
@@ -129,6 +130,11 @@ def verify_terminal_capture(root, config, block, recorded):
             or len(exhausted) != receipt["result"]["exhausted_cells"]
             or exhausted != recorded["exhausted_cells"]):
         raise ValueError("Terminal cell accounting changed: " + block)
+    if block == "readiness" and (
+        complete != config["blocks"][block]["cells"] or exhausted
+        or receipt["result"].get("archive_audit_closure") != {"state": "CLOSED"}
+    ):
+        raise ValueError("Readiness requires every cell complete and a closed archive audit")
     if block == "stress" and "UNKNOWN" in exhausted.values():
         raise ValueError("Unknown exhausted stress cells require separate review")
     return {**receipt["result"], "ledger_binding": binding, "exhausted_cell_feasibility": exhausted,
@@ -144,6 +150,9 @@ def run(blocks, apply):
         block = CAPTURE_COMMANDS.get(operation)
         if block == "faults":
             proofs[block] = (verify_fault_capture(ROOT, config), FAULT_BASELINE)
+        elif block == "readiness":
+            recorded = json.loads(READINESS_BASELINE.read_text())["blocks"][block]
+            proofs[block] = (verify_terminal_capture(ROOT, config, block, recorded), READINESS_BASELINE)
         elif block is not None:
             proofs[block] = (verify_terminal_capture(ROOT, config, block, terminal[block]), TERMINAL_BASELINE)
         else:
