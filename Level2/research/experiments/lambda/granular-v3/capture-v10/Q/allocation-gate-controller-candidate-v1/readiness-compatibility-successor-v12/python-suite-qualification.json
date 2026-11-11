@@ -1,0 +1,42 @@
+{
+  "status": "ALL_DISCOVERED_TESTS_PASS_ACROSS_FULL_AND_TARGETED_RUNS",
+  "overlay": {
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/overlay.json",
+    "bytes": 8204,
+    "sha256": "06c3f3f537f0977aab93c8a4f5ff636f90606697571987491fd3204d88979fef"
+  },
+  "full_suite": {
+    "tests": 913,
+    "passed": 912,
+    "failed": 1,
+    "log": {
+      "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/full-python-suite-v1.log",
+      "bytes": 160044,
+      "sha256": "b82d6a22ab6bc50eb1414876e6c2ace70f38ff8781f9b8ac0bd31b957643d17a"
+    },
+    "failure": "Historical capture-v8 source freeze omitted from isolated fixture"
+  },
+  "targeted_rerun": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "log": {
+      "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/historical-budget-targeted-v2.log",
+      "bytes": 284,
+      "sha256": "0a1f2121b8c288008531644c4e924a573f2ce63cc711b8f3256b06a51c5d9a8f"
+    },
+    "historical_source_freeze": {
+      "path": "../capture-v8/evidence/source/freeze.json",
+      "bytes": 185247,
+      "sha256": "d7c17818a3b55d5ec2ad8f1c6a172561a28ecd4039e22f4deb16038d47881908"
+    },
+    "allocation_decision": {
+      "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+      "bytes": 3600,
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    }
+  },
+  "single_clean_full_suite": false,
+  "network_denied_by_os": true,
+  "live_gate_written": false
+}
