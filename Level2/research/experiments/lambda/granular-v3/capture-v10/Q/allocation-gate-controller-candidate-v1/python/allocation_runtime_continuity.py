@@ -117,7 +117,8 @@ def archived_parent_view(root, references):
     parent = read_ref(root, PARENT_INDEX_REF)["references"]
     frozen = source_rows(read_ref(root, parent["evidence/source/freeze.json"]))
     locations = {path: ref["path"] for path, ref in parent.items()}
-    for path in ("python/campaign.py", "python/expected_fault_accounting.py"):
+    for path in ("python/campaign.py", "python/expected_fault_accounting.py",
+                 "python/runtime99_controller_bridge.py"):
         locations[path] = frozen[path]["archived_path"]
     checked = []
     with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:
