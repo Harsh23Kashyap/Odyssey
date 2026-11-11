@@ -1,0 +1,62 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_APPLIED",
+  "scope": {
+    "block": "overhead",
+    "cell_id": "Q18-sf10-m1769-n2-off",
+    "settled_attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f"
+  },
+  "evidence": {
+    "assessment": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/assessment.json",
+      "sha256": "184fc2105569b96f8a10f2ca605dc8c4dc158bc22226d995dd1daa34f4c922e5",
+      "bytes": 1796
+    },
+    "partial-archive-verification": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/partial-archive-verification.json",
+      "sha256": "a192a0eca582e56700f3a50de243a1d3db6b3a372b7043828babea7c1f8c6f1e",
+      "bytes": 1516
+    },
+    "closed-ledger-archive": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/closed-ledger-archive.json",
+      "sha256": "3116b44a658af75f3fc7c1a9defd79f67fd66e65d56b1e6ee06188e186f298d0",
+      "bytes": 1100
+    },
+    "cloudwatch-terminal-report-verification": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/cloudwatch-terminal-report-verification.json",
+      "sha256": "1cf6b7208bedaa717676186a7bc7d4f855aaacffb78b63151110b8ba51ceef9f",
+      "bytes": 1400
+    },
+    "feasibility-impact": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/feasibility-impact.json",
+      "sha256": "fd3a3df5d4e36c689528793a943d2842229909c9905615fb7d6791180ab971be",
+      "bytes": 1841
+    },
+    "recovery-budget-bound": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/recovery-budget-bound.json",
+      "sha256": "4779e367af8ed55213af24dd87a804aee13a3db663da38569704e4abb4242b69",
+      "bytes": 621
+    }
+  },
+  "attempt_caps": {
+    "existing_cell_cap": 8,
+    "minimum_proposed_cell_cap": 9,
+    "charged_attempts_retained": 4,
+    "new_attempts_available_under_proposal": 5,
+    "global_ceiling": 15584,
+    "shared_overhead_ceiling": 2291,
+    "overhead_dispatches_charged": 997,
+    "shared_overhead_slots_left": 1294
+  },
+  "recovery_constraints": [
+    "Keep the settled extension crash in the original ledger and excluded from benchmark and resource-failure evidence.",
+    "Require an attempt-specific recovery review before resuming ordinary budgeted dispatch.",
+    "Retain two conditioning successes and three retained observations for a successful cell.",
+    "If the cell still lacks a complete success cohort, do not promote it to infeasible under the existing classifier."
+  ],
+  "conditions_to_apply": [
+    "Explicit approval of the cap change",
+    "Verified controller recovery gate specific to the preserved crash",
+    "Current campaign admission gates"
+  ],
+  "dispatch_authorized": false
+}
