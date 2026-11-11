@@ -1,0 +1,255 @@
+{
+  "accounting_envelope_bytes": 58720256,
+  "build_manifest_sha256": "8e7c81ed4508ef10f910a01a86e49e0a38f6e83c151a4a66a7b0ed0b5ebe962b",
+  "campaign_admission": false,
+  "consumed_refs": [
+    {
+      "bytes": 119755,
+      "path": "Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 6449,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/full-get-proof.json",
+      "sha256": "ce4cb3df764f57b9483c5aa6fe68314d283f201556bd8eba9f0e6ac6de03ac46"
+    },
+    {
+      "bytes": 2919,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/root-pressure-review.json",
+      "sha256": "e6e2500ce64df81a74152e2cb398d4fe2f5a7535d8cf66cf86f3a949c76d0c59"
+    },
+    {
+      "bytes": 2131,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/download-proof.json",
+      "sha256": "8d569f614944de1fccb2a5404176f14b599c41521a324dc46c8ba8b8986c11f2"
+    },
+    {
+      "bytes": 1864,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/extension.stderr.log",
+      "sha256": "732b13ac2df0895d340d95822a6f033ad3af9817c46e34d996eeeee462eb20b9"
+    },
+    {
+      "bytes": 16847,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/fixture-status.json",
+      "sha256": "1f71b40c484e2c9c2bcd4674c8e3db8d9eb7c36236f2985847bd74f77b7c45d5"
+    },
+    {
+      "bytes": 9621,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/helper-capture-receipt.json",
+      "sha256": "1b1404cbbb827643b36fa58f21dbe3e304a51b022b172f45e9c827c0902479e6"
+    },
+    {
+      "bytes": 209704,
+      "path": "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/observation.json",
+      "sha256": "3ed79a588e04e5fce5427b3f6e4836da4d2a190f4271e3364ad9077d0a6dd8f5"
+    },
+    {
+      "bytes": 7179,
+      "path": "Q/allocation-gate-controller-candidate-v1/prefreeze-review-v11.json",
+      "sha256": "0ba2751a7a7f254fec05440738a73e0f82b0b3f6ebf5469d4e578dac744497a5"
+    },
+    {
+      "bytes": 10900,
+      "path": "Q/combined-telemetry-allocation-20261111-v1/evidence-pins.json",
+      "sha256": "48e527ebd6c6a9605f7d86d3e72cae45741f484520363039b07fb7636ff4e469"
+    },
+    {
+      "bytes": 15148869,
+      "path": "Q/combined-telemetry-allocation-20261111-v1/parent/31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b.json",
+      "sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b"
+    },
+    {
+      "bytes": 12278,
+      "path": "Q/combined-telemetry-allocation-20261111-v1/parent/5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    {
+      "bytes": 694,
+      "path": "Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+      "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+    },
+    {
+      "bytes": 4113,
+      "path": "Q/telemetry-64m-native-qualification-addendum-20261111-v1/ownership-callgraph-audit-v1.json",
+      "sha256": "732bcbd0019dc5afe4901c19b682dc4805040dcd95512948c88b1c23397606c8"
+    },
+    {
+      "bytes": 3265,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/root-validated-evidence-v12.json",
+      "sha256": "5b39828b20650a33fe8cf27174a8f15635154c032e7c0297343a785e77c2a9d0"
+    },
+    {
+      "bytes": 3402,
+      "path": "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/verified-members/result.json",
+      "sha256": "32f91503ca4a84d026f183e32948b4b7a956fc20ef6b09221bb543440d7301de"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 182263,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "638a819058813d8216dd6e6c13937083e5c8431ef76c0cdbed42fba592fe2563"
+    },
+    {
+      "bytes": 36732,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 35967,
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "bytes": 12598,
+      "path": "src/application_timing.rs",
+      "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a"
+    },
+    {
+      "bytes": 19528,
+      "path": "src/auxiliary_output.rs",
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    {
+      "bytes": 76366,
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "bytes": 93515,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a4ba0002914ee35cb75800744450aa587c998833ec4cde64693182e2e13f92ab"
+    },
+    {
+      "bytes": 68783,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 18297,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 1343,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 10341,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3"
+    },
+    {
+      "bytes": 6780,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 41773,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 33507,
+      "path": "src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "bytes": 17502,
+      "path": "src/input_verification.rs",
+      "sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd"
+    },
+    {
+      "bytes": 55719,
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 39849,
+      "path": "src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 74431,
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "bytes": 1176,
+      "path": "src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 61388,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "41dd8d3d4f62228e342f9a6874d7d549a14b221e25fcc9fe0518bc7ca7af3697"
+    },
+    {
+      "bytes": 5519,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "sha256": "fd860ad643e600bcbd24f546e3579d9ce248d70c3b3968555d928a43496738c8"
+    },
+    {
+      "bytes": 4557,
+      "path": "vendor/lambda_runtime-0.14.4/src/layers/panic.rs",
+      "sha256": "0f2bd4a37757fd255a73f4c2afc74f20b446c63fdc5ed41f37a80bb571ef75d0"
+    },
+    {
+      "bytes": 7991,
+      "path": "vendor/lambda_runtime-0.14.4/src/requests.rs",
+      "sha256": "47b0143e269c99a17727bd2c30063a391f9a55e4130a27584d4b228a2a22c5a7"
+    },
+    {
+      "bytes": 28675,
+      "path": "vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "sha256": "7d4508e659134f4a1e1c05e9fd19cdb66edd6b78df010c32f34e4f797239ba3b"
+    },
+    {
+      "bytes": 49272,
+      "path": "vendor/parquet-56.2.1/src/column/reader.rs",
+      "sha256": "64cb86a1a5f501f106a4ec703c5ed37d6d7fbac0840061c7d37447764216d52e"
+    },
+    {
+      "bytes": 106321,
+      "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+      "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
+    }
+  ],
+  "headroom_bytes": 8388608,
+  "installed": false,
+  "negative_check": "MODIFIED_LAUNCHER_LIMIT_REJECTED",
+  "parent_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "parent_source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "physical_rss_hard_cap": false,
+  "prefreeze_review_ref": {
+    "bytes": 7179,
+    "path": "Q/allocation-gate-controller-candidate-v1/prefreeze-review-v11.json",
+    "sha256": "0ba2751a7a7f254fec05440738a73e0f82b0b3f6ebf5469d4e578dac744497a5"
+  },
+  "reviewed_controller_patch_paths": [
+    "python/allocation_runtime_continuity.py",
+    "python/campaign.py",
+    "python/combined_allocation_qualification.py",
+    "python/controller.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/runtime99_controller_bridge.py",
+    "tests/test_confirmation_population.py"
+  ],
+  "source_freeze_sha256": "5bea09804a9d490c82bdf6dcca2c5b360a37f8d8cd82fd0253575f2d0a77ed26",
+  "status": "ISOLATED_SUCCESSOR_MANIFEST_AND_ALLOCATION_VERIFIED",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+}
