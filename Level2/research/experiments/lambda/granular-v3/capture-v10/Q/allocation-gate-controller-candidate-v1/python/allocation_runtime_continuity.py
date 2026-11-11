@@ -1,5 +1,6 @@
 """Validate the immutable deployment baseline for an allocation controller successor."""
 
+from contextlib import contextmanager
 from pathlib import Path
 
 from combined_allocation_qualification import (
@@ -98,17 +99,21 @@ PARENT_CLOSURE_REF = {
 }
 
 
-def replay_parent_runtime(root):
-    """Validate the predecessor authority using its exact archived controller files."""
-    import json
+READINESS_CLOSURE_REF = {
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-parent-cap-read-closure.json",
+    "bytes": 16472,
+    "sha256": "8d3feb90fd95bfdb590c5b80dabb5acb01cf2ccc18e28a94918910463c1cd8cf",
+}
+
+
+@contextmanager
+def archived_parent_view(root, references):
+    """Create a temporary view of the exact immutable predecessor inputs."""
     import os
     import tempfile
     from combined_allocation_qualification import PARENT_INDEX_REF, source_rows
-    from controller import build_artifact_path
-    from runtime99_controller_bridge import resolve_runtime99
 
     root = Path(root).resolve()
-    closure = read_ref(root, PARENT_CLOSURE_REF)
     parent = read_ref(root, PARENT_INDEX_REF)["references"]
     frozen = source_rows(read_ref(root, parent["evidence/source/freeze.json"]))
     locations = {path: ref["path"] for path, ref in parent.items()}
@@ -117,7 +122,7 @@ def replay_parent_runtime(root):
     checked = []
     with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:
         mirror = Path(tmp).resolve()
-        for ref in closure["refs"]:
+        for ref in references:
             relative = ref["path"]
             actual = locations.get(relative, relative)
             archived = {**ref, "path": actual}
@@ -126,6 +131,18 @@ def replay_parent_runtime(root):
             destination.parent.mkdir(parents=True, exist_ok=True)
             os.link(root / actual, destination)
             checked.append(archived)
+        yield mirror, checked
+
+
+def replay_parent_runtime(root):
+    """Validate the predecessor authority using its exact archived controller files."""
+    import json
+    from controller import build_artifact_path
+    from runtime99_controller_bridge import resolve_runtime99
+
+    root = Path(root).resolve()
+    closure = read_ref(root, PARENT_CLOSURE_REF)
+    with archived_parent_view(root, closure["refs"]) as (mirror, checked):
         config = json.loads((mirror / "config/campaign.json").read_text())
         worker = build_artifact_path(mirror, "worker_package_path", "worker.zip")
         layer = build_artifact_path(mirror, "telemetry_layer_path", "telemetry-layer.zip")
@@ -136,3 +153,18 @@ def replay_parent_runtime(root):
         return {"runtime_prefix": generation.function_prefix,
                 "runtime_index_sha256": proof["runtime_deployment_index_sha256"],
                 "consumed_refs": checked}
+
+
+def replay_readiness_caps(root, config, prior_caps):
+    """Recompute the exact owner-approved caps, without introducing new limits."""
+    from budget_policy import approved_cell_caps
+    from readiness_budget_epoch_admission import approved_absolute_cell_caps
+
+    root = Path(root).resolve()
+    closure = read_ref(root, READINESS_CLOSURE_REF)
+    with archived_parent_view(root, closure["refs"]) as (mirror, checked):
+        prior = approved_cell_caps(mirror, config)
+        require(prior == prior_caps == closure["prior_caps"], "readiness prior cap authority changed")
+        effective = approved_absolute_cell_caps(mirror, config, prior)
+    require(effective == closure["effective_caps"], "readiness effective cap authority changed")
+    return effective, checked

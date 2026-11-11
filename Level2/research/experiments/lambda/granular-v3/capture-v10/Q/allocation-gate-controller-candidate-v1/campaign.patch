@@ -1,5 +1,16 @@
 --- a/python/campaign.py
 +++ b/python/campaign.py
+@@ -196,8 +196,8 @@
+     from budget_policy import approved_cell_caps
+     overrides = approved_cell_caps(root, value)
+     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+-        from readiness_budget_epoch_admission import approved_absolute_cell_caps
+-        overrides = approved_absolute_cell_caps(root, value, overrides)
++        from allocation_runtime_continuity import replay_readiness_caps
++        overrides, _ = replay_readiness_caps(root, value, overrides)
+     if overrides:
+         value['blocks']['readiness']['approved_cell_caps'] = overrides
+     if value.get('campaign_id') == 'lambda-granular-v3-capture-r10':
 @@ -929,7 +929,10 @@
      ]}
 
