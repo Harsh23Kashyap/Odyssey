@@ -1,0 +1,31 @@
+{
+  "status": "EXACT_CLOUDWATCH_REPORT_MATCHED_SETTLED_EXTENSION_CRASH",
+  "checked_utc": "2026-11-11T00:57:46.184564+00:00",
+  "terminal_receipt": {
+    "path": "evidence/actions/642b04c4f1744f838e3142211c3f1d8c/terminal.json",
+    "bytes": 19825,
+    "sha256": "c290c1661f351ea4982aa77b922bc4fecd60c712e8f4460b1cb7ee210fc4c7ef"
+  },
+  "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+  "request_id": "1eba3817-c379-4d40-ab8c-fd0526a5b285",
+  "log_group": "/aws/lambda/harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+  "events": [
+    {
+      "timestamp": 1794358140831,
+      "message": "START RequestId: 1eba3817-c379-4d40-ab8c-fd0526a5b285 Version: 1\n"
+    },
+    {
+      "timestamp": 1794358264541,
+      "message": "END RequestId: 1eba3817-c379-4d40-ab8c-fd0526a5b285\n"
+    },
+    {
+      "timestamp": 1794358264541,
+      "message": "REPORT RequestId: 1eba3817-c379-4d40-ab8c-fd0526a5b285\tDuration: 123708.38 ms\tBilled Duration: 123709 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n"
+    }
+  ],
+  "memory_mb": 1769.0,
+  "max_memory_used_mb": 1769.0,
+  "classification": "TELEMETRY_EXTENSION_FAILURE",
+  "resource_exhaustion_proven": false,
+  "reason": "Report records maximum environment memory at its configured limit, alongside Extension.Crash. The report does not identify the process or kernel cause of the signal."
+}
