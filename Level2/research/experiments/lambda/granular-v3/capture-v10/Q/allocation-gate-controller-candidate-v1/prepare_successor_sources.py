@@ -14,7 +14,7 @@ STAGE = Path(__file__).resolve().parent
 ROOT = STAGE.parents[1]
 PLAN = STAGE / "combined-model-allocation-overlay-v11.json"
 MODEL = ROOT / "Q/model-confirmation-closure-builder-review-20261111-v1/candidate-v3"
-sys.path.insert(0, str(ROOT / "python"))
+sys.path[:0] = [str(STAGE / "python"), str(ROOT / "python")]
 
 from actions import atomic_create, atomic_create_json, campaign_lock
 
@@ -108,6 +108,15 @@ def install_sources(root, payload, before, receipt_directory):
     atomic_create_json(receipt_directory / "terminal.json", {"status": "SOURCE_INSTALLED_NOT_VERIFIED"})
 
 
+def verify_install_review(review, plan):
+    from combined_allocation_qualification import PARENT_INDEX_REF, read_ref
+
+    read_ref(ROOT, PARENT_INDEX_REF)
+    if (review.get("status") != "REVIEWED_COMBINED_ALLOCATION_CONTROLLER_PATCH"
+            or review.get("parent") != PARENT_INDEX_REF or review.get("source_patch") != plan):
+        raise ValueError("Prefreeze review does not authorize the exact staged patch and parent")
+
+
 def install(review_path, expected_review_sha):
     from controller import ledger_path, read_records
 
@@ -121,8 +130,7 @@ def install(review_path, expected_review_sha):
         if hashlib.sha256(raw).hexdigest() != expected_review_sha:
             raise ValueError("Prefreeze review checksum differs")
         review = json.loads(raw)
-        if review["status"] != "REVIEWED_COMBINED_ALLOCATION_CONTROLLER_PATCH" or review["source_patch"] != plan:
-            raise ValueError("Prefreeze review does not authorize the exact staged patch")
+        verify_install_review(review, plan)
         config = json.loads((ROOT / "config/campaign.json").read_text())
         for block in config["blocks"]:
             if block == "reserve":
