@@ -1,0 +1,20 @@
+{
+  "status": "READ_ONLY_INDEPENDENT_REVIEW_RECORDED",
+  "reviewer": "q18_review_luna",
+  "existing_predicates_admit_failure": false,
+  "raw_pair_and_accounting_verified": true,
+  "required_proposal_gaps": [
+    "hash_bound_evidence",
+    "terminal_stop_receipt",
+    "explicit_no_oom_or_infeasibility",
+    "no_future_automatic_recovery",
+    "missing_off_on_comparison_disclosure"
+  ],
+  "root_addressed_gaps": true,
+  "revised_proposal_sha256": "fb5330ad40ea07c23d6c839c36f431e87202add84adb8cc9178b5ccea7764b7e",
+  "activation": false,
+  "revised_proposal_independent_review": "PASS_SCOPE_ONLY_OWNER_APPROVAL",
+  "all_seven_evidence_refs_verified": true,
+  "implementation_ready": false,
+  "dispatch_ready": false
+}

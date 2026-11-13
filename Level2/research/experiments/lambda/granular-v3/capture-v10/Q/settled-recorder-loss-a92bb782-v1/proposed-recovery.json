@@ -16,5 +16,64 @@
   "off_control_disposition_unchanged": true,
   "activation_requires_remote_preservation_verification": true,
   "activation_requires_exact_source_bound_review": true,
-  "created_utc": "2026-11-13T14:47:33.725010+00:00"
+  "created_utc": "2026-11-13T14:47:33.725010+00:00",
+  "evidence": {
+    "assessment.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/assessment.json",
+      "sha256": "7ffa68145782528878750dc9a360a85d3e93a84cea0b721304b8d0c212c7c3a1",
+      "bytes": 41754
+    },
+    "ledger-archive.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/ledger-archive.json",
+      "sha256": "538470cc9eb056bd22739636c138354007d860bf8cf97fab4846681110effed7",
+      "bytes": 801
+    },
+    "remote-preservation.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/remote-preservation.json",
+      "sha256": "077fc304445de957e96ed5cd728e0e67896cda3e75d3b70cd5033820bd0ee088",
+      "bytes": 66672
+    },
+    "cloudwatch-verification.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/cloudwatch-verification.json",
+      "sha256": "0aea84dcdb0ed90a90b19093ff05874aaf51fe8a92d0a214ce2dc2532c796cf6",
+      "bytes": 718
+    },
+    "cloudwatch-request-events.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/cloudwatch-request-events.json",
+      "sha256": "0999928c540a63449a339cddb8fb7dd6ec44dad597208231e8aa69afa0d46e65",
+      "bytes": 1251
+    },
+    "partial-trace-boundary.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/partial-trace-boundary.json",
+      "sha256": "1e1bfb60a449896206a54f685a57375345ba85675cc4dd837dbd75ef23b84549",
+      "bytes": 263
+    },
+    "terminal": {
+      "path": "evidence/actions/35342fc04a0a49c8beccc33f6842b04a/terminal.json",
+      "sha256": "00e20bd8403b132a8f3277eabe8a795c7fca1a5b59871970ac298b7ae306087b",
+      "bytes": 20925
+    }
+  },
+  "raw_settled_pair": [
+    {
+      "record_type": "DISPATCH",
+      "sha256": "894f273a73b43408212c86b080c27408c5a2edf65310b033d6a99886a592fe73"
+    },
+    {
+      "record_type": "OUTCOME",
+      "sha256": "bc592b507b2ef28dbc052fec95f297d9642b46a9718892945ce1da608e241374"
+    }
+  ],
+  "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+  "resource_infeasibility_inferred": false,
+  "oom_inferred": false,
+  "partial_trace_stays_excluded": true,
+  "timings_promoted": false,
+  "charges_refunded": false,
+  "scope": "One exact prior settled failure only; permit normal budgeted new capture after reviewed source/gate admission. No retry of original attempt.",
+  "subsequent_failures": "Stop for fresh independent, root and owner review; no automatic recovery.",
+  "live_gates_and_shared_budget_required": true,
+  "on_cell_success_restores_missing_off_on_pair": false,
+  "missing_control_comparison_remains_disclosed": true,
+  "updated_utc": "2026-11-13T14:57:22.817217+00:00"
 }
