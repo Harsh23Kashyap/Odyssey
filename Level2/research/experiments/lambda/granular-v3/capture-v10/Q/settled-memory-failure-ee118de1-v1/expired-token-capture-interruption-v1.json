@@ -1,0 +1,17 @@
+{
+  "status": "CONTROLLER_TERMINAL_EXPIRED_AWS_TOKEN_UNSETTLED_ATTEMPT_PRESERVED",
+  "recorded_utc": "2026-11-13T21:06:31.355845+00:00",
+  "new_dispatches": 9,
+  "new_outcomes": 8,
+  "pending_attempts": [
+    {
+      "cell_id": "Q18-sf1-m6144-n2-on",
+      "attempt_id": "95c77615-b020-4dd3-9427-69bdccb1a72b"
+    }
+  ],
+  "cause": "ExpiredToken in archive object read/write and auditor close",
+  "query_retry_authorized": false,
+  "next_action": "Renew authentication and reconcile exact preserved response; never redispatch pending query",
+  "all_attempts_remain_charged": true,
+  "goal_complete": false
+}

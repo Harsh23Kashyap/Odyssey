@@ -1,12 +1,12 @@
 {
-  "status": "CACHE_POLICY_RECOVERED_NORMAL_OVERHEAD_RESTART_RUNNING",
+  "status": "AWS_TOKEN_EXPIRED_EXACT_PENDING_RESPONSE_PRESERVED",
   "recorded_utc": "2026-11-13T20:08:52.234714+00:00",
   "approval_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
   "focused_tests": 31,
   "focused_result": "PASSED",
   "formal_exec_session": 52572,
   "formal_log": "Q/settled-memory-failure-ee118de1-v1/formal-verification-on-disposition-v1.log",
-  "capture_resumed": true,
+  "capture_resumed": false,
   "remaining": [
     "deployment readback",
     "renew eight existing source bindings",
@@ -63,7 +63,7 @@
   "capture_exec_session": 88210,
   "capture_command": "python/campaign.py overhead",
   "capture_log": "Q/settled-memory-failure-ee118de1-v1/overhead-after-headroom-recovery-v2.log",
-  "new_dispatch_verified": false,
+  "new_dispatch_verified": true,
   "capture_action": "145b4af0f03040b0854388cdbcd69b9d",
   "capture_state": "PAUSED_LOCAL_ARCHIVE_CACHE",
   "new_attempts": 0,
@@ -71,5 +71,14 @@
   "git_compaction_exec_session": 92164,
   "local_cache_policy": "CACHE_WITHIN_POLICY",
   "previous_capture_action": "145b4af0f03040b0854388cdbcd69b9d",
-  "previous_capture_new_attempts": 0
+  "previous_capture_new_attempts": 0,
+  "current_attempt_id": "95c77615-b020-4dd3-9427-69bdccb1a72b",
+  "current_cell_id": "Q18-sf1-m6144-n2-on",
+  "current_outcome_verified": false,
+  "checkpoint_utc": "2026-11-13T20:57:56.944457+00:00",
+  "new_outcomes_verified": 8,
+  "new_conditioning_verified": 2,
+  "new_retained_verified": 1,
+  "new_dispatches": 9,
+  "query_retry_authorized": false
 }

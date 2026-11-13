@@ -1,0 +1,13 @@
+{
+  "status": "LIVE_CAPTURE_CHECKPOINT_NOT_BLOCK_COMPLETE",
+  "checkpoint_utc": "2026-11-13T21:03:34.569661+00:00",
+  "exec_session": 88210,
+  "new_dispatches": 7,
+  "new_outcomes": 7,
+  "cohorts": {
+    "conditioning": 4,
+    "retained": 3
+  },
+  "qualification_eligible_outcomes": 7,
+  "goal_complete": false
+}

@@ -1,0 +1,29 @@
+{
+  "status": "LIVE_OVERHEAD_FIRST_TREATMENT_COMPLETE",
+  "checkpoint_utc": "2026-11-13T21:01:00.740531+00:00",
+  "exec_session": 88210,
+  "completed_treatment": "Q9-sf2-m1769-n1-off",
+  "conditioning": 2,
+  "retained": 3,
+  "qualification_fields_verified": [
+    "query_correct",
+    "trace_complete",
+    "archive_complete",
+    "collector_s3_capture_complete",
+    "platform_join_complete",
+    "identity_complete",
+    "cleanup_success",
+    "benchmark_eligible"
+  ],
+  "attempt_ids": [
+    "666878a5-21cd-4d22-b7ce-c22ca638207c",
+    "b114ba31-437a-4885-9ca6-8d5d921352be",
+    "a63c4ff3-a701-4956-9904-e0b4ed1eb36a",
+    "fb84e59d-d180-4b81-af59-7f2d5cfdb8d9",
+    "95e48e39-8eb0-420e-8cc3-ab793d1b04cc"
+  ],
+  "new_dispatches": 6,
+  "new_outcomes": 5,
+  "full_block_complete": false,
+  "goal_complete": false
+}

@@ -2,6 +2,18 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Capture interruption after nine new dispatches/eight qualifying outcomes: AWS ExpiredToken during archive HEAD/GET and auditor close stopped controller session88210. Pending Q18-sf1-m6144-n2-on attempt95c77615-b020-4dd3-9427-69bdccb1a72b has preserved final invoke response reporting query success/trace complete, but no durable outcome yet. Twelve local artifacts hash-bound and FINAL_INVOKE_RESPONSE reconciliation proof prepared. No query retry or refund authorized; renew authentication then reconcile exact bytes and close auditor state. Current qualifying progress is Q9off2conditioning+3retained, Q18SF1on2conditioning+1retained; full block/goal incomplete.
+
+
+Normal overhead continuation completed Q9-sf2-m1769-n1-off with2conditioning and3retained outcomes. All five passed correctness, full trace/archive/collector, platform, identity, cleanup and eligibility checks with no errors/failures. Controller session88210 advanced to the next dispatch. This closes one treatment, not the overhead block or full research plan.
+
+
+Live overhead progress after storage recovery: Q9-sf2-m1769-n1-off settled two qualifying conditioning outcomes666878a5 andb114ba31, then first retained outcomea63c4ff3-a701-4956-9904-e0b4ed1eb36a. All three are benchmark eligible with no failure; full qualification checks passed. Controller session88210 continues; cell and full block are not yet complete. Conditioning is not counted as retained measurement; whole-plan completion estimate is unchanged.
+
+
+After verified storage recovery, normal overhead continuation in session88210 dispatched Q9-sf2-m1769-n1-off attempt666878a5-21cd-4d22-b7ce-c22ca638207c. Query is awaiting settlement; no successful cohort/timing claimed. Exact Q18 unavailable skips and all approved caps remain in force; reserve data stays denied.
+
+
 Overhead action145b4af0f03040b0854388cdbcd69b9d ended PAUSED_LOCAL_ARCHIVE_CACHE with zero new attempts and unchanged ledger. Disk free space was below the approved48GiB floor. Removed only rebuildable untracked Cargo target outputs and compacted loose Git objects; source, archived evidence, current worker artifacts and reserve preserved. Cache-policy receipt local-cache-policy-after-headroom-recovery-v1.json reports CACHE_WITHIN_POLICY with managed/pinned978663384 bytes and free51735392256 bytes. Floor and16GiB cap unchanged. Restarted normal overhead continuation after the terminal zero-attempt hold, not a query retry; new log overhead-after-headroom-recovery-v2.log. No new dispatch claimed yet.
 
 
