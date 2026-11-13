@@ -1,21 +1,20 @@
 {
-  "status": "Q1_6144_TWO_PARTITION_OFF_COMPLETE_CAPTURE_CONTINUES",
-  "cell_id": "Q1-sf2-m6144-n2-off",
-  "new_conditioning": 3,
+  "status": "Q6_SF10_LOW_MEMORY_TRACING_ON_COMPLETE_CAPTURE_CONTINUES",
+  "cell_id": "Q6-sf10-m1769-n2-on",
+  "new_conditioning": 2,
   "new_retained": 3,
   "qualification_errors": [],
-  "conditioning_process_change_verified": true,
   "latest_record": {
     "record_type": "DISPATCH",
-    "attempt_id": "d041c2c5-f34f-4a70-a2bb-0e1a14c41826",
-    "cell_id": "Q6-sf10-m1769-n2-on",
+    "attempt_id": "d396a8e4-a120-4379-8d97-20600f14e163",
+    "cell_id": "Q9-sf2-m10240-n1-on",
     "cohort": null,
     "qualification": null,
-    "raw_sha256": "4ea9c62fde2aeaf4ca32d3eeb44a3ba8570bcf0050dab65986427fecaf72a0ae"
+    "raw_sha256": "703cb0fe25a7873aebdfd93bc6de6653fec1bde87067df7f1afe392726b40ec6"
   },
   "capture_session": 16732,
   "caps_changed": false,
   "reserve_access": false,
   "full_campaign_complete": false,
-  "verified_utc": "2026-11-13T22:47:09.118476+00:00"
+  "verified_utc": "2026-11-13T23:02:57.049101+00:00"
 }
