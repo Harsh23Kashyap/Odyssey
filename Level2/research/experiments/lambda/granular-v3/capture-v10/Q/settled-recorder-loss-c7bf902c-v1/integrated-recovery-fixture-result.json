@@ -1,0 +1,15 @@
+{
+  "status": "INTEGRATED_CRASH_RECOVERY_FIXTURE_PASSED",
+  "checks": [
+    "exact original crash accepted with fixture-only review",
+    "later append preserves original prefix acceptance",
+    "outcome promotion rejected",
+    "unrelated crash not acknowledged",
+    "changed source identity rejected",
+    "missing review blocks original crash"
+  ],
+  "production_review_issued": false,
+  "dispatch_authorized": false,
+  "source_sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e",
+  "controller_sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c"
+}

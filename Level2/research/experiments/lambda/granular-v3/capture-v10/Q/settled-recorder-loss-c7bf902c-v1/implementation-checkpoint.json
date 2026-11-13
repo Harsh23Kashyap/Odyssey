@@ -1,0 +1,30 @@
+{
+  "status": "CONTROLLER_IMPLEMENTED_PYTHON_VALIDATED_NATIVE_PENDING",
+  "owner_approval_ref": {
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/owner-approval-20261113.json",
+    "bytes": 953,
+    "sha256": "c3737fe31c97d4c0211a126b405f076f7804a7c85efdcea2765c03becb48d0de"
+  },
+  "prefreeze_review_ref": {
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/prefreeze-review-v16.json",
+    "bytes": 11767,
+    "sha256": "64bb2c9294a3d4f443c11ae02a2cdfac5e3d8c2496ac1ac2f76ec8bed0f878fa"
+  },
+  "python_exit_ref": {
+    "path": "evidence/actions/79a51d4333314b3487fc36c32492a6bc/python-tests-exit.json",
+    "bytes": 418,
+    "sha256": "52a78c3463449e27e6de06d10b9682eb44dd869f6b1b436bd3d348bf759a5d40"
+  },
+  "python_stderr_ref": {
+    "path": "evidence/actions/79a51d4333314b3487fc36c32492a6bc/python-tests.stderr.log",
+    "bytes": 158091,
+    "sha256": "674585849e856692be54a6b469092f21414b89707c06a523cf21e85ef804c869"
+  },
+  "integrated_fixture_ref": {
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/integrated-recovery-fixture-result.json",
+    "bytes": 601,
+    "sha256": "83dd1fd777c007d7c2427d266e13cdbaf6fb958725952407c1f42b91119f8c01"
+  },
+  "active_recovery_review_issued": false,
+  "lambda_dispatched": false
+}

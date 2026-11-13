@@ -54,7 +54,15 @@ class Runtime99BridgeTests(unittest.TestCase):
             def copy_rel(rel, source=None):
                 src=(source or repo)/rel
                 dst=root/rel; dst.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(src,dst)
+                if rel == "python/fresh_qualification_budget_policy.py":
+                    pin = q3.EXPECTED_SOURCE_PINS[rel]
+                    archived = repo / "evidence/source/objects" / pin["sha256"]
+                    raw = archived.read_bytes()
+                    if len(raw) != pin["bytes"] or hashlib.sha256(raw).hexdigest() != pin["sha256"]:
+                        raise AssertionError("historical budget policy source changed")
+                    dst.write_bytes(raw)
+                else:
+                    shutil.copyfile(src,dst)
                 return dst
             # The candidate tree models the actual successor bytes while its
             # Q3 replay data comes from the immutable runtime99 freeze below.

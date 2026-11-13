@@ -1,0 +1,239 @@
+{
+  "campaign_admission": false,
+  "freeze_preflight_ref_before_final_parent_mapping_fix": {
+    "bytes": 1027,
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/deterministic-freeze-preflight.json",
+    "sha256": "33061ecea05278f181aa6fc1725596f9ac9979fd4ec9abe60bd9d7bd823db66b"
+  },
+  "owner_approval_ref": {
+    "bytes": 953,
+    "path": "Q/settled-recorder-loss-c7bf902c-v1/owner-approval-20261113.json",
+    "sha256": "c3737fe31c97d4c0211a126b405f076f7804a7c85efdcea2765c03becb48d0de"
+  },
+  "parent": {
+    "bytes": 694,
+    "path": "Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+    "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+  },
+  "previous_review_ref": {
+    "bytes": 9309,
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/parent-test-continuity-fix/prefreeze-review-v13.json",
+    "sha256": "c8fc2f923ce44fbe0a2d585256bd8f97712af38d4723d1a30383fef8859021c5"
+  },
+  "prior_review_ref": {
+    "bytes": 9542,
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/parent-test-continuity-fix/prefreeze-review-v14.json",
+    "sha256": "57ca0434c4bd84619b3e5da9b236ed27b3f717b394191bde2afb6d608330289c"
+  },
+  "python_test_ref_before_final_parent_mapping_fix": {
+    "bytes": 709,
+    "path": "Q/allocation-gate-controller-candidate-v1/readiness-compatibility-successor-v12/full-python-suite-v2.json",
+    "sha256": "c8d192374102b6615b00275c0ddcb528de3174a5cd066fcb46f56267824078b2"
+  },
+  "reviewed_utc": "2026-11-11T08:10:47.117505+00:00",
+  "revision_review": "Exact owner-approved Q18 cap eight to nine, no refunds or shared/global changes, one preserved-crash recovery branch, and exact successor accounting source pins. Historical tests replay original immutable budget-policy bytes; current tests validate the successor. No native source changes. Full Python suite: 920 passed in action79a51d4333314b3487fc36c32492a6bc; native reuse failed separately and fresh native qualification is required before build/admission.",
+  "scope": "Controller-only source successor. Native validation and campaign gates are separate.",
+  "source_patch": {
+    "python/allocation_runtime_continuity.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/ddd31375c3d43bf16fe697bf19bb087421627242a6b00e5a156e1a99bdfc85ef",
+        "bytes": 10241,
+        "path": "python/allocation_runtime_continuity.py",
+        "sha256": "ddd31375c3d43bf16fe697bf19bb087421627242a6b00e5a156e1a99bdfc85ef"
+      },
+      "before": null
+    },
+    "python/campaign.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/826de41598e88c48a0e7e2c22a7a87bc1a87b9d749c6c320595009562f454a2b",
+        "bytes": 148222,
+        "path": "python/campaign.py",
+        "sha256": "826de41598e88c48a0e7e2c22a7a87bc1a87b9d749c6c320595009562f454a2b"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+        "bytes": 143524,
+        "path": "python/campaign.py",
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      }
+    },
+    "python/combined_allocation_qualification.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83",
+        "bytes": 17595,
+        "path": "python/combined_allocation_qualification.py",
+        "sha256": "18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83"
+      },
+      "before": null
+    },
+    "python/controller.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c",
+        "bytes": 219197,
+        "path": "python/controller.py",
+        "sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+        "bytes": 218631,
+        "path": "python/controller.py",
+        "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+      }
+    },
+    "python/expected_failure_accounting.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/d51dacb7c6881ff987ecf4108cd78da8a6ceda75d778df4913d5b23c50219b44",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "d51dacb7c6881ff987ecf4108cd78da8a6ceda75d778df4913d5b23c50219b44"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+      }
+    },
+    "python/expected_fault_accounting.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/6f304d7473b6bdcee1ea9f13509df6e6b5b99af613035ffeb286998b61fa0171",
+        "bytes": 37201,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "6f304d7473b6bdcee1ea9f13509df6e6b5b99af613035ffeb286998b61fa0171"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+        "bytes": 34621,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+      }
+    },
+    "python/fresh_qualification_budget_policy.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe",
+        "bytes": 18859,
+        "path": "python/fresh_qualification_budget_policy.py",
+        "sha256": "a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13",
+        "bytes": 18431,
+        "path": "python/fresh_qualification_budget_policy.py",
+        "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+      }
+    },
+    "python/model_production_adapter/issuer-pins.json": {
+      "after": {
+        "archived_path": "evidence/source/objects/3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829",
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      }
+    },
+    "python/model_production_adapter/population.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97",
+        "bytes": 5011,
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+        "bytes": 4249,
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+      }
+    },
+    "python/model_production_adapter/population_assembler.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d",
+        "bytes": 8047,
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+        "bytes": 6851,
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+      }
+    },
+    "python/q18_crash_recovery.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e",
+        "bytes": 9843,
+        "path": "python/q18_crash_recovery.py",
+        "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
+      },
+      "before": null
+    },
+    "python/runtime99_controller_bridge.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6",
+        "bytes": 34137,
+        "path": "python/runtime99_controller_bridge.py",
+        "sha256": "83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+        "bytes": 32773,
+        "path": "python/runtime99_controller_bridge.py",
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      }
+    },
+    "tests/test_confirmation_population.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3",
+        "bytes": 15659,
+        "path": "tests/test_confirmation_population.py",
+        "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+      },
+      "before": null
+    },
+    "tests/test_q18_crash_recovery.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/8b097895af3d1ab6b76a0b5255e580266cd7d8901a384bd75ab465cb04cbf0ff",
+        "bytes": 3975,
+        "path": "tests/test_q18_crash_recovery.py",
+        "sha256": "8b097895af3d1ab6b76a0b5255e580266cd7d8901a384bd75ab465cb04cbf0ff"
+      },
+      "before": null
+    },
+    "tests/test_readiness_budget_epoch_admission.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/588f0e40fcd04ab2218ada32d3c3b77762094e382efdbad92210d5b8aa2d5033",
+        "bytes": 66698,
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "sha256": "588f0e40fcd04ab2218ada32d3c3b77762094e382efdbad92210d5b8aa2d5033"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef",
+        "bytes": 65655,
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
+      }
+    },
+    "tests/test_runtime99_controller_bridge.py": {
+      "after": {
+        "archived_path": "evidence/source/objects/01276b2e5e290a7a87024965d1d6ec1238d5537ff78e9d126fb93c994814eaa4",
+        "bytes": 54896,
+        "path": "tests/test_runtime99_controller_bridge.py",
+        "sha256": "01276b2e5e290a7a87024965d1d6ec1238d5537ff78e9d126fb93c994814eaa4"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7",
+        "bytes": 54384,
+        "path": "tests/test_runtime99_controller_bridge.py",
+        "sha256": "7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7"
+      }
+    }
+  },
+  "source_plan_sha256_before_final_parent_mapping_fix": "06c3f3f537f0977aab93c8a4f5ff636f90606697571987491fd3204d88979fef",
+  "status": "REVIEWED_COMBINED_ALLOCATION_CONTROLLER_PATCH"
+}

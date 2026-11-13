@@ -535,7 +535,15 @@ class InactiveCapExtensionProductionPatchTests(unittest.TestCase):
                 src = self.workspace_root / rel
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dst)
+            if rel == "python/fresh_qualification_budget_policy.py":
+                pin = source["source_pins"][rel]
+                archived = self.workspace_root / "evidence/source/objects" / pin["sha256"]
+                raw = archived.read_bytes()
+                if len(raw) != pin["bytes"] or hashlib.sha256(raw).hexdigest() != pin["sha256"]:
+                    raise AssertionError("historical budget policy source identity changed")
+                dst.write_bytes(raw)
+            else:
+                shutil.copyfile(src, dst)
         for rel in (
             "python/readiness_budget_epoch_admission.py",
             "python/readiness_cell_cap_extension.py",
@@ -866,7 +874,12 @@ class RuntimeNativeManifestBridgeTests(unittest.TestCase):
 class Source17PredecessorChainTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root = GATE17_ROOT
+        from allocation_runtime_continuity import archived_parent_view, PARENT_CLOSURE_REF
+        from combined_allocation_qualification import read_ref
+        closure = read_ref(GATE17_ROOT, PARENT_CLOSURE_REF)
+        cls._parent_context = archived_parent_view(GATE17_ROOT, closure["refs"])
+        cls.root, _ = cls._parent_context.__enter__()
+        cls.addClassCleanup(cls._parent_context.__exit__, None, None, None)
         cls.gate = load_gate()
         cls.authority16 = json.loads((GATE17_ROOT / (GATE17_BASE + "native-transition-authority-v5.json")).read_text())
         cls.parent_authority = json.loads((GATE17_ROOT / cls.authority16["parent_native_authority"]["path"]).read_text())

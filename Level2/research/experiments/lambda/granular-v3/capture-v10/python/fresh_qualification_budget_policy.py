@@ -256,6 +256,9 @@ def _scan_ledger(root, block, descriptor, order_ids):
                    if cell in approved else descriptor["block_local_cap"])
             for cell in order_ids
         }
+        if block == "overhead":
+            from q18_crash_recovery import approved_caps as q18_caps
+            cell_caps.update(q18_caps(root))
         total = rows = 0
         with os.fdopen(fd, "rb", closefd=False) as stream:
             while True:
@@ -340,6 +343,9 @@ def _validate_ledgers(root, contract):
         for cell in order_ids:
             base_count = descriptor["baseline_dispatches_by_cell"].get(cell, 0)
             cap = base_count + descriptor["additional_per_cell"] if cell in approved else descriptor["block_local_cap"]
+            if block == "overhead":
+                from q18_crash_recovery import approved_caps as q18_caps
+                cap = q18_caps(root).get(cell, cap)
             _need(scanned["counts"].get(cell, 0) <= cap,
                   "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
         state[block] = scanned
@@ -387,7 +393,7 @@ def overlay_allocations(root, config, allocations, policy):
 def approved_cell_caps(root, config):
     """Return only approved absolute cell caps; non-target cells retain their existing limits."""
     contract, _ledgers = _validate(root, config)
-    return {
+    caps = {
         block: {
             cell: contract["ledger_baselines"][block]["baseline_dispatches_by_cell"].get(cell, 0)
                  + contract["ledger_baselines"][block]["additional_per_cell"]
@@ -395,6 +401,9 @@ def approved_cell_caps(root, config):
         }
         for block in ("stress", "calibration", "overhead")
     }
+    from q18_crash_recovery import approved_caps as q18_caps
+    caps["overhead"].update(q18_caps(root))
+    return caps
 
 
 def clear_process_cache_for_tests():

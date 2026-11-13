@@ -3310,6 +3310,9 @@ def reviewed_recorder_capacity_loss(root, config, block, outcome, records):
     root = Path(root).resolve()
     if block == 'reserve':
         return False
+    from q18_crash_recovery import ATTEMPT as q18_attempt, reviewed_crash
+    if block == 'overhead' and outcome.get('attempt_id') == q18_attempt:
+        return reviewed_crash(root, config, block, outcome)
     aid = outcome.get('attempt_id')
     if not isinstance(aid, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}', aid):
         raise ValueError('RECORDER_REVIEW_ATTEMPT_ID')
