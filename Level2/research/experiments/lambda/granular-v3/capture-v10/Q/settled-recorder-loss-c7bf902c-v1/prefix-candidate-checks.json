@@ -1,0 +1,13 @@
+{
+  "status": "PREFIX_PRIMITIVE_CHECKS_PASSED",
+  "checks": [
+    "exact stopped prefix accepted",
+    "ordinary append preserves recovery identity",
+    "mutated prefix rejected",
+    "truncated prefix rejected",
+    "symlink rejected"
+  ],
+  "actual_preserved_evidence_verified": true,
+  "controller_integrated": false,
+  "dispatch_authorized": false
+}
