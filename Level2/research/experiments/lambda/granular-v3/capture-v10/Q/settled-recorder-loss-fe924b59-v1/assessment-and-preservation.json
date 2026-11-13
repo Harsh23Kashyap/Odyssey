@@ -1,0 +1,156 @@
+{
+  "approved_cell_cap": 9,
+  "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+  "available_slots": 3,
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "charged_q18_attempts": 6,
+  "checked_utc": "2026-11-13T10:20:52.040411+00:00",
+  "cloudwatch": {
+    "log_group": "/aws/lambda/harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769",
+    "request_id": "541ccfb6-267a-492b-b6ff-5660ea170c67",
+    "response": {
+      "events": [
+        {
+          "eventId": "40020122016833974915084069635914590879615861814704013312",
+          "ingestionTime": 1794564345887,
+          "logStreamName": "2026/11/13/[1]9e33aaf5c5b94d22a8b8adb0a3a74f41",
+          "message": "START RequestId: 541ccfb6-267a-492b-b6ff-5660ea170c67 Version: 1\n",
+          "timestamp": 1794564336777
+        },
+        {
+          "eventId": "40020124738617625650548093584639477876287567700352434176",
+          "ingestionTime": 1794564467840,
+          "logStreamName": "2026/11/13/[1]9e33aaf5c5b94d22a8b8adb0a3a74f41",
+          "message": "END RequestId: 541ccfb6-267a-492b-b6ff-5660ea170c67\n",
+          "timestamp": 1794564458826
+        },
+        {
+          "eventId": "40020124738617625650548093584639477876287567700352434177",
+          "ingestionTime": 1794564467840,
+          "logStreamName": "2026/11/13/[1]9e33aaf5c5b94d22a8b8adb0a3a74f41",
+          "message": "REPORT RequestId: 541ccfb6-267a-492b-b6ff-5660ea170c67\tDuration: 122047.72 ms\tBilled Duration: 122048 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+          "timestamp": 1794564458826
+        }
+      ],
+      "searchedLogStreams": []
+    }
+  },
+  "dispatch_authorized": false,
+  "dispatch_row_sha256": "d567b5badebbd008bbb139b49d29a3243868ff4a8037ff9af6fb10b08f09bbb9",
+  "failure": {
+    "category": "TELEMETRY_EXTENSION_FAILURE",
+    "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM.",
+    "raw_lambda_payload": {
+      "errorMessage": "RequestId: 541ccfb6-267a-492b-b6ff-5660ea170c67 Error: signal: killed",
+      "errorType": "Extension.Crash"
+    },
+    "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD"
+  },
+  "ledger_archive": {
+    "get_response": {
+      "AcceptRanges": "bytes",
+      "ChecksumSHA256": "vjWy6oCCzPCQd+FakLM7Iho2Kapyjf0GPkp0k+JxDzM=",
+      "ChecksumType": "FULL_OBJECT",
+      "ContentLength": 50179720,
+      "ContentType": "binary/octet-stream",
+      "ETag": "\"5957b267c5928a99c9a94f49c732227e\"",
+      "LastModified": "2026-11-13T10:16:29+00:00",
+      "Metadata": {
+        "sha256": "be35b2ea8082ccf09077e15a90b33b221a3629aa728dfd063e4a7493e2710f33"
+      },
+      "ServerSideEncryption": "AES256"
+    },
+    "remote": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 50179720,
+      "etag": "\"5957b267c5928a99c9a94f49c732227e\"",
+      "key": "engineering/settled-recorder-loss-fe924b59-v1/ledger-prefix/be35b2ea8082ccf09077e15a90b33b221a3629aa728dfd063e4a7493e2710f33/overhead-ledger-prefix.jsonl.gz",
+      "sha256": "be35b2ea8082ccf09077e15a90b33b221a3629aa728dfd063e4a7493e2710f33",
+      "verification": "FULL_GET_GZIP_DECODED_SOURCE_SHA256",
+      "version_id": null
+    },
+    "source": {
+      "bytes": 539007235,
+      "path": "evidence/raw/overhead.jsonl",
+      "sha256": "0b022eabed7c42ea486458f0727f0a3edb2e194bdf4353441b7411a9941a035e"
+    },
+    "upload_response": {
+      "ChecksumSHA256": "vjWy6oCCzPCQd+FakLM7Iho2Kapyjf0GPkp0k+JxDzM=",
+      "ChecksumType": "FULL_OBJECT",
+      "ETag": "\"5957b267c5928a99c9a94f49c732227e\"",
+      "ServerSideEncryption": "AES256"
+    }
+  },
+  "minimum_new_successes_required": 5,
+  "outcome_row_sha256": "a13bc8e6175b264d5791e7ff73ab08f5d568f1339923f190fd0cc10048dbbfa7",
+  "overhead_dispatches_charged": 999,
+  "overhead_outcomes": 999,
+  "partial_objects": [
+    {
+      "bytes": 643,
+      "response": {
+        "AcceptRanges": "bytes",
+        "ChecksumCRC32": "Dpl5QA==",
+        "ChecksumType": "FULL_OBJECT",
+        "ContentLength": 643,
+        "ContentType": "application/octet-stream",
+        "ETag": "\"9e848b81981512033a9bdd548206236b\"",
+        "LastModified": "2026-11-13T10:05:38+00:00",
+        "Metadata": {
+          "sha256": "acc16f00f16c03e9c91fd14f81c78c5525e8c2e82218d93ef49a7262f6b1501a"
+        },
+        "ServerSideEncryption": "AES256"
+      },
+      "sha256": "acc16f00f16c03e9c91fd14f81c78c5525e8c2e82218d93ef49a7262f6b1501a",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "acc16f00f16c03e9c91fd14f81c78c5525e8c2e82218d93ef49a7262f6b1501a",
+        "etag": "\"9e848b81981512033a9bdd548206236b\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n2-off/fe924b59-d1c4-4ecc-8051-3074376e1518/platform/daee1698-89c4-4ecb-b072-149418824abc-541ccfb6-267a-492b-b6ff-5660ea170c67.json",
+        "version_id": null
+      },
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256"
+    },
+    {
+      "bytes": 98728,
+      "response": {
+        "AcceptRanges": "bytes",
+        "ChecksumSHA256": "KXrX+kHCDlZIwiho7JVJ7iJGio1ETKd3r/BJEVwpCOs=",
+        "ChecksumType": "FULL_OBJECT",
+        "ContentLength": 98728,
+        "ContentType": "application/octet-stream",
+        "ETag": "\"ecef16a9abcf31b2be5186fd354a45cc\"",
+        "LastModified": "2026-11-13T10:07:35+00:00",
+        "Metadata": {
+          "sha256": "297ad7fa41c20e5648c22868ec9549ee22468a8d444ca777aff049115c2908eb"
+        },
+        "ServerSideEncryption": "AES256"
+      },
+      "sha256": "297ad7fa41c20e5648c22868ec9549ee22468a8d444ca777aff049115c2908eb",
+      "source": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "declared_sha256": "297ad7fa41c20e5648c22868ec9549ee22468a8d444ca777aff049115c2908eb",
+        "etag": "\"ecef16a9abcf31b2be5186fd354a45cc\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf10-m1769-n2-off/fe924b59-d1c4-4ecc-8051-3074376e1518/pre-collection.json",
+        "version_id": null
+      },
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256"
+    }
+  ],
+  "q18_conditioning_successes": 0,
+  "q18_retained_successes": 0,
+  "qualification": {
+    "archive_complete": false,
+    "benchmark_eligible": false,
+    "failure_identity_complete": true,
+    "identity_complete": false,
+    "missing_worker_observation": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "query_correct": false,
+    "trace_complete": false
+  },
+  "query_invoked_by_this_action": false,
+  "resource_exhaustion_proven_for_extension_crash": false,
+  "status": "SETTLED_SUCCESSOR_EXTENSION_CRASH_EVIDENCE_PRESERVED"
+}

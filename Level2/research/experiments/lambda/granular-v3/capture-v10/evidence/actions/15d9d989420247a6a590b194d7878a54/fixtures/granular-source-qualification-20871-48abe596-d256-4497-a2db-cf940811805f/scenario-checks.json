@@ -1,0 +1,18 @@
+{
+  "additional_input_types_in_separate_fixture": [
+    "int64"
+  ],
+  "corrupt_page": true,
+  "corrupt_page_returned_error": "Parquet error: Arrow: Parquet argument error: External: bad data",
+  "corruption_offset": 4,
+  "exact_typed_values": true,
+  "plain_decode": true,
+  "primitive_input_types_tested": [
+    "decimal128(15,2)",
+    "date32[day]",
+    "float64",
+    "string",
+    "int32"
+  ],
+  "trace_complete_on_query_error": true
+}

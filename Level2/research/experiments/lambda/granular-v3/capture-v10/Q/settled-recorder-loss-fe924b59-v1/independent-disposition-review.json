@@ -1,0 +1,17 @@
+{
+  "status": "INDEPENDENT_FACTUAL_AND_PROTOCOL_REVIEW_COMPLETE_PROPOSAL_REQUIRES_OWNER_APPROVAL",
+  "reviewer": "q18_review_luna",
+  "facts": {
+    "dispatches": 6,
+    "outcomes": 6,
+    "excluded_outcomes": 6,
+    "benchmark_eligible": 0,
+    "engine_memory_failures": 3,
+    "platform_oom": 1,
+    "extension_failures": 2,
+    "cap": 9,
+    "remaining_slots": 3,
+    "minimum_qualifying_successes": 5
+  },
+  "conclusion": "No unchanged-rule route can complete the required control cohort. Extension crashes cannot be labelled resource infeasibility. A separately reported reviewed-unavailable disposition requires explicit protocol/admission approval, preserves all charges and strict sample eligibility, does not impute a pair result, and does not authorize future exceptions."
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "query": "Q6",
+  "scale_factor": 5,
+  "sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+  "input_identity": "85c2edac73de36d3d9e7d42ae2835a7006eb8d76730aeb0d429c33c6ce74c4be",
+  "inputs": [
+    {
+      "table": "customer",
+      "sha256": "ef744c9f0f576db3130f72527cf7de2dcd54621362035438ba09bad700b2c34f",
+      "bytes": 69407059
+    },
+    {
+      "table": "lineitem",
+      "sha256": "1854e9e0e625658f259ade1e4eaadd3f81230aa95be6bd74080524a4ac0eb0f4",
+      "bytes": 1236253866
+    },
+    {
+      "table": "nation",
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "bytes": 2670
+    },
+    {
+      "table": "orders",
+      "sha256": "06c5cdd234ab9266e2ef3422f85045be34e1b25498d4e42bcff440889d9973fc",
+      "bytes": 333421266
+    },
+    {
+      "table": "part",
+      "sha256": "7e490ead0d0131595139d0c7424222c0f50c33f8d994f6fbd374c79470f76194",
+      "bytes": 34487738
+    },
+    {
+      "table": "partsupp",
+      "sha256": "20033177072b8ae1535a57a381a9accdb80f5987481aa9ad2364265e17d8a5a7",
+      "bytes": 236816624
+    },
+    {
+      "table": "region",
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "bytes": 1227
+    },
+    {
+      "table": "supplier",
+      "sha256": "3ec91a737f59637159d20f2573660fd16245e9c975da6b58aadac02fd149a3dd",
+      "bytes": 4490670
+    }
+  ],
+  "columns": [
+    "revenue"
+  ],
+  "column_types": [
+    {
+      "name": "revenue",
+      "native": "DECIMAL(38,4)",
+      "semantic": "decimal"
+    }
+  ],
+  "rows": [
+    {
+      "revenue": {
+        "decimal": "615631377.4171"
+      }
+    }
+  ],
+  "row_count": 1,
+  "order_policy": {
+    "kind": "unordered_multiset",
+    "keys": [],
+    "limit": null
+  },
+  "tie_groups": [],
+  "oracle": {
+    "engine": "DuckDB",
+    "version": "1.5.5",
+    "oracle_sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+    "elapsed_ns": 210100500,
+    "source": "actual_local_execution"
+  },
+  "numeric_policy": {
+    "atol": 1e-06,
+    "rtol": 1e-08,
+    "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+  }
+}

@@ -1,0 +1,86 @@
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling futures-sink v0.3.34
+   Compiling generic-array v0.14.7
+   Compiling slab v0.4.12
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling syn v3.0.6
+   Compiling telemetry-fixed-heap v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap)
+   Compiling telemetry-shared-ring v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring)
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.53.1
+   Compiling futures-util v0.3.34
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling futures-executor v0.3.34
+   Compiling granular-trace v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace)
+   Compiling futures v0.3.34
+warning: method `append` is never used
+   --> src/lib.rs:298:8
+    |
+269 | impl Event {
+    | ---------- method in this implementation
+...
+298 |     fn append(self, out: &mut [u8], offset: &mut usize) {
+    |        ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `contains_key` is never used
+   --> src/lib.rs:466:8
+    |
+390 | impl ArenaMetadataRegistry {
+    | -------------------------- method in this implementation
+...
+466 |     fn contains_key(&self, key: &MetadataKey) -> bool {
+    |        ^^^^^^^^^^^^
+
+warning: method `append` is never used
+   --> src/lib.rs:876:8
+    |
+835 | impl TraceChunkBuffer {
+    | --------------------- method in this implementation
+...
+876 |     fn append(&mut self, event: Event) -> io::Result<()> {
+    |        ^^^^^^
+
+warning: variant `Abandoned` is never constructed
+   --> src/lib.rs:924:5
+    |
+919 | enum WriterPoll {
+    |      ---------- variant in this enum
+...
+924 |     Abandoned,
+    |     ^^^^^^^^^
+
+warning: method `control_storage_bytes` is never used
+    --> src/lib.rs:1758:8
+     |
+1712 | impl MetadataKey {
+     | ---------------- method in this implementation
+...
+1758 |     fn control_storage_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: `granular-trace` (lib) generated 5 warnings
+warning: variant `Abandoned` is never constructed
+   --> src/lib.rs:924:5
+    |
+919 | enum WriterPoll {
+    |      ---------- variant in this enum
+...
+924 |     Abandoned,
+    |     ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `granular-trace` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 4.88s
+     Running unittests src/lib.rs (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/q18-fresh-native-mg1ovbov/debug/deps/granular_trace-c1a0acbdbe78e7fb)
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/0aa71a097f2643409dbb3c0d31c03dc9/input-snapshots/e48eb5bfdaffc9a3fa7f360384a81a790a731428dcc90f84d4672fe598e91e56",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+    "sha256": "e48eb5bfdaffc9a3fa7f360384a81a790a731428dcc90f84d4672fe598e91e56"
+  },
+  {
+    "archived_path": "evidence/actions/0aa71a097f2643409dbb3c0d31c03dc9/input-snapshots/5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/combined-telemetry-allocation-20261111-v1/parent/5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472.json",
+    "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  }
+]

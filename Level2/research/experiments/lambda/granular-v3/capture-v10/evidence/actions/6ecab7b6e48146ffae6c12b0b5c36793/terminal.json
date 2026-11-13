@@ -1,0 +1,113 @@
+{
+  "action_id": "6ecab7b6e48146ffae6c12b0b5c36793",
+  "argv": [
+    "Q/settled-recorder-loss-c7bf902c-v1/activate_reviewed_recovery.py"
+  ],
+  "completed_utc_ns": 1794563530031250000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 70635282000,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/activate_reviewed_recovery.py",
+      "sha256": "92fc4f9efcaa28b3ec44a565b4aedd122ba7a019e4c74470059db42d9ac453be"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/independent-rebind-review.json",
+      "sha256": "8050af066445933c308e270221fda99d3bf158ac96bd7a1edda42e7f4008a24c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/owner-approval-20261113.json",
+      "sha256": "c3737fe31c97d4c0211a126b405f076f7804a7c85efdcea2765c03becb48d0de"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/minimum-recovery-amendment-proposal.json",
+      "sha256": "baf43939a4cfc10a368b4a494b7f8ff465210c4baf339037cfaccd262fdc793e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "7b137f34e573a2baa9dd9a2e4ce2d8ae7144928ed1bf03dc465892e2656f0139"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "28f3e2e9392347038c0beaf0390f693466e25fe86eb103dc0d341aa1bfba7747"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "6dd61a3450b4aa6851f5b0e001546c5a5751078d53dfec1e66611ea7f0b6382d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/q18_crash_recovery.py",
+      "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
+    }
+  ],
+  "operation": "activate-approved-q18-recovery",
+  "outputs": [
+    {
+      "bytes": 3054,
+      "path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "sha256": "cb7a9a730fec51f25a321e91b8269025f4f9dc7da323b488e4fdd7f4ef52477b"
+    },
+    {
+      "bytes": 3060,
+      "path": "evidence/reviews/recorder-capacity-loss/371dc6b5-19c4-4c92-8faa-67af30e9380f.json",
+      "sha256": "203ea66db03993d1bf4cc7df2743220ec0f3acee89a398eba375f28a1deff100"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "sha256": "89a9eae5af663b0d7d83453bb1a333bef18ae418c961d2d7c175f49212e729db"
+    },
+    {
+      "bytes": 3051,
+      "path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "sha256": "4248d3d6c2571d007116b484a3c553f6716a562db4d02c6612a42ac18948c764"
+    },
+    {
+      "bytes": 3061,
+      "path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "sha256": "e69308de9e0883a4eb34c64b66ded29bc2d0ced0cf75ac6fb129a3aac5ea1429"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "sha256": "c295d8e41d20c65cab6c63db94378907636c2d1281082bc8b638e1a584de193d"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "sha256": "b62ea514a931957672f40d9579209522214a12e84f7d24c83737a61745bcafc4"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "sha256": "73a88d37fcd7298788ba0407cdfd8a1bd232a66c343815db42c11a5654c16567"
+    },
+    {
+      "bytes": 1136,
+      "path": "evidence/reviews/q18-settled-extension-recovery.json",
+      "sha256": "2418d8edda047ffa8b9cb128d897cb5669a4c3022cbb9ce84bfeb888ff63c8d3"
+    }
+  ],
+  "result": {
+    "automatic_future_recovery": false,
+    "campaign_admission": false,
+    "existing_review_count": 8,
+    "global_ceiling": 15584,
+    "ledger_sha256_unchanged": "1f914908dce2ab6e19bfc089c14487cf7403efe1657c21200a3654d1decd9150",
+    "new_q18_slots": 5,
+    "prior_q18_dispatches_charged": 4,
+    "q18_cell_cap": 9,
+    "query_invoked": false,
+    "shared_overhead_ceiling": 2291,
+    "status": "EXACT_APPROVED_Q18_RECOVERY_AND_EIGHT_SOURCE_REBINDS_VERIFIED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794563459376222000,
+  "status": "SUCCEEDED",
+  "why": "Apply exact owner-approved Q18 recovery only after strict staged and live evidence checks; preserve every original failure and attempt charge."
+}

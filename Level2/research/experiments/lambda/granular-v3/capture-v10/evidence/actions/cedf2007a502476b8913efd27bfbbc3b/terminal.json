@@ -1,0 +1,63 @@
+{
+  "action_id": "cedf2007a502476b8913efd27bfbbc3b",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/refresh_official_prices.py"
+  ],
+  "completed_utc_ns": 1794562937959845000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 9031646084,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/refresh_official_prices.py",
+      "sha256": "8af38de516c9ae27140db51782ab83ea9b5d9ed62ab5cbb00a6293be6788eed8"
+    }
+  ],
+  "operation": "refresh-official-price-evidence",
+  "outputs": [
+    {
+      "bytes": 3493,
+      "path": "evidence/actions/cedf2007a502476b8913efd27bfbbc3b/retrievals.json",
+      "sha256": "8a56c108e5a5cc7ffc395126bfd42062d80f22b25c29ea30ad87f320ead48dbe"
+    },
+    {
+      "bytes": 743788,
+      "path": "evidence/sources/pricing/regional-price-index.json",
+      "sha256": "ed7a19a7566ffb9a745005d635d3c5c9b1ae18e580665d50ccf7c458e2db3160"
+    },
+    {
+      "bytes": 840018,
+      "path": "evidence/sources/pricing/data-transfer-index.json",
+      "sha256": "d75842a237884bf005f831387bae1d2b30af30d75c6d04a35d14b7138374485b"
+    },
+    {
+      "bytes": 514168,
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json",
+      "sha256": "2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c"
+    },
+    {
+      "bytes": 202963,
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
+      "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602"
+    },
+    {
+      "bytes": 522326,
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
+      "sha256": "54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e"
+    },
+    {
+      "bytes": 1545107,
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSDataTransfer-77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab.json",
+      "sha256": "77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab"
+    }
+  ],
+  "result": {
+    "query_invoked": false,
+    "status": "CURRENT_OFFICIAL_PRICE_BYTES_ARCHIVED_NOT_A_FORECAST"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794562928926815000,
+  "status": "SUCCEEDED",
+  "why": "Refresh changed official AWS price snapshots before normal launch forecast; preserve previous evidence, no source or query change."
+}

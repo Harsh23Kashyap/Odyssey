@@ -1,0 +1,1166 @@
+[
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T01",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-100000-m10240",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+    "format": "ipc",
+    "memory_mb": 10240,
+    "query": "Wipc-100000-m10240",
+    "row_count": 100000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T05",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T13",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T07",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T11",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-10000-m10240",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+    "format": "ipc",
+    "memory_mb": 10240,
+    "query": "Wipc-10000-m10240",
+    "row_count": 10000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T09",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T05",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-100000-m10240",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+    "format": "parquet",
+    "memory_mb": 10240,
+    "query": "Wparquet-100000-m10240",
+    "row_count": 100000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T01",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T09",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T05",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T06",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T11",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T02",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T12",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T01",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T06",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-1000-m1769",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+    "format": "ipc",
+    "memory_mb": 1769,
+    "query": "Wipc-1000-m1769",
+    "row_count": 1000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T03",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T02",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T05",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-10000-m1769",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+    "format": "ipc",
+    "memory_mb": 1769,
+    "query": "Wipc-10000-m1769",
+    "row_count": 10000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T03",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T01",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-100000-m1769",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+    "format": "parquet",
+    "memory_mb": 1769,
+    "query": "Wparquet-100000-m1769",
+    "row_count": 100000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T03",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T02",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T02",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T10",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T09",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T03",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T04",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T03",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-1000-m10240",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+    "format": "parquet",
+    "memory_mb": 10240,
+    "query": "Wparquet-1000-m10240",
+    "row_count": 1000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T13",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T10",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T04",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T06",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T06",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T14",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T11",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T07",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T08",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T04",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T12",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T07",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T02",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T07",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T01",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T07",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T01",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T07",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T05",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T08",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T08",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-100000-m1769",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+    "format": "ipc",
+    "memory_mb": 1769,
+    "query": "Wipc-100000-m1769",
+    "row_count": 100000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T11",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T04",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T14",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T12",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T02",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T14",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T13",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T06",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T06",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T08",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T01",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T04",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T12",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T09",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wipc-1000-m10240",
+    "compression": "none",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+    "format": "ipc",
+    "memory_mb": 10240,
+    "query": "Wipc-1000-m10240",
+    "row_count": 1000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T02",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T11",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T03",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T09",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T09",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T12",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T04",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T14",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T04",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T13",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T08",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T11",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T14",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T11",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T07",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T05",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T09",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T12",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-10000-m1769",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+    "format": "parquet",
+    "memory_mb": 1769,
+    "query": "Wparquet-10000-m1769",
+    "row_count": 10000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T07-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T07",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T07"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-10000-m10240",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+    "format": "parquet",
+    "memory_mb": 10240,
+    "query": "Wparquet-10000-m10240",
+    "row_count": 10000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T03",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T12",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T10",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T05",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T14",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T09-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T09",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T09"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T13",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T10",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T10",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T13",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T13",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T08",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T13-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T13",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T13"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T10",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T06",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T06-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T06",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T06"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf1-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T10",
+    "scale_factor": 1,
+    "target_partitions": 2,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "output",
+    "cell_id": "Wparquet-1000-m1769",
+    "compression": "snappy",
+    "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+    "format": "parquet",
+    "memory_mb": 1769,
+    "query": "Wparquet-1000-m1769",
+    "row_count": 1000,
+    "scale_factor": 1,
+    "separate_fixture_preparation": true,
+    "target_partitions": 1
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T04-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T04",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T04"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T14",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T12-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T12",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T12"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T11-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T11",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T11"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T02-sf1-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T02",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T02"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T01-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T01",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T01"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T10-sf10-m10240-n2",
+    "memory_mb": 10240,
+    "query": "T10",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T10"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T14-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T14",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T14"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T08",
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template_id": "T08"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T03-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "T03",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T03"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T05-sf10-m10240-n1",
+    "memory_mb": 10240,
+    "query": "T05",
+    "scale_factor": 10,
+    "target_partitions": 1,
+    "template_id": "T05"
+  },
+  {
+    "auxiliary_kind": "operator",
+    "cell_id": "T08-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "T08",
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template_id": "T08"
+  }
+]

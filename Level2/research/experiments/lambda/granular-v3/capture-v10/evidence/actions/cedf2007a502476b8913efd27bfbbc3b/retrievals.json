@@ -1,0 +1,86 @@
+[
+  {
+    "bytes": 514168,
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Connection": "close",
+      "Content-Length": "514168",
+      "Content-Type": "application/octet-stream",
+      "Date": "Fri, 13 Nov 2026 09:42:09 GMT",
+      "ETag": "\"a4634e9dd00b2b7de262b092e32161bf\"",
+      "Last-Modified": "Wed, 11 Nov 2026 22:30:21 GMT",
+      "Server": "AmazonS3",
+      "Via": "1.1 1e84d8aad593d115bedca1ef2da41e60.cloudfront.net (CloudFront)",
+      "X-Amz-Cf-Id": "MRli-yKTqF0e8SQfHsYGrhqW3uN5jViKcwd27FGtCabwwNk3nqvKNw==",
+      "X-Amz-Cf-Pop": "JFK52-P9",
+      "X-Cache": "Miss from cloudfront",
+      "x-amz-server-side-encryption": "AES256",
+      "x-amz-version-id": "NiZDMsAlT4aFkqRVxWEQp7dFiofC7Tc_"
+    },
+    "service": "AWSLambda",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
+  },
+  {
+    "bytes": 202963,
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Connection": "close",
+      "Content-Length": "202963",
+      "Content-Type": "application/octet-stream",
+      "Date": "Fri, 13 Nov 2026 09:42:12 GMT",
+      "ETag": "\"485c30ab8f9164c0a39bc89dcfca9f93\"",
+      "Last-Modified": "Wed, 04 Nov 2026 21:35:46 GMT",
+      "Server": "AmazonS3",
+      "Via": "1.1 93a5047483e29b6e88eb9b3ac46c575a.cloudfront.net (CloudFront)",
+      "X-Amz-Cf-Id": "4M8aLdjPCM8d6yZ9FqVFUldIfZ98VaMpejwUi97gXJnLq7fITd4K6w==",
+      "X-Amz-Cf-Pop": "JFK52-P9",
+      "X-Cache": "Miss from cloudfront",
+      "x-amz-server-side-encryption": "AES256",
+      "x-amz-version-id": "V_zibW9WFURQN5KeLkjoXNIzOy8HTE01"
+    },
+    "service": "AmazonCloudWatch",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
+  },
+  {
+    "bytes": 522326,
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Connection": "close",
+      "Content-Length": "522326",
+      "Content-Type": "application/octet-stream",
+      "Date": "Fri, 13 Nov 2026 09:42:13 GMT",
+      "ETag": "\"0135015b2c1699389eb1a87304a9f579\"",
+      "Last-Modified": "Mon, 09 Nov 2026 15:43:27 GMT",
+      "Server": "AmazonS3",
+      "Via": "1.1 983c7b4dc16774878ead1f5daf9bb81e.cloudfront.net (CloudFront)",
+      "X-Amz-Cf-Id": "7Qf_U2UPbacr1i7hSbZCixl5PeJIAMAhXZtCp0shQy3MIKsJxGn6iQ==",
+      "X-Amz-Cf-Pop": "JFK52-P9",
+      "X-Cache": "Miss from cloudfront",
+      "x-amz-server-side-encryption": "AES256",
+      "x-amz-version-id": "UKB0JP8rn9jJTyfEOodyYmKAeL4MMbtt"
+    },
+    "service": "AmazonS3",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
+  },
+  {
+    "bytes": 1545107,
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Connection": "close",
+      "Content-Length": "1545107",
+      "Content-Type": "application/octet-stream",
+      "Date": "Fri, 13 Nov 2026 09:42:15 GMT",
+      "ETag": "\"56988923c165ead36e773d13fc6676e7\"",
+      "Last-Modified": "Wed, 11 Nov 2026 19:20:33 GMT",
+      "Server": "AmazonS3",
+      "Via": "1.1 4b6b5023747759b0047c5cbc8d742cea.cloudfront.net (CloudFront)",
+      "X-Amz-Cf-Id": "afubcRvnxYJPLYauIGFeP6mjB5qxgHb4VaRiZTUrCS0EcPMMvEsvEA==",
+      "X-Amz-Cf-Pop": "JFK52-P9",
+      "X-Cache": "Miss from cloudfront",
+      "x-amz-server-side-encryption": "AES256",
+      "x-amz-version-id": "WWqnQiudfmcRwoJcWPPGpxVrWrkdstcj"
+    },
+    "service": "AWSDataTransfer",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
+  }
+]

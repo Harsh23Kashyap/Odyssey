@@ -1,0 +1,164 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_IMPLEMENTED",
+  "created_utc": "2026-11-13T10:23:05.418080+00:00",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "scope": {
+    "block": "overhead",
+    "cell_id": "Q18-sf10-m1769-n2-off",
+    "new_failure_attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+    "companion_on_cell_unchanged": true,
+    "all_other_cells_and_blocks_unchanged": true
+  },
+  "evidence": {
+    "preservation": {
+      "path": "Q/settled-recorder-loss-fe924b59-v1/assessment-and-preservation.json",
+      "bytes": 6631,
+      "sha256": "6df16025a8b8eeb0e40c0058c77eecf5424863e95ead2e399db04ed78507fb49"
+    },
+    "stopped_action": {
+      "path": "evidence/actions/65e879d1031f406bb8d3dd6b39e815f2/terminal.json",
+      "bytes": 20664,
+      "sha256": "360ba97b46c79a5acd93b553edbfdbed8dd6d0af08dd19587ba59b401038081a"
+    },
+    "approved_cap_amendment": {
+      "path": "Q/settled-recorder-loss-c7bf902c-v1/owner-approval-20261113.json",
+      "bytes": 953,
+      "sha256": "c3737fe31c97d4c0211a126b405f076f7804a7c85efdcea2765c03becb48d0de"
+    }
+  },
+  "settled_rows": [
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "94557ba7-9deb-4b84-9290-33e4e9d036c8",
+      "raw_row_sha256": "ca26bc0fe037278f373a1fbc9737371f390684a8b1ba1e089c34b4b7e5ddc19b",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "94557ba7-9deb-4b84-9290-33e4e9d036c8",
+      "raw_row_sha256": "bf571cc6ede638243dc71d9ed708ee4021c93cf13ca0f6bda7b2f0f5a74de8b1",
+      "cohort": "excluded",
+      "failure_category": "ENGINE_MEMORY_EXHAUSTED",
+      "benchmark_eligible": false
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "raw_row_sha256": "c3c8f7ed42b8e30d2d9447058c70efe33962f6374be47c843e442c30b41a3d6a",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "raw_row_sha256": "cb75ef511794ccfe7654745924df7b3f430b4251dd71bb63120dfbce0cbe110f",
+      "cohort": "excluded",
+      "failure_category": "OOM",
+      "benchmark_eligible": false
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "3d62a7d3-2ab7-4405-bd01-95e660d9be6a",
+      "raw_row_sha256": "984653c7cb68c8e3f7c12e5762f4a82756637d058e72638d110e883c152fad40",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "3d62a7d3-2ab7-4405-bd01-95e660d9be6a",
+      "raw_row_sha256": "b42844d02901b36d21b0c467f68a2d9f2856092670fed0736a5b5603a44cccb8",
+      "cohort": "excluded",
+      "failure_category": "ENGINE_MEMORY_EXHAUSTED",
+      "benchmark_eligible": false
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+      "raw_row_sha256": "cba59bd210233161001e5e8aab3d1e302cc3b62880b7a555149874eecddf9b5d",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+      "raw_row_sha256": "f749d43ae3e3033fd6754490857ca616807445cace7bd072b95b32ca9c17b01f",
+      "cohort": "excluded",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "benchmark_eligible": false
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "6313004f-f9ba-4f37-ba6f-b2e92827c28b",
+      "raw_row_sha256": "6d1233583e120e90dca602596ad96341c85147ed0b508a56dd4a124cd487d870",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "6313004f-f9ba-4f37-ba6f-b2e92827c28b",
+      "raw_row_sha256": "44d90a7796ac2c112d50eefaf068dd3f5d9bbdf75c3db4f5b562567c8b3b7fce",
+      "cohort": "excluded",
+      "failure_category": "ENGINE_MEMORY_EXHAUSTED",
+      "benchmark_eligible": false
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+      "raw_row_sha256": "d567b5badebbd008bbb139b49d29a3243868ff4a8037ff9af6fb10b08f09bbb9",
+      "cohort": null,
+      "failure_category": null,
+      "benchmark_eligible": null
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+      "raw_row_sha256": "a13bc8e6175b264d5791e7ff73ab08f5d568f1339923f190fd0cc10048dbbfa7",
+      "cohort": "excluded",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "benchmark_eligible": false
+    }
+  ],
+  "budget": {
+    "cell_cap_unchanged": 9,
+    "charged_cell_attempts": 6,
+    "available_slots": 3,
+    "conditioning_successes": 0,
+    "retained_successes": 0,
+    "minimum_new_qualifying_successes": 5,
+    "shared_overhead_ceiling_unchanged": 2291,
+    "global_ceiling_unchanged": 15584,
+    "refunds": false,
+    "unused_slots_reallocated": false
+  },
+  "proposed_disposition": "REVIEWED_CAPTURE_UNAVAILABLE",
+  "meaning": "The required control cohort cannot be completed within the approved remaining slots. This is not a claim that the query is physically or universally infeasible, and the extension crashes are not reclassified as OOM.",
+  "proposed_changes": [
+    "After explicit owner approval and root plus independent review, mark only this exact overhead-off cell terminal unavailable and stop spending its remaining slots.",
+    "Retain every original dispatch, outcome, failure, partial artifact and charge. Keep all its timings excluded from benchmark fitting and on/off ratios.",
+    "Record an explicitly unqualified control comparison for this base configuration; report the unavailable control and missing-pair denominator prominently.",
+    "Allow other planned cells to continue after normal gates. Permit later instrument admission only with an explicit approved unavailable-control limitation; never call the original full matched comparison requirement satisfied.",
+    "The on companion and all main, auxiliary, model, confirmation, reserve, archive and cleanup requirements remain unchanged.",
+    "All future unexpected failures still stop for reconciliation and independent review. No automatic future exception or additional attempts are authorized."
+  ],
+  "implementation_touchpoints": [
+    "controller: exact reviewed terminal disposition, evidence-bound skip and no success/infeasibility promotion",
+    "qualification: account this explicit unavailable control separately and suppress its pair ratio/feasibility-change inference",
+    "reporting and admission manifest: declare owner-approved exception and full planned/eligible/unavailable denominators"
+  ],
+  "acceptance_checks": [
+    "All six exact settled pairs and their evidence remain hash-bound.",
+    "No pending invocation exists; no outcome is reclassified or refunded.",
+    "Only Q18-sf10-m1769-n2-off receives this disposition.",
+    "Unknown/resource-infeasible/successful statuses remain distinct.",
+    "Missing, changed, wrong-cell or future-attempt approval rejects.",
+    "Every retained scientific sample still passes original identity, correctness, trace and archive gates."
+  ],
+  "dispatch_authorized": false,
+  "campaign_admission": false
+}

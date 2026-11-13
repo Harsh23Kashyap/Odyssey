@@ -1,0 +1,114 @@
+[
+  {
+    "cell_id": "Q6-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q6",
+    "scale_factor": 10,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q6-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q6",
+    "scale_factor": 10,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q9-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q9",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q18-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q18",
+    "scale_factor": 10,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q6-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q9-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q9",
+    "scale_factor": 10,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q1-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q1",
+    "scale_factor": 10,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q18-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q18",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q9-sf10-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q9",
+    "scale_factor": 10,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q18-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q18",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q1-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q1",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q1-sf1-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q1",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q1-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q1",
+    "scale_factor": 10,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "Q6-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q9-sf1-m1769-n2",
+    "memory_mb": 1769,
+    "query": "Q9",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "Q18-sf10-m1769-n1",
+    "memory_mb": 1769,
+    "query": "Q18",
+    "scale_factor": 10,
+    "target_partitions": 1
+  }
+]

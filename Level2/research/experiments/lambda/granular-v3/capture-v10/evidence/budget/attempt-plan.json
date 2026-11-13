@@ -1,0 +1,54 @@
+{
+  "blocks": {
+    "auxiliary": {
+      "cap": 8,
+      "cells": 124,
+      "maximum_attempts": 992
+    },
+    "calibration": {
+      "cap": 8,
+      "cells": 48,
+      "maximum_attempts": 384
+    },
+    "confirmation": {
+      "cap": 24,
+      "cells": 160,
+      "maximum_attempts": 3840
+    },
+    "discovery": {
+      "cap": 24,
+      "cells": 160,
+      "maximum_attempts": 3840
+    },
+    "faults": {
+      "cap": 1,
+      "cells": 16,
+      "maximum_attempts": 16
+    },
+    "overhead": {
+      "cap": 8,
+      "cells": 320,
+      "maximum_attempts": 2560
+    },
+    "readiness": {
+      "cap": 2,
+      "cells": 40,
+      "maximum_attempts": 80
+    },
+    "reserve": {
+      "cap": 24,
+      "cells": 160,
+      "maximum_attempts": 3840
+    },
+    "stress": {
+      "cap": 2,
+      "cells": 16,
+      "maximum_attempts": 32
+    }
+  },
+  "hard_dollar_ceiling": null,
+  "maximum_attempts": 15584,
+  "required_before_launch": "Timestamped price/rate/storage/request forecast with source links; no actual cost claimed.",
+  "schema_version": 3,
+  "status": "FINITE_REQUEST_PLAN_NOT_COST_FORECAST"
+}

@@ -8,7 +8,7 @@
   "cell_declared_infeasible": false,
   "cell_id": "Q3-sf10-m10240-n1-on",
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "controller_sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+  "controller_sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c",
   "decision": "ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS",
   "evidence_refs": {
     "artifact_index": {
@@ -49,11 +49,11 @@
   },
   "reviewed_by": [
     "root",
-    "recorder_timeout_review"
+    "q18_review_luna"
   ],
-  "reviewed_utc": "2026-11-10T18:27:17.844723+00:00",
+  "reviewed_utc": "2026-11-13T09:51:33.419748+00:00",
   "schema_version": 1,
-  "source_freeze_sha256": "31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b",
+  "source_freeze_sha256": "7b137f34e573a2baa9dd9a2e4ce2d8ae7144928ed1bf03dc465892e2656f0139",
   "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
   "trace_promoted": false
 }

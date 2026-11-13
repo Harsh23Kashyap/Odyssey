@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-11-11T08:40:02.521583+00:00",
+  "created_utc": "2026-11-13T09:42:57.252165+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 54243221504,
+  "local_disk_free_bytes_at_forecast": 56967192576,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1018,33 +1018,33 @@
   },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-11-11T08:39:59.861691+00:00",
+    "checked_at_utc": "2026-11-13T09:42:41.598868+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "e1b14fdc1d22c1d8a84aeb4472f559d0e0ab399675f9c43077c743ae2f895156"
+    "sha256": "f669afa0a6257709ffa5a373e7393baa083f547cef7a3d92b72f7c1353bcc335"
   },
   "price_sources": [
     {
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AWSLambda-294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2.json",
-      "publication_date": "2026-10-30T23:42:55Z",
-      "sha256": "294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json",
+      "publication_date": "2026-11-11T22:30:04Z",
+      "sha256": "2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
       "publication_date": "2026-11-04T21:35:32Z",
       "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
       "publication_date": "2026-11-09T15:43:10Z",
       "sha256": "54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/AWSDataTransfer-172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff.json",
-      "publication_date": "2026-11-10T23:29:36Z",
-      "sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSDataTransfer-77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab.json",
+      "publication_date": "2026-11-11T19:19:41Z",
+      "sha256": "77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
     }
   ],

@@ -1,0 +1,24 @@
+{
+  "active_identities": {
+    "build": "28f3e2e9392347038c0beaf0390f693466e25fe86eb103dc0d341aa1bfba7747",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c",
+    "deployment": "6dd61a3450b4aa6851f5b0e001546c5a5751078d53dfec1e66611ea7f0b6382d",
+    "freeze": "7b137f34e573a2baa9dd9a2e4ce2d8ae7144928ed1bf03dc465892e2656f0139"
+  },
+  "approval_sha256": "c3737fe31c97d4c0211a126b405f076f7804a7c85efdcea2765c03becb48d0de",
+  "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+  "automatic_future_recovery": false,
+  "budget_refunded": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "rationale": "Exact owner-approved settled-crash recovery; original outcome remains excluded and charged. Ordinary dispatch still requires all campaign gates and remaining budgets.",
+  "reviewed_by": [
+    "root",
+    "q18_review_luna"
+  ],
+  "reviewed_utc": "2026-11-13T09:51:33.419748+00:00",
+  "schema_version": 1,
+  "status": "REVIEWED_EXACT_SETTLED_EXTENSION_CRASH",
+  "trace_promoted": false
+}

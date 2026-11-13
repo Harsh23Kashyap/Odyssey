@@ -1,0 +1,37 @@
+{
+  "action_id": "8972e4485a5245d8a9054042bbf2bff4",
+  "argv": [
+    "Q/settled-recorder-loss-c7bf902c-v1/preserve_successor_failure.py"
+  ],
+  "completed_utc_ns": 1794565252042692000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 271336827208,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-c7bf902c-v1/preserve_successor_failure.py",
+      "sha256": "bed3d52e5144a34aa69148e81aad437afed5e6cac87ecad0849912fdf71d3a07"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/65e879d1031f406bb8d3dd6b39e815f2/terminal.json",
+      "sha256": "360ba97b46c79a5acd93b553edbfdbed8dd6d0af08dd19587ba59b401038081a"
+    }
+  ],
+  "operation": "preserve-settled-successor-extension-crash",
+  "outputs": [
+    {
+      "bytes": 6631,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/assessment-and-preservation.json",
+      "sha256": "6df16025a8b8eeb0e40c0058c77eecf5424863e95ead2e399db04ed78507fb49"
+    }
+  ],
+  "result": {
+    "dispatch_authorized": false,
+    "query_invoked": false,
+    "status": "SETTLED_SUCCESSOR_EXTENSION_CRASH_EVIDENCE_PRESERVED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794564980705801000,
+  "status": "SUCCEEDED",
+  "why": "Preserve independently verified remote partial objects, the exact stopped ledger and correlated CloudWatch report; do not retry or reclassify the crash."
+}

@@ -1,0 +1,1825 @@
+{
+  "schema_version": 3,
+  "query": "Q18",
+  "scale_factor": 5,
+  "sql_sha256": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e",
+  "input_identity": "85c2edac73de36d3d9e7d42ae2835a7006eb8d76730aeb0d429c33c6ce74c4be",
+  "inputs": [
+    {
+      "table": "customer",
+      "sha256": "ef744c9f0f576db3130f72527cf7de2dcd54621362035438ba09bad700b2c34f",
+      "bytes": 69407059
+    },
+    {
+      "table": "lineitem",
+      "sha256": "1854e9e0e625658f259ade1e4eaadd3f81230aa95be6bd74080524a4ac0eb0f4",
+      "bytes": 1236253866
+    },
+    {
+      "table": "nation",
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "bytes": 2670
+    },
+    {
+      "table": "orders",
+      "sha256": "06c5cdd234ab9266e2ef3422f85045be34e1b25498d4e42bcff440889d9973fc",
+      "bytes": 333421266
+    },
+    {
+      "table": "part",
+      "sha256": "7e490ead0d0131595139d0c7424222c0f50c33f8d994f6fbd374c79470f76194",
+      "bytes": 34487738
+    },
+    {
+      "table": "partsupp",
+      "sha256": "20033177072b8ae1535a57a381a9accdb80f5987481aa9ad2364265e17d8a5a7",
+      "bytes": 236816624
+    },
+    {
+      "table": "region",
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "bytes": 1227
+    },
+    {
+      "table": "supplier",
+      "sha256": "3ec91a737f59637159d20f2573660fd16245e9c975da6b58aadac02fd149a3dd",
+      "bytes": 4490670
+    }
+  ],
+  "columns": [
+    "c_name",
+    "c_custkey",
+    "o_orderkey",
+    "o_orderdate",
+    "o_totalprice",
+    "sum_qty"
+  ],
+  "column_types": [
+    {
+      "name": "c_name",
+      "native": "VARCHAR",
+      "semantic": "string"
+    },
+    {
+      "name": "c_custkey",
+      "native": "BIGINT",
+      "semantic": "integral"
+    },
+    {
+      "name": "o_orderkey",
+      "native": "BIGINT",
+      "semantic": "integral"
+    },
+    {
+      "name": "o_orderdate",
+      "native": "DATE",
+      "semantic": "temporal"
+    },
+    {
+      "name": "o_totalprice",
+      "native": "DECIMAL(15,2)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "sum_qty",
+      "native": "DECIMAL(38,2)",
+      "semantic": "decimal"
+    }
+  ],
+  "rows": [
+    {
+      "c_name": "Customer#000333941",
+      "c_custkey": 333941,
+      "o_orderkey": 2199712,
+      "o_orderdate": "1996-09-30",
+      "o_totalprice": {
+        "decimal": "569370.40"
+      },
+      "sum_qty": {
+        "decimal": "327.00"
+      }
+    },
+    {
+      "c_name": "Customer#000654188",
+      "c_custkey": 654188,
+      "o_orderkey": 28077922,
+      "o_orderdate": "1996-10-27",
+      "o_totalprice": {
+        "decimal": "537859.01"
+      },
+      "sum_qty": {
+        "decimal": "319.00"
+      }
+    },
+    {
+      "c_name": "Customer#000183092",
+      "c_custkey": 183092,
+      "o_orderkey": 4806726,
+      "o_orderdate": "1995-01-17",
+      "o_totalprice": {
+        "decimal": "537776.40"
+      },
+      "sum_qty": {
+        "decimal": "328.00"
+      }
+    },
+    {
+      "c_name": "Customer#000151676",
+      "c_custkey": 151676,
+      "o_orderkey": 25243237,
+      "o_orderdate": "1996-06-30",
+      "o_totalprice": {
+        "decimal": "535367.43"
+      },
+      "sum_qty": {
+        "decimal": "315.00"
+      }
+    },
+    {
+      "c_name": "Customer#000106226",
+      "c_custkey": 106226,
+      "o_orderkey": 23245603,
+      "o_orderdate": "1994-11-22",
+      "o_totalprice": {
+        "decimal": "531353.33"
+      },
+      "sum_qty": {
+        "decimal": "321.00"
+      }
+    },
+    {
+      "c_name": "Customer#000589589",
+      "c_custkey": 589589,
+      "o_orderkey": 2869152,
+      "o_orderdate": "1996-06-20",
+      "o_totalprice": {
+        "decimal": "530051.13"
+      },
+      "sum_qty": {
+        "decimal": "317.00"
+      }
+    },
+    {
+      "c_name": "Customer#000063100",
+      "c_custkey": 63100,
+      "o_orderkey": 23861472,
+      "o_orderdate": "1997-10-30",
+      "o_totalprice": {
+        "decimal": "529490.09"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000735983",
+      "c_custkey": 735983,
+      "o_orderkey": 1263015,
+      "o_orderdate": "1997-02-02",
+      "o_totalprice": {
+        "decimal": "524707.98"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000101929",
+      "c_custkey": 101929,
+      "o_orderkey": 20324257,
+      "o_orderdate": "1996-09-10",
+      "o_totalprice": {
+        "decimal": "510891.36"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000599941",
+      "c_custkey": 599941,
+      "o_orderkey": 1544643,
+      "o_orderdate": "1997-09-20",
+      "o_totalprice": {
+        "decimal": "510599.85"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000240430",
+      "c_custkey": 240430,
+      "o_orderkey": 12809282,
+      "o_orderdate": "1994-05-21",
+      "o_totalprice": {
+        "decimal": "497945.17"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000285827",
+      "c_custkey": 285827,
+      "o_orderkey": 21213895,
+      "o_orderdate": "1992-01-03",
+      "o_totalprice": {
+        "decimal": "497620.21"
+      },
+      "sum_qty": {
+        "decimal": "327.00"
+      }
+    },
+    {
+      "c_name": "Customer#000322405",
+      "c_custkey": 322405,
+      "o_orderkey": 28184576,
+      "o_orderdate": "1994-01-29",
+      "o_totalprice": {
+        "decimal": "490162.51"
+      },
+      "sum_qty": {
+        "decimal": "324.00"
+      }
+    },
+    {
+      "c_name": "Customer#000162148",
+      "c_custkey": 162148,
+      "o_orderkey": 26465922,
+      "o_orderdate": "1996-11-04",
+      "o_totalprice": {
+        "decimal": "488305.85"
+      },
+      "sum_qty": {
+        "decimal": "331.00"
+      }
+    },
+    {
+      "c_name": "Customer#000241295",
+      "c_custkey": 241295,
+      "o_orderkey": 20649506,
+      "o_orderdate": "1995-06-20",
+      "o_totalprice": {
+        "decimal": "487395.74"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000032746",
+      "c_custkey": 32746,
+      "o_orderkey": 7549735,
+      "o_orderdate": "1994-06-30",
+      "o_totalprice": {
+        "decimal": "487128.68"
+      },
+      "sum_qty": {
+        "decimal": "315.00"
+      }
+    },
+    {
+      "c_name": "Customer#000570238",
+      "c_custkey": 570238,
+      "o_orderkey": 29122912,
+      "o_orderdate": "1996-05-08",
+      "o_totalprice": {
+        "decimal": "484895.94"
+      },
+      "sum_qty": {
+        "decimal": "323.00"
+      }
+    },
+    {
+      "c_name": "Customer#000573067",
+      "c_custkey": 573067,
+      "o_orderkey": 20662370,
+      "o_orderdate": "1992-07-22",
+      "o_totalprice": {
+        "decimal": "484564.94"
+      },
+      "sum_qty": {
+        "decimal": "315.00"
+      }
+    },
+    {
+      "c_name": "Customer#000203623",
+      "c_custkey": 203623,
+      "o_orderkey": 19628135,
+      "o_orderdate": "1992-01-03",
+      "o_totalprice": {
+        "decimal": "479390.13"
+      },
+      "sum_qty": {
+        "decimal": "315.00"
+      }
+    },
+    {
+      "c_name": "Customer#000362798",
+      "c_custkey": 362798,
+      "o_orderkey": 9506693,
+      "o_orderdate": "1993-07-20",
+      "o_totalprice": {
+        "decimal": "476270.01"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000315599",
+      "c_custkey": 315599,
+      "o_orderkey": 12378086,
+      "o_orderdate": "1995-03-13",
+      "o_totalprice": {
+        "decimal": "474997.62"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000043973",
+      "c_custkey": 43973,
+      "o_orderkey": 10805828,
+      "o_orderdate": "1997-07-29",
+      "o_totalprice": {
+        "decimal": "474883.92"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000078095",
+      "c_custkey": 78095,
+      "o_orderkey": 3767271,
+      "o_orderdate": "1996-08-07",
+      "o_totalprice": {
+        "decimal": "472630.38"
+      },
+      "sum_qty": {
+        "decimal": "318.00"
+      }
+    },
+    {
+      "c_name": "Customer#000176632",
+      "c_custkey": 176632,
+      "o_orderkey": 22017989,
+      "o_orderdate": "1996-06-17",
+      "o_totalprice": {
+        "decimal": "472316.64"
+      },
+      "sum_qty": {
+        "decimal": "318.00"
+      }
+    },
+    {
+      "c_name": "Customer#000634321",
+      "c_custkey": 634321,
+      "o_orderkey": 4702759,
+      "o_orderdate": "1994-11-07",
+      "o_totalprice": {
+        "decimal": "472278.80"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000083545",
+      "c_custkey": 83545,
+      "o_orderkey": 17366275,
+      "o_orderdate": "1998-01-14",
+      "o_totalprice": {
+        "decimal": "469262.21"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000448003",
+      "c_custkey": 448003,
+      "o_orderkey": 24923202,
+      "o_orderdate": "1993-10-04",
+      "o_totalprice": {
+        "decimal": "467627.20"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000194737",
+      "c_custkey": 194737,
+      "o_orderkey": 21135524,
+      "o_orderdate": "1992-11-22",
+      "o_totalprice": {
+        "decimal": "464145.35"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000054701",
+      "c_custkey": 54701,
+      "o_orderkey": 10612710,
+      "o_orderdate": "1995-02-05",
+      "o_totalprice": {
+        "decimal": "463278.08"
+      },
+      "sum_qty": {
+        "decimal": "319.00"
+      }
+    },
+    {
+      "c_name": "Customer#000426865",
+      "c_custkey": 426865,
+      "o_orderkey": 15071267,
+      "o_orderdate": "1994-10-22",
+      "o_totalprice": {
+        "decimal": "459997.40"
+      },
+      "sum_qty": {
+        "decimal": "317.00"
+      }
+    },
+    {
+      "c_name": "Customer#000557815",
+      "c_custkey": 557815,
+      "o_orderkey": 13165024,
+      "o_orderdate": "1992-06-29",
+      "o_totalprice": {
+        "decimal": "459392.25"
+      },
+      "sum_qty": {
+        "decimal": "318.00"
+      }
+    },
+    {
+      "c_name": "Customer#000540904",
+      "c_custkey": 540904,
+      "o_orderkey": 8075589,
+      "o_orderdate": "1996-08-23",
+      "o_totalprice": {
+        "decimal": "458289.03"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000590281",
+      "c_custkey": 590281,
+      "o_orderkey": 19217698,
+      "o_orderdate": "1993-03-26",
+      "o_totalprice": {
+        "decimal": "456992.59"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000640600",
+      "c_custkey": 640600,
+      "o_orderkey": 4722021,
+      "o_orderdate": "1994-04-07",
+      "o_totalprice": {
+        "decimal": "456688.76"
+      },
+      "sum_qty": {
+        "decimal": "323.00"
+      }
+    },
+    {
+      "c_name": "Customer#000054910",
+      "c_custkey": 54910,
+      "o_orderkey": 10408580,
+      "o_orderdate": "1994-09-03",
+      "o_totalprice": {
+        "decimal": "454492.85"
+      },
+      "sum_qty": {
+        "decimal": "320.00"
+      }
+    },
+    {
+      "c_name": "Customer#000654121",
+      "c_custkey": 654121,
+      "o_orderkey": 26977863,
+      "o_orderdate": "1997-06-22",
+      "o_totalprice": {
+        "decimal": "452826.25"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000012440",
+      "c_custkey": 12440,
+      "o_orderkey": 29326886,
+      "o_orderdate": "1994-04-29",
+      "o_totalprice": {
+        "decimal": "452823.25"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000604915",
+      "c_custkey": 604915,
+      "o_orderkey": 12314084,
+      "o_orderdate": "1994-05-16",
+      "o_totalprice": {
+        "decimal": "449481.04"
+      },
+      "sum_qty": {
+        "decimal": "325.00"
+      }
+    },
+    {
+      "c_name": "Customer#000481543",
+      "c_custkey": 481543,
+      "o_orderkey": 13683589,
+      "o_orderdate": "1995-06-08",
+      "o_totalprice": {
+        "decimal": "448910.84"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000723082",
+      "c_custkey": 723082,
+      "o_orderkey": 3043270,
+      "o_orderdate": "1997-02-12",
+      "o_totalprice": {
+        "decimal": "447401.41"
+      },
+      "sum_qty": {
+        "decimal": "317.00"
+      }
+    },
+    {
+      "c_name": "Customer#000004391",
+      "c_custkey": 4391,
+      "o_orderkey": 29294434,
+      "o_orderdate": "1993-01-05",
+      "o_totalprice": {
+        "decimal": "446340.37"
+      },
+      "sum_qty": {
+        "decimal": "322.00"
+      }
+    },
+    {
+      "c_name": "Customer#000072427",
+      "c_custkey": 72427,
+      "o_orderkey": 11599171,
+      "o_orderdate": "1998-03-22",
+      "o_totalprice": {
+        "decimal": "439745.57"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000581704",
+      "c_custkey": 581704,
+      "o_orderkey": 11141606,
+      "o_orderdate": "1997-09-28",
+      "o_totalprice": {
+        "decimal": "438089.37"
+      },
+      "sum_qty": {
+        "decimal": "325.00"
+      }
+    },
+    {
+      "c_name": "Customer#000090812",
+      "c_custkey": 90812,
+      "o_orderkey": 17457767,
+      "o_orderdate": "1993-06-05",
+      "o_totalprice": {
+        "decimal": "438072.13"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000690149",
+      "c_custkey": 690149,
+      "o_orderkey": 13837220,
+      "o_orderdate": "1994-09-07",
+      "o_totalprice": {
+        "decimal": "437824.87"
+      },
+      "sum_qty": {
+        "decimal": "316.00"
+      }
+    },
+    {
+      "c_name": "Customer#000553163",
+      "c_custkey": 553163,
+      "o_orderkey": 23906277,
+      "o_orderdate": "1997-03-20",
+      "o_totalprice": {
+        "decimal": "427245.78"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000516373",
+      "c_custkey": 516373,
+      "o_orderkey": 7062629,
+      "o_orderdate": "1992-06-27",
+      "o_totalprice": {
+        "decimal": "426913.52"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000490729",
+      "c_custkey": 490729,
+      "o_orderkey": 20971013,
+      "o_orderdate": "1997-08-12",
+      "o_totalprice": {
+        "decimal": "426392.79"
+      },
+      "sum_qty": {
+        "decimal": "322.00"
+      }
+    },
+    {
+      "c_name": "Customer#000032179",
+      "c_custkey": 32179,
+      "o_orderkey": 7235014,
+      "o_orderdate": "1998-03-09",
+      "o_totalprice": {
+        "decimal": "423747.67"
+      },
+      "sum_qty": {
+        "decimal": "323.00"
+      }
+    },
+    {
+      "c_name": "Customer#000672914",
+      "c_custkey": 672914,
+      "o_orderkey": 18449123,
+      "o_orderdate": "1993-09-30",
+      "o_totalprice": {
+        "decimal": "418693.23"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000321518",
+      "c_custkey": 321518,
+      "o_orderkey": 24378656,
+      "o_orderdate": "1996-01-17",
+      "o_totalprice": {
+        "decimal": "408434.88"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000332698",
+      "c_custkey": 332698,
+      "o_orderkey": 7810823,
+      "o_orderdate": "1998-01-05",
+      "o_totalprice": {
+        "decimal": "407757.94"
+      },
+      "sum_qty": {
+        "decimal": "324.00"
+      }
+    },
+    {
+      "c_name": "Customer#000512633",
+      "c_custkey": 512633,
+      "o_orderkey": 26471747,
+      "o_orderdate": "1996-06-16",
+      "o_totalprice": {
+        "decimal": "398375.89"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    },
+    {
+      "c_name": "Customer#000722642",
+      "c_custkey": 722642,
+      "o_orderkey": 17927718,
+      "o_orderdate": "1996-08-27",
+      "o_totalprice": {
+        "decimal": "394475.30"
+      },
+      "sum_qty": {
+        "decimal": "314.00"
+      }
+    },
+    {
+      "c_name": "Customer#000744422",
+      "c_custkey": 744422,
+      "o_orderkey": 2942469,
+      "o_orderdate": "1992-05-31",
+      "o_totalprice": {
+        "decimal": "361204.68"
+      },
+      "sum_qty": {
+        "decimal": "313.00"
+      }
+    }
+  ],
+  "row_count": 55,
+  "order_policy": {
+    "kind": "ordered_ties",
+    "keys": [
+      [
+        "o_totalprice",
+        "desc"
+      ],
+      [
+        "o_orderdate",
+        "asc"
+      ]
+    ],
+    "limit": 100
+  },
+  "tie_groups": [
+    {
+      "start": 0,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000333941",
+          "c_custkey": 333941,
+          "o_orderkey": 2199712,
+          "o_orderdate": "1996-09-30",
+          "o_totalprice": {
+            "decimal": "569370.40"
+          },
+          "sum_qty": {
+            "decimal": "327.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 1,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000654188",
+          "c_custkey": 654188,
+          "o_orderkey": 28077922,
+          "o_orderdate": "1996-10-27",
+          "o_totalprice": {
+            "decimal": "537859.01"
+          },
+          "sum_qty": {
+            "decimal": "319.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 2,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000183092",
+          "c_custkey": 183092,
+          "o_orderkey": 4806726,
+          "o_orderdate": "1995-01-17",
+          "o_totalprice": {
+            "decimal": "537776.40"
+          },
+          "sum_qty": {
+            "decimal": "328.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 3,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000151676",
+          "c_custkey": 151676,
+          "o_orderkey": 25243237,
+          "o_orderdate": "1996-06-30",
+          "o_totalprice": {
+            "decimal": "535367.43"
+          },
+          "sum_qty": {
+            "decimal": "315.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 4,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000106226",
+          "c_custkey": 106226,
+          "o_orderkey": 23245603,
+          "o_orderdate": "1994-11-22",
+          "o_totalprice": {
+            "decimal": "531353.33"
+          },
+          "sum_qty": {
+            "decimal": "321.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 5,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000589589",
+          "c_custkey": 589589,
+          "o_orderkey": 2869152,
+          "o_orderdate": "1996-06-20",
+          "o_totalprice": {
+            "decimal": "530051.13"
+          },
+          "sum_qty": {
+            "decimal": "317.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 6,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000063100",
+          "c_custkey": 63100,
+          "o_orderkey": 23861472,
+          "o_orderdate": "1997-10-30",
+          "o_totalprice": {
+            "decimal": "529490.09"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 7,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000735983",
+          "c_custkey": 735983,
+          "o_orderkey": 1263015,
+          "o_orderdate": "1997-02-02",
+          "o_totalprice": {
+            "decimal": "524707.98"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 8,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000101929",
+          "c_custkey": 101929,
+          "o_orderkey": 20324257,
+          "o_orderdate": "1996-09-10",
+          "o_totalprice": {
+            "decimal": "510891.36"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 9,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000599941",
+          "c_custkey": 599941,
+          "o_orderkey": 1544643,
+          "o_orderdate": "1997-09-20",
+          "o_totalprice": {
+            "decimal": "510599.85"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 10,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000240430",
+          "c_custkey": 240430,
+          "o_orderkey": 12809282,
+          "o_orderdate": "1994-05-21",
+          "o_totalprice": {
+            "decimal": "497945.17"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 11,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000285827",
+          "c_custkey": 285827,
+          "o_orderkey": 21213895,
+          "o_orderdate": "1992-01-03",
+          "o_totalprice": {
+            "decimal": "497620.21"
+          },
+          "sum_qty": {
+            "decimal": "327.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 12,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000322405",
+          "c_custkey": 322405,
+          "o_orderkey": 28184576,
+          "o_orderdate": "1994-01-29",
+          "o_totalprice": {
+            "decimal": "490162.51"
+          },
+          "sum_qty": {
+            "decimal": "324.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 13,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000162148",
+          "c_custkey": 162148,
+          "o_orderkey": 26465922,
+          "o_orderdate": "1996-11-04",
+          "o_totalprice": {
+            "decimal": "488305.85"
+          },
+          "sum_qty": {
+            "decimal": "331.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 14,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000241295",
+          "c_custkey": 241295,
+          "o_orderkey": 20649506,
+          "o_orderdate": "1995-06-20",
+          "o_totalprice": {
+            "decimal": "487395.74"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 15,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000032746",
+          "c_custkey": 32746,
+          "o_orderkey": 7549735,
+          "o_orderdate": "1994-06-30",
+          "o_totalprice": {
+            "decimal": "487128.68"
+          },
+          "sum_qty": {
+            "decimal": "315.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 16,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000570238",
+          "c_custkey": 570238,
+          "o_orderkey": 29122912,
+          "o_orderdate": "1996-05-08",
+          "o_totalprice": {
+            "decimal": "484895.94"
+          },
+          "sum_qty": {
+            "decimal": "323.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 17,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000573067",
+          "c_custkey": 573067,
+          "o_orderkey": 20662370,
+          "o_orderdate": "1992-07-22",
+          "o_totalprice": {
+            "decimal": "484564.94"
+          },
+          "sum_qty": {
+            "decimal": "315.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 18,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000203623",
+          "c_custkey": 203623,
+          "o_orderkey": 19628135,
+          "o_orderdate": "1992-01-03",
+          "o_totalprice": {
+            "decimal": "479390.13"
+          },
+          "sum_qty": {
+            "decimal": "315.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 19,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000362798",
+          "c_custkey": 362798,
+          "o_orderkey": 9506693,
+          "o_orderdate": "1993-07-20",
+          "o_totalprice": {
+            "decimal": "476270.01"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 20,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000315599",
+          "c_custkey": 315599,
+          "o_orderkey": 12378086,
+          "o_orderdate": "1995-03-13",
+          "o_totalprice": {
+            "decimal": "474997.62"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 21,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000043973",
+          "c_custkey": 43973,
+          "o_orderkey": 10805828,
+          "o_orderdate": "1997-07-29",
+          "o_totalprice": {
+            "decimal": "474883.92"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 22,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000078095",
+          "c_custkey": 78095,
+          "o_orderkey": 3767271,
+          "o_orderdate": "1996-08-07",
+          "o_totalprice": {
+            "decimal": "472630.38"
+          },
+          "sum_qty": {
+            "decimal": "318.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 23,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000176632",
+          "c_custkey": 176632,
+          "o_orderkey": 22017989,
+          "o_orderdate": "1996-06-17",
+          "o_totalprice": {
+            "decimal": "472316.64"
+          },
+          "sum_qty": {
+            "decimal": "318.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 24,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000634321",
+          "c_custkey": 634321,
+          "o_orderkey": 4702759,
+          "o_orderdate": "1994-11-07",
+          "o_totalprice": {
+            "decimal": "472278.80"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 25,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000083545",
+          "c_custkey": 83545,
+          "o_orderkey": 17366275,
+          "o_orderdate": "1998-01-14",
+          "o_totalprice": {
+            "decimal": "469262.21"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 26,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000448003",
+          "c_custkey": 448003,
+          "o_orderkey": 24923202,
+          "o_orderdate": "1993-10-04",
+          "o_totalprice": {
+            "decimal": "467627.20"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 27,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000194737",
+          "c_custkey": 194737,
+          "o_orderkey": 21135524,
+          "o_orderdate": "1992-11-22",
+          "o_totalprice": {
+            "decimal": "464145.35"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 28,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000054701",
+          "c_custkey": 54701,
+          "o_orderkey": 10612710,
+          "o_orderdate": "1995-02-05",
+          "o_totalprice": {
+            "decimal": "463278.08"
+          },
+          "sum_qty": {
+            "decimal": "319.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 29,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000426865",
+          "c_custkey": 426865,
+          "o_orderkey": 15071267,
+          "o_orderdate": "1994-10-22",
+          "o_totalprice": {
+            "decimal": "459997.40"
+          },
+          "sum_qty": {
+            "decimal": "317.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 30,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000557815",
+          "c_custkey": 557815,
+          "o_orderkey": 13165024,
+          "o_orderdate": "1992-06-29",
+          "o_totalprice": {
+            "decimal": "459392.25"
+          },
+          "sum_qty": {
+            "decimal": "318.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 31,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000540904",
+          "c_custkey": 540904,
+          "o_orderkey": 8075589,
+          "o_orderdate": "1996-08-23",
+          "o_totalprice": {
+            "decimal": "458289.03"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 32,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000590281",
+          "c_custkey": 590281,
+          "o_orderkey": 19217698,
+          "o_orderdate": "1993-03-26",
+          "o_totalprice": {
+            "decimal": "456992.59"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 33,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000640600",
+          "c_custkey": 640600,
+          "o_orderkey": 4722021,
+          "o_orderdate": "1994-04-07",
+          "o_totalprice": {
+            "decimal": "456688.76"
+          },
+          "sum_qty": {
+            "decimal": "323.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 34,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000054910",
+          "c_custkey": 54910,
+          "o_orderkey": 10408580,
+          "o_orderdate": "1994-09-03",
+          "o_totalprice": {
+            "decimal": "454492.85"
+          },
+          "sum_qty": {
+            "decimal": "320.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 35,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000654121",
+          "c_custkey": 654121,
+          "o_orderkey": 26977863,
+          "o_orderdate": "1997-06-22",
+          "o_totalprice": {
+            "decimal": "452826.25"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 36,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000012440",
+          "c_custkey": 12440,
+          "o_orderkey": 29326886,
+          "o_orderdate": "1994-04-29",
+          "o_totalprice": {
+            "decimal": "452823.25"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 37,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000604915",
+          "c_custkey": 604915,
+          "o_orderkey": 12314084,
+          "o_orderdate": "1994-05-16",
+          "o_totalprice": {
+            "decimal": "449481.04"
+          },
+          "sum_qty": {
+            "decimal": "325.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 38,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000481543",
+          "c_custkey": 481543,
+          "o_orderkey": 13683589,
+          "o_orderdate": "1995-06-08",
+          "o_totalprice": {
+            "decimal": "448910.84"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 39,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000723082",
+          "c_custkey": 723082,
+          "o_orderkey": 3043270,
+          "o_orderdate": "1997-02-12",
+          "o_totalprice": {
+            "decimal": "447401.41"
+          },
+          "sum_qty": {
+            "decimal": "317.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 40,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000004391",
+          "c_custkey": 4391,
+          "o_orderkey": 29294434,
+          "o_orderdate": "1993-01-05",
+          "o_totalprice": {
+            "decimal": "446340.37"
+          },
+          "sum_qty": {
+            "decimal": "322.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 41,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000072427",
+          "c_custkey": 72427,
+          "o_orderkey": 11599171,
+          "o_orderdate": "1998-03-22",
+          "o_totalprice": {
+            "decimal": "439745.57"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 42,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000581704",
+          "c_custkey": 581704,
+          "o_orderkey": 11141606,
+          "o_orderdate": "1997-09-28",
+          "o_totalprice": {
+            "decimal": "438089.37"
+          },
+          "sum_qty": {
+            "decimal": "325.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 43,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000090812",
+          "c_custkey": 90812,
+          "o_orderkey": 17457767,
+          "o_orderdate": "1993-06-05",
+          "o_totalprice": {
+            "decimal": "438072.13"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 44,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000690149",
+          "c_custkey": 690149,
+          "o_orderkey": 13837220,
+          "o_orderdate": "1994-09-07",
+          "o_totalprice": {
+            "decimal": "437824.87"
+          },
+          "sum_qty": {
+            "decimal": "316.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 45,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000553163",
+          "c_custkey": 553163,
+          "o_orderkey": 23906277,
+          "o_orderdate": "1997-03-20",
+          "o_totalprice": {
+            "decimal": "427245.78"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 46,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000516373",
+          "c_custkey": 516373,
+          "o_orderkey": 7062629,
+          "o_orderdate": "1992-06-27",
+          "o_totalprice": {
+            "decimal": "426913.52"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 47,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000490729",
+          "c_custkey": 490729,
+          "o_orderkey": 20971013,
+          "o_orderdate": "1997-08-12",
+          "o_totalprice": {
+            "decimal": "426392.79"
+          },
+          "sum_qty": {
+            "decimal": "322.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 48,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000032179",
+          "c_custkey": 32179,
+          "o_orderkey": 7235014,
+          "o_orderdate": "1998-03-09",
+          "o_totalprice": {
+            "decimal": "423747.67"
+          },
+          "sum_qty": {
+            "decimal": "323.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 49,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000672914",
+          "c_custkey": 672914,
+          "o_orderkey": 18449123,
+          "o_orderdate": "1993-09-30",
+          "o_totalprice": {
+            "decimal": "418693.23"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 50,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000321518",
+          "c_custkey": 321518,
+          "o_orderkey": 24378656,
+          "o_orderdate": "1996-01-17",
+          "o_totalprice": {
+            "decimal": "408434.88"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 51,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000332698",
+          "c_custkey": 332698,
+          "o_orderkey": 7810823,
+          "o_orderdate": "1998-01-05",
+          "o_totalprice": {
+            "decimal": "407757.94"
+          },
+          "sum_qty": {
+            "decimal": "324.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 52,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000512633",
+          "c_custkey": 512633,
+          "o_orderkey": 26471747,
+          "o_orderdate": "1996-06-16",
+          "o_totalprice": {
+            "decimal": "398375.89"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 53,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000722642",
+          "c_custkey": 722642,
+          "o_orderkey": 17927718,
+          "o_orderdate": "1996-08-27",
+          "o_totalprice": {
+            "decimal": "394475.30"
+          },
+          "sum_qty": {
+            "decimal": "314.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 54,
+      "required_count": 1,
+      "rows": [
+        {
+          "c_name": "Customer#000744422",
+          "c_custkey": 744422,
+          "o_orderkey": 2942469,
+          "o_orderdate": "1992-05-31",
+          "o_totalprice": {
+            "decimal": "361204.68"
+          },
+          "sum_qty": {
+            "decimal": "313.00"
+          }
+        }
+      ],
+      "boundary_tie": false
+    }
+  ],
+  "oracle": {
+    "engine": "DuckDB",
+    "version": "1.5.5",
+    "oracle_sql_sha256": "75d8ca9e25d7ee1df8bfeb43274c1e792c369591c71990f4f161f1534d751254",
+    "elapsed_ns": 619385458,
+    "source": "actual_local_execution"
+  },
+  "numeric_policy": {
+    "atol": 1e-06,
+    "rtol": 1e-08,
+    "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+  }
+}

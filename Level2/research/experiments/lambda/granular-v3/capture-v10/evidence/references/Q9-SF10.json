@@ -1,0 +1,3777 @@
+{
+  "schema_version": 3,
+  "query": "Q9",
+  "scale_factor": 10,
+  "sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+  "input_identity": "e9b88de4b1424a6a738c9906ce9acbce3a9dfc2627b451ef7c8c4e02a50e6bca",
+  "inputs": [
+    {
+      "table": "customer",
+      "sha256": "3eba8428002173483524d666d83c15568aa30a22b24a298706320a07b0a015ea",
+      "bytes": 138735140
+    },
+    {
+      "table": "lineitem",
+      "sha256": "43af616d61865da95600cce4c39db423e0e47f7d9eb9a282b2d9ad7cf383689d",
+      "bytes": 2546770543
+    },
+    {
+      "table": "nation",
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "bytes": 2670
+    },
+    {
+      "table": "orders",
+      "sha256": "c45081babacd6d8f7fa60ff90c8d91f4cf5b4d6ae5920cad1b70f80a24050ed6",
+      "bytes": 677142056
+    },
+    {
+      "table": "part",
+      "sha256": "959b853f84b53aef0d23fc5fbea09d0b92683ccb5d2c9eb4eb0d56e803b32630",
+      "bytes": 68986351
+    },
+    {
+      "table": "partsupp",
+      "sha256": "51b57e8abccdac28dca30b7c215cf756f56e292b73a29c071b13632c0142951c",
+      "bytes": 474819856
+    },
+    {
+      "table": "region",
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "bytes": 1227
+    },
+    {
+      "table": "supplier",
+      "sha256": "a9b4f4d58a759c216acb67cff204483bc960a53e9e01afd1f238af9ce8225585",
+      "bytes": 8969562
+    }
+  ],
+  "columns": [
+    "nation",
+    "o_year",
+    "sum_profit"
+  ],
+  "column_types": [
+    {
+      "name": "nation",
+      "native": "VARCHAR",
+      "semantic": "string"
+    },
+    {
+      "name": "o_year",
+      "native": "BIGINT",
+      "semantic": "integral"
+    },
+    {
+      "name": "sum_profit",
+      "native": "DECIMAL(38,4)",
+      "semantic": "decimal"
+    }
+  ],
+  "rows": [
+    {
+      "nation": "ALGERIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "271504046.5508"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "457035986.9555"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "457125199.0414"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "460972497.0491"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "456444975.7127"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "456449926.4138"
+      }
+    },
+    {
+      "nation": "ALGERIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "459548354.7680"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "277792984.9141"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "467555914.5594"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "473886192.7453"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "468457259.9584"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "467071963.6041"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "469523991.9188"
+      }
+    },
+    {
+      "nation": "ARGENTINA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "471169675.3110"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "278153002.0221"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "460597231.9522"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "465471604.2949"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "466391978.0645"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "466833690.9775"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "458908773.7974"
+      }
+    },
+    {
+      "nation": "BRAZIL",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "468249491.5476"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "275439101.9486"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "474082096.1969"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "477716584.1506"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "473132576.7989"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "481016610.5184"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "472953555.2640"
+      }
+    },
+    {
+      "nation": "CANADA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "481805640.9016"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "272070640.6693"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "455987131.7972"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "461550593.9761"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "459802419.6238"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "468364356.6721"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "461342701.9660"
+      }
+    },
+    {
+      "nation": "CHINA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "459531255.1026"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "275826468.5660"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "468914421.1737"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "480846171.3455"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "463269755.5576"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "474777163.4913"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "470918443.8884"
+      }
+    },
+    {
+      "nation": "EGYPT",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "471122601.0569"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "267715312.9972"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "463042117.7117"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "462188761.8429"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "463533367.4489"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "462007399.2744"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "461582536.7295"
+      }
+    },
+    {
+      "nation": "ETHIOPIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "467185440.7233"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "266843901.5058"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "458070785.3050"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "461296514.4870"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "466047944.1293"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "462634959.9099"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "456729344.3949"
+      }
+    },
+    {
+      "nation": "FRANCE",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "464519631.7119"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "277397556.0938"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "470119665.3476"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "461596286.1090"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "465597894.3035"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "476317928.2678"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "470911293.1517"
+      }
+    },
+    {
+      "nation": "GERMANY",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "465347989.0132"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "276060859.8202"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "461350010.4505"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "465503081.6256"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "476533373.1711"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "470640674.3718"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "476166831.7207"
+      }
+    },
+    {
+      "nation": "INDIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "468465080.1244"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "263887697.6394"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "459758442.3846"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "463748810.0706"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "455827964.5786"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "465148048.8442"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "459510115.3458"
+      }
+    },
+    {
+      "nation": "INDONESIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "459790363.5135"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "276956529.5896"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "461123229.4762"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "464968475.6132"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "471162133.1922"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "474785986.9553"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "469562836.7682"
+      }
+    },
+    {
+      "nation": "IRAN",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "465465715.8846"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "277184890.0448"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "466378600.7713"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "480133899.1072"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "466034063.5390"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "470968413.2103"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "473233523.8618"
+      }
+    },
+    {
+      "nation": "IRAQ",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "474325636.4768"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "274676471.1871"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "468355529.2414"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "463254220.8989"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "462211056.5716"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "476425762.8922"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "477905924.9632"
+      }
+    },
+    {
+      "nation": "JAPAN",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "472251458.5297"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "271011284.7221"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "459687061.1061"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "456381044.4642"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "464095807.1109"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "466714223.7276"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "462387757.5012"
+      }
+    },
+    {
+      "nation": "JORDAN",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "463531445.9571"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "278319101.1281"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "477086607.5796"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "482407976.3832"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "473877239.6725"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "471783682.0154"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "475482414.9827"
+      }
+    },
+    {
+      "nation": "KENYA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "476117840.9487"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "272103874.7783"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "465001451.0828"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "469665068.1007"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "475547576.4424"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "464206854.3978"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "462506582.4236"
+      }
+    },
+    {
+      "nation": "MOROCCO",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "466178368.9621"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "273890213.1665"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "460347951.9202"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "459929926.3808"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "451530779.3054"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "462880405.0591"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "456798685.0443"
+      }
+    },
+    {
+      "nation": "MOZAMBIQUE",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "452818177.3679"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "267707703.5989"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "461492437.7051"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "465131391.8027"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "461370247.5432"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "465770647.8782"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "467123495.1540"
+      }
+    },
+    {
+      "nation": "PERU",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "467445175.0089"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "269548831.9483"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "460428743.6015"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "459940593.0616"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "460999009.4708"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "452638448.5317"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "465847431.8174"
+      }
+    },
+    {
+      "nation": "ROMANIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "468844942.3408"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "275798492.6763"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "468793213.3855"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "464463621.8953"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "463464473.9385"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "459884926.7532"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "462392206.8613"
+      }
+    },
+    {
+      "nation": "RUSSIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "468380941.5587"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "279378137.1975"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "467653569.2806"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "478596317.5015"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "477055436.3485"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "471085362.0711"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "468645363.7015"
+      }
+    },
+    {
+      "nation": "SAUDI ARABIA",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "479819120.2376"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "269932152.2635"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "463575539.6379"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "467451217.6874"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "465308981.2708"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "466317400.9398"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "467140902.3099"
+      }
+    },
+    {
+      "nation": "UNITED KINGDOM",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "464629409.6613"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "271746698.7703"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "466200287.2350"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "466726897.7640"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "470797066.3205"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "476447816.2560"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "460120427.2978"
+      }
+    },
+    {
+      "nation": "UNITED STATES",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "468157792.3023"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1998,
+      "sum_profit": {
+        "decimal": "272979518.3274"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1997,
+      "sum_profit": {
+        "decimal": "473777590.7684"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1996,
+      "sum_profit": {
+        "decimal": "466048777.1537"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1995,
+      "sum_profit": {
+        "decimal": "468658193.1331"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1994,
+      "sum_profit": {
+        "decimal": "478019622.5095"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1993,
+      "sum_profit": {
+        "decimal": "469271925.6739"
+      }
+    },
+    {
+      "nation": "VIETNAM",
+      "o_year": 1992,
+      "sum_profit": {
+        "decimal": "463962943.8714"
+      }
+    }
+  ],
+  "row_count": 175,
+  "order_policy": {
+    "kind": "ordered_ties",
+    "keys": [
+      [
+        "nation",
+        "asc"
+      ],
+      [
+        "o_year",
+        "desc"
+      ]
+    ],
+    "limit": null
+  },
+  "tie_groups": [
+    {
+      "start": 0,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "271504046.5508"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 1,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "457035986.9555"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 2,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "457125199.0414"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 3,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "460972497.0491"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 4,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "456444975.7127"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 5,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "456449926.4138"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 6,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ALGERIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "459548354.7680"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 7,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "277792984.9141"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 8,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "467555914.5594"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 9,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "473886192.7453"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 10,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "468457259.9584"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 11,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "467071963.6041"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 12,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "469523991.9188"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 13,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ARGENTINA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "471169675.3110"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 14,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "278153002.0221"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 15,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "460597231.9522"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 16,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "465471604.2949"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 17,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "466391978.0645"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 18,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "466833690.9775"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 19,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "458908773.7974"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 20,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "BRAZIL",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "468249491.5476"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 21,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "275439101.9486"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 22,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "474082096.1969"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 23,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "477716584.1506"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 24,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "473132576.7989"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 25,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "481016610.5184"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 26,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "472953555.2640"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 27,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CANADA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "481805640.9016"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 28,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "272070640.6693"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 29,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "455987131.7972"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 30,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "461550593.9761"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 31,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "459802419.6238"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 32,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "468364356.6721"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 33,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "461342701.9660"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 34,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "CHINA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "459531255.1026"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 35,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "275826468.5660"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 36,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "468914421.1737"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 37,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "480846171.3455"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 38,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "463269755.5576"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 39,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "474777163.4913"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 40,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "470918443.8884"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 41,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "EGYPT",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "471122601.0569"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 42,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "267715312.9972"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 43,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "463042117.7117"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 44,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "462188761.8429"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 45,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "463533367.4489"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 46,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "462007399.2744"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 47,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "461582536.7295"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 48,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ETHIOPIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "467185440.7233"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 49,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "266843901.5058"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 50,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "458070785.3050"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 51,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "461296514.4870"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 52,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "466047944.1293"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 53,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "462634959.9099"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 54,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "456729344.3949"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 55,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "FRANCE",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "464519631.7119"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 56,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "277397556.0938"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 57,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "470119665.3476"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 58,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "461596286.1090"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 59,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "465597894.3035"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 60,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "476317928.2678"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 61,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "470911293.1517"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 62,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "GERMANY",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "465347989.0132"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 63,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "276060859.8202"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 64,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "461350010.4505"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 65,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "465503081.6256"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 66,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "476533373.1711"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 67,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "470640674.3718"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 68,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "476166831.7207"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 69,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "468465080.1244"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 70,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "263887697.6394"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 71,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "459758442.3846"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 72,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "463748810.0706"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 73,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "455827964.5786"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 74,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "465148048.8442"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 75,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "459510115.3458"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 76,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "INDONESIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "459790363.5135"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 77,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "276956529.5896"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 78,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "461123229.4762"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 79,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "464968475.6132"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 80,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "471162133.1922"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 81,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "474785986.9553"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 82,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "469562836.7682"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 83,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAN",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "465465715.8846"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 84,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "277184890.0448"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 85,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "466378600.7713"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 86,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "480133899.1072"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 87,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "466034063.5390"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 88,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "470968413.2103"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 89,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "473233523.8618"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 90,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "IRAQ",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "474325636.4768"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 91,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "274676471.1871"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 92,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "468355529.2414"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 93,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "463254220.8989"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 94,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "462211056.5716"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 95,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "476425762.8922"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 96,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "477905924.9632"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 97,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JAPAN",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "472251458.5297"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 98,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "271011284.7221"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 99,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "459687061.1061"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 100,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "456381044.4642"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 101,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "464095807.1109"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 102,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "466714223.7276"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 103,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "462387757.5012"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 104,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "JORDAN",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "463531445.9571"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 105,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "278319101.1281"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 106,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "477086607.5796"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 107,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "482407976.3832"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 108,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "473877239.6725"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 109,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "471783682.0154"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 110,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "475482414.9827"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 111,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "KENYA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "476117840.9487"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 112,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "272103874.7783"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 113,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "465001451.0828"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 114,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "469665068.1007"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 115,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "475547576.4424"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 116,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "464206854.3978"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 117,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "462506582.4236"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 118,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOROCCO",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "466178368.9621"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 119,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "273890213.1665"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 120,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "460347951.9202"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 121,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "459929926.3808"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 122,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "451530779.3054"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 123,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "462880405.0591"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 124,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "456798685.0443"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 125,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "MOZAMBIQUE",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "452818177.3679"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 126,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "267707703.5989"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 127,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "461492437.7051"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 128,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "465131391.8027"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 129,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "461370247.5432"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 130,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "465770647.8782"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 131,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "467123495.1540"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 132,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "PERU",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "467445175.0089"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 133,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "269548831.9483"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 134,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "460428743.6015"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 135,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "459940593.0616"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 136,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "460999009.4708"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 137,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "452638448.5317"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 138,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "465847431.8174"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 139,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "ROMANIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "468844942.3408"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 140,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "275798492.6763"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 141,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "468793213.3855"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 142,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "464463621.8953"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 143,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "463464473.9385"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 144,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "459884926.7532"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 145,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "462392206.8613"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 146,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "RUSSIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "468380941.5587"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 147,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "279378137.1975"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 148,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "467653569.2806"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 149,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "478596317.5015"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 150,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "477055436.3485"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 151,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "471085362.0711"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 152,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "468645363.7015"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 153,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "SAUDI ARABIA",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "479819120.2376"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 154,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "269932152.2635"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 155,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "463575539.6379"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 156,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "467451217.6874"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 157,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "465308981.2708"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 158,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "466317400.9398"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 159,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "467140902.3099"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 160,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED KINGDOM",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "464629409.6613"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 161,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "271746698.7703"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 162,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "466200287.2350"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 163,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "466726897.7640"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 164,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "470797066.3205"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 165,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "476447816.2560"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 166,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "460120427.2978"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 167,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "UNITED STATES",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "468157792.3023"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 168,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1998,
+          "sum_profit": {
+            "decimal": "272979518.3274"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 169,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1997,
+          "sum_profit": {
+            "decimal": "473777590.7684"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 170,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1996,
+          "sum_profit": {
+            "decimal": "466048777.1537"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 171,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1995,
+          "sum_profit": {
+            "decimal": "468658193.1331"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 172,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1994,
+          "sum_profit": {
+            "decimal": "478019622.5095"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 173,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1993,
+          "sum_profit": {
+            "decimal": "469271925.6739"
+          }
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 174,
+      "required_count": 1,
+      "rows": [
+        {
+          "nation": "VIETNAM",
+          "o_year": 1992,
+          "sum_profit": {
+            "decimal": "463962943.8714"
+          }
+        }
+      ],
+      "boundary_tie": false
+    }
+  ],
+  "oracle": {
+    "engine": "DuckDB",
+    "version": "1.5.5",
+    "oracle_sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+    "elapsed_ns": 2075667292,
+    "source": "actual_local_execution"
+  },
+  "numeric_policy": {
+    "atol": 1e-06,
+    "rtol": 1e-08,
+    "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "scope": "local instrumented fixture, not AWS or overhead admission"
+}

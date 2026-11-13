@@ -7128,9 +7128,9 @@
           "usd": "0.4524600000"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AWSLambda-294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2.json",
-      "publication_date": "2026-10-30T23:42:55Z",
-      "sha256": "294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json",
+      "publication_date": "2026-11-11T22:30:04Z",
+      "sha256": "2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
     },
     "AmazonCloudWatch": {
@@ -10412,7 +10412,7 @@
           "usd": "0.1200000000"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
       "publication_date": "2026-11-04T21:35:32Z",
       "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
@@ -18479,13 +18479,13 @@
           "usd": "0.0000004400"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261109-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
+      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
       "publication_date": "2026-11-09T15:43:10Z",
       "sha256": "54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
     }
   },
   "region": "us-west-1",
-  "retrieved_at": "2026-11-09T17:19:06.783811+00:00",
+  "retrieved_at": "2026-11-13T09:42:17.943463+00:00",
   "schema_version": 3
 }

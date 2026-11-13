@@ -1,0 +1,130 @@
+[
+  {
+    "cell_id": "FAULT-input_corruption-n1",
+    "fault_case": "input_corruption",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-trace_cap-n2",
+    "fault_case": "trace_cap",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-checksum_mismatch-n2",
+    "fault_case": "checksum_mismatch",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-checksum_mismatch-n1",
+    "fault_case": "checksum_mismatch",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-missing_object-n2",
+    "fault_case": "missing_object",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-reference_hash_mismatch-n2",
+    "fault_case": "reference_hash_mismatch",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-storage_guard-n2",
+    "fault_case": "storage_guard",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-collector_sink_failure-n1",
+    "fault_case": "collector_sink_failure",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-reference_hash_mismatch-n1",
+    "fault_case": "reference_hash_mismatch",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-incorrect_reference-n2",
+    "fault_case": "incorrect_reference",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-collector_sink_failure-n2",
+    "fault_case": "collector_sink_failure",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-incorrect_reference-n1",
+    "fault_case": "incorrect_reference",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-trace_cap-n1",
+    "fault_case": "trace_cap",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-input_corruption-n2",
+    "fault_case": "input_corruption",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 2
+  },
+  {
+    "cell_id": "FAULT-missing_object-n1",
+    "fault_case": "missing_object",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  {
+    "cell_id": "FAULT-storage_guard-n1",
+    "fault_case": "storage_guard",
+    "memory_mb": 10240,
+    "query": "Q6",
+    "scale_factor": 1,
+    "target_partitions": 1
+  }
+]

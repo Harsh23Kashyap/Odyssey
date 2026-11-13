@@ -1,0 +1,19 @@
+{
+  "status": "FRESH_VERIFY_LOCAL_LAUNCHED_SERIAL_NATIVE_HARNESS",
+  "action_id": "15d9d989420247a6a590b194d7878a54",
+  "exec_session_id": 57498,
+  "environment_overrides": {
+    "RUST_TEST_THREADS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "external_network_denied": true,
+  "reserve_read_write_denied": true,
+  "native_target": "disposable q18-serial-native-* directory",
+  "prior_failed_action": "f370c4b481ae427989bbc8aab3695ea8",
+  "production_producer_wait_ms": 100,
+  "production_limits_changed": false,
+  "lambda_dispatched": false
+}

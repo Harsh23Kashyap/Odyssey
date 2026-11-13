@@ -1,0 +1,17 @@
+{
+  "status": "INDEPENDENT_FACTUAL_REVIEW_PASS",
+  "reviewer": "q18_review_luna",
+  "received_utc": "2026-11-13T09:50:59.313229+00:00",
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "controller_sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c",
+  "finding": "All eight exact ordered DISPATCH+OUTCOME pairs present in one overhead-ledger scan; all five evidence byte/hash checks passed per review; raw_evidence_sha256 matched; _recorder_review_assess passed. Every outcome excluded, benchmark ineligible and trace incomplete; trace_promoted, budget_refunded, caps_changed, cell_declared_infeasible and automatic_future_recovery all false. No edits, AWS calls or reserve access by reviewer."
+}

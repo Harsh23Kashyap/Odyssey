@@ -1,0 +1,34 @@
+
+running 19 tests
+test tests::closed_ring_has_distinct_failure_without_overflow ... ok
+test tests::consumer_claim_is_shared_between_independent_mappings ... ok
+test tests::empty_pending_and_drained_are_distinct ... ok
+test tests::incomplete_flag_does_not_invent_capacity_overflow ... ok
+test tests::close_linearizes_with_admission_and_drains_existing_reservation ... ok
+test tests::dropped_reservation_publishes_abandoned_and_sticks_incomplete ... ok
+test tests::full_ring_reuses_slots_without_losing_records ... ok
+test tests::corrupt_slot_rejects_without_admitting_unresolvable_position ... ok
+test tests::corrupt_slot_has_distinct_failure_without_overflow ... ok
+test tests::invalid_wait_is_rejected_without_mutating_ring ... ok
+test tests::refuses_position_that_would_collide_with_closed_bit ... ok
+test tests::simultaneous_consumer_claims_allow_exactly_one ... ok
+test tests::zero_budget_full_marks_overflow_and_preserves_committed_prefix ... ok
+test tests::rejects_bad_sizes_truncated_header_and_symlink ... ok
+test tests::validates_header_and_reopens_existing_file ... ok
+test tests::multiple_producers_deliver_each_committed_record_once ... ok
+test tests::producer_close_race_never_admits_after_close ... ok
+test tests::full_ring_without_consumer_returns_after_bounded_wait ... ok
+test tests::delayed_consumer_frees_slot_for_retrying_producer_without_overflow ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

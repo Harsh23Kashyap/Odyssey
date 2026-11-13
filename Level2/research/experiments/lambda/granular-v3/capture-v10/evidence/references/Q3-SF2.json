@@ -1,0 +1,338 @@
+{
+  "schema_version": 3,
+  "query": "Q3",
+  "scale_factor": 2,
+  "sql_sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+  "input_identity": "7d197ea698e79a210a6890666ebdfec3ea2b01ddb5b7d86eb75f107d89b43286",
+  "inputs": [
+    {
+      "table": "customer",
+      "sha256": "3c4704e338cbaeac941f825913c5a61e3e2835b667fb5bce1e3f6cb3bc3a5032",
+      "bytes": 27771496
+    },
+    {
+      "table": "lineitem",
+      "sha256": "a08c5b972cf6b260c0b9bb45a0d458628ff4252dff8faa73bc864a0b5630943b",
+      "bytes": 475958737
+    },
+    {
+      "table": "nation",
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "bytes": 2670
+    },
+    {
+      "table": "orders",
+      "sha256": "843534a860e095e44f2f2788978e18f75a41701ca3ff3cb0374ccef6e81ed003",
+      "bytes": 130019275
+    },
+    {
+      "table": "part",
+      "sha256": "036b85765ebf47b27f92a123a36208e433d9574b7e6a4bcab16430862b4c2c46",
+      "bytes": 13793724
+    },
+    {
+      "table": "partsupp",
+      "sha256": "3bbb7ba5ca3b3b3842f93d6047bb00df35deabe0f8190b5b1decd1d3a857a3f5",
+      "bytes": 90940943
+    },
+    {
+      "table": "region",
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "bytes": 1227
+    },
+    {
+      "table": "supplier",
+      "sha256": "6c10c121d58031b9df321e8c5957acabdca1ba156323bff52442c67aa0c4b0e7",
+      "bytes": 1800559
+    }
+  ],
+  "columns": [
+    "l_orderkey",
+    "revenue",
+    "o_orderdate",
+    "o_shippriority"
+  ],
+  "column_types": [
+    {
+      "name": "l_orderkey",
+      "native": "BIGINT",
+      "semantic": "integral"
+    },
+    {
+      "name": "revenue",
+      "native": "DECIMAL(38,4)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "o_orderdate",
+      "native": "DATE",
+      "semantic": "temporal"
+    },
+    {
+      "name": "o_shippriority",
+      "native": "INTEGER",
+      "semantic": "integral"
+    }
+  ],
+  "rows": [
+    {
+      "l_orderkey": 4791171,
+      "revenue": {
+        "decimal": "453064.0366"
+      },
+      "o_orderdate": "1995-02-23",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 9806272,
+      "revenue": {
+        "decimal": "436376.6582"
+      },
+      "o_orderdate": "1995-03-13",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 11568359,
+      "revenue": {
+        "decimal": "434043.0435"
+      },
+      "o_orderdate": "1995-03-13",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 7462725,
+      "revenue": {
+        "decimal": "407777.6631"
+      },
+      "o_orderdate": "1995-02-23",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 11982337,
+      "revenue": {
+        "decimal": "401634.9537"
+      },
+      "o_orderdate": "1995-02-15",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 4178471,
+      "revenue": {
+        "decimal": "401044.9767"
+      },
+      "o_orderdate": "1995-02-28",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 6474405,
+      "revenue": {
+        "decimal": "400417.0632"
+      },
+      "o_orderdate": "1995-03-01",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 7707809,
+      "revenue": {
+        "decimal": "397651.5717"
+      },
+      "o_orderdate": "1995-03-06",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 10671716,
+      "revenue": {
+        "decimal": "395659.8955"
+      },
+      "o_orderdate": "1995-02-28",
+      "o_shippriority": 0
+    },
+    {
+      "l_orderkey": 8210311,
+      "revenue": {
+        "decimal": "393017.0590"
+      },
+      "o_orderdate": "1995-02-23",
+      "o_shippriority": 0
+    }
+  ],
+  "row_count": 10,
+  "order_policy": {
+    "kind": "ordered_ties",
+    "keys": [
+      [
+        "revenue",
+        "desc"
+      ],
+      [
+        "o_orderdate",
+        "asc"
+      ]
+    ],
+    "limit": 10
+  },
+  "tie_groups": [
+    {
+      "start": 0,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 4791171,
+          "revenue": {
+            "decimal": "453064.0366"
+          },
+          "o_orderdate": "1995-02-23",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 1,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 9806272,
+          "revenue": {
+            "decimal": "436376.6582"
+          },
+          "o_orderdate": "1995-03-13",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 2,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 11568359,
+          "revenue": {
+            "decimal": "434043.0435"
+          },
+          "o_orderdate": "1995-03-13",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 3,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 7462725,
+          "revenue": {
+            "decimal": "407777.6631"
+          },
+          "o_orderdate": "1995-02-23",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 4,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 11982337,
+          "revenue": {
+            "decimal": "401634.9537"
+          },
+          "o_orderdate": "1995-02-15",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 5,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 4178471,
+          "revenue": {
+            "decimal": "401044.9767"
+          },
+          "o_orderdate": "1995-02-28",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 6,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 6474405,
+          "revenue": {
+            "decimal": "400417.0632"
+          },
+          "o_orderdate": "1995-03-01",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 7,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 7707809,
+          "revenue": {
+            "decimal": "397651.5717"
+          },
+          "o_orderdate": "1995-03-06",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 8,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 10671716,
+          "revenue": {
+            "decimal": "395659.8955"
+          },
+          "o_orderdate": "1995-02-28",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 9,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_orderkey": 8210311,
+          "revenue": {
+            "decimal": "393017.0590"
+          },
+          "o_orderdate": "1995-02-23",
+          "o_shippriority": 0
+        }
+      ],
+      "boundary_tie": false
+    }
+  ],
+  "oracle": {
+    "engine": "DuckDB",
+    "version": "1.5.5",
+    "oracle_sql_sha256": "e19a04621bb06aaab7cddab0880db8fb8bdf43999125c9a070aa85284fce82c4",
+    "elapsed_ns": 159514916,
+    "source": "actual_local_execution"
+  },
+  "numeric_policy": {
+    "atol": 1e-06,
+    "rtol": 1e-08,
+    "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+  }
+}

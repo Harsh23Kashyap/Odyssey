@@ -1,0 +1,332 @@
+{
+  "schema_version": 3,
+  "query": "Q1",
+  "scale_factor": 5,
+  "sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+  "input_identity": "85c2edac73de36d3d9e7d42ae2835a7006eb8d76730aeb0d429c33c6ce74c4be",
+  "inputs": [
+    {
+      "table": "customer",
+      "sha256": "ef744c9f0f576db3130f72527cf7de2dcd54621362035438ba09bad700b2c34f",
+      "bytes": 69407059
+    },
+    {
+      "table": "lineitem",
+      "sha256": "1854e9e0e625658f259ade1e4eaadd3f81230aa95be6bd74080524a4ac0eb0f4",
+      "bytes": 1236253866
+    },
+    {
+      "table": "nation",
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "bytes": 2670
+    },
+    {
+      "table": "orders",
+      "sha256": "06c5cdd234ab9266e2ef3422f85045be34e1b25498d4e42bcff440889d9973fc",
+      "bytes": 333421266
+    },
+    {
+      "table": "part",
+      "sha256": "7e490ead0d0131595139d0c7424222c0f50c33f8d994f6fbd374c79470f76194",
+      "bytes": 34487738
+    },
+    {
+      "table": "partsupp",
+      "sha256": "20033177072b8ae1535a57a381a9accdb80f5987481aa9ad2364265e17d8a5a7",
+      "bytes": 236816624
+    },
+    {
+      "table": "region",
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "bytes": 1227
+    },
+    {
+      "table": "supplier",
+      "sha256": "3ec91a737f59637159d20f2573660fd16245e9c975da6b58aadac02fd149a3dd",
+      "bytes": 4490670
+    }
+  ],
+  "columns": [
+    "l_returnflag",
+    "l_linestatus",
+    "sum_qty",
+    "sum_base_price",
+    "sum_disc_price",
+    "sum_charge",
+    "avg_qty",
+    "avg_price",
+    "avg_disc",
+    "count_order"
+  ],
+  "column_types": [
+    {
+      "name": "l_returnflag",
+      "native": "VARCHAR",
+      "semantic": "string"
+    },
+    {
+      "name": "l_linestatus",
+      "native": "VARCHAR",
+      "semantic": "string"
+    },
+    {
+      "name": "sum_qty",
+      "native": "DECIMAL(38,2)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "sum_base_price",
+      "native": "DECIMAL(38,2)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "sum_disc_price",
+      "native": "DECIMAL(38,4)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "sum_charge",
+      "native": "DECIMAL(38,6)",
+      "semantic": "decimal"
+    },
+    {
+      "name": "avg_qty",
+      "native": "DOUBLE",
+      "semantic": "floating"
+    },
+    {
+      "name": "avg_price",
+      "native": "DOUBLE",
+      "semantic": "floating"
+    },
+    {
+      "name": "avg_disc",
+      "native": "DOUBLE",
+      "semantic": "floating"
+    },
+    {
+      "name": "count_order",
+      "native": "BIGINT",
+      "semantic": "integral"
+    }
+  ],
+  "rows": [
+    {
+      "l_returnflag": "A",
+      "l_linestatus": "F",
+      "sum_qty": {
+        "decimal": "188818373.00"
+      },
+      "sum_base_price": {
+        "decimal": "283107483036.12"
+      },
+      "sum_disc_price": {
+        "decimal": "268952035589.0630"
+      },
+      "sum_charge": {
+        "decimal": "279714361804.228122"
+      },
+      "avg_qty": 25.50259370447072,
+      "avg_price": 38237.67253076322,
+      "avg_disc": 0.04999768635105145,
+      "count_order": 7403889
+    },
+    {
+      "l_returnflag": "N",
+      "l_linestatus": "F",
+      "sum_qty": {
+        "decimal": "4913382.00"
+      },
+      "sum_base_price": {
+        "decimal": "7364213967.95"
+      },
+      "sum_disc_price": {
+        "decimal": "6995782725.6633"
+      },
+      "sum_charge": {
+        "decimal": "7275821143.989585"
+      },
+      "avg_qty": 25.53215304590026,
+      "avg_price": 38267.783390840734,
+      "avg_disc": 0.05003086692406425,
+      "count_order": 192439
+    },
+    {
+      "l_returnflag": "N",
+      "l_linestatus": "O",
+      "sum_qty": {
+        "decimal": "371626663.00"
+      },
+      "sum_base_price": {
+        "decimal": "557251817321.64"
+      },
+      "sum_disc_price": {
+        "decimal": "529391298998.6177"
+      },
+      "sum_charge": {
+        "decimal": "550573649707.749900"
+      },
+      "avg_qty": 25.49774588241978,
+      "avg_price": 38233.70776435324,
+      "avg_disc": 0.049995873037196936,
+      "count_order": 14574883
+    },
+    {
+      "l_returnflag": "R",
+      "l_linestatus": "F",
+      "sum_qty": {
+        "decimal": "188960009.00"
+      },
+      "sum_base_price": {
+        "decimal": "283310887148.20"
+      },
+      "sum_disc_price": {
+        "decimal": "269147687267.2029"
+      },
+      "sum_charge": {
+        "decimal": "279912972474.864338"
+      },
+      "avg_qty": 25.5132328961366,
+      "avg_price": 38252.41480499242,
+      "avg_disc": 0.04999584815900619,
+      "count_order": 7406353
+    }
+  ],
+  "row_count": 4,
+  "order_policy": {
+    "kind": "ordered_ties",
+    "keys": [
+      [
+        "l_returnflag",
+        "asc"
+      ],
+      [
+        "l_linestatus",
+        "asc"
+      ]
+    ],
+    "limit": null
+  },
+  "tie_groups": [
+    {
+      "start": 0,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_returnflag": "A",
+          "l_linestatus": "F",
+          "sum_qty": {
+            "decimal": "188818373.00"
+          },
+          "sum_base_price": {
+            "decimal": "283107483036.12"
+          },
+          "sum_disc_price": {
+            "decimal": "268952035589.0630"
+          },
+          "sum_charge": {
+            "decimal": "279714361804.228122"
+          },
+          "avg_qty": 25.50259370447072,
+          "avg_price": 38237.67253076322,
+          "avg_disc": 0.04999768635105145,
+          "count_order": 7403889
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 1,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_returnflag": "N",
+          "l_linestatus": "F",
+          "sum_qty": {
+            "decimal": "4913382.00"
+          },
+          "sum_base_price": {
+            "decimal": "7364213967.95"
+          },
+          "sum_disc_price": {
+            "decimal": "6995782725.6633"
+          },
+          "sum_charge": {
+            "decimal": "7275821143.989585"
+          },
+          "avg_qty": 25.53215304590026,
+          "avg_price": 38267.783390840734,
+          "avg_disc": 0.05003086692406425,
+          "count_order": 192439
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 2,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_returnflag": "N",
+          "l_linestatus": "O",
+          "sum_qty": {
+            "decimal": "371626663.00"
+          },
+          "sum_base_price": {
+            "decimal": "557251817321.64"
+          },
+          "sum_disc_price": {
+            "decimal": "529391298998.6177"
+          },
+          "sum_charge": {
+            "decimal": "550573649707.749900"
+          },
+          "avg_qty": 25.49774588241978,
+          "avg_price": 38233.70776435324,
+          "avg_disc": 0.049995873037196936,
+          "count_order": 14574883
+        }
+      ],
+      "boundary_tie": false
+    },
+    {
+      "start": 3,
+      "required_count": 1,
+      "rows": [
+        {
+          "l_returnflag": "R",
+          "l_linestatus": "F",
+          "sum_qty": {
+            "decimal": "188960009.00"
+          },
+          "sum_base_price": {
+            "decimal": "283310887148.20"
+          },
+          "sum_disc_price": {
+            "decimal": "269147687267.2029"
+          },
+          "sum_charge": {
+            "decimal": "279912972474.864338"
+          },
+          "avg_qty": 25.5132328961366,
+          "avg_price": 38252.41480499242,
+          "avg_disc": 0.04999584815900619,
+          "count_order": 7406353
+        }
+      ],
+      "boundary_tie": false
+    }
+  ],
+  "oracle": {
+    "engine": "DuckDB",
+    "version": "1.5.5",
+    "oracle_sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+    "elapsed_ns": 572144334,
+    "source": "actual_local_execution"
+  },
+  "numeric_policy": {
+    "atol": 1e-06,
+    "rtol": 1e-08,
+    "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+  }
+}

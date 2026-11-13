@@ -22597,8 +22597,8 @@
       "usd": "0.0400000000"
     }
   ],
-  "path": "evidence/sources/pricing/AWSDataTransfer-172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff.json",
-  "publication_date": "2026-11-10T23:29:36Z",
-  "sha256": "172d971203e9fc30f3f7d12fbe0b59d1eb24e914d94ab70513a69897a5e149ff",
+  "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSDataTransfer-77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab.json",
+  "publication_date": "2026-11-11T19:19:41Z",
+  "sha256": "77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab",
   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
 }

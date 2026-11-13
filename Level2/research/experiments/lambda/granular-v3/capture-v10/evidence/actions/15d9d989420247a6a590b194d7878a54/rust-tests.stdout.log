@@ -1,0 +1,439 @@
+
+running 77 tests
+test auxiliary::tests::actual_probe_presence_and_optimizer_absence_are_explicit ... ok
+test auxiliary::tests::arrow_decimal_utf8_date_null_matches_canonical_contract ... ok
+test auxiliary::tests::auxiliary_execution_preserves_typed_resource_failures ... ok
+test auxiliary::tests::auxiliary_precollection_values_come_from_inputs_and_resources ... ok
+test auxiliary::tests::decimal_exact_canonicalization ... ok
+test auxiliary::tests::external_merge_preserves_duplicates_and_order ... ok
+test auxiliary::tests::frozen_sql_and_cell_scope ... ok
+test auxiliary::tests::roundtrip_streaming_validation_handles_batch_boundaries_and_order ... ok
+test auxiliary::tests::roundtrip_streaming_validation_keeps_null_string_and_float_tolerance ... ok
+test auxiliary::tests::roundtrip_streaming_validation_rejects_missing_and_extra_rows ... ok
+test auxiliary_output::tests::publication_invalid_receipts_remain_diagnostic_only ... ok
+test auxiliary_output::tests::publication_missing_and_escaping_paths_preserve_result ... ok
+test auxiliary_output::tests::publication_read_error_preserves_result_and_failed_timer ... ok
+test auxiliary_output::tests::publication_request_contract_is_explicit ... ok
+test auxiliary_output::tests::publication_source_identity_mismatch_never_uploads ... ok
+test auxiliary_output::tests::publication_success_preserves_completed_result_and_independent_correctness ... ok
+test auxiliary_output::tests::publication_symlink_rejected ... ok
+test auxiliary_output::tests::publication_upload_and_verification_errors_preserve_native_and_digest ... ok
+test auxiliary_output::tests::publication_upstream_failure_has_no_fabricated_zero_timers ... ok
+test input_contract_tests::canonical_input_locations_do_not_rewrite_expressions_or_siblings ... ok
+test input_contract_tests::canonical_input_locations_match_across_hosts_and_keep_ranges ... ok
+test input_contract_tests::canonical_input_locations_reject_ambiguous_display_paths ... ok
+test input_contract_tests::exact_decimal_exponents ... ok
+test input_contract_tests::frozen_manifest_rejects_path_substitution_and_content_drift ... ok
+test input_verification::tests::direct_file_reader_reads_partial_buffers_through_eof ... ok
+test input_verification::tests::failed_read_retains_prefix_without_fake_checksum ... ok
+test input_verification::tests::injected_open_failure_keeps_native_type_and_unreached_fields ... ok
+test input_verification::tests::success_missing_size_and_checksum_keep_evidence ... ok
+test memory::tests::failed_reservations_and_drop_stay_with_pool_invocation ... ok
+test memory::tests::native_policy_failure_and_drop_are_unchanged ... ok
+test native_metric_semantics_tests::native_missing_zero_and_future_metrics_remain_distinct ... ok
+test resources::target_process::tests::fd_count_is_capped_and_errors_are_partial ... ok
+test resources::target_process::tests::malformed_or_truncated_stat_is_invalid ... ok
+test resources::target_process::tests::missing_target_is_invalid_not_a_zero_sample ... ok
+test resources::target_process::tests::parses_stat_with_spaces_and_parentheses_in_command_name ... ok
+test resources::target_process::tests::starttime_change_during_read_window_is_invalid ... ok
+test resources::target_process::tests::target_process_missing_data_is_partial_without_zero_cpu_fabrication ... ok
+test resources::target_process::tests::target_record_is_bound_to_pid_starttime_and_keeps_cgroup_unread ... ok
+test resources::target_process::tests::truncated_after_stat_is_invalid_and_retains_capped_raw_text ... ok
+test resources::target_process::tests::truncated_status_and_negative_rss_are_partial_not_measured ... ok
+test resources::target_process::tests::unsupported_platform_is_not_reported_as_invalid_target ... ok
+test resources::tests::capped_proc_reader_limits_source_and_marks_truncation ... ok
+test resources::tests::capped_proc_reader_preserves_complete_short_input ... ok
+test resources::tests::fixed_proc_text_matches_lossy_utf8_and_truncation ... ok
+test resources::tests::linux_directory_records_are_bounded_and_preserve_non_utf8_names ... ok
+test resources::tests::sampler_writes_typed_records_and_stops_cleanly ... ok
+test resources::tests::target_sampler_records_unavailable_target_separately_and_stops_cleanly ... ok
+test resources::tests::target_sampler_refuses_to_truncate_existing_output ... ok
+test resources::tests::typed_resources_preserve_schema_and_absent_role_semantics ... ok
+test resources::tests::workspace_dropped_directory_is_partial ... ok
+test resources::tests::workspace_walk_preserves_role_precedence_and_exact_file_bytes ... ok
+test s3::input_failure_timing_tests::all_pinned_returned_checksum_algorithms_preserved ... ok
+test s3::input_failure_timing_tests::input_partial_write_failure_does_not_invent_count ... ok
+test s3::input_failure_timing_tests::input_read_error_and_timeout_are_directly_recorded ... ok
+test s3::input_failure_timing_tests::input_success_preserves_eof_bytes_and_same_calls ... ok
+test s3::output_upload_tests::bounded_file_hash_uses_streamed_bytes_and_exact_length ... ok
+test s3::output_upload_tests::checksum_header_encodes_sha256_and_rejects_malformed_hex ... ok
+test s3::output_upload_tests::immutable_reconciliation_rejects_forged_metadata_and_accepts_verified_body ... ok
+test s3::output_upload_tests::malformed_streamed_checksum_is_rejected_before_any_request ... ok
+test s3::output_upload_tests::reconciliation_body_checks_hash_and_both_length_directions ... ok
+test s3::output_upload_tests::streamed_file_server_rejects_a_mismatched_sha256_header ... ok
+test s3::output_upload_tests::workload_upload_records_retry_and_verifies_download ... ok
+test s3::output_upload_tests::workload_upload_rejects_mismatched_download ... ok
+test s3::safe_request_metadata_tests::borrowed_scope_accepts_maximum_valid_components_and_rejects_64_bytes ... ok
+test s3::safe_request_metadata_tests::borrowed_view_matches_wrapper_and_preserves_optional_field_shape ... ok
+test s3::safe_request_metadata_tests::malformed_and_userinfo_requests_are_explicit_without_echo ... ok
+test s3::safe_request_metadata_tests::retains_endpoint_and_scope_without_secrets ... ok
+test tests::compatibility_result_json_moves_rows_without_changing_values_or_order ... ok
+test tests::cross_batch_order_is_preserved_and_unordered_validation_matches_multiset ... ok
+test tests::incremental_result_digest_matches_previous_canonical_serialization ... ok
+test tests::normalized_decimal_representation_is_included_in_byte_limit ... ok
+test tests::numeric_contract ... ok
+test tests::result_materialization_fails_closed_when_byte_cap_is_exceeded ... ok
+test tests::result_materialization_fails_closed_when_row_cap_is_exceeded ... ok
+test tests::ties_preserve_multiplicity ... ok
+test tests::typed_resource_errors_survive_execution_wrappers ... ok
+test tests::unordered_tolerant_matching_finds_augmenting_assignment_without_edge_matrix ... ok
+
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s
+
+
+running 112 tests
+test application_timing::tests::actual_monotonic_clock_serializes_exact_contract_fixture ... ok
+test application_timing::tests::exact_partition_and_early_failure ... ok
+test application_timing::tests::observer_destination_is_frozen_and_sealed ... ok
+test application_timing::tests::repeated_checkpoint_is_rejected ... ok
+test platform_capture_tests::auxiliary_snapshot_sink_defers_io_until_future_poll ... ok
+test platform_capture_tests::cloudwatch_profile_requires_explicit_null_and_absent_or_empty_build ... ok
+test platform_capture_tests::external_profile_requires_requirement_marker_and_receipt_semantics ... ok
+test platform_capture_tests::frozen_campaign_requires_bounded_inline_reference_json ... ok
+test platform_capture_tests::full_profile_still_requires_matching_sha_and_rejects_null_or_missing ... ok
+test platform_capture_tests::inline_reference_hashing_moves_value_without_serialized_byte_buffer ... ok
+test platform_capture_tests::malformed_profiles_fail_closed_and_compiled_profile_is_explicit ... ok
+test platform_capture_tests::reference_loader_rejects_raw_and_inline_values_over_the_byte_cap ... ok
+test platform_capture_tests::request_reference_loader_consumes_raw_source_and_unused_duplicate ... ok
+test platform_capture_tests::terminal_trace_conversion_releases_recorder_reservation_before_finalization ... ok
+test platform_capture_tests::upload_journal_availability_does_not_invent_missing_evidence ... ok
+test platform_capture_tests::worker_heap_formatter_labels_process_lifetime_and_finite_boundary ... ok
+test runtime_telemetry::collector_s3::tests::bounded_journal_and_safe_metadata_do_not_recurse ... ok
+test runtime_telemetry::collector_s3::tests::file_backed_put_sends_checksum_header_and_replays_raw_64k_body ... ok
+test runtime_telemetry::collector_s3::tests::fixed_capture_overflow_is_explicit_and_durable ... ok
+test runtime_telemetry::collector_s3::tests::local_sdk_retry_and_reconcile_keep_distinct_attempts ... ok
+test runtime_telemetry::collector_s3::tests::metadata_overflow_cannot_be_admitted ... ok
+test runtime_telemetry::internal_registration_tests::internal_registration_never_requests_shutdown ... ok
+test runtime_telemetry::remote_trace_session::tests::active_session_with_receipt_in_progress_remains_unreplaceable ... ok
+test runtime_telemetry::remote_trace_session::tests::archive_gate_requires_acknowledged_raw_control_journals ... ok
+test runtime_telemetry::remote_trace_session::tests::bounded_upload_enqueue_reports_disconnected_channel ... ok
+test runtime_telemetry::remote_trace_session::tests::bounded_upload_enqueue_times_out_without_losing_queued_command ... ok
+test runtime_telemetry::remote_trace_session::tests::bounded_upload_enqueue_waits_and_enqueues_once ... ok
+test runtime_telemetry::remote_trace_session::tests::collector_sink_fault_returns_real_upload_error_without_dispatch ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_ack_timeout_does_not_reenqueue ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_buffered_error_ack_observed_after_deadline_times_out ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_buffered_success_ack_observed_after_deadline_times_out ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_propagates_ack_error ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_queue_timeout_does_not_enqueue ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_repeated_polls_after_full_queue_and_ack_timeout_never_reenqueue ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_reports_disconnected_ack_channel ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_reports_disconnected_upload_queue ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_actor_retains_command_when_queue_is_full_then_enqueues_once ... ok
+test runtime_telemetry::remote_trace_session::tests::finalization_failure_cannot_cleanup_before_writer_join ... ok
+test runtime_telemetry::remote_trace_session::tests::production_trace_capacity_and_deadlines_are_explicit ... ok
+test runtime_telemetry::remote_trace_session::tests::receipt_done_with_writer_still_live_is_not_retirement_ready ... ok
+test runtime_telemetry::remote_trace_session::tests::receipt_signal_before_thread_return_does_not_allow_replacement ... ok
+test runtime_telemetry::remote_trace_session::tests::shutdown_drain_stops_at_existing_deadline_when_thread_remains ... ok
+test runtime_telemetry::remote_trace_session::tests::shutdown_drain_waits_for_delayed_owned_thread_within_deadline ... ok
+test runtime_telemetry::remote_trace_session::tests::successful_writer_cannot_clear_an_earlier_finalization_failure ... ok
+test runtime_telemetry::remote_trace_session::tests::unsealed_runtime_completion_closes_ring_as_incomplete ... ok
+test runtime_telemetry::remote_trace_session::tests::writer_result_poll_is_idempotent_after_success ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::cap_exhaustion_fails_closed_and_failed_realloc_preserves_old_allocation ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::configurable_cap_cannot_exceed_slice_or_drop_below_live_bytes ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::failure_diagnostic_identifies_cap_and_system_failure_without_heap_formatting ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::realloc_growth_and_shrink_update_live_bytes ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::remote_helper_contract_keeps_rust_cap_nested_and_proof_external ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::tracks_alloc_zeroed_dealloc_and_high_water ... ok
+test runtime_telemetry::telemetry_extension_allocator::tests::vm_size_parser_skips_other_status_fields_and_rejects_malformed_values ... ok
+test runtime_telemetry::tests::bounded_event_parser_preserves_unknown_raw_events_without_value_tree ... ok
+test runtime_telemetry::tests::bounded_event_parser_rejects_over_limit_without_materializing_all_events ... ok
+test runtime_telemetry::tests::bounded_json_reserves_record_size_and_enforces_exact_cap ... ok
+test runtime_telemetry::tests::bounded_owned_rejects_oversized_metadata ... ok
+test runtime_telemetry::tests::capped_file_reader_accepts_empty_zero_cap_and_reports_metadata_errors ... ok
+test runtime_telemetry::tests::capped_file_reader_rejects_growth_beyond_its_buffer_limit ... ok
+test runtime_telemetry::tests::capped_file_reader_reserves_from_actual_small_file_size ... ok
+test runtime_telemetry::tests::durable_intake_preserves_exact_bytes_and_replay_inventory ... ok
+test runtime_telemetry::tests::error_messages_are_capped_without_splitting_utf8 ... ok
+test runtime_telemetry::tests::fixed_text_bounds_inline_group_keys_without_heap_storage ... ok
+test runtime_telemetry::tests::full_spool_refuses_intake_without_silent_deletion ... ok
+test runtime_telemetry::tests::grouping_storage_reserves_actual_count_without_reducing_coverage ... ok
+test runtime_telemetry::tests::invocation_requires_runtime_done_helper_archive_and_remote_status ... ok
+test runtime_telemetry::tests::startup_orphans_are_visible_and_shutdown_deadline_is_finite ... ok
+test runtime_telemetry::tests::uploader_runtime_serializes_bounded_file_io_on_one_blocking_thread ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::accepts_exact_attempt_trace_path_and_campaign_key ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::artifact_request_is_metadata_only_and_restricted_to_attempt_workspace ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::artifact_round_trip_waits_for_remote_persist_ack ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::deadline_reader_retains_reply_after_peer_disconnect ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::empty_artifact_keeps_real_content_identity ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::frame_deadline_is_not_reset_after_header ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::frame_serialization_is_bounded_before_socket_connection ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::incomplete_frame_has_a_total_deadline ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::local_socket_round_trip_waits_for_remote_durable_ack_channel ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::rejects_path_escape_and_symlink_style_substitution ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::rejects_wrong_campaign_key_and_bad_chunk_identity ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::shutdown_interrupts_partial_request_without_waiting_for_rpc_timeout ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::trace_control_is_separately_routed_and_does_not_use_upload_ack ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::trace_control_rejects_invalid_budget_before_connecting ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::trace_control_rejects_untrusted_policy_identity_and_bad_pid ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::trace_reply_text_fields_are_bounded_before_serialization ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::trace_seal_sidecar_is_capped_and_confined_to_trace_directory ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::upload_enqueue_observes_expired_deadline ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::upload_enqueue_reports_disconnected_uploader ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::upload_enqueue_stops_when_extension_is_stopping ... ok
+test runtime_telemetry::worker_chunk_ipc::tests::upload_enqueue_waits_for_full_queue_and_sends_command_once ... ok
+test worker_chunk_ipc::tests::accepts_exact_attempt_trace_path_and_campaign_key ... ok
+test worker_chunk_ipc::tests::artifact_request_is_metadata_only_and_restricted_to_attempt_workspace ... ok
+test worker_chunk_ipc::tests::artifact_round_trip_waits_for_remote_persist_ack ... ok
+test worker_chunk_ipc::tests::deadline_reader_retains_reply_after_peer_disconnect ... ok
+test worker_chunk_ipc::tests::empty_artifact_keeps_real_content_identity ... ok
+test worker_chunk_ipc::tests::frame_deadline_is_not_reset_after_header ... ok
+test worker_chunk_ipc::tests::frame_serialization_is_bounded_before_socket_connection ... ok
+test worker_chunk_ipc::tests::incomplete_frame_has_a_total_deadline ... ok
+test worker_chunk_ipc::tests::local_socket_round_trip_waits_for_remote_durable_ack_channel ... ok
+test worker_chunk_ipc::tests::rejects_path_escape_and_symlink_style_substitution ... ok
+test worker_chunk_ipc::tests::rejects_wrong_campaign_key_and_bad_chunk_identity ... ok
+test worker_chunk_ipc::tests::shutdown_interrupts_partial_request_without_waiting_for_rpc_timeout ... ok
+test worker_chunk_ipc::tests::trace_control_is_separately_routed_and_does_not_use_upload_ack ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_invalid_budget_before_connecting ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_untrusted_policy_identity_and_bad_pid ... ok
+test worker_chunk_ipc::tests::trace_reply_text_fields_are_bounded_before_serialization ... ok
+test worker_chunk_ipc::tests::trace_seal_sidecar_is_capped_and_confined_to_trace_directory ... ok
+test worker_chunk_ipc::tests::upload_enqueue_observes_expired_deadline ... ok
+test worker_chunk_ipc::tests::upload_enqueue_reports_disconnected_uploader ... ok
+test worker_chunk_ipc::tests::upload_enqueue_stops_when_extension_is_stopping ... ok
+test worker_chunk_ipc::tests::upload_enqueue_waits_for_full_queue_and_sends_command_once ... ok
+test worker_remote_trace::tests::failed_sink_can_have_complete_raw_archive_without_trace_completion ... ok
+test worker_remote_trace::tests::manifest_uses_indexed_chunk_acknowledgements_without_duplicating_chunks ... ok
+
+test result: ok. 112 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+
+running 2 tests
+test tests::auxiliary_local_execution_no_longer_requires_plan_only ... ok
+test tests::auxiliary_metadata_only_remains_explicit_and_reference_free ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 23 tests
+test worker_chunk_ipc::tests::accepts_exact_attempt_trace_path_and_campaign_key ... ok
+test worker_chunk_ipc::tests::artifact_request_is_metadata_only_and_restricted_to_attempt_workspace ... ok
+test worker_chunk_ipc::tests::artifact_round_trip_waits_for_remote_persist_ack ... ok
+test worker_chunk_ipc::tests::deadline_reader_retains_reply_after_peer_disconnect ... ok
+test worker_chunk_ipc::tests::empty_artifact_keeps_real_content_identity ... ok
+test worker_chunk_ipc::tests::frame_deadline_is_not_reset_after_header ... ok
+test worker_chunk_ipc::tests::frame_serialization_is_bounded_before_socket_connection ... ok
+test worker_chunk_ipc::tests::incomplete_frame_has_a_total_deadline ... ok
+test worker_chunk_ipc::tests::local_socket_round_trip_waits_for_remote_durable_ack_channel ... ok
+test worker_chunk_ipc::tests::rejects_path_escape_and_symlink_style_substitution ... ok
+test worker_chunk_ipc::tests::rejects_wrong_campaign_key_and_bad_chunk_identity ... ok
+test worker_chunk_ipc::tests::shutdown_interrupts_partial_request_without_waiting_for_rpc_timeout ... ok
+test worker_chunk_ipc::tests::trace_control_is_separately_routed_and_does_not_use_upload_ack ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_invalid_budget_before_connecting ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_untrusted_policy_identity_and_bad_pid ... ok
+test worker_chunk_ipc::tests::trace_reply_text_fields_are_bounded_before_serialization ... ok
+test worker_chunk_ipc::tests::trace_seal_sidecar_is_capped_and_confined_to_trace_directory ... ok
+test worker_chunk_ipc::tests::upload_enqueue_observes_expired_deadline ... ok
+test worker_chunk_ipc::tests::upload_enqueue_reports_disconnected_uploader ... ok
+test worker_chunk_ipc::tests::upload_enqueue_stops_when_extension_is_stopping ... ok
+test worker_chunk_ipc::tests::upload_enqueue_waits_for_full_queue_and_sends_command_once ... ok
+test worker_remote_trace::tests::failed_sink_can_have_complete_raw_archive_without_trace_completion ... ok
+test worker_remote_trace::tests::manifest_uses_indexed_chunk_acknowledgements_without_duplicating_chunks ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 23 tests
+test worker_chunk_ipc::tests::accepts_exact_attempt_trace_path_and_campaign_key ... ok
+test worker_chunk_ipc::tests::artifact_request_is_metadata_only_and_restricted_to_attempt_workspace ... ok
+test worker_chunk_ipc::tests::artifact_round_trip_waits_for_remote_persist_ack ... ok
+test worker_chunk_ipc::tests::deadline_reader_retains_reply_after_peer_disconnect ... ok
+test worker_chunk_ipc::tests::empty_artifact_keeps_real_content_identity ... ok
+test worker_chunk_ipc::tests::frame_deadline_is_not_reset_after_header ... ok
+test worker_chunk_ipc::tests::frame_serialization_is_bounded_before_socket_connection ... ok
+test worker_chunk_ipc::tests::incomplete_frame_has_a_total_deadline ... ok
+test worker_chunk_ipc::tests::local_socket_round_trip_waits_for_remote_durable_ack_channel ... ok
+test worker_chunk_ipc::tests::rejects_path_escape_and_symlink_style_substitution ... ok
+test worker_chunk_ipc::tests::rejects_wrong_campaign_key_and_bad_chunk_identity ... ok
+test worker_chunk_ipc::tests::shutdown_interrupts_partial_request_without_waiting_for_rpc_timeout ... ok
+test worker_chunk_ipc::tests::trace_control_is_separately_routed_and_does_not_use_upload_ack ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_invalid_budget_before_connecting ... ok
+test worker_chunk_ipc::tests::trace_control_rejects_untrusted_policy_identity_and_bad_pid ... ok
+test worker_chunk_ipc::tests::trace_reply_text_fields_are_bounded_before_serialization ... ok
+test worker_chunk_ipc::tests::trace_seal_sidecar_is_capped_and_confined_to_trace_directory ... ok
+test worker_chunk_ipc::tests::upload_enqueue_observes_expired_deadline ... ok
+test worker_chunk_ipc::tests::upload_enqueue_reports_disconnected_uploader ... ok
+test worker_chunk_ipc::tests::upload_enqueue_stops_when_extension_is_stopping ... ok
+test worker_chunk_ipc::tests::upload_enqueue_waits_for_full_queue_and_sends_command_once ... ok
+test worker_remote_trace::tests::failed_sink_can_have_complete_raw_archive_without_trace_completion ... ok
+test worker_remote_trace::tests::manifest_uses_indexed_chunk_acknowledgements_without_duplicating_chunks ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+test resources::target_process::tests::fd_count_is_capped_and_errors_are_partial ... ok
+test resources::target_process::tests::malformed_or_truncated_stat_is_invalid ... ok
+test resources::target_process::tests::missing_target_is_invalid_not_a_zero_sample ... ok
+test resources::target_process::tests::parses_stat_with_spaces_and_parentheses_in_command_name ... ok
+test resources::target_process::tests::starttime_change_during_read_window_is_invalid ... ok
+test resources::target_process::tests::target_process_missing_data_is_partial_without_zero_cpu_fabrication ... ok
+test resources::target_process::tests::target_record_is_bound_to_pid_starttime_and_keeps_cgroup_unread ... ok
+test resources::target_process::tests::truncated_after_stat_is_invalid_and_retains_capped_raw_text ... ok
+test resources::target_process::tests::truncated_status_and_negative_rss_are_partial_not_measured ... ok
+test resources::target_process::tests::unsupported_platform_is_not_reported_as_invalid_target ... ok
+test resources::tests::capped_proc_reader_limits_source_and_marks_truncation ... ok
+test resources::tests::capped_proc_reader_preserves_complete_short_input ... ok
+test resources::tests::fixed_proc_text_matches_lossy_utf8_and_truncation ... ok
+test resources::tests::linux_directory_records_are_bounded_and_preserve_non_utf8_names ... ok
+test resources::tests::sampler_writes_typed_records_and_stops_cleanly ... ok
+test resources::tests::target_sampler_records_unavailable_target_separately_and_stops_cleanly ... ok
+test resources::tests::target_sampler_refuses_to_truncate_existing_output ... ok
+test resources::tests::typed_resources_preserve_schema_and_absent_role_semantics ... ok
+test resources::tests::workspace_dropped_directory_is_partial ... ok
+test resources::tests::workspace_walk_preserves_role_precedence_and_exact_file_bytes ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 77 tests
+test implementation::collector_s3::tests::bounded_journal_and_safe_metadata_do_not_recurse ... ok
+test implementation::collector_s3::tests::file_backed_put_sends_checksum_header_and_replays_raw_64k_body ... ok
+test implementation::collector_s3::tests::fixed_capture_overflow_is_explicit_and_durable ... ok
+test implementation::collector_s3::tests::local_sdk_retry_and_reconcile_keep_distinct_attempts ... ok
+test implementation::collector_s3::tests::metadata_overflow_cannot_be_admitted ... ok
+test implementation::internal_registration_tests::internal_registration_never_requests_shutdown ... ok
+test implementation::remote_trace_session::tests::active_session_with_receipt_in_progress_remains_unreplaceable ... ok
+test implementation::remote_trace_session::tests::archive_gate_requires_acknowledged_raw_control_journals ... ok
+test implementation::remote_trace_session::tests::bounded_upload_enqueue_reports_disconnected_channel ... ok
+test implementation::remote_trace_session::tests::bounded_upload_enqueue_times_out_without_losing_queued_command ... ok
+test implementation::remote_trace_session::tests::bounded_upload_enqueue_waits_and_enqueues_once ... ok
+test implementation::remote_trace_session::tests::collector_sink_fault_returns_real_upload_error_without_dispatch ... ok
+test implementation::remote_trace_session::tests::finalization_actor_ack_timeout_does_not_reenqueue ... ok
+test implementation::remote_trace_session::tests::finalization_actor_buffered_error_ack_observed_after_deadline_times_out ... ok
+test implementation::remote_trace_session::tests::finalization_actor_buffered_success_ack_observed_after_deadline_times_out ... ok
+test implementation::remote_trace_session::tests::finalization_actor_propagates_ack_error ... ok
+test implementation::remote_trace_session::tests::finalization_actor_queue_timeout_does_not_enqueue ... ok
+test implementation::remote_trace_session::tests::finalization_actor_repeated_polls_after_full_queue_and_ack_timeout_never_reenqueue ... ok
+test implementation::remote_trace_session::tests::finalization_actor_reports_disconnected_ack_channel ... ok
+test implementation::remote_trace_session::tests::finalization_actor_reports_disconnected_upload_queue ... ok
+test implementation::remote_trace_session::tests::finalization_actor_retains_command_when_queue_is_full_then_enqueues_once ... ok
+test implementation::remote_trace_session::tests::finalization_failure_cannot_cleanup_before_writer_join ... ok
+test implementation::remote_trace_session::tests::production_trace_capacity_and_deadlines_are_explicit ... ok
+test implementation::remote_trace_session::tests::receipt_done_with_writer_still_live_is_not_retirement_ready ... ok
+test implementation::remote_trace_session::tests::receipt_signal_before_thread_return_does_not_allow_replacement ... ok
+test implementation::remote_trace_session::tests::shutdown_drain_stops_at_existing_deadline_when_thread_remains ... ok
+test implementation::remote_trace_session::tests::shutdown_drain_waits_for_delayed_owned_thread_within_deadline ... ok
+test implementation::remote_trace_session::tests::successful_writer_cannot_clear_an_earlier_finalization_failure ... ok
+test implementation::remote_trace_session::tests::unsealed_runtime_completion_closes_ring_as_incomplete ... ok
+test implementation::remote_trace_session::tests::writer_result_poll_is_idempotent_after_success ... ok
+test implementation::telemetry_extension_allocator::tests::cap_exhaustion_fails_closed_and_failed_realloc_preserves_old_allocation ... ok
+test implementation::telemetry_extension_allocator::tests::configurable_cap_cannot_exceed_slice_or_drop_below_live_bytes ... ok
+test implementation::telemetry_extension_allocator::tests::failure_diagnostic_identifies_cap_and_system_failure_without_heap_formatting ... ok
+test implementation::telemetry_extension_allocator::tests::realloc_growth_and_shrink_update_live_bytes ... ok
+test implementation::telemetry_extension_allocator::tests::remote_helper_contract_keeps_rust_cap_nested_and_proof_external ... ok
+test implementation::telemetry_extension_allocator::tests::tracks_alloc_zeroed_dealloc_and_high_water ... ok
+test implementation::telemetry_extension_allocator::tests::vm_size_parser_skips_other_status_fields_and_rejects_malformed_values ... ok
+test implementation::tests::bounded_event_parser_preserves_unknown_raw_events_without_value_tree ... ok
+test implementation::tests::bounded_event_parser_rejects_over_limit_without_materializing_all_events ... ok
+test implementation::tests::bounded_json_reserves_record_size_and_enforces_exact_cap ... ok
+test implementation::tests::bounded_owned_rejects_oversized_metadata ... ok
+test implementation::tests::capped_file_reader_accepts_empty_zero_cap_and_reports_metadata_errors ... ok
+test implementation::tests::capped_file_reader_rejects_growth_beyond_its_buffer_limit ... ok
+test implementation::tests::capped_file_reader_reserves_from_actual_small_file_size ... ok
+test implementation::tests::durable_intake_preserves_exact_bytes_and_replay_inventory ... ok
+test implementation::tests::error_messages_are_capped_without_splitting_utf8 ... ok
+test implementation::tests::fixed_text_bounds_inline_group_keys_without_heap_storage ... ok
+test implementation::tests::full_spool_refuses_intake_without_silent_deletion ... ok
+test implementation::tests::grouping_storage_reserves_actual_count_without_reducing_coverage ... ok
+test implementation::tests::invocation_requires_runtime_done_helper_archive_and_remote_status ... ok
+test implementation::tests::startup_orphans_are_visible_and_shutdown_deadline_is_finite ... ok
+test implementation::tests::uploader_runtime_serializes_bounded_file_io_on_one_blocking_thread ... ok
+test implementation::worker_chunk_ipc::tests::accepts_exact_attempt_trace_path_and_campaign_key ... ok
+test implementation::worker_chunk_ipc::tests::artifact_request_is_metadata_only_and_restricted_to_attempt_workspace ... ok
+test implementation::worker_chunk_ipc::tests::artifact_round_trip_waits_for_remote_persist_ack ... ok
+test implementation::worker_chunk_ipc::tests::deadline_reader_retains_reply_after_peer_disconnect ... ok
+test implementation::worker_chunk_ipc::tests::empty_artifact_keeps_real_content_identity ... ok
+test implementation::worker_chunk_ipc::tests::frame_deadline_is_not_reset_after_header ... ok
+test implementation::worker_chunk_ipc::tests::frame_serialization_is_bounded_before_socket_connection ... ok
+test implementation::worker_chunk_ipc::tests::incomplete_frame_has_a_total_deadline ... ok
+test implementation::worker_chunk_ipc::tests::local_socket_round_trip_waits_for_remote_durable_ack_channel ... ok
+test implementation::worker_chunk_ipc::tests::rejects_path_escape_and_symlink_style_substitution ... ok
+test implementation::worker_chunk_ipc::tests::rejects_wrong_campaign_key_and_bad_chunk_identity ... ok
+test implementation::worker_chunk_ipc::tests::shutdown_interrupts_partial_request_without_waiting_for_rpc_timeout ... ok
+test implementation::worker_chunk_ipc::tests::trace_control_is_separately_routed_and_does_not_use_upload_ack ... ok
+test implementation::worker_chunk_ipc::tests::trace_control_rejects_invalid_budget_before_connecting ... ok
+test implementation::worker_chunk_ipc::tests::trace_control_rejects_untrusted_policy_identity_and_bad_pid ... ok
+test implementation::worker_chunk_ipc::tests::trace_reply_text_fields_are_bounded_before_serialization ... ok
+test implementation::worker_chunk_ipc::tests::trace_seal_sidecar_is_capped_and_confined_to_trace_directory ... ok
+test implementation::worker_chunk_ipc::tests::upload_enqueue_observes_expired_deadline ... ok
+test implementation::worker_chunk_ipc::tests::upload_enqueue_reports_disconnected_uploader ... ok
+test implementation::worker_chunk_ipc::tests::upload_enqueue_stops_when_extension_is_stopping ... ok
+test implementation::worker_chunk_ipc::tests::upload_enqueue_waits_for_full_queue_and_sends_command_once ... ok
+test telemetry_process_limit::tests::parses_vm_size_line ... ok
+test telemetry_process_limit::tests::rejects_missing_or_malformed_vm_size ... ok
+test telemetry_process_limit::tests::selection_caps_inherited_infinity_at_requested_limit ... ok
+test telemetry_process_limit::tests::selection_never_raises_inherited_limits ... ok
+
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+
+running 13 tests
+test telemetry_extension_allocator::tests::cap_exhaustion_fails_closed_and_failed_realloc_preserves_old_allocation ... ok
+test telemetry_extension_allocator::tests::configurable_cap_cannot_exceed_slice_or_drop_below_live_bytes ... ok
+test telemetry_extension_allocator::tests::failure_diagnostic_identifies_cap_and_system_failure_without_heap_formatting ... ok
+test telemetry_extension_allocator::tests::realloc_growth_and_shrink_update_live_bytes ... ok
+test telemetry_extension_allocator::tests::remote_helper_contract_keeps_rust_cap_nested_and_proof_external ... ok
+test telemetry_extension_allocator::tests::tracks_alloc_zeroed_dealloc_and_high_water ... ok
+test telemetry_extension_allocator::tests::vm_size_parser_skips_other_status_fields_and_rejects_malformed_values ... ok
+test telemetry_process_limit::tests::parses_vm_size_line ... ok
+test telemetry_process_limit::tests::rejects_missing_or_malformed_vm_size ... ok
+test telemetry_process_limit::tests::selection_caps_inherited_infinity_at_requested_limit ... ok
+test telemetry_process_limit::tests::selection_never_raises_inherited_limits ... ok
+test tests::endpoint_requires_loopback_http_origin ... ok
+test tests::parses_proc_status_memory_values ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+test resources::target_process::tests::fd_count_is_capped_and_errors_are_partial ... ok
+test resources::target_process::tests::malformed_or_truncated_stat_is_invalid ... ok
+test resources::target_process::tests::missing_target_is_invalid_not_a_zero_sample ... ok
+test resources::target_process::tests::parses_stat_with_spaces_and_parentheses_in_command_name ... ok
+test resources::target_process::tests::starttime_change_during_read_window_is_invalid ... ok
+test resources::target_process::tests::target_process_missing_data_is_partial_without_zero_cpu_fabrication ... ok
+test resources::target_process::tests::target_record_is_bound_to_pid_starttime_and_keeps_cgroup_unread ... ok
+test resources::target_process::tests::truncated_after_stat_is_invalid_and_retains_capped_raw_text ... ok
+test resources::target_process::tests::truncated_status_and_negative_rss_are_partial_not_measured ... ok
+test resources::target_process::tests::unsupported_platform_is_not_reported_as_invalid_target ... ok
+test resources::tests::capped_proc_reader_limits_source_and_marks_truncation ... ok
+test resources::tests::capped_proc_reader_preserves_complete_short_input ... ok
+test resources::tests::fixed_proc_text_matches_lossy_utf8_and_truncation ... ok
+test resources::tests::linux_directory_records_are_bounded_and_preserve_non_utf8_names ... ok
+test resources::tests::sampler_writes_typed_records_and_stops_cleanly ... ok
+test resources::tests::target_sampler_records_unavailable_target_separately_and_stops_cleanly ... ok
+test resources::tests::target_sampler_refuses_to_truncate_existing_output ... ok
+test resources::tests::typed_resources_preserve_schema_and_absent_role_semantics ... ok
+test resources::tests::workspace_dropped_directory_is_partial ... ok
+test resources::tests::workspace_walk_preserves_role_precedence_and_exact_file_bytes ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 1 test
+test result_rows_keep_workload_allocator_ownership_through_execution_and_assembly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 6 tests
+test actual_sort_spills_and_rereads_under_bounded_pool ... ok
+test auxiliary_repartition_and_real_ipc_snappy_roundtrips ... ok
+test parallel_fixture_directories_have_exclusive_ownership ... ok
+test plain_encoding_decimal_date_float_and_corrupt_page_are_observed ... ok
+test real_parquet_codec_predicate_join_aggregate_sort_and_repeat_isolation ... ok
+test scalar_filter_projection_topk_expression_and_stream_identity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
