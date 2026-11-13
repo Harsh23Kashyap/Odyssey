@@ -1,0 +1,14 @@
+{
+  "status": "Q1_HIGH_MEMORY_TREATMENT_COMPLETE_CAPTURE_CONTINUES",
+  "cell_id": "Q1-sf2-m10240-n1-on",
+  "new_conditioning": 2,
+  "new_retained": 3,
+  "qualification_errors": [],
+  "next_cell_id": "Q6-sf1-m3072-n1-off",
+  "next_attempt_id": "81b6dfd1-3cd0-4c94-858f-3b50de64a85d",
+  "capture_session": 16732,
+  "caps_changed": false,
+  "reserve_access": false,
+  "full_campaign_complete": false,
+  "verified_utc": "2026-11-13T22:39:20.673539+00:00"
+}
