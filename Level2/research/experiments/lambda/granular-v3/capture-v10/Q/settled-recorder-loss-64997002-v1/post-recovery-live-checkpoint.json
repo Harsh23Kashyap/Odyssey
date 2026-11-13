@@ -969,6 +969,24 @@
       "cohort": null,
       "qualification": null,
       "raw_sha256": "e6e282b631bc9f65bc0f10a856b1db4e56614aefc82ca3bf896adc58b81d493d"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "22206e83-346d-4ae6-a5fc-cacce27497a3",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "conditioning",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "74c0b77106d44f40c84db4f41f3a5cfacbbe753332232afc7c46889f6cd44f99"
     }
   ],
   "cells_since_recovery": {
@@ -1023,13 +1041,13 @@
     },
     "Q18-sf1-m1769-n1-on": {
       "dispatches": 1,
-      "conditioning": 0,
+      "conditioning": 1,
       "retained": 0,
       "excluded": 0,
       "qualification_failed": 0
     }
   },
-  "verified_utc": "2026-11-13T23:10:26.666056+00:00",
+  "verified_utc": "2026-11-13T23:12:30.623849+00:00",
   "full_campaign_complete": false,
   "reserve_access": false
 }

@@ -1,14 +1,14 @@
 {
-  "status": "CAPTURE_TERMINAL_S3_CONNECTION_CLOSED_EXACT_RESPONSE_RECONCILIATION_RUNNING",
-  "capture_session_terminal": 16732,
-  "reconcile_session": 88275,
-  "unresolved_attempt": "22206e83-346d-4ae6-a5fc-cacce27497a3",
-  "cell_id": "Q18-sf1-m1769-n1-on",
-  "latest_complete_cell": "Q9-sf2-m10240-n1-on",
-  "aws_account_verified": "356764711652",
+  "status": "EXACT_RESPONSE_RECONCILED_NORMAL_CAPTURE_STARTUP_RUNNING",
+  "resolved_attempt": "22206e83-346d-4ae6-a5fc-cacce27497a3",
+  "reconcile_action_id": "ef4d0f31b8844847b04b68158c0a0792",
+  "settled_cohort": "conditioning",
+  "all_qualification_passed": true,
   "query_reinvoked": false,
+  "attempt_refunded": false,
+  "capture_session": 35383,
   "caps_changed": false,
   "reserve_access": false,
   "full_campaign_complete": false,
-  "updated_utc": "2026-11-13T23:11:20.376760+00:00"
+  "updated_utc": "2026-11-13T23:12:51.926257+00:00"
 }
