@@ -2,6 +2,15 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Exact Q18-on disposition fully admitted: stop acknowledgement90cf464699b840ac9a4f3310d187914e passed after the complete verification, freeze, build, gate refresh, forecast/input/deployment and eight-review rebind chain. Ledger SHA bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93 and caps unchanged. Both exact Q18 treatments are skipped as approved unavailable, all nine combined charges remain excluded, missing matched comparison counted once, no future exceptions. Saving the admission checkpoint before normal overhead continuation; no new query yet.
+
+
+Q18-on admitted-controller continuation: forecast0575dc68a7b44ab08c1fa12f2cc1b975 preserved global15584; input-locator actionb4ad5261ed634d58a84e2ff702ec006a revalidated32 archived identities (not fresh remote HEAD); deploymentcb8419337b654abaac031ba8e9792592 verified the same four runtime functions. Review rebind1e39e4ab0057475eb74094ef82c5c00c renewed only the existing eight scopes, preserving original reviewer attribution and ledger SHA bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93. Earlier local rebind helper rejected a one-reviewer candidate before active writes; corrected helper passed. Exact stop acknowledgement is live in session18745; no query dispatched. Full research remains incomplete and approximately35percent estimated.
+
+
+Approved Q18-on disposition admission update: full local action349fd275a3764179a0e30133a9b5712b passed944 Python/490 native; freezefe707de7c7cb4fd6a8e1f43f649ee107 matched exact24-path patch with no pending approval; buildb4b387ae0bd743ac8fc560a9b82bc62f succeeded using unchanged native worker artifacts. All seven capture/platform gates refreshed successfully. Forecast/input-locator/deployment sequence is live in session67881; eight historical review scopes re-audited with unchanged loader AST and all evidence hashes, source rebind remains pending. Capture remains stopped; no new measurement. AWS STS identity freshly verified for expected account. Overall approximately35percent and qualification-pending ETA unchanged.
+
+
 Owner approved exact Q18 tracing-on unavailable disposition on 2026-11-14. Immutable approval SHA d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da preserves on3/cap8/five unused, off6/cap9, overhead2291/global15584, no automatic exceptions. Exact validator, controller skip, per-cell terminal accounting and one-missing-pair qualification reporting implemented; 31 focused tests passed. Formal prepare/references/verify-local pipeline is live in session52572 with reserve/external-network denial. Earlier pending-approval statements below are historical. Capture remains stopped until refreshed admission passes. Whole-plan approximately35percent estimate unchanged.
 
 

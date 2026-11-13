@@ -17,6 +17,6 @@
     "terminal_full_block": true
   },
   "name": "platform-readiness",
-  "receipt_path": "evidence/actions/32ef7cfad46c46d3a4e9c2d252fb9dd0/terminal.json",
-  "receipt_sha256": "858659fdf798100879dd30b0d319352623a02a4e19cf15ccd0fa2d4fc19c4323"
+  "receipt_path": "evidence/actions/f39c4c94685541d29a8324589cca7396/terminal.json",
+  "receipt_sha256": "612f766f9994c8a8a868fc3d18e4be9103f0016ce3e8cd9c9f286728254a2204"
 }

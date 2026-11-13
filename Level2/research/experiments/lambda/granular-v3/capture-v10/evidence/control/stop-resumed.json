@@ -1,0 +1,9 @@
+{
+  "automatic_future_exceptions": false,
+  "operation": "RESUME_AFTER_REVIEW",
+  "owner_approval_path": "Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
+  "owner_approval_sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da",
+  "query_invoked": false,
+  "reason": "Exact approved on-cell unavailable disposition; both Q18 treatments skipped, all charges/caps preserved; normal admission and future review rules unchanged.",
+  "stop_request_sha256": "6637424b1cebcb87766b2ae9b78ce5059d843305f4ddbd28dd09936df2779fe6"
+}

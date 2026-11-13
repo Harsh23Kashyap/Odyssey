@@ -1,0 +1,45 @@
+{
+  "status": "ROOT_FACTUAL_CONTINUITY_REVIEW_PASS",
+  "reviewer": "root",
+  "recorded_utc": "2026-11-13T20:18:17.061484+00:00",
+  "controller_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "unique_ordered_dispatch_outcome_pairs": true,
+  "all_five_refs_bytes_and_hashes_verified": true,
+  "stored_raw_hashes_match_fresh": true,
+  "assessment_result": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "outcomes_excluded": true,
+  "benchmark_eligible": false,
+  "trace_complete": false,
+  "protected_flags_all_false": true,
+  "charges_preserved": true,
+  "automatic_future_exceptions": false,
+  "files_changed": false,
+  "aws_called": false,
+  "reserve_accessed": false,
+  "prior_factual_audit": {
+    "path": "Q/settled-recorder-loss-a92bb782-v1/independent-existing-review-rebind-audit.json",
+    "bytes": 1725,
+    "sha256": "d03cac713b657ce8b00752c472099aa3d130255e602b40bc922c6b4f3f067b88"
+  },
+  "source_delta_review": {
+    "reviewer": "q18_review_luna",
+    "historical_commit": "17bc85612",
+    "factual_assessor_ast_identical": true,
+    "generic_loader_ast_identical": true,
+    "scope": "Same eight scopes only; no new failure acknowledged; stop unchanged."
+  },
+  "root_fresh_all_ref_hashes_verified": true,
+  "prior_independent_audit_sha256": "6bd7b6d579be52283e5d9a1f462e49a0d23cb19fb44fcaa4b0dfc59d1a65f6d8",
+  "loader_functions_ast_unchanged": true,
+  "new_exception": false
+}

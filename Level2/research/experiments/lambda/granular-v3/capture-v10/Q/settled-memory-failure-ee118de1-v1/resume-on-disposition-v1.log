@@ -1,0 +1,1 @@
+{"action_id": "90cf464699b840ac9a4f3310d187914e", "status": "SUCCEEDED", "result": {"status": "EXACT_STOP_ACKNOWLEDGED_AFTER_APPROVED_ON_DISPOSITION", "query_invoked": false, "ledger_sha256_unchanged": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93", "caps_changed": false}}

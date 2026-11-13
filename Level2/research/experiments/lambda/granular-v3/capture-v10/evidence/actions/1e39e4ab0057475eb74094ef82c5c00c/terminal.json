@@ -1,0 +1,91 @@
+{
+  "action_id": "1e39e4ab0057475eb74094ef82c5c00c",
+  "argv": [
+    "Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews_on_disposition.py"
+  ],
+  "completed_utc_ns": 1794601649951993000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 86502404959,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews_on_disposition.py",
+      "sha256": "2942085cbdeead8cfcdcf58eefb327ebcf84448e88948bab191cdeae57a9dd1d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/on-disposition-existing-review-continuity-audit.json",
+      "sha256": "c027d9c7a06e6ca16d238f7a6cd07fbc78d0fc5b0fc63d784b338fa17c7a4215"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "3ad413921124994af6bd093b10af533f9381ee65afbf62d3a1c88a8ea5a92d57"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "a74723bf9ae00d611a5509040895118e402594b0d72e133240758a64c872c609"
+    }
+  ],
+  "operation": "rebind-existing-reviewed-losses",
+  "outputs": [
+    {
+      "bytes": 3054,
+      "path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "sha256": "3814991b9962d994717f8f0160e67e9e186def557b078c1fa90f4a393a70287d"
+    },
+    {
+      "bytes": 3060,
+      "path": "evidence/reviews/recorder-capacity-loss/371dc6b5-19c4-4c92-8faa-67af30e9380f.json",
+      "sha256": "ff420b499bd2de528f7e1dc4e036105bb7fbb203e32f8e9471025091ef3caaa8"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "sha256": "5b61d574a5563fbc063f32742878db1df373b8d4cb550a1cfd213c3ebe7a0641"
+    },
+    {
+      "bytes": 3051,
+      "path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "sha256": "40dea69d23e5d0ef8676986e295928c2ea2099e747fbde3db061c427f81e8ea1"
+    },
+    {
+      "bytes": 3061,
+      "path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "sha256": "a23b7c8bc1057b86e9056d112dec294bcfa8cd0bab3b2f2129b6d57360990e73"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "sha256": "56766f8f2acafb1b54c4f34446ec73ff1723bcf7bd9125ec4d9f9fa19338f6f2"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "sha256": "1086f9a11ca77bee190e083a4f28318611f9cacb85f00d361f8d5f82e1d01b75"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "sha256": "acc50b38fba34eb847feaa9c1c32362ed896e00da5e16bd741e8903633e9bc25"
+    }
+  ],
+  "result": {
+    "campaign_admission": false,
+    "charges_refunded": false,
+    "ledger_sha256_unchanged": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
+    "new_exceptions": false,
+    "query_invoked": false,
+    "status": "EIGHT_EXISTING_SOURCE_BINDINGS_RENEWED_NO_NEW_RECOVERY"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794601563418870000,
+  "status": "SUCCEEDED",
+  "why": "Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags."
+}

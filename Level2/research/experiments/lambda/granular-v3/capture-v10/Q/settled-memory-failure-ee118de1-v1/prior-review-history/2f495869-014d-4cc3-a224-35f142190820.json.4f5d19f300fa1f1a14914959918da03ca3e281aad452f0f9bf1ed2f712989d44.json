@@ -1,0 +1,59 @@
+{
+  "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+  "automatic_future_recovery": false,
+  "block": "overhead",
+  "budget_refunded": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "caps_changed": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q1-sf5-m10240-n1-on",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_sha256": "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514",
+  "decision": "ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS",
+  "evidence_refs": {
+    "artifact_index": {
+      "bytes": 22585,
+      "path": "evidence/attempts/overhead/Q1-sf5-m10240-n1-on/2f495869-014d-4cc3-a224-35f142190820/artifact-index.json",
+      "sha256": "53d09f21d6e31a699839b7281950f1af8dc4157672c3789cd9fdb35f1ca8684e"
+    },
+    "auditor": {
+      "bytes": 3621,
+      "path": "evidence/attempts/overhead/Q1-sf5-m10240-n1-on/2f495869-014d-4cc3-a224-35f142190820/trace-auditor-receipt.json",
+      "sha256": "3d31b911a92b1391210ead2d31601e77982267244d9d2f76c46386e3a4a25e9d"
+    },
+    "helper": {
+      "bytes": 1221,
+      "path": "evidence/attempts/overhead/Q1-sf5-m10240-n1-on/2f495869-014d-4cc3-a224-35f142190820/helper-capture-join.json",
+      "sha256": "530aa0d95e50f5531c045a59ff095f7d6be8c88351a84c329d296066684dc439"
+    },
+    "preservation": {
+      "bytes": 18534,
+      "path": "Q/recorder-backpressure-review-20261109-v1/archive-check-result.json",
+      "sha256": "3c684a6a65d11e6db091bdee0d636743c878bf08b303a461ad0992a12738dbac"
+    },
+    "request": {
+      "bytes": 45021,
+      "path": "evidence/attempts/overhead/Q1-sf5-m10240-n1-on/2f495869-014d-4cc3-a224-35f142190820/request.json",
+      "sha256": "b606b5e1389d939f55335d930889e27fcfa5945560bacda4233fe44c651f3517"
+    }
+  },
+  "rationale": "Explicit bounded producer backpressure timeout under the approved 100 ms limit; original query succeeded but capture is incomplete and excluded. All 44 declared remote objects were GET/hash verified. Permit only separately charged ordinary attempts within existing caps. This receipt is not campaign admission.",
+  "raw_evidence_sha256": {
+    "artifact_index": "53d09f21d6e31a699839b7281950f1af8dc4157672c3789cd9fdb35f1ca8684e",
+    "auditor": "3d31b911a92b1391210ead2d31601e77982267244d9d2f76c46386e3a4a25e9d",
+    "dispatch": "97bc3cbccf0930f151b6a9e5a859c73e08202f92d1091b0b82610d4ba0c8fab6",
+    "helper": "530aa0d95e50f5531c045a59ff095f7d6be8c88351a84c329d296066684dc439",
+    "outcome": "b8859365a8b2cc01c221ba61fab0964260a46c51b530412d185bec894a5e7a30",
+    "preservation": "3c684a6a65d11e6db091bdee0d636743c878bf08b303a461ad0992a12738dbac",
+    "request": "b606b5e1389d939f55335d930889e27fcfa5945560bacda4233fe44c651f3517"
+  },
+  "reviewed_by": [
+    "root",
+    "q18_review_luna"
+  ],
+  "reviewed_utc": "2026-11-13T18:27:34.661059+00:00",
+  "schema_version": 1,
+  "source_freeze_sha256": "ecc98e01368a75a9c833b8621bc8547632a37bb0e1f4ba9bf2aa5c6c7cea50d7",
+  "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
+  "trace_promoted": false
+}

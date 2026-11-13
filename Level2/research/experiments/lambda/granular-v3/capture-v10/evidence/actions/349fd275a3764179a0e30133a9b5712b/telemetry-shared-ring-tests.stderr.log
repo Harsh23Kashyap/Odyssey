@@ -1,0 +1,5 @@
+   Compiling telemetry-shared-ring v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring)
+    Finished `test` profile [unoptimized] target(s) in 0.22s
+     Running unittests src/lib.rs (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/q18-failure-guard-native-t6h01jid/debug/deps/telemetry_shared_ring-3d4c6ad38dc38c25)
+     Running unittests src/bin/ring_qualify.rs (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/q18-failure-guard-native-t6h01jid/debug/deps/ring_qualify-615a1c0e1cf440ec)
+   Doc-tests telemetry_shared_ring

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews_on_disposition.py", line 92, in <module>
+    receipt = actions.run_action(ROOT, 'rebind-existing-reviewed-losses', sys.argv, body,
+        inputs=[Path(__file__), CASE / 'on-disposition-existing-review-continuity-audit.json',
+                ROOT / 'python/controller.py', ROOT / 'evidence/source/freeze.json',
+                ROOT / 'evidence/build/manifest.json', ROOT / 'evidence/gates/deploy.json'],
+        why='Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags.')
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews_on_disposition.py", line 74, in body
+    assert controller.reviewed_recorder_capacity_loss(mirror, config, 'overhead', outcomes[aid], records)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 3435, in reviewed_recorder_capacity_loss
+    raise ValueError('RECORDER_REVIEW_REVIEWERS')
+ValueError: RECORDER_REVIEW_REVIEWERS

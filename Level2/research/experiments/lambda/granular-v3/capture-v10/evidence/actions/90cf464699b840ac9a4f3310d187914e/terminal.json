@@ -1,0 +1,42 @@
+{
+  "action_id": "90cf464699b840ac9a4f3310d187914e",
+  "argv": [
+    "Q/settled-memory-failure-ee118de1-v1/resume_after_on_disposition.py"
+  ],
+  "completed_utc_ns": 1794601760495807000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 96922063667,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/resume_after_on_disposition.py",
+      "sha256": "047262f535fc87acba1d556e3b8a46bb67922d329bf89c0427240439f8139578"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
+      "sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/control/stop-request.json",
+      "sha256": "6637424b1cebcb87766b2ae9b78ce5059d843305f4ddbd28dd09936df2779fe6"
+    }
+  ],
+  "operation": "resume-after-exact-on-disposition",
+  "outputs": [
+    {
+      "bytes": 576,
+      "path": "evidence/control/stop-resumed.json",
+      "sha256": "ed5b79ee04cd1272ecb1ce6cb31e5099cff794d4663ba87089a389606466b0e4"
+    }
+  ],
+  "result": {
+    "caps_changed": false,
+    "ledger_sha256_unchanged": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
+    "query_invoked": false,
+    "status": "EXACT_STOP_ACKNOWLEDGED_AFTER_APPROVED_ON_DISPOSITION"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794601663541264000,
+  "status": "SUCCEEDED",
+  "why": "Resume only after exact owner-approved unavailable disposition and ordinary admission checks."
+}

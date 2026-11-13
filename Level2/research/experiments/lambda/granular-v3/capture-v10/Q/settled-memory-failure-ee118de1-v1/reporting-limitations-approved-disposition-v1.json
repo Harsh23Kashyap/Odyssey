@@ -1,0 +1,38 @@
+{
+  "status": "OWNER_APPROVED_MISSING_Q18_COHORTS_DISCLOSURE_IMPLEMENTATION_NOT_YET_ADMITTED",
+  "recorded_utc": "2026-11-13T20:13:09.898312+00:00",
+  "configuration": "Q18-sf10-m1769-n2",
+  "unavailable_treatments": [
+    "off",
+    "on"
+  ],
+  "missing_matched_comparison_count": 1,
+  "original_full_matched_comparison_satisfied": false,
+  "on_cohort_valid": false,
+  "off_cohort_valid": false,
+  "on_charges": 3,
+  "on_cap": 8,
+  "on_unused_attempts": 5,
+  "on_further_attempts_permitted": false,
+  "off_charges": 6,
+  "off_cap": 9,
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "imputation_permitted": false,
+  "physical_infeasibility_inferred": false,
+  "extension_crashes_classified_as_oom": false,
+  "automatic_future_exceptions": false,
+  "approval_refs": [
+    {
+      "path": "Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
+      "bytes": 878,
+      "sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da"
+    },
+    {
+      "path": "Q/settled-recorder-loss-fe924b59-v1/owner-unavailable-approval-20261113.json",
+      "bytes": 797,
+      "sha256": "d67f4ecad0bc478310c540ba7f67589a4028d9cb1d0f1882029a548be295dc45"
+    }
+  ],
+  "disclosure": "No valid tracing-on cohort or matched tracing-off/on overhead comparison is available for Q18/SF10/1769 MB/N2. The reviewed unavailable disposition preserves all attempts as charged and excluded. This is missing capture data, not evidence of physical infeasibility; no overhead ratio is estimated or imputed for this configuration."
+}

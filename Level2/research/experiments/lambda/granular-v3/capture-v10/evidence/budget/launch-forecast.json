@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-11-13T18:22:39.650599+00:00",
+  "created_utc": "2026-11-13T20:22:22.130528+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 51298230272,
+  "local_disk_free_bytes_at_forecast": 49678020608,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1018,9 +1018,9 @@
   },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-11-13T18:22:26.867546+00:00",
+    "checked_at_utc": "2026-11-13T20:22:11.935510+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "0f3440821b6445af48df070c04e43bdf7e0e0d9981db942f55e6c5d8c9c9085b"
+    "sha256": "d77d9ee329d6964cea55f52196d04f7b64f01affffe6b207ab7a5cf0bb15367a"
   },
   "price_sources": [
     {

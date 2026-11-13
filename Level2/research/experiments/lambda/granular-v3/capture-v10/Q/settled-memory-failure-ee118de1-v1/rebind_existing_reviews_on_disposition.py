@@ -1,0 +1,97 @@
+"""Renew only eight independently re-audited source bindings; no new exception."""
+import datetime
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+CASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'python'))
+import actions
+import campaign
+import controller
+from archive import verify_sources
+from q18_unavailable import approved_unavailable, CELL
+
+IDS = {'2f495869-014d-4cc3-a224-35f142190820', '371dc6b5-19c4-4c92-8faa-67af30e9380f',
+       '4bef18e4-c007-484a-85ad-da8efa6cdf27', '56763f9a-7f06-4fa0-9e16-c5f38a8214cc',
+       '82ed40f0-973b-492b-9bd8-3c779b803a6a', '8bb88a27-e892-4867-bedc-722d0058fcfa',
+       'b7d90a34-dc12-4f59-b6ac-3fce136453ad', 'fcad928b-9cfb-41ca-ad0b-42a646d647f5'}
+
+
+def body(directory):
+    report = json.loads((CASE / 'on-disposition-existing-review-continuity-audit.json').read_bytes())
+    assert report['status'] == 'ROOT_FACTUAL_CONTINUITY_REVIEW_PASS'
+    assert report['reviewer'] == 'root'
+    assert report['controller_sha256'] == actions.digest(ROOT / 'python/controller.py')
+    ids = set(report['attempt_ids'])
+    assert ids == IDS
+    for gate in ('freeze-source', 'build', 'deploy', 'readiness'):
+        campaign.require_gate(ROOT, gate)
+    verify_sources(ROOT)
+    config = campaign.configuration(ROOT)
+    ledger = ROOT / 'evidence/raw/overhead.jsonl'
+    before = actions.digest(ledger)
+    records = controller.read_records(ledger)
+    unavailable = approved_unavailable(ROOT, config, 'overhead', records)
+    assert set(unavailable) == {CELL, 'Q18-sf10-m1769-n2-on'} and unavailable[CELL]['charged_attempts'] == 6 and unavailable['Q18-sf10-m1769-n2-on']['charged_attempts'] == 3
+    identities = {'config_sha256': actions.digest(ROOT / 'config/campaign.json'),
+                  'source_freeze_sha256': actions.digest(ROOT / 'evidence/source/freeze.json'),
+                  'controller_sha256': actions.digest(ROOT / 'python/controller.py')}
+    allowed = set(identities) | {'reviewed_utc', 'reviewed_by'}
+    candidates, preimages, outcomes = {}, {}, {}
+    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for aid in sorted(ids):
+        path = ROOT / f'evidence/reviews/recorder-capacity-loss/{aid}.json'
+        preimages[aid] = path.read_bytes()
+        old = json.loads(preimages[aid])
+        candidates[aid] = {**old, **identities, 'reviewed_utc': stamp,
+                           'reviewed_by': old['reviewed_by']}
+        assert all(candidates[aid][key] == value for key, value in old.items() if key not in allowed)
+        pairs = [row for row in records if row.get('attempt_id') == aid]
+        assert [row['record_type'] for row in pairs] == ['DISPATCH', 'OUTCOME']
+        outcomes[aid] = pairs[1]
+        actions.atomic_create(directory / ('prior-' + aid + '.json'), preimages[aid])
+    with tempfile.TemporaryDirectory(prefix='existing-review-rebind-') as temporary:
+        mirror = Path(temporary).resolve()
+        def link(relative):
+            relative = Path(relative)
+            assert not relative.is_absolute() and '..' not in relative.parts
+            assert not any('reserve' in part.lower() or 'sealed' in part.lower() for part in relative.parts)
+            source, target = ROOT / relative, mirror / relative
+            assert source.resolve() == source and source.is_file()
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.link(source, target)
+        for relative in ('config/campaign.json', 'evidence/source/freeze.json', 'evidence/raw/overhead.jsonl'):
+            link(relative)
+        for aid, review in candidates.items():
+            for ref in review['evidence_refs'].values():
+                link(ref['path'])
+            actions.atomic_create_json(mirror / f'evidence/reviews/recorder-capacity-loss/{aid}.json', review)
+            assert controller.reviewed_recorder_capacity_loss(mirror, config, 'overhead', outcomes[aid], records)
+    assert actions.digest(ledger) == before
+    outputs = []
+    for aid, review in candidates.items():
+        path = ROOT / f'evidence/reviews/recorder-capacity-loss/{aid}.json'
+        assert path.read_bytes() == preimages[aid]
+        actions.supersede_json(path, review, CASE / 'prior-review-history')
+        assert controller.reviewed_recorder_capacity_loss(ROOT, config, 'overhead', outcomes[aid], records)
+        outputs.append(path)
+    assert actions.digest(ledger) == before
+    return {'status': 'EIGHT_EXISTING_SOURCE_BINDINGS_RENEWED_NO_NEW_RECOVERY',
+            'artifact_paths': outputs, 'ledger_sha256_unchanged': before,
+            'query_invoked': False, 'new_exceptions': False, 'charges_refunded': False,
+            'campaign_admission': False}
+
+
+if __name__ == '__main__':
+    with actions.campaign_lock(ROOT):
+        receipt = actions.run_action(ROOT, 'rebind-existing-reviewed-losses', sys.argv, body,
+            inputs=[Path(__file__), CASE / 'on-disposition-existing-review-continuity-audit.json',
+                    ROOT / 'python/controller.py', ROOT / 'evidence/source/freeze.json',
+                    ROOT / 'evidence/build/manifest.json', ROOT / 'evidence/gates/deploy.json'],
+            why='Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags.')
+        print(json.dumps({'action_id': receipt['action_id'], 'status': receipt['status'], 'result': receipt['result']}, default=str))
