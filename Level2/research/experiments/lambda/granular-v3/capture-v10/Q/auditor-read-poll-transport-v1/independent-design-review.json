@@ -1,0 +1,73 @@
+{
+  "status": "INDEPENDENT_DESIGN_REVIEW_PASS_WITH_REQUIRED_IMPLEMENTATION_GUARDS",
+  "reviewer": "q18_review_luna",
+  "reviewed_utc": "2026-11-13T23:29:37.749324+00:00",
+  "proposal_sha256": "37f97ce82502c30276984bfca78c83f99ce137306b999920164f2465e45f76a2",
+  "design_defensible": true,
+  "authorization_assessment": "Routine engineering change; no new scientific scope, cap, charge, reserve, or benchmark invocation permission. Standard source review, complete qualification, freeze/build/admission gates remain required before source activation.",
+  "basis": "Narrow idempotent GET recovery for already-invoked immutable audit result and END documents, only in _proof_for_assignment; no benchmark query or Lambda invoke is repeated.",
+  "observed_contracts": [
+    "Current _get_json has a one-call fail-fast contract. Its null-response tests assert transport errors are not retried and direct call count remains one.",
+    "Current GET parse path closes response bodies in finally and enforces size, ContentLength, JSON shape and full response hashing.",
+    "operations.timed_call records operation name, start/terminal, status and duration without persisting function arguments or exception text; static allow-listed names can provide bounded diagnostics without S3 keys or session/job identifiers."
+  ],
+  "must_fix_before_implementation": [
+    "Use an explicit whitelist of connection/stream transport classes only (for example ConnectionClosedError, EndpointConnectionError, ConnectTimeoutError, ReadTimeoutError, ResponseStreamingError). For wrapped SESSION_OBJECT_GET_FAILED, inspect only the immediate cause and retry only if it is in that whitelist. Do not retry generic SessionAuditError, ClientError/status responses, auth/credential errors, IncompleteReadError/length mismatch, malformed JSON, size/hash/identity failures, or arbitrary BaseException.",
+    "Keep _get_json itself one-call/fail-fast. Add the retry helper only for result and END GETs inside _proof_for_assignment; do not route START, _wait_end, _ensure_session, PUT readback, invoke, credentials, or admission through it.",
+    "Bound retries to three total GET attempts per target object read. Check the existing deadline before every attempt and retry sleep; clamp sleep to remaining time and never start a retry after deadline. Preserve existing per-call timeout and do not extend the job deadline.",
+    "On body-read transport errors, close each response body, discard partial bytes, and retry the whole idempotent GET. Only a completed explicit 404 maps to existing absence behavior; a transport exception must never be converted to missing.",
+    "Use only static timing names plus a class name selected from the explicit whitelist. Do not persist/log exception message, endpoint URL, bucket/key, session/job IDs, raw body, credentials, or reserve object identities; no new failure receipt/path for transport errors. Ensure sealed-mode reporting uses the same redacted diagnostic contract.",
+    "Exhaustion must fail the audit read with the original typed failure (or the existing SessionAuditError wrapper with its recognized typed cause), never mark proof missing/complete and never reinvoke the auditor."
+  ],
+  "required_tests": [
+    "Transient get_object failures then valid result and then valid END; verify exact attempts and unchanged integrity validators.",
+    "Streaming body failure after partial bytes, body.close on each attempt, partial bytes discarded, successful retry returns only full response.",
+    "Three-attempt exhaustion, original type/cause preserved, no missing/absence result, deadline exhaustion before retry and backoff clamped to remaining time using injected clock/sleep.",
+    "Single-call nonretry behavior for 404, AccessDenied/403, credentials, service errors, IncompleteReadError/ContentLength mismatch, malformed JSON, size cap, hash/identity mismatch.",
+    "Assert direct _get_json null-response behavior remains exactly one call; START, PUT/readback and Lambda invoke remain one-shot; no second invocation/query and no change to charge/admission state.",
+    "Sealed-mode diagnostic test confirms only safe operation/class/status/timing metadata is emitted, with no reserve object identity or payload."
+  ],
+  "scientific_budget_reserve_scope": {
+    "scientific_scope_changed": false,
+    "caps_changed": false,
+    "charges_refunded": false,
+    "reserve_policy_changed": false,
+    "automatic_future_exception": false,
+    "query_invoked": false,
+    "dispatch_authorized": false
+  },
+  "headless_consults_counted": 0,
+  "baseline_tests_note": "The in-scope baseline log records 19 passing tests; I reviewed the artifact and did not rerun tests. Headless consult timeouts are not counted as independent reviews.",
+  "reviewed_refs": [
+    {
+      "path": "Q/auditor-read-poll-transport-v1/proposal.md",
+      "bytes": 2881,
+      "sha256": "37f97ce82502c30276984bfca78c83f99ce137306b999920164f2465e45f76a2"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/prechange-baseline.json",
+      "bytes": 1331,
+      "sha256": "8ed3ff7cc18e27e23918417c863f2ed6f4fd57dc2daf53da7ad7222270367964"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/baseline-tests-v1.log",
+      "bytes": 118,
+      "sha256": "453f05ad00ec386b32405517794b147660c188cb458d605dfd7dc902f9abb947"
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "path": "python/operations.py",
+      "bytes": 25103,
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "path": "tests/test_archive_auditor_session.py",
+      "bytes": 42673,
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    }
+  ]
+}

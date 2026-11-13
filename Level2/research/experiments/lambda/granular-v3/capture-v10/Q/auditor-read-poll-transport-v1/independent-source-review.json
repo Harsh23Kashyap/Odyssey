@@ -1,0 +1,81 @@
+{
+  "status": "INDEPENDENT_CANDIDATE_SOURCE_REVIEW_PASS_READY_FOR_ACTIVE_SOURCE_INTEGRATION_AND_FULL_QUALIFICATION",
+  "reviewer": "q18_review_luna",
+  "reviewed_utc": "2026-11-13T23:32:28.139956+00:00",
+  "must_fix_findings": [],
+  "conclusion": "Candidate implementation is narrowly scoped and defensible for integration. No source activation, deployment, query dispatch, or owner exception is authorized by this review.",
+  "verification": {
+    "candidate_get_json_ast_identical_to_active": true,
+    "candidate_start_wait_end_ensure_session_invoke_put_ast_identical_to_active": true,
+    "only_existing_shared_method_changed": "_proof_for_assignment routes only result and END reads through new helper; new helper is _get_poll_json.",
+    "local_tests": "34 passed: 15 candidate tests and 19 existing archive-auditor session tests, run with PYTHONDONTWRITEBYTECODE=1 and python -B.",
+    "test_command": "python3 -B test_poll_transport_candidate.py from Q/auditor-read-poll-transport-v1",
+    "active_source_unchanged": true
+  },
+  "safety_findings": [
+    "Retry whitelist is explicit: ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError, ResponseStreamingError. It excludes broad ConnectionError, ClientError, credentials, IncompleteReadError and validation failures.",
+    "Wrapped SESSION_OBJECT_GET_FAILED is retried only when its immediate cause is one of the whitelist types; unrelated SessionAuditError is re-raised.",
+    "Three attempts maximum per object fetch. Deadline checked before each attempt and retry; sleeps are clamped. A final failed attempt or deadline keeps the original typed exception/wrapper and does not become missing.",
+    "The existing _get_json body finally closes response streams; partial bytes are discarded because every retry invokes a fresh full GET. Size/length/JSON validation remains on the original parser.",
+    "Only _proof_for_assignment uses the new helper; START, _wait_end, _ensure_session, PUT/readback and Lambda invoke remain unchanged and one-shot.",
+    "operations.timed_call uses static operation names and records intervals/status only. The exception operation suffix is selected from the fixed whitelist by isinstance, not arbitrary subclass names. Test confirms key, endpoint, and subclass-name absence in timing output, including sealed_mode.",
+    "The existing direct _get_json fail-fast behavior remains AST-identical and its single-call regression test passes."
+  ],
+  "optional_test_improvement": "Add one direct ResponseStreamingError body-read retry test. Current body-stream retry test uses ReadTimeoutError and verifies closure/recovery; no blocking logic gap found.",
+  "authorization_scope": {
+    "routine_engineering_authorization_suffices": true,
+    "scientific_scope_changed": false,
+    "caps_changed": false,
+    "charges_refunded": false,
+    "reserve_exception": false,
+    "query_or_lambda_invoked": false,
+    "deployment_authorized": false
+  },
+  "review_notes": [
+    "No reserve contents were inspected.",
+    "No headless consult timeout is counted as review evidence.",
+    "Normal complete qualification, source freeze, build, and admission gates remain required before active-source use."
+  ],
+  "reviewed_refs": [
+    {
+      "path": "Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py",
+      "bytes": 95029,
+      "sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py",
+      "bytes": 9585,
+      "sha256": "5f709da0c8b2ec7405cf7507fdd4598c4aa1dc2fd016f3bca48e61a49584e1a7"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/proposal.md",
+      "bytes": 2881,
+      "sha256": "37f97ce82502c30276984bfca78c83f99ce137306b999920164f2465e45f76a2"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/prechange-baseline.json",
+      "bytes": 1331,
+      "sha256": "8ed3ff7cc18e27e23918417c863f2ed6f4fd57dc2daf53da7ad7222270367964"
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/baseline-tests-v1.log",
+      "bytes": 118,
+      "sha256": "453f05ad00ec386b32405517794b147660c188cb458d605dfd7dc902f9abb947"
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "path": "python/operations.py",
+      "bytes": 25103,
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "path": "tests/test_archive_auditor_session.py",
+      "bytes": 42673,
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    }
+  ]
+}

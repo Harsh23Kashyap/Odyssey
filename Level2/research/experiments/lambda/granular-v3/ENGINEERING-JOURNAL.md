@@ -3,6 +3,15 @@
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
 
+Polling transport repair: isolated candidate passed34 tests and independent source review. Working archive_auditor_session.py now contains only a bounded result/END read-poll helper; direct reads, START/PUT/invoke and integrity/auth failures retain old one-shot behavior. Tests add15 cases with prefixed helpers to preserve existing fixture(). An initial integration guard caught name collision before source changes; the accidentally started unchanged-source baseline suite was explicitly terminated/incomplete, not counted as a pass. Fresh full Python suite is running in session58719 on the integrated repair. Native code unchanged; strict reuse proof for successful current349fd native tests is being prepared instead of using stale0bae evidence or rebuilding below the storage floor. No new gate/deployment/query is authorized yet. All39 post-review attempts are settled; their15,500,593-byte ledger suffix is archived/full-GET-SHA verified (archive1d12a6799d384d55999c3d0f88d06813). Full campaign remains incomplete and reserve denied.
+
+
+Second archive-poll transport interruption: capture35383 terminated on ConnectionClosedError fetching session END, leaving Q18-sf1-m1769-n1-on attempt7a162eee unsettled. Its saved final response and nine artifacts were hash-bound. Exact-response reconciliation87b402a651664fe884ad98c253912c93 succeeded: qualifying conditioning/all checks passed, no reinvocation/refund. All queries are now settled. Routine engineering investigation is reviewing a bounded read-only result/END polling transport fix under Q/auditor-read-poll-transport-v1; frozen source is unchanged and no next query launched pending normal repair qualification/admission. No scientific, reserve or budget exception proposed; full goal active/incomplete.
+
+
+Normal post-reconciliation continuation session35383 passed admission and dispatched new Q18-sf1-m1769-n1-on attempt7a162eee-890a-41d8-b5ff-f80d6e5dd47e. Original22206e83 remains settled via FINAL_INVOKE_RESPONSE reconciliation, not reinvoked/refunded. New outcome pending; source/caps unchanged and reserve denied. Full campaign incomplete.
+
+
 Exact-response reconciliationef4d0f31b8844847b04b68158c0a0792 SUCCEEDED: Q18-sf1-m1769-n1-on attempt22206e83 settled fully qualified conditioning/errors empty without reinvocation/refund. All continuation dispatches are settled. Normal overhead restarted under reserve denial in session35383; startup validation is running, no new dispatch claimed yet. Original ConnectionClosedError remains preserved, caps/source unchanged, full goal incomplete.
 
 

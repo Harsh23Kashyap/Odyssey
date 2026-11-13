@@ -1,0 +1,64 @@
+{
+  "status": "ISOLATED_CANDIDATE_34_TESTS_PASS_SOURCE_REVIEW_PENDING",
+  "source_activated": false,
+  "query_invoked": false,
+  "caps_changed": false,
+  "reserve_access": false,
+  "baseline_files_unchanged": true,
+  "test_runs": [
+    {
+      "log": "candidate-tests-v1.log",
+      "tests": 29,
+      "passed": true
+    },
+    {
+      "log": "candidate-tests-v2.log",
+      "tests": 34,
+      "passed": false,
+      "reason": "NameError while removing excluded error class; fixed before any active source change"
+    },
+    {
+      "log": "candidate-tests-v3.log",
+      "tests": 34,
+      "passed": true
+    }
+  ],
+  "refs": [
+    {
+      "path": "Q/auditor-read-poll-transport-v1/proposal.md",
+      "sha256": "37f97ce82502c30276984bfca78c83f99ce137306b999920164f2465e45f76a2",
+      "bytes": 2881
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/independent-design-review.json",
+      "sha256": "8fc768aab5ee0c4cf2b8914b43194591c10c39c5aeebc9cc5fc031808b4a285f",
+      "bytes": 5833
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py",
+      "sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+      "bytes": 95029
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py",
+      "sha256": "5f709da0c8b2ec7405cf7507fdd4598c4aa1dc2fd016f3bca48e61a49584e1a7",
+      "bytes": 9585
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/candidate-tests-v1.log",
+      "sha256": "aaec24ca471ac0f2c69b27dbf65009589c9284584b74e852ac99004efa3574fc",
+      "bytes": 4973
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/candidate-tests-v2.log",
+      "sha256": "b3276493b773f49d9b55e58c667bf373c13a8ed1897871002d95b0790d8da1b5",
+      "bytes": 29961
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/candidate-tests-v3.log",
+      "sha256": "f3effa5066ef7c78f85d5c5c2cf74c59aafac50486ce24fce179e921e49de0f5",
+      "bytes": 5706
+    }
+  ],
+  "verified_utc": "2026-11-13T23:31:14.636944+00:00"
+}

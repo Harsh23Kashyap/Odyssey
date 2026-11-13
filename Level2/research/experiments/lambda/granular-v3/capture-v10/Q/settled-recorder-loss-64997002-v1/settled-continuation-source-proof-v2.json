@@ -1,0 +1,16 @@
+{
+  "action_id": "1d12a6799d384d55999c3d0f88d06813",
+  "payload_path": "Q/settled-recorder-loss-64997002-v1/settled-continuation-ledger-suffix-v2.jsonl",
+  "bytes": 15500593,
+  "sha256": "7e8487a9264e45fc8cba0e305b1b485b5124fd35149c430041701d1589a4862b",
+  "baseline_bytes": 606018174,
+  "baseline_sha256": "491d9136d186183b4a02ac88c5acf08a2c96eab498888df0db144baae80c437c",
+  "baseline_closure_refs": [
+    "Q/settled-extension-failure-9ec8b762-v1/ledger-archive.json",
+    "Q/settled-recorder-loss-64997002-v1/closed-suffix-archives-v1/be5ad009a2f64fb4a6c3d55d97cf09a8/result.json"
+  ],
+  "closed_dispatches": 39,
+  "closed_outcomes": 39,
+  "full_campaign_archive_closure": false,
+  "reserve_access": false
+}

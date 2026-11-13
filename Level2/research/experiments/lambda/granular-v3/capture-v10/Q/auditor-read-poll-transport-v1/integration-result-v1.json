@@ -1,0 +1,12 @@
+{
+  "status": "WORKING_SOURCE_REPAIR_INTEGRATED_NOT_ADMITTED",
+  "source_sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+  "tests_sha256": "6b11fd10913057e65bf77dd4c24e45f360ae77674edd9ff59e41642f2c79a213",
+  "new_tests": 15,
+  "baseline_full_suite_v1": "INTENTIONALLY_TERMINATED_UNCHANGED_SOURCE_NOT_A_PASS",
+  "native_files_changed": false,
+  "freeze_build_gates_pending": true,
+  "query_invoked": false,
+  "reserve_access": false,
+  "updated_utc": "2026-11-13T23:36:14.571074+00:00"
+}

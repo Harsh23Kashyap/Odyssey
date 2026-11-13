@@ -1,0 +1,15 @@
+{
+  "status": "INTEGRATION_GUARD_STOPPED_FIXTURE_NAME_COLLISION_BEFORE_WORKING_SOURCE_CHANGE",
+  "guard": "Existing tests define fixture(); new helpers must be prefixed before integration.",
+  "active_archive_source_sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+  "active_tests_sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",
+  "baseline_full_suite_session": 61606,
+  "baseline_full_suite_log": "Q/auditor-read-poll-transport-v1/full-python-tests-v1.log",
+  "baseline_run_is_not_candidate_verification": true,
+  "candidate_targeted_tests_passed": 34,
+  "independent_source_review_passed": true,
+  "working_source_changed": false,
+  "gate_published": false,
+  "query_invoked": false,
+  "created_utc": "2026-11-13T23:34:13.196233+00:00"
+}

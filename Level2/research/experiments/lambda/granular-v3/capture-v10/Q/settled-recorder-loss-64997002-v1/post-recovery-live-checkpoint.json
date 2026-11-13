@@ -987,6 +987,32 @@
         "qualification_errors": []
       },
       "raw_sha256": "74c0b77106d44f40c84db4f41f3a5cfacbbe753332232afc7c46889f6cd44f99"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "7a162eee-890a-41d8-b5ff-f80d6e5dd47e",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "d215085d0c3ba1a431f54026ebfebfe776a37cca8491a14d032e5e25cc9b8dcb"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "7a162eee-890a-41d8-b5ff-f80d6e5dd47e",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "conditioning",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "6db4962d48049dda74319549bc18db2350ca48f6c92b77a01a158c1845cdeecf"
     }
   ],
   "cells_since_recovery": {
@@ -1040,14 +1066,14 @@
       "qualification_failed": 0
     },
     "Q18-sf1-m1769-n1-on": {
-      "dispatches": 1,
-      "conditioning": 1,
+      "dispatches": 2,
+      "conditioning": 2,
       "retained": 0,
       "excluded": 0,
       "qualification_failed": 0
     }
   },
-  "verified_utc": "2026-11-13T23:12:30.623849+00:00",
+  "verified_utc": "2026-11-13T23:27:25.354014+00:00",
   "full_campaign_complete": false,
   "reserve_access": false
 }

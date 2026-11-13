@@ -1,0 +1,279 @@
+test_actual_result_and_end_poll_recover_only_read_transport (__main__.PollTransportTests.test_actual_result_and_end_poll_recover_only_read_transport) ... ERROR
+test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) ... 
+  test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='ClientError') ... ERROR
+  test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict') ... ERROR
+  test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict') ... ERROR
+  test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict') ... ERROR
+test_connection_failure_then_valid_full_object (__main__.PollTransportTests.test_connection_failure_then_valid_full_object) ... ERROR
+test_credentials_and_incomplete_length_errors_do_not_retry (__main__.PollTransportTests.test_credentials_and_incomplete_length_errors_do_not_retry) ... ERROR
+test_deadline_during_failed_request_does_not_sleep_or_retry (__main__.PollTransportTests.test_deadline_during_failed_request_does_not_sleep_or_retry) ... ERROR
+test_direct_get_still_fails_after_one_call (__main__.PollTransportTests.test_direct_get_still_fails_after_one_call) ... ok
+test_end_identity_failure_still_stops_without_retry (__main__.PollTransportTests.test_end_identity_failure_still_stops_without_retry) ... ERROR
+test_expired_deadline_performs_no_get (__main__.PollTransportTests.test_expired_deadline_performs_no_get) ... ERROR
+test_explicit_missing_remains_single_read_and_none (__main__.PollTransportTests.test_explicit_missing_remains_single_read_and_none) ... ERROR
+test_retry_diagnostics_record_types_without_object_identity (__main__.PollTransportTests.test_retry_diagnostics_record_types_without_object_identity) ... ERROR
+test_short_remaining_deadline_prevents_second_get (__main__.PollTransportTests.test_short_remaining_deadline_prevents_second_get) ... ERROR
+test_size_cap_is_not_retried_and_body_is_closed (__main__.PollTransportTests.test_size_cap_is_not_retried_and_body_is_closed) ... ERROR
+test_stream_failure_closes_first_body_before_new_full_get (__main__.PollTransportTests.test_stream_failure_closes_first_body_before_new_full_get) ... ERROR
+test_stream_incomplete_length_is_not_a_transport_retry (__main__.PollTransportTests.test_stream_incomplete_length_is_not_a_transport_retry) ... ERROR
+test_three_transport_failures_stop_without_absence_or_fourth_read (__main__.PollTransportTests.test_three_transport_failures_stop_without_absence_or_fourth_read) ... ERROR
+test_actual_botocore_read_timeout_preserved_with_and_without_missing_option (test_archive_auditor_session.NullResponseTests.test_actual_botocore_read_timeout_preserved_with_and_without_missing_option) ... ok
+test_allow_missing_accepts_only_existing_explicit_not_found_signals (test_archive_auditor_session.NullResponseTests.test_allow_missing_accepts_only_existing_explicit_not_found_signals) ... ok
+test_missing_and_malformed_response_shapes_are_failures (test_archive_auditor_session.NullResponseTests.test_missing_and_malformed_response_shapes_are_failures) ... ok
+test_compatibility_rejects_worker_or_plan_drift (test_archive_auditor_session.SessionClientTests.test_compatibility_rejects_worker_or_plan_drift) ... ok
+test_frozen_policy_sidecar_is_an_explicit_source_delta (test_archive_auditor_session.SessionClientTests.test_frozen_policy_sidecar_is_an_explicit_source_delta) ... ok
+test_helper_locator_alias_conflicts_are_rejected_before_normalization (test_archive_auditor_session.SessionClientTests.test_helper_locator_alias_conflicts_are_rejected_before_normalization) ... ok
+test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence (test_archive_auditor_session.SessionClientTests.test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence) ... ERROR
+test_job_assignments_have_separate_durable_cap_and_manifest_binding (test_archive_auditor_session.SessionClientTests.test_job_assignments_have_separate_durable_cap_and_manifest_binding) ... ok
+test_job_failure_status_is_hash_only_and_separate_from_dispatch_charge (test_archive_auditor_session.SessionClientTests.test_job_failure_status_is_hash_only_and_separate_from_dispatch_charge) ... ok
+test_live_published_lambda_configuration_is_exactly_pinned (test_archive_auditor_session.SessionClientTests.test_live_published_lambda_configuration_is_exactly_pinned) ... ok
+test_one_lambda_invocation_full_get_proof_and_close (test_archive_auditor_session.SessionClientTests.test_one_lambda_invocation_full_get_proof_and_close) ... ERROR
+test_partial_full_get_proof_is_preserved_but_not_complete (test_archive_auditor_session.SessionClientTests.test_partial_full_get_proof_is_preserved_but_not_complete) ... ok
+test_platform_controller_delta_allows_only_exact_reviewed_paths (test_archive_auditor_session.SessionClientTests.test_platform_controller_delta_allows_only_exact_reviewed_paths) ... ok
+test_saved_worker_manifest_normalizes_helper_locators_and_server_accepts_them (test_archive_auditor_session.SessionClientTests.test_saved_worker_manifest_normalizes_helper_locators_and_server_accepts_them) ... ok
+test_schema2_manifest_binds_observation_and_acknowledged_chunks (test_archive_auditor_session.SessionClientTests.test_schema2_manifest_binds_observation_and_acknowledged_chunks) ... ok
+test_sealed_integrity_summary_contains_only_bound_hash_proofs (test_archive_auditor_session.SessionClientTests.test_sealed_integrity_summary_contains_only_bound_hash_proofs) ... ok
+test_session_cannot_mix_sealed_and_analysis_jobs (test_archive_auditor_session.SessionClientTests.test_session_cannot_mix_sealed_and_analysis_jobs) ... ok
+test_session_dispatch_is_durable_and_requires_global_admission_callback (test_archive_auditor_session.SessionClientTests.test_session_dispatch_is_durable_and_requires_global_admission_callback) ... ok
+test_tampered_or_partial_auditor_proof_is_rejected (test_archive_auditor_session.SessionClientTests.test_tampered_or_partial_auditor_proof_is_rejected) ... ok
+
+======================================================================
+ERROR: test_actual_result_and_end_poll_recover_only_read_transport (__main__.PollTransportTests.test_actual_result_and_end_poll_recover_only_read_transport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 142, in test_actual_result_and_end_poll_recover_only_read_transport
+    self.assertIsNone(obj._proof_for_assignment({'session_id': sid, 'job_number': 0}, {}, 10))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 794, in _proof_for_assignment
+    result = self._get_poll_json(key, deadline=deadline, allow_missing=True)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='ClientError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 106, in test_auth_and_structural_errors_never_retry
+    with self.assertRaises(client.SessionAuditError): obj._get_poll_json('fixture-key', deadline=10)
+                                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 106, in test_auth_and_structural_errors_never_retry
+    with self.assertRaises(client.SessionAuditError): obj._get_poll_json('fixture-key', deadline=10)
+                                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 106, in test_auth_and_structural_errors_never_retry
+    with self.assertRaises(client.SessionAuditError): obj._get_poll_json('fixture-key', deadline=10)
+                                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_auth_and_structural_errors_never_retry (__main__.PollTransportTests.test_auth_and_structural_errors_never_retry) (bad_type='dict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 106, in test_auth_and_structural_errors_never_retry
+    with self.assertRaises(client.SessionAuditError): obj._get_poll_json('fixture-key', deadline=10)
+                                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_connection_failure_then_valid_full_object (__main__.PollTransportTests.test_connection_failure_then_valid_full_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 48, in test_connection_failure_then_valid_full_object
+    result = obj._get_poll_json('fixture-key', deadline=10)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_credentials_and_incomplete_length_errors_do_not_retry (__main__.PollTransportTests.test_credentials_and_incomplete_length_errors_do_not_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 118, in test_credentials_and_incomplete_length_errors_do_not_retry
+    obj._get_poll_json('fixture-key', deadline=10)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_deadline_during_failed_request_does_not_sleep_or_retry (__main__.PollTransportTests.test_deadline_during_failed_request_does_not_sleep_or_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 90, in test_deadline_during_failed_request_does_not_sleep_or_retry
+    obj._get_poll_json('fixture-key', deadline=1)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_end_identity_failure_still_stops_without_retry (__main__.PollTransportTests.test_end_identity_failure_still_stops_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 150, in test_end_identity_failure_still_stops_without_retry
+    obj._proof_for_assignment({'session_id': sid, 'job_number': 0}, {}, 10)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 794, in _proof_for_assignment
+    result = self._get_poll_json(key, deadline=deadline, allow_missing=True)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_expired_deadline_performs_no_get (__main__.PollTransportTests.test_expired_deadline_performs_no_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 82, in test_expired_deadline_performs_no_get
+    with self.assertRaises(client.SessionAuditError): obj._get_poll_json('fixture-key', deadline=0)
+                                                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_explicit_missing_remains_single_read_and_none (__main__.PollTransportTests.test_explicit_missing_remains_single_read_and_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 111, in test_explicit_missing_remains_single_read_and_none
+    obj = fixture([error]); self.assertIsNone(obj._get_poll_json('fixture-key', deadline=10, allow_missing=True))
+                                              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_retry_diagnostics_record_types_without_object_identity (__main__.PollTransportTests.test_retry_diagnostics_record_types_without_object_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 161, in test_retry_diagnostics_record_types_without_object_identity
+    with timer.activate(): obj._get_poll_json('private-object-key', deadline=10)
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_short_remaining_deadline_prevents_second_get (__main__.PollTransportTests.test_short_remaining_deadline_prevents_second_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 97, in test_short_remaining_deadline_prevents_second_get
+    with self.assertRaises(client.SessionAuditError) as caught: obj._get_poll_json('fixture-key', deadline=0.1)
+                                                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_size_cap_is_not_retried_and_body_is_closed (__main__.PollTransportTests.test_size_cap_is_not_retried_and_body_is_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 132, in test_size_cap_is_not_retried_and_body_is_closed
+    obj._get_poll_json('fixture-key', deadline=10, max_bytes=4)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_stream_failure_closes_first_body_before_new_full_get (__main__.PollTransportTests.test_stream_failure_closes_first_body_before_new_full_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 76, in test_stream_failure_closes_first_body_before_new_full_get
+    self.assertTrue(obj._get_poll_json('fixture-key', deadline=10)['ok'])
+                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_stream_incomplete_length_is_not_a_transport_retry (__main__.PollTransportTests.test_stream_incomplete_length_is_not_a_transport_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 126, in test_stream_incomplete_length_is_not_a_transport_retry
+    with self.assertRaises(IncompleteReadError): obj._get_poll_json('fixture-key', deadline=10)
+                                                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_three_transport_failures_stop_without_absence_or_fourth_read (__main__.PollTransportTests.test_three_transport_failures_stop_without_absence_or_fourth_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/test_poll_transport_candidate.py", line 64, in test_three_transport_failures_stop_without_absence_or_fourth_read
+    obj._get_poll_json('fixture-key', deadline=10, allow_missing=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence (test_archive_auditor_session.SessionClientTests.test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_archive_auditor_session.py", line 482, in test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence
+    session._proof_for_assignment(assignment, manifest, time.monotonic() + 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 794, in _proof_for_assignment
+    result = self._get_poll_json(key, deadline=deadline, allow_missing=True)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+======================================================================
+ERROR: test_one_lambda_invocation_full_get_proof_and_close (test_archive_auditor_session.SessionClientTests.test_one_lambda_invocation_full_get_proof_and_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_archive_auditor_session.py", line 260, in test_one_lambda_invocation_full_get_proof_and_close
+    proof = session.audit_trace(request, observation, receipt)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 1349, in audit_trace
+    proof = self._proof_for_assignment(assignment, manifest, job_deadline)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 794, in _proof_for_assignment
+    result = self._get_poll_json(key, deadline=deadline, allow_missing=True)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/archive_auditor_session_candidate.py", line 877, in _get_poll_json
+    IncompleteReadError, ReadTimeoutError, ResponseStreamingError)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'IncompleteReadError' is not defined. Did you mean: '_IncompleteInputError'?
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.016s
+
+FAILED (errors=19)

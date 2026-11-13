@@ -1,0 +1,44 @@
+{
+  "status": "PRECHANGE_BASELINE_SOURCE_UNCHANGED",
+  "files": [
+    {
+      "path": "python/archive_auditor_session.py",
+      "bytes": 93199,
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "path": "tests/test_archive_auditor_session.py",
+      "bytes": 42673,
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 225144,
+      "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "path": "config/campaign.json",
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "evidence/source/freeze.json",
+      "bytes": 15152267,
+      "sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0"
+    },
+    {
+      "path": "evidence/build/manifest.json",
+      "bytes": 12433,
+      "sha256": "3ad413921124994af6bd093b10af533f9381ee65afbf62d3a1c88a8ea5a92d57"
+    }
+  ],
+  "baseline_tests": {
+    "count": 19,
+    "passed": true,
+    "log": "Q/auditor-read-poll-transport-v1/baseline-tests-v1.log"
+  },
+  "all_queries_settled": true,
+  "source_activated": false,
+  "query_dispatched": false,
+  "verified_utc": "2026-11-13T23:28:00.572115+00:00"
+}

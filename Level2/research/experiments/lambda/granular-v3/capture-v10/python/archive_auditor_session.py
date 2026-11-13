@@ -791,7 +791,7 @@ class SessionClient:
         key = f"{base}/results/job-{assignment['job_number']:08d}.json"
         end_key = base + "/END.json"
         while self.clock() < deadline:
-            result = self._get_json(key, allow_missing=True)
+            result = self._get_poll_json(key, deadline=deadline, allow_missing=True)
             if result is not None:
                 raw_result = result.pop("_raw_bytes", None)
                 full_get = result.pop("_full_get", {})
@@ -805,7 +805,7 @@ class SessionClient:
                     raise
                 proof["result_full_get"] = full_get
                 return proof
-            end = self._get_json(end_key, allow_missing=True, max_bytes=64 * 1024)
+            end = self._get_poll_json(end_key, deadline=deadline, allow_missing=True, max_bytes=64 * 1024)
             if end is not None:
                 if end.get("session_id") != assignment["session_id"]:
                     raise SessionAuditError("SESSION_END_BINDING_MISMATCH")
@@ -866,6 +866,39 @@ class SessionClient:
         except BaseException as error:
             # An invoke error after the request may be ambiguous. Never retry.
             self._invoke_result["error"] = type(error).__name__
+
+    def _get_poll_json(self, key, *, deadline, allow_missing=False, max_bytes=MAX_JOB_BYTES):
+        """Retry only bounded, read-only result polling transport failures."""
+        from botocore.exceptions import (ConnectionClosedError, ConnectTimeoutError,
+            EndpointConnectionError, ReadTimeoutError,
+            ResponseStreamingError)
+        from operations import timed_call
+        transient = (ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError,
+                     ReadTimeoutError, ResponseStreamingError)
+        last_error = None
+        for read_number in range(3):
+            if self.clock() >= deadline:
+                if last_error is not None:
+                    raise last_error
+                raise SessionAuditError("AUDITOR_JOB_PENDING_WITHOUT_TERMINAL_SESSION_EVIDENCE")
+            try:
+                return timed_call("auditor_poll_readonly_get", self._get_json, key,
+                                  allow_missing=allow_missing, max_bytes=max_bytes)
+            except Exception as error:
+                transport = error
+                if isinstance(error, SessionAuditError):
+                    if str(error) != "SESSION_OBJECT_GET_FAILED":
+                        raise
+                    transport = error.__cause__
+                transport_type = next((kind for kind in transient if isinstance(transport, kind)), None)
+                if transport_type is None or read_number == 2:
+                    raise
+                last_error = error
+                remaining = deadline - self.clock()
+                if remaining <= 0:
+                    raise
+                timed_call("auditor_poll_transport_retry_" + transport_type.__name__,
+                           self.sleep, min(POLL_SECONDS, remaining))
 
     def _get_json(self, key, *, allow_missing=False, max_bytes=MAX_JOB_BYTES):
         try:
