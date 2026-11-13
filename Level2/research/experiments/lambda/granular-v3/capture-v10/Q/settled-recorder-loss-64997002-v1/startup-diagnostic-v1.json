@@ -1,0 +1,12 @@
+{
+  "status": "LIVE_STARTUP_SAMPLE_JSON_PARSING",
+  "pid": 86011,
+  "sample_sha256": "457b4242dbf0984a2755b4fdcda7af6dc53f88a3666d6c33fc047a1caee3c83b",
+  "sample_local_path": "/tmp/edinburgh-overhead-startup-86011.sample.txt",
+  "sample_seconds": 1,
+  "observation": "Sample dominated by Python JSON scanner calls; confirms CPU-bound parsing during observation, not a proof of eventual completion.",
+  "controller_changed": false,
+  "query_invoked_by_diagnostic": false,
+  "reserve_access": false,
+  "observed_utc": "2026-11-13T22:07:44.211786+00:00"
+}

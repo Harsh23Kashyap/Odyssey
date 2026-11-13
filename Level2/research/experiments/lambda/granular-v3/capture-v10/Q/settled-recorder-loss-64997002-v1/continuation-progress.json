@@ -1,10 +1,14 @@
 {
-  "status": "EXACT_REVIEW_PUBLISHED_NORMAL_CAPTURE_STARTUP_RUNNING",
+  "status": "ONE_FULLY_QUALIFIED_CONDITIONING_OUTCOME_NEXT_ATTEMPT_IN_FLIGHT",
   "review_action_id": "0757806a670a44789c7df2a5ff3f28c8",
   "capture_session": 16732,
   "ledger_sha256_before_restart": "491d9136d186183b4a02ac88c5acf08a2c96eab498888df0db144baae80c437c",
-  "new_query_claimed": false,
+  "new_query_claimed": true,
   "caps_changed": false,
   "reserve_access": false,
-  "updated_utc": "2026-11-13T22:02:29.944222+00:00"
+  "updated_utc": "2026-11-13T22:15:50.061096+00:00",
+  "latest_attempt_id": "731d7403-539c-4226-af8c-85a1e7e244d2",
+  "latest_cell_id": "Q3-sf5-m6144-n1-on",
+  "successful_measurement_claimed": false,
+  "qualified_conditioning_attempt": "2118c3fa-9aae-4220-9756-5afe8e116b4f"
 }

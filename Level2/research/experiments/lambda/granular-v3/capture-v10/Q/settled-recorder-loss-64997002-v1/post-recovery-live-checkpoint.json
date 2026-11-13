@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "2118c3fa-9aae-4220-9756-5afe8e116b4f",
+      "cell_id": "Q3-sf5-m6144-n1-on",
+      "cohort": null,
+      "qualification": null,
+      "errors": null,
+      "failure": null,
+      "raw_sha256": "2f4ee41dcf6ca123b77a2d18f49f89148b53435fae7cb533e2046443818e85b3"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "2118c3fa-9aae-4220-9756-5afe8e116b4f",
+      "cell_id": "Q3-sf5-m6144-n1-on",
+      "cohort": "conditioning",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "errors": null,
+      "failure": null,
+      "raw_sha256": "7cdbd25766f4c82df0c54baaad60ee625be104eae9fe4c0b58e3cbdf59ece6c5"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "731d7403-539c-4226-af8c-85a1e7e244d2",
+      "cell_id": "Q3-sf5-m6144-n1-on",
+      "cohort": null,
+      "qualification": null,
+      "errors": null,
+      "failure": null,
+      "raw_sha256": "b99c68b04817b0a7fa68724044e259ed4895156b8aaab9588394a2b96438b47c"
+    }
+  ],
+  "full_campaign_complete": false,
+  "reserve_access": false
+}
