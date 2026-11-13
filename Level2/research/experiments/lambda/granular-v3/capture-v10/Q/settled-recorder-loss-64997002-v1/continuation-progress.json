@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_REVIEW_PUBLISHED_NORMAL_CAPTURE_STARTUP_RUNNING",
+  "review_action_id": "0757806a670a44789c7df2a5ff3f28c8",
+  "capture_session": 16732,
+  "ledger_sha256_before_restart": "491d9136d186183b4a02ac88c5acf08a2c96eab498888df0db144baae80c437c",
+  "new_query_claimed": false,
+  "caps_changed": false,
+  "reserve_access": false,
+  "updated_utc": "2026-11-13T22:02:29.944222+00:00"
+}

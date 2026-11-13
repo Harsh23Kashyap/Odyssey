@@ -1,0 +1,28 @@
+{
+  "status": "REMOTE_PARTIAL_BYTES_VERIFIED_GENERIC_ASSESSMENT_PASS_FRESH_REVIEW_RUNNING",
+  "recorded_utc": "2026-11-13T21:51:57.025845+00:00",
+  "preservation_exec_session": 15826,
+  "independent_panel_exec_session": 49517,
+  "panel_models": [
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "review_material": ".claude/knowledge/consult-64997002-review.md",
+  "full_remote_preservation_claimed": true,
+  "review_published": false,
+  "query_invoked": false,
+  "caps_changed": false,
+  "goal_complete": false,
+  "remote_preserved_bytes": 130378097,
+  "trace_chunks": 54,
+  "headless_consult_successful_reviews": 0,
+  "headless_consult_outcome": "BOTH_HARD_TIMEOUT_NO_ANSWERS_NO_REVIEW_APPROVAL",
+  "independent_reviewer": "q18_review_luna",
+  "proposal_generator_exec_session": 41373,
+  "source_assessment": "ELIGIBLE_FOR_EXPLICIT_REVIEW_ONLY",
+  "declared_objects_verified": 67,
+  "closed_suffix_source_bytes": 11888134,
+  "closed_suffix_archive_id": "be5ad009a2f64fb4a6c3d55d97cf09a8",
+  "independent_review_complete": false,
+  "closed_suffix_archive_exec_session": 71518
+}

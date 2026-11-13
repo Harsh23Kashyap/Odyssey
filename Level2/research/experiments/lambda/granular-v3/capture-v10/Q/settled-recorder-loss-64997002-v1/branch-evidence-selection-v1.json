@@ -1,0 +1,131 @@
+{
+  "status": "PREPUBLICATION_SELECTION_ONLY",
+  "raw_payloads_excluded": true,
+  "files": [
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/archive-check-result.json",
+      "bytes": 27767,
+      "sha256": "b849996a99da86e8a29cd0617220c2636b850a5122d3b38bc7de6e5b87179c24"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/archive-check-started.json",
+      "bytes": 219,
+      "sha256": "b74ef4fb0f0ae0530421577fce1e93f2152da54b2eb83cd6a557df0f7a80b451"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/archive_closed_suffix.py",
+      "bytes": 6269,
+      "sha256": "095de05d6e6e767851d05d9c1dcb70dc591efdd4a77c3f5b4e5b07abc3b9fdd4"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/assessment.json",
+      "bytes": 1123,
+      "sha256": "3b23007f17e0b1cdbf76f8f6fed00f7f096ffb0fc5da5a36cc3cfa84be2fb296"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/candidate-final.json",
+      "bytes": 3264,
+      "sha256": "8f2877c17e469c1b412ae4506084bb2f3bd7c00e640940d568261daac551c99c"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-overhead-suffix-proof-v1.json",
+      "bytes": 672,
+      "sha256": "4a6bf1f5037fc42923bc7e8fd5832b15d46dbc3054e72a9141d76953be7bd697"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archive-v1.log",
+      "bytes": 363,
+      "sha256": "7936df4c5afaa5d33d7ec6ea048f7a513fbc1e02a1e34ad6274664c355514b8b"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archive-v2.log",
+      "bytes": 779,
+      "sha256": "b00732f282a76cedb682bc57896359659890dd58d535b8997d34bfe6a5193f70"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archive-v3.log",
+      "bytes": 1651,
+      "sha256": "03016a9516349c56ecea1985aae5eb76703d022b62683da747efccf9b20a6143"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archives-v1/be5ad009a2f64fb4a6c3d55d97cf09a8/STARTED.json",
+      "bytes": 277,
+      "sha256": "bd939a69223d9c260d1765b09ab385bc41c62073d4d5bada3fd0b7f70f0dbbb4"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archives-v1/be5ad009a2f64fb4a6c3d55d97cf09a8/result.json",
+      "bytes": 1759,
+      "sha256": "4ac7f71aee3cabbba5e4f75c8a2ce2d4db92ae62e3107d1d862cda6c32e27837"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/closed-suffix-archives-v1/be5ad009a2f64fb4a6c3d55d97cf09a8/upload-started.json",
+      "bytes": 592,
+      "sha256": "793ebd8f935199838fe0f1474053ecae08d0b0f4eeed8a0a6012619570a531ac"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/independent-local-final-review.json",
+      "bytes": 15104,
+      "sha256": "226c38d3c59d7f0ea00ab65021c9e205c7d7eb6ab8cee446e484c533cfee9bb7"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/independent-review-panel-v1.json",
+      "bytes": 734,
+      "sha256": "c48e93787e3abca6054da1087ba242ba362082062c3d67accd07326b10024af0"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/independent-review-panel-v1.stderr.log",
+      "bytes": 209,
+      "sha256": "7ba599bc1017753c80911e8174ef13ea0bd4fc2346b5c2b3914c13103afa7f44"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/independent-review-request-v1.md",
+      "bytes": 14110,
+      "sha256": "0011e1ff5c8e097750b1b4de8fa0f2b2df63d8634fefcb7ba13e0acb3771fd6a"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/local-assessment.json",
+      "bytes": 8756,
+      "sha256": "3646ec261e87381ec4e10ad87a47f22afd93d759bb306482e175977aa5537643"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/prepare_proposal.py",
+      "bytes": 3006,
+      "sha256": "31910c6e8d369feef7003fea00c5404420c4910b7f046d16c1c3047c0cf916f2"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/proposal.json",
+      "bytes": 2980,
+      "sha256": "7dc47b7b20402653c56963ff4f12ea62de7d13b8eda73a3bcbcaa1988b21febb"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/publish-review-v1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/publish_review_v1.py",
+      "bytes": 3098,
+      "sha256": "8141cb76a2d18c509ff142df045ab654b3a4cbaea332c2db64107679d80a3a48"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/remote-preservation-v1.log",
+      "bytes": 685,
+      "sha256": "90f3961a6ccdb03dfcf6a1a22bbb4cf41bc7c59d29758cf9b8a5afa32a52cba0"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/review-progress.json",
+      "bytes": 1088,
+      "sha256": "5e3dfb4148137abc61b7166ecd5e121171935021bb2be7db64b10c74258ba2ac"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/source-proof-for-archive-v1.json",
+      "bytes": 723,
+      "sha256": "8795c65e504060702b13ad840ae36c65a9a61029e97ee945189806b9236b813c"
+    },
+    {
+      "path": "Q/settled-recorder-loss-64997002-v1/verify_partial_archive.py",
+      "bytes": 3530,
+      "sha256": "1861fc00ac8a27c1b8fe57c254b2b3789dfe932b6d0a6b9bee9ee95fee4c12be"
+    }
+  ]
+}

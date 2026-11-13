@@ -1,0 +1,16 @@
+{
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_PRESERVED_BASELINE",
+  "source_path": "evidence/raw/overhead.jsonl",
+  "source_offset_bytes": 594130040,
+  "preceding_baseline_sha256": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
+  "preceding_baseline_archive_ref": "Q/settled-extension-failure-9ec8b762-v1/ledger-archive.json",
+  "payload_path": "Q/settled-recorder-loss-64997002-v1/settled-overhead-ledger-suffix-v1.jsonl",
+  "bytes": 11888134,
+  "sha256": "2de05424d05be219fb5929e459b41d3fa16c1dfc2de8c5a7927332a0691709c9",
+  "record_counts": {
+    "DISPATCH": 19,
+    "OUTCOME": 19
+  },
+  "query_invoked": false,
+  "reserve_access": false
+}

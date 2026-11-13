@@ -1,0 +1,33 @@
+{
+  "archive_complete": true,
+  "attempt_id": "64997002-9107-4576-b0a8-19e7821f6c17",
+  "aws_request_id": "ae59eab4-de01-4037-bded-8ba26548bc6e",
+  "declared_resources_complete": true,
+  "final_workspace_cleanup": false,
+  "receipt": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 9512,
+    "etag": "\"f1115fcf52434f377602c0fb5b574c38\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf5-m6144-n1-on/64997002-9107-4576-b0a8-19e7821f6c17/trace/helper-capture-receipt.json",
+    "sha256": "4f06bebf4f11aacbcf57fb7d307e2e01cc6ebe4b4baff10acf3f2e905a9e1863",
+    "version_id": null
+  },
+  "resource_identity_audit": {
+    "complete": true,
+    "errors": [],
+    "sample_count": 362,
+    "scope": "Identity and ordering only; timing values not summarized."
+  },
+  "resources_complete": true,
+  "retention_integrity_audit": {
+    "chunk_count": 54,
+    "complete": true,
+    "errors": [],
+    "scope": "Raw chunk identity and durability only; does not establish trace completeness."
+  },
+  "schema_version": 1,
+  "scope": "Request-bound post-runtime helper evidence; no timing values summarized.",
+  "status": "INCOMPLETE",
+  "trace_complete": false,
+  "worker_prefix_unchanged": true
+}
