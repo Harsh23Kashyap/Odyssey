@@ -1,0 +1,11 @@
+{
+  "status": "HISTORICAL_PARENT_VIEW_EXACT_ARCHIVED_SOURCE_MAPPING_REFRESH",
+  "path": "python/allocation_runtime_continuity.py",
+  "before_sha256": "ddd31375c3d43bf16fe697bf19bb087421627242a6b00e5a156e1a99bdfc85ef",
+  "after_sha256": "94bdc8ee79221fb37f48a0ad7fd46f19905126e2f5d13f0c13105f099f7c0b8a",
+  "only_change": "Append exact3 auditor source paths to existing predecessor frozen-CAS mapping tuple",
+  "authoritative_parent_refs_changed": false,
+  "file_ref_equality_guard_unchanged": true,
+  "query_invoked": false,
+  "gate_published": false
+}

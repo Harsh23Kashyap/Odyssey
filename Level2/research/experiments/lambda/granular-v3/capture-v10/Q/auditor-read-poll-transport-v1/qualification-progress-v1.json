@@ -1,5 +1,5 @@
 {
-  "status": "FULL_PYTHON_INITIAL_RUN_FOUND_STALE_VALIDATOR_PINS_EXACT_CHAIN_REFRESHED",
+  "status": "EXACT_PIN_CHAIN_AND_HISTORICAL_REPLAY_REGRESSIONS_FIXED_FULL_ADMISSION_PENDING",
   "full_suite_v2": {
     "tests": 959,
     "passed": false,
@@ -22,5 +22,19 @@
   "no_complete_verification_or_admission_claim": true,
   "query_invoked": false,
   "reserve_access": false,
-  "updated_utc": "2026-11-13T23:41:51.747142+00:00"
+  "updated_utc": "2026-11-13T23:49:51.826533+00:00",
+  "full_suite_v3": {
+    "tests_executed": 948,
+    "passed": false,
+    "setup_errors": 1,
+    "unloaded_predecessor_cases": 11,
+    "error": "Historical parent view used live auditor module instead of immutable archived source",
+    "log": "Q/auditor-read-poll-transport-v1/full-python-tests-v3.log"
+  },
+  "predecessor_targeted_regressions": {
+    "tests": 11,
+    "passed": true,
+    "log": "Q/auditor-read-poll-transport-v1/predecessor-targeted-tests-v1.log"
+  },
+  "current_source_delta_paths": 6
 }

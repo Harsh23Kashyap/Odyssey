@@ -122,7 +122,10 @@ def archived_parent_view(root, references):
                  "python/expected_failure_accounting.py",
                  "tests/test_readiness_budget_epoch_admission.py",
                  "python/fresh_qualification_budget_policy.py",
-                 "tests/test_runtime99_controller_bridge.py"):
+                 "tests/test_runtime99_controller_bridge.py",
+                 "python/archive_auditor_session.py",
+                 "python/current_generation_archive_auditor.py",
+                 "python/current_generation_archive_auditor_policy.json"):
         locations[path] = frozen[path]["archived_path"]
     checked = []
     with tempfile.TemporaryDirectory(prefix="allocation-parent-runtime-") as tmp:

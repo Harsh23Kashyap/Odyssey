@@ -1,0 +1,16 @@
+test_changed_551_source_snapshot_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_changed_551_source_snapshot_rejected) ... ok
+test_mutated_original_7b_to_34dd_review_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_mutated_original_7b_to_34dd_review_rejected) ... ok
+test_real_7b_to_34dd_to_551_chain_passes_with_all16_rows (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_real_7b_to_34dd_to_551_chain_passes_with_all16_rows) ... ok
+test_source16_review_cannot_rebind_candidate (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_source16_review_cannot_rebind_candidate) ... ok
+test_wrong_immutable_551_build_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_immutable_551_build_rejected) ... ok
+test_wrong_immutable_551_index_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_immutable_551_index_rejected) ... ok
+test_wrong_immutable_551_snapshot_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_immutable_551_snapshot_rejected) ... ok
+test_wrong_source16_authority_hash_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_source16_authority_hash_rejected) ... ok
+test_wrong_source16_gate_hash_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_source16_gate_hash_rejected) ... ok
+test_wrong_source16_manifest_hash_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_source16_manifest_hash_rejected) ... ok
+test_wrong_source16_review_hash_rejected (test_readiness_budget_epoch_admission.Source17PredecessorChainTests.test_wrong_source16_review_hash_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.331s
+
+OK

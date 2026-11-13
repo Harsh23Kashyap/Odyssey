@@ -3,6 +3,12 @@
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
 
+Post-pin full Python run executed948 tests and failed one predecessor setUpClass (eleven historical cases not loaded), not a pass. Root corrected only archived_parent_view source-location tuple to use exact frozen-CAS bytes for the three auditor files; authoritative parent refs/equality guard unchanged. All11 Source17PredecessorChainTests now pass, including wrong-hash/authority refusal tests. Isolated current349fd native-test proof v1 validated490 prior native tests/all five unchanged native artifacts; root review requested secure fd traversal, exact parent source/CAS audits, immutable freeze/build copies, repeatable verification before any integration. Native-proof candidate remains isolated; full normal qualification/admission still pending. All39 measured post-review attempts remain settled/archived, no new query or reserve access.
+
+
+Transport repair fresh full Python run completed959 tests with11 source-pin errors (AUDITOR_SESSION_VALIDATOR_HASH_MISMATCH), not a pass. Refreshed only the reviewed archive client SHA in current auditor policy, its policy/client constants in current_generation_archive_auditor.py, and campaign.py policy constant; non-pin AST/all other policy fields unchanged. Targeted auditor activation suite35/35 now passes. Full verification/gate refresh remain pending exact current349fd native-test reuse proof; old0bae bundle is not used. No new query, deployment, budget change or reserve access.
+
+
 Polling transport repair: isolated candidate passed34 tests and independent source review. Working archive_auditor_session.py now contains only a bounded result/END read-poll helper; direct reads, START/PUT/invoke and integrity/auth failures retain old one-shot behavior. Tests add15 cases with prefixed helpers to preserve existing fixture(). An initial integration guard caught name collision before source changes; the accidentally started unchanged-source baseline suite was explicitly terminated/incomplete, not counted as a pass. Fresh full Python suite is running in session58719 on the integrated repair. Native code unchanged; strict reuse proof for successful current349fd native tests is being prepared instead of using stale0bae evidence or rebuilding below the storage floor. No new gate/deployment/query is authorized yet. All39 post-review attempts are settled; their15,500,593-byte ledger suffix is archived/full-GET-SHA verified (archive1d12a6799d384d55999c3d0f88d06813). Full campaign remains incomplete and reserve denied.
 
 
