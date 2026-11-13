@@ -1,0 +1,26 @@
+{
+  "status": "OBSERVED_FAILURE_REPORTING_REQUIREMENTS_PENDING_SCIENTIFIC_DISPOSITION",
+  "recorded_utc": "2026-11-13T18:12:56.454929+00:00",
+  "configuration": "Q18/SF10/1769 MB/N2",
+  "on_cell": "Q18-sf10-m1769-n2-on",
+  "on_disposition": "NOT_YET_APPROVED",
+  "on_charged_attempts": 3,
+  "on_successes": 0,
+  "on_failure_counts": {
+    "ENGINE_MEMORY_EXHAUSTED": 1,
+    "TELEMETRY_EXTENSION_FAILURE": 2
+  },
+  "off_cell_disposition": "REVIEWED_CAPTURE_UNAVAILABLE_ALREADY_APPROVED",
+  "missing_matched_comparisons_for_configuration": 1,
+  "physical_infeasibility_proven": false,
+  "oom_inferred_from_extension_crash": false,
+  "imputation_permitted": false,
+  "all_three_on_timings_excluded": true,
+  "report_text": "At this configuration, the tracing-off control is reviewed unavailable. Three tracing-on attempts yielded no qualifying cohort: one explicit engine memory-pool exhaustion and two extension crashes. The tracing-on scientific disposition is pending. No matched overhead ratio is available or imputed. The crashes do not establish OOM or physical infeasibility.",
+  "terminal_reference": {
+    "path": "evidence/actions/30eb37b23e79466cb4d5f61f9252dceb/terminal.json",
+    "bytes": 21164,
+    "sha256": "32dd1e26f37b4190959e9caf5b0fa53561e7d11f8714d7daf813f1096bbec481"
+  },
+  "goal_complete": false
+}
