@@ -1366,8 +1366,8 @@ def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
     return identity_rows, sorted(archive_incomplete_attempt_ids)
 
 
-EXPECTED_STRESS_ACCOUNTING_SHA256 = 'd51dacb7c6881ff987ecf4108cd78da8a6ceda75d778df4913d5b23c50219b44'
-EXPECTED_FAULT_ACCOUNTING_SHA256 = '6f304d7473b6bdcee1ea9f13509df6e6b5b99af613035ffeb286998b61fa0171'
+EXPECTED_STRESS_ACCOUNTING_SHA256 = '8ce085193373737a3b6072877501c7107b8a91d3036d2cfdd3558c73fde02396'
+EXPECTED_FAULT_ACCOUNTING_SHA256 = '60d31a94a21047ed77c7b5bbd42e7a7c6b9fc788da1846f38d905ce86190105f'
 EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
 HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
 HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'
@@ -1710,8 +1710,11 @@ def qualify_capture(root, config, *, allocation_evidence=None):
                            'handler_total_ns': observation['model_stages_ns']['handler_ns'] if config.get('application_timing_contract') else observation['stages_ns']['handler_ns']})
     from controller import cell_terminal_states
     order = json.loads((Path(root) / 'evidence/orders/overhead.json').read_text())
+    from q18_unavailable import approved_unavailable
+    unavailable_controls = approved_unavailable(root, config, 'overhead', records_by_block['overhead'])
     statuses = cell_terminal_states(config['blocks']['overhead'], order,
-                                    records_by_block['overhead'], overhead_current_ids)
+                                    records_by_block['overhead'], overhead_current_ids,
+                                    unavailable_controls=unavailable_controls)
     report = overhead_report(paired, config, statuses)
     if not report['feasibility_coverage']['complete']:
         raise ValueError('OVERHEAD_160_CELL_ACCOUNTING_INCOMPLETE; unknown failures cannot be labelled infeasible')
@@ -1763,7 +1766,11 @@ def qualify_capture(root, config, *, allocation_evidence=None):
         if resolved not in seen_paths:
             seen_paths.add(resolved)
             artifact_paths.append(normalized)
-    return {'status': 'QUALIFIED_INSTRUMENTED_TIMINGS', 'artifact_paths': artifact_paths}
+    return {'status': 'QUALIFIED_INSTRUMENTED_TIMINGS_WITH_REVIEWED_UNAVAILABLE_CONTROL'
+                if unavailable_controls else 'QUALIFIED_INSTRUMENTED_TIMINGS',
+            'owner_approved_unavailable_controls': unavailable_controls,
+            'original_full_matched_comparison_satisfied': bool(report['feasibility_coverage']['complete'] and not unavailable_controls),
+            'artifact_paths': artifact_paths}
 
 
 def gate_statuses(root):

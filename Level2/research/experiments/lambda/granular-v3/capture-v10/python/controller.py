@@ -507,11 +507,15 @@ def block_ledger_binding(root, config, block):
     if any(len(state.dispatches) > state.definition['cap'] for state in states.values()):
         raise ValueError('PLATFORM_LEDGER_ATTEMPT_CAP_EXCEEDED')
     epoch = calibration_epoch_view(root, config, block, order, records)
-    terminal = all(not state.pending and ((epoch.complete(cid) if epoch is not None else state.complete) or len(state.dispatches) >= state.definition['cap'])
+    from q18_unavailable import approved_unavailable
+    unavailable_controls = approved_unavailable(root, config, block, records)
+    terminal = all(not state.pending and (cid in unavailable_controls or (epoch.complete(cid) if epoch is not None else state.complete) or len(state.dispatches) >= state.definition['cap'])
                    for cid, state in states.items())
     binding = {'block': block, 'ledger_path': str(path.relative_to(root)), 'ledger_sha256': before,
             'order_path': str(order_path.relative_to(root)), 'order_sha256': digest(order_path),
             'terminal_full_block': terminal}
+    if unavailable_controls:
+        binding['reviewed_unavailable_controls'] = unavailable_controls
     if epoch is not None:
         binding['calibration_epoch'] = {'manifest_sha256': epoch.manifest_sha256, 'carried_cell_ids': sorted(epoch.carried)}
     if cohort:
@@ -2813,13 +2817,16 @@ def run_block(root, config, block, limit=None):
                     [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids, cell_id=c['cell_id']) for c in order}
     if epoch is not None:
         states = epoch.states
+    from q18_unavailable import approved_unavailable
+    unavailable_controls = approved_unavailable(root, config, block, records)
+    unavailable_attempts = {aid for item in unavailable_controls.values() for aid in item['attempt_ids']}
     reviewed_capacity_losses = set()
     for record in records:
         if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
             continue
         failure = unexpected_recorder_failure(block, record)
         if failure is not None:
-            if reviewed_recorder_capacity_loss(root, config, block, record, records):
+            if record.get('attempt_id') in unavailable_attempts or reviewed_recorder_capacity_loss(root, config, block, record, records):
                 reviewed_capacity_losses.add(record['attempt_id'])
             else:
                 return recorder_pause_result(root, block, failure, 0, existing=True)
@@ -2883,6 +2890,8 @@ def run_block(root, config, block, limit=None):
         cell['resource_guard'] = {'spill_allowance_bytes': cell['spill_allowance_bytes'], 'catalog_sha256': guard_sha,
             'catalog_path': str(guard_path.relative_to(root)), 'lookup': key, 'semantics': guards['semantics']}
         state = states[cell['cell_id']]
+        if cell['cell_id'] in unavailable_controls:
+            continue
         if epoch is not None and epoch.complete(cell['cell_id']):
             continue
         while state.can_dispatch():
@@ -2985,7 +2994,7 @@ def run_block(root, config, block, limit=None):
     close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
     if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
         return partial_audit_close_pause(root, block, attempted, close_status)
-    complete = all((epoch.complete(cid) if epoch is not None else s.complete) or len(s.dispatches) >= s.definition['cap'] for cid, s in states.items())
+    complete = all(cid in unavailable_controls or (epoch.complete(cid) if epoch is not None else s.complete) or len(s.dispatches) >= s.definition['cap'] for cid, s in states.items())
     if block == 'reserve':
         return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'integrity_only': True,
                 'artifact_paths': [ledger_path(root, block)]}
@@ -3000,6 +3009,10 @@ def run_block(root, config, block, limit=None):
             'archive_audit_closure': close_status,
             'artifact_paths': [ledger_path(root, block)],
             'completed_cells': sum(epoch.complete(cid) if epoch is not None else s.complete for cid,s in states.items()),
+            'reviewed_unavailable_controls': unavailable_controls,
+            'capture_completion_status': ('COMPLETE_WITH_REVIEWED_UNAVAILABLE_CONTROL'
+                if complete and unavailable_controls else 'COMPLETE' if complete else 'PARTIAL'),
+            'original_full_matched_comparison_satisfied': not bool(unavailable_controls) if complete else False,
             'carried_complete_cells': len(epoch.carried) if epoch is not None else 0,
             'exhausted_cells': sum(not (epoch.complete(cid) if epoch is not None else s.complete) and len(s.dispatches) >= s.definition['cap'] for cid,s in states.items())}
 
@@ -3128,7 +3141,9 @@ def export_block(root, block, output, unseal=None):
     cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
     epoch = calibration_epoch_view(root, config, block, order, records)
-    terminal = cell_terminal_states(config['blocks'][block], order, records, current_attempt_ids, epoch_view=epoch)
+    from q18_unavailable import approved_unavailable
+    unavailable_controls = approved_unavailable(root, config, block, records)
+    terminal = cell_terminal_states(config['blocks'][block], order, records, current_attempt_ids, epoch_view=epoch, unavailable_controls=unavailable_controls)
     for record in records:
         if record['record_type'] not in ('OUTCOME', 'RESOLUTION'):
             continue
@@ -3179,8 +3194,15 @@ def export_block(root, block, output, unseal=None):
             provenance_inputs.append(build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip'))
         if cohort['restart_review_sha256']:
             provenance_inputs.append(root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json'))
+    transform_modules = ['controller.py', 'plan_diff.py', 'rust_debug.py', 'operations.py', 'actions.py']
+    if unavailable_controls:
+        from q18_unavailable import BASE
+        transform_modules.extend(['q18_unavailable.py', 'q18_crash_recovery.py'])
+        provenance_inputs.extend(root / (BASE + name) for name in (
+            'owner-unavailable-approval-20261113.json', 'proposed-unavailable-disposition.json',
+            'assessment-and-preservation.json'))
     provenance = derivation_provenance(root, [output, terminal_path], provenance_inputs,
-        ['controller.py', 'plan_diff.py', 'rust_debug.py', 'operations.py', 'actions.py'], 'export_block')
+        transform_modules, 'export_block')
     if block == 'reserve':
         from archive import reserve_access_state
         provenance['reserve_consumption'] = reserve_access_state(root)
@@ -3188,7 +3210,7 @@ def export_block(root, block, output, unseal=None):
     return {'records': len(rows), 'artifact_paths': [output, terminal_path, provenance_path]}
 
 
-def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epoch_view=None):
+def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epoch_view=None, unavailable_controls=None):
     result = {}
     for cell in order:
         related = [r for r in records if r['cell_id'] == cell['cell_id']]
@@ -3215,7 +3237,12 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epo
                     and all((r.get('qualification', {}).get('identity_complete') or r.get('qualification', {}).get('failure_identity_complete'))
                             and r.get('qualification', {}).get('platform_join_complete') for r in current_final)):
                 feasibility = 'CONFIRMED_INFEASIBLE_IN_CAPTURE'
-        result[cell['cell_id']] = {'terminal_status': status, 'feasibility_status': feasibility,
+        disposition = (unavailable_controls or {}).get(cell['cell_id'])
+        if disposition is not None:
+            if state.pending or state.complete or len(state.dispatches) != 6:
+                raise ValueError('Q18_UNAVAILABLE_STATE_CONTRADICTION')
+            status, feasibility = 'REVIEWED_CAPTURE_UNAVAILABLE', 'REVIEWED_CAPTURE_UNAVAILABLE'
+        result[cell['cell_id']] = {'reviewed_unavailable': disposition, 'terminal_status': status, 'feasibility_status': feasibility,
                                    'attempts': len(state.dispatches), 'retained': state.retained,
                                    'failure_counts': dict(categories),
                                    'current_generation_attempts': len(current_final),

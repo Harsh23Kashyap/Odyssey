@@ -322,11 +322,29 @@ def overhead_report(pairs, config, cell_statuses=None):
     if cell_statuses is not None:
         coverage = {'expected_base_cells': 160, 'accounted_base_cells': 0,
                     'jointly_feasible': [], 'jointly_infeasible': [],
-                    'feasibility_transitions': [], 'incomplete_or_capture_failure': []}
+                    'feasibility_transitions': [], 'incomplete_or_capture_failure': [],
+                    'reviewed_unavailable_controls': [], 'original_full_matched_comparison_satisfied': False}
         bases = {key.rsplit('-', 1)[0] for key in cell_statuses}
         for cell in sorted(bases):
             treatments = {t: cell_statuses.get(cell + '-' + t, {}).get('feasibility_status', 'UNKNOWN') for t in ('off', 'on')}
             known = {'FEASIBLE_COMPLETE', 'CONFIRMED_INFEASIBLE_IN_CAPTURE'}
+            unavailable = [t for t, value in treatments.items() if value == 'REVIEWED_CAPTURE_UNAVAILABLE']
+            if unavailable:
+                from q18_unavailable import CELL, APPROVAL_SHA
+                reviewed = cell_statuses.get(CELL, {}).get('reviewed_unavailable')
+                if (cell + '-off' != CELL or unavailable != ['off'] or not reviewed
+                        or reviewed.get('approval_sha256') != APPROVAL_SHA
+                        or treatments['on'] not in known):
+                    coverage['incomplete_or_capture_failure'].append({'cell_id': cell, 'treatments': treatments})
+                    continue
+                coverage['accounted_base_cells'] += 1
+                coverage['reviewed_unavailable_controls'].append({'cell_id': cell,
+                    'treatments': treatments, 'approval': reviewed,
+                    'comparison_status': 'MISSING_CONTROL_COMPARISON',
+                    'overhead_ratio': None, 'feasibility_change_inference': None})
+                if cell not in missing:
+                    missing.append(cell)
+                continue
             if any(value not in known for value in treatments.values()):
                 coverage['incomplete_or_capture_failure'].append({'cell_id': cell, 'treatments': treatments})
                 continue
@@ -338,7 +356,11 @@ def overhead_report(pairs, config, cell_statuses=None):
             else:
                 coverage['jointly_infeasible'].append(cell)
         coverage['complete'] = (len(bases) == 160 and coverage['accounted_base_cells'] == 160
-                                and len(ratios) == len(coverage['jointly_feasible']) and not missing)
+                                and len(ratios) == len(coverage['jointly_feasible'])
+                                and set(missing) == {r['cell_id'] for r in coverage['reviewed_unavailable_controls']})
+        coverage['original_full_matched_comparison_satisfied'] = bool(coverage['complete'] and not coverage['reviewed_unavailable_controls'])
+        coverage['admission_limitation'] = ('OWNER_APPROVED_MISSING_CONTROL_COMPARISON'
+            if coverage['reviewed_unavailable_controls'] else None)
     return {'paired_cells': len(ratios), 'missing_cells': missing, 'feasibility_coverage': coverage, 'median_overhead_fraction': median,
             'p95_overhead_fraction': p95, 'preferred_targets_met': bool(ratios) and median <= limits['preferred_median_instrumentation_overhead_fraction'] and p95 <= limits['preferred_p95_instrumentation_overhead_fraction'],
             'acceptance': 'USER_ACCEPTS_HIGHER_OVERHEAD_REPORT_INSTRUMENTED_TIMINGS',
@@ -589,14 +611,23 @@ def write_admission_supplement(root,config):
     root=Path(root).resolve();ledger=ledger_path(root,'overhead')
     scenarios_path=root/'evidence/validation/scenario-evidence.json'
     coverage=scenario_coverage(root,scenarios_path)
-    diagnostics=full_overhead_diagnostics(root,read_records(ledger))
+    records=read_records(ledger)
+    diagnostics=full_overhead_diagnostics(root,records)
+    from q18_unavailable import approved_unavailable, BASE
+    unavailable=approved_unavailable(root,config,'overhead',records)
     import uuid
     output=root/'evidence/qualification/admission'/uuid.uuid4().hex/'admission-supplement.json'
-    atomic_create_json(output,{'schema_version':3,'scenario_coverage':coverage,'overhead_diagnostics':diagnostics})
+    atomic_create_json(output,{'schema_version':3,'scenario_coverage':coverage,'overhead_diagnostics':diagnostics,
+        'owner_approved_unavailable_controls':unavailable,
+        'original_full_matched_comparison_satisfied':not bool(unavailable),
+        'missing_control_comparison_count':len(unavailable)})
     inputs=[ledger]+([scenarios_path] if scenarios_path.exists() else [])
+    if unavailable:
+        inputs.extend(root/(BASE+name) for name in ('owner-unavailable-approval-20261113.json',
+            'proposed-unavailable-disposition.json', 'assessment-and-preservation.json'))
     provenance=output.with_suffix('.provenance.json')
     atomic_create_json(provenance,derivation_provenance(root,[output],inputs,
-        ['qualification.py','controller.py','operations.py'],'instrumentation_admission_supplement'))
+        ['qualification.py','controller.py','q18_unavailable.py','operations.py'],'instrumentation_admission_supplement'))
     if not coverage['complete']:raise ValueError('INSTRUMENTATION_SCENARIO_COVERAGE_INCOMPLETE:'+','.join(coverage.get('missing',[])))
     if diagnostics['same_physical_plan_violations']:raise ValueError('ON_OFF_PHYSICAL_PLAN_MISMATCH')
     return {'status':'ADMISSION_SUPPLEMENT_VERIFIED','artifact_paths':[output,provenance]}
