@@ -2668,6 +2668,15 @@ def terminal_failure_requires_review(observation):
     return category not in {'OOM', 'TIMEOUT'} or has_extension_terminal_error(observation)
 
 
+def exact_recovery_pause_result(root, block, failure, new_attempts, existing=False, close_status=None):
+    """Preserve failed captures and charges; require a fresh scoped decision."""
+    return {'block': block, 'state': 'PAUSED_EXACT_RECOVERY_REVIEW',
+            'reason': 'EXACT_RECOVERY_SUBSEQUENT_FAILURE_REQUIRES_FRESH_REVIEW',
+            'retry_allowed': False, 'source': 'EXISTING_LEDGER' if existing else 'JUST_SETTLED_ATTEMPT',
+            'new_attempts': new_attempts, 'failure': failure,
+            'archive_audit_closure': close_status, 'artifact_paths': [ledger_path(root, block)]}
+
+
 def recorder_pause_result(root, block, failure, new_attempts, existing=False, settlement_error=None):
     """A settled failure consumes its cap and requires a reviewed new capture; no retry."""
     result = {'block': block, 'state': 'PAUSED_RECORDER_FAILURE',
@@ -2821,12 +2830,30 @@ def run_block(root, config, block, limit=None):
     unavailable_controls = approved_unavailable(root, config, block, records)
     unavailable_attempts = {aid for item in unavailable_controls.values() for aid in item['attempt_ids']}
     reviewed_capacity_losses = set()
+    from q18_on_crash_recovery import (ATTEMPT as on_anchor, CELL as on_cell,
+        REVIEW_PATH as on_review, subsequent_failure)
+    on_recovery_policy = False
+    if (block == 'overhead' and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'
+            and (root / on_review).exists()):
+        anchors = [r for r in records if r.get('record_type') == 'OUTCOME'
+                   and r.get('block') == block and r.get('cell_id') == on_cell
+                   and r.get('attempt_id') == on_anchor]
+        if len(anchors) != 1 or not reviewed_recorder_capacity_loss(
+                root, config, block, anchors[0], records):
+            raise ValueError('EXACT_RECOVERY_SOURCE_BOUND_ANCHOR_REQUIRED')
+        on_recovery_policy = True
+        reviewed_capacity_losses.add(on_anchor)
+        failure = subsequent_failure(records, block, config['campaign_id'])
+        if failure is not None:
+            return exact_recovery_pause_result(root, block, failure, 0, existing=True)
     for record in records:
         if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
             continue
         failure = unexpected_recorder_failure(block, record)
         if failure is not None:
-            if record.get('attempt_id') in unavailable_attempts or reviewed_recorder_capacity_loss(root, config, block, record, records):
+            if (record.get('attempt_id') in reviewed_capacity_losses
+                    or record.get('attempt_id') in unavailable_attempts
+                    or reviewed_recorder_capacity_loss(root, config, block, record, records)):
                 reviewed_capacity_losses.add(record['attempt_id'])
             else:
                 return recorder_pause_result(root, block, failure, 0, existing=True)
@@ -2960,6 +2987,14 @@ def run_block(root, config, block, limit=None):
                     root, outcome, state.dispatches.get(outcome.get('attempt_id'))
                     or dispatch_by_attempt.get(outcome.get('attempt_id'))):
                 last_partial_audit_outcome = outcome
+            if on_recovery_policy and outcome.get('cell_id') == on_cell:
+                failure = subsequent_failure(records + [outcome], block, config['campaign_id'])
+                if failure is not None:
+                    close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
+                    if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+                        return partial_audit_close_pause(root, block, attempted, close_status)
+                    return exact_recovery_pause_result(root, block, failure, attempted,
+                                                       close_status=close_status)
             failure = unexpected_recorder_failure(block, outcome)
             if failure is not None:
                 close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)

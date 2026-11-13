@@ -15,6 +15,38 @@ PROPOSAL_SHA = 'fb5330ad40ea07c23d6c839c36f431e87202add84adb8cc9178b5ccea7764b7e
 REVIEW_PATH = 'evidence/reviews/q18-on-settled-extension-recovery.json'
 
 
+def subsequent_failure(records, block, campaign_id):
+    """Stop after any later failed capture in the exact approved cell.
+
+    The caller must first validate the source-bound original recovery review.
+    Missing/duplicate anchors fail closed when this policy is active.
+    """
+    if block != 'overhead' or campaign_id != 'lambda-granular-v3-capture-r10':
+        return None
+    outcomes = [r for r in records if r.get('record_type') == 'OUTCOME'
+                and r.get('block') == block and r.get('cell_id') == CELL]
+    require(sum(r.get('attempt_id') == ATTEMPT for r in outcomes) == 1,
+            'Q18 on subsequent-failure policy requires one validated anchor')
+    anchor_seen = False
+    for row in outcomes:
+        if row.get('attempt_id') == ATTEMPT:
+            anchor_seen = True
+            continue
+        if not anchor_seen:
+            continue
+        observation = row.get('observation') or {}
+        qualification = row.get('qualification') or {}
+        if (observation.get('failure') is not None
+                or observation.get('query_success') is not True
+                or qualification.get('query_correct') is not True
+                or qualification.get('benchmark_eligible') is not True
+                or qualification.get('qualification_errors')):
+            return {'attempt_id': row.get('attempt_id'), 'cell_id': CELL,
+                    'failure_category': (observation.get('failure') or {}).get('category'),
+                    'reason': 'EXACT_RECOVERY_SUBSEQUENT_FAILURE_REQUIRES_FRESH_REVIEW'}
+    return None
+
+
 def preserved_failure(root, config, block, outcome, records):
     """Verify the exact original pair and preservation, without admitting capture."""
     if block != 'overhead' or outcome.get('attempt_id') != ATTEMPT:
