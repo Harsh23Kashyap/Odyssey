@@ -10,14 +10,14 @@ import sys
 from pathlib import Path, PurePosixPath
 
 POLICY_REL = "python/current_generation_archive_auditor_policy.json"
-POLICY_SHA256 = "8dc43522758db2dba07d04661e156380784a087968ecad7753860b5bf5cd8965"
+POLICY_SHA256 = "e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f"
 AUDITOR_BINDING_SHA256 = "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
 PARSER_SHA256 = "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
 ACTIVATION_REL = "evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json"
 LIVE_CONFIG_REL = "evidence/qualification/current-generation-auditor-bootstrap-v1/live-auditor-config.json"
 AUDITOR_BINDING_REL = "python/archive_auditor_binding.json"
 AUDITOR_SESSION_CLIENT_REL = "python/archive_auditor_session.py"
-AUDITOR_SESSION_CLIENT_SHA256 = "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+AUDITOR_SESSION_CLIENT_SHA256 = "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
 AUDITOR_ADMISSION_REL = "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py"
 AUDITOR_ADMISSION_SHA256 = "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
 ORDER_REL = "evidence/orders/readiness.json"

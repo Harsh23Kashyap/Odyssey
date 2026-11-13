@@ -1,0 +1,26 @@
+{
+  "status": "EXACT_VALIDATOR_SOURCE_PIN_CHAIN_REFRESH_ONLY",
+  "before_after": [
+    {
+      "path": "python/current_generation_archive_auditor_policy.json",
+      "before_sha256": "8dc43522758db2dba07d04661e156380784a087968ecad7753860b5bf5cd8965",
+      "after_sha256": "e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f"
+    },
+    {
+      "path": "python/current_generation_archive_auditor.py",
+      "before_sha256": "53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52",
+      "after_sha256": "0d034d04af2859661ee19c3b7707d6174e2954dfdde43638e42444d7b8993289"
+    },
+    {
+      "path": "python/campaign.py",
+      "before_sha256": "58b3c0bf1dd874d6e386b564207164949cccc2962ad180a82c16a55e92330920",
+      "after_sha256": "040a386be782e477b737a7a22823f39ffafaf67377b2197508e8161c3c5db5bf"
+    }
+  ],
+  "updated_client_sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+  "updated_policy_sha256": "e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f",
+  "non_pin_python_ast_unchanged": true,
+  "all_other_policy_fields_unchanged": true,
+  "gate_published": false,
+  "query_invoked": false
+}
