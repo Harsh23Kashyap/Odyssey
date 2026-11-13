@@ -1,0 +1,15 @@
+{
+  "status": "OWNER_APPROVED_IMPLEMENTATION_PENDING",
+  "recorded_utc": "2026-11-13T12:02:54.885949+00:00",
+  "approval_verbatim": "Mark only `Q18-sf10-m1769-n2-off` as reviewed unavailable. Preserve all six charges, cap 9, overhead ceiling 2,291, and global ceiling 15,584. Disclose the missing control comparison and continue the remaining campaign subject to its other gates. No automatic future exceptions.",
+  "proposal_sha256": "e04d5c7f7511eb2da198ab85202cbfa96d65f143bb4977a31396a45d6ae2097b",
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "disposition": "REVIEWED_CAPTURE_UNAVAILABLE",
+  "charged_attempts": 6,
+  "cell_cap": 9,
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "automatic_future_exceptions": false,
+  "implementation_validated": false,
+  "dispatch_authorized": false
+}
