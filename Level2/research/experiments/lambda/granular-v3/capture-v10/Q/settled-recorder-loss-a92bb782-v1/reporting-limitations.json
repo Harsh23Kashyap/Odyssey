@@ -1,0 +1,26 @@
+{
+  "status": "REQUIRED_FINAL_REPORT_LIMITATIONS_NOT_FINAL_RESULTS",
+  "recorded_utc": "2026-11-13T14:58:58.543888+00:00",
+  "missing_comparison": {
+    "off_cell": "Q18-sf10-m1769-n2-off",
+    "status": "REVIEWED_CAPTURE_UNAVAILABLE",
+    "on_cell": "Q18-sf10-m1769-n2-on",
+    "matched_ratio": null,
+    "imputation_permitted": false,
+    "on_success_restores_pair": false
+  },
+  "current_on_failure": {
+    "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+    "category": "TELEMETRY_EXTENSION_FAILURE",
+    "benchmark_eligible": false,
+    "oom_or_physical_infeasibility_proven": false
+  },
+  "required_report_text": "The Q18/SF10/1769 MB/N2 tracing-off control was reviewed unavailable. Its matched instrumentation overhead comparison is missing and no ratio was imputed. A later successful tracing-on cohort, if obtained, would not restore this missing control. The tracing-on attempt a92bb782 ended with an explicit extension crash; its partial trace and timings are excluded, and its resource-exhaustion cause is unproven.",
+  "interpretation_limits": [
+    "Report overhead estimates only for measured, eligible matched treatments.",
+    "Do not claim complete matched instrumentation coverage of the entire configuration grid.",
+    "Keep missing controls separate from confirmed resource-infeasible cells.",
+    "Retain all failed-attempt charges in usage reporting."
+  ],
+  "scientific_campaign_complete": false
+}

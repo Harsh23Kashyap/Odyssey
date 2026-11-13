@@ -2,6 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Reporting requirement after the Q18 disposition: the final report must state that Q18/SF10/1769 MB/N2 has no valid tracing-off control and no matched overhead ratio is imputed. Any later successful tracing-on cohort cannot restore that missing pair. The tracing-on extension-crash attempt remains excluded and is not physical-infeasibility evidence. Report overhead only for eligible matched cohorts, without claiming full-grid matched coverage. The explicit reporting text is preserved in `capture-v10/Q/settled-recorder-loss-a92bb782-v1/reporting-limitations.json`; this is a required limitation, not a completed scientific result. The separate owner recovery question is pending; no further query is dispatched.
+
+
 Preservation update 2026-11-13: all 114 salvaged objects for Q18 tracing-on failure a92bb782 passed full remote GET/SHA-256 verification (168,871,771 bytes). Exact-request CloudWatch corroborates Extension.Crash. The immutable stopped ledger archive passed full GET, gzip decode and original 593,043,513-byte source SHA-256 verification. Receipts: `capture-v10/Q/settled-recorder-loss-a92bb782-v1/remote-preservation.json`, `cloudwatch-verification.json`, and `ledger-archive.json`. Remote preservation jobs are terminal successful. Recovery remains unapproved and inactive; all charges and caps are unchanged.
 
 
