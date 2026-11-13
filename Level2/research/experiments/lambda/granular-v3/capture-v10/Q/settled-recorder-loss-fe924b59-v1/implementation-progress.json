@@ -1,5 +1,5 @@
 {
-  "status": "GATED_OVERHEAD_CONTROLLER_RUNNING",
+  "status": "LIVE_OVERHEAD_CAPTURE_WITH_NEW_QUALIFYING_OUTCOMES",
   "recorded_utc": "2026-11-13T12:45:48.803762+00:00",
   "formal_verification_exec_session": 49611,
   "targeted_tests_passed": 51,
@@ -64,6 +64,34 @@
   "review_rebind_action": "42f5bb61acb843dcb40f03d90c3d7a04",
   "overhead_exec_session": 80987,
   "capture_controller_started": true,
-  "new_dispatch_observed": false,
-  "reserve_file_reads_os_denied": true
+  "new_dispatch_observed": true,
+  "reserve_file_reads_os_denied": true,
+  "overhead_action": "35342fc04a0a49c8beccc33f6842b04a",
+  "observed_new_query_dispatches": 52,
+  "observed_new_outcomes": 51,
+  "observed_inflight_query": 1,
+  "new_complete_treatment_cells": [
+    "Q9-sf2-m6144-n1-off",
+    "Q9-sf5-m6144-n2-on",
+    "Q9-sf10-m6144-n2-on",
+    "Q18-sf5-m10240-n1-on",
+    "Q9-sf5-m10240-n2-on",
+    "Q6-sf5-m6144-n1-off",
+    "Q9-sf5-m6144-n1-off",
+    "Q9-sf2-m10240-n2-on",
+    "Q3-sf1-m1769-n2-off",
+    "Q9-sf1-m6144-n1-on"
+  ],
+  "q18_unavailable_control_new_attempts": 0,
+  "evidence_commit": "77573a261",
+  "evidence_push_verified": true,
+  "observed_utc": "2026-11-13T14:13:59.043586+00:00",
+  "observed_benchmark_eligible_outcomes": 51,
+  "auxiliary_preflight": {
+    "status": "EXISTING_ARTIFACT_BINDINGS_VERIFIED",
+    "artifact_count": 191,
+    "gate_written": false,
+    "cloud_execution": false,
+    "receipt": "Q/auxiliary-preflight-current-controller-20261113-v1.json"
+  }
 }
