@@ -331,15 +331,20 @@ def overhead_report(pairs, config, cell_statuses=None):
             unavailable = [t for t, value in treatments.items() if value == 'REVIEWED_CAPTURE_UNAVAILABLE']
             if unavailable:
                 from q18_unavailable import CELL, APPROVAL_SHA
-                reviewed = cell_statuses.get(CELL, {}).get('reviewed_unavailable')
-                if (cell + '-off' != CELL or unavailable != ['off'] or not reviewed
-                        or reviewed.get('approval_sha256') != APPROVAL_SHA
-                        or treatments['on'] not in known):
+                from q18_on_unavailable import CELL as ON_CELL, APPROVAL_SHA as ON_APPROVAL_SHA
+                approved_hashes = {CELL: APPROVAL_SHA, ON_CELL: ON_APPROVAL_SHA}
+                reviews = {t: cell_statuses.get(cell + '-' + t, {}).get('reviewed_unavailable')
+                           for t in unavailable}
+                valid = all(cell + '-' + t in approved_hashes and reviews[t]
+                            and reviews[t].get('approval_sha256') == approved_hashes[cell + '-' + t]
+                            for t in unavailable)
+                valid = valid and all(value in known or t in unavailable for t, value in treatments.items())
+                if not valid:
                     coverage['incomplete_or_capture_failure'].append({'cell_id': cell, 'treatments': treatments})
                     continue
                 coverage['accounted_base_cells'] += 1
                 coverage['reviewed_unavailable_controls'].append({'cell_id': cell,
-                    'treatments': treatments, 'approval': reviewed,
+                    'treatments': treatments, 'approval': reviews.get('off'), 'approvals': reviews,
                     'comparison_status': 'MISSING_CONTROL_COMPARISON',
                     'overhead_ratio': None, 'feasibility_change_inference': None})
                 if cell not in missing:
@@ -620,14 +625,18 @@ def write_admission_supplement(root,config):
     atomic_create_json(output,{'schema_version':3,'scenario_coverage':coverage,'overhead_diagnostics':diagnostics,
         'owner_approved_unavailable_controls':unavailable,
         'original_full_matched_comparison_satisfied':not bool(unavailable),
-        'missing_control_comparison_count':len(unavailable)})
+        'missing_control_comparison_count':len({cell.rsplit('-',1)[0] for cell in unavailable})})
     inputs=[ledger]+([scenarios_path] if scenarios_path.exists() else [])
     if unavailable:
         inputs.extend(root/(BASE+name) for name in ('owner-unavailable-approval-20261113.json',
             'proposed-unavailable-disposition.json', 'assessment-and-preservation.json'))
+    if 'Q18-sf10-m1769-n2-on' in unavailable:
+        from q18_on_unavailable import BASE as ON_BASE
+        inputs.extend(root/(ON_BASE+name) for name in ('owner-on-unavailable-approval-20261114.json',
+            'proposed-on-unavailable-disposition.json'))
     provenance=output.with_suffix('.provenance.json')
     atomic_create_json(provenance,derivation_provenance(root,[output],inputs,
-        ['qualification.py','controller.py','q18_unavailable.py','operations.py'],'instrumentation_admission_supplement'))
+        ['qualification.py','controller.py','q18_unavailable.py','q18_on_unavailable.py','operations.py'],'instrumentation_admission_supplement'))
     if not coverage['complete']:raise ValueError('INSTRUMENTATION_SCENARIO_COVERAGE_INCOMPLETE:'+','.join(coverage.get('missing',[])))
     if diagnostics['same_physical_plan_violations']:raise ValueError('ON_OFF_PHYSICAL_PLAN_MISMATCH')
     return {'status':'ADMISSION_SUPPLEMENT_VERIFIED','artifact_paths':[output,provenance]}

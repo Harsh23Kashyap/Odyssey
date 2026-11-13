@@ -13,7 +13,7 @@ APPROVAL_SHA = 'd67f4ecad0bc478310c540ba7f67589a4028d9cb1d0f1882029a548be295dc45
 PROPOSAL_SHA = 'e04d5c7f7511eb2da198ab85202cbfa96d65f143bb4977a31396a45d6ae2097b'
 
 
-def approved_unavailable(root, config, block, records):
+def approved_off_unavailable(root, config, block, records):
     """Return one evidence-bound exception, or none for other campaigns/blocks.
 
     Every raw row remains charged and excluded. A future attempt in this cell
@@ -68,3 +68,10 @@ def approved_unavailable(root, config, block, records):
                    'cell_cap': 9, 'missing_control_comparison': True,
                    'physical_infeasibility_claim': False,
                    'attempt_ids': [r['attempt_id'] for r in outcomes]}}
+
+
+def approved_unavailable(root, config, block, records):
+    from q18_on_unavailable import approved_on_unavailable
+    result = approved_off_unavailable(root, config, block, records)
+    result.update(approved_on_unavailable(root, config, block, records))
+    return result

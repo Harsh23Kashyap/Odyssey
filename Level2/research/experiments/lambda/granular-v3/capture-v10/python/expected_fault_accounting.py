@@ -22,10 +22,10 @@ SCHEMA = "EXPECTED_FAILURE_ACCOUNTING_CANDIDATE_V4"
 STATUS = "ACCOUNTED_WITH_PLATFORM_COMPLETENESS_PRESERVED_NOT_ADMITTED"
 CAMPAIGN_ID = "lambda-granular-v3-capture-r10"
 CONFIG_REF = ("config/campaign.json", "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da")
-CONTROLLER_REF = ("python/controller.py", "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514")
+CONTROLLER_REF = ("python/controller.py", "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8")
 ORDER_REF = ("evidence/orders/faults.json", "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d")
 V2_ACCOUNTING_REF = ("python/expected_failure_accounting.py",
-                     "069a2cc5ec2f4d0e5b4976591b47e31be9fe9ec85c35eb64ef46fe119de8eabe")
+                     "bcc24a6222e620e8c94704931c8471da17c8675de86304b6eae5d37a2a411d56")
 BINDING_PATH = "evidence/qualification/current-expected-failure-accounting-v1/fault-capture-binding-v1.json"
 LEDGER_PATH = "evidence/raw/faults.jsonl"
 MAX_ORDER_BYTES = 1 * 1024 * 1024

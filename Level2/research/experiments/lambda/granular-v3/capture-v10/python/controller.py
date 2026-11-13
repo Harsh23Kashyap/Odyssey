@@ -2834,7 +2834,7 @@ def run_block(root, config, block, limit=None):
         REVIEW_PATH as on_review, subsequent_failure)
     on_recovery_policy = False
     if (block == 'overhead' and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'
-            and (root / on_review).exists()):
+            and (root / on_review).exists() and on_cell not in unavailable_controls):
         anchors = [r for r in records if r.get('record_type') == 'OUTCOME'
                    and r.get('block') == block and r.get('cell_id') == on_cell
                    and r.get('attempt_id') == on_anchor]
@@ -3240,10 +3240,14 @@ def export_block(root, block, output, unseal=None):
         provenance_inputs.extend(root / ref['path'] for ref in on_proposal['evidence'].values())
     if unavailable_controls:
         from q18_unavailable import BASE
-        transform_modules.extend(['q18_unavailable.py', 'q18_crash_recovery.py'])
+        transform_modules.extend(['q18_unavailable.py', 'q18_on_unavailable.py', 'q18_crash_recovery.py'])
         provenance_inputs.extend(root / (BASE + name) for name in (
             'owner-unavailable-approval-20261113.json', 'proposed-unavailable-disposition.json',
             'assessment-and-preservation.json'))
+    if 'Q18-sf10-m1769-n2-on' in unavailable_controls:
+        from q18_on_unavailable import BASE as unavailable_on_base
+        provenance_inputs.extend(root / (unavailable_on_base + name) for name in (
+            'owner-on-unavailable-approval-20261114.json', 'proposed-on-unavailable-disposition.json'))
     provenance = derivation_provenance(root, [output, terminal_path], provenance_inputs,
         transform_modules, 'export_block')
     if block == 'reserve':
@@ -3282,7 +3286,10 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epo
                 feasibility = 'CONFIRMED_INFEASIBLE_IN_CAPTURE'
         disposition = (unavailable_controls or {}).get(cell['cell_id'])
         if disposition is not None:
-            if state.pending or state.complete or len(state.dispatches) != 6:
+            if (state.pending or state.complete
+                    or len(state.dispatches) != {'Q18-sf10-m1769-n2-off': 6,
+                                                  'Q18-sf10-m1769-n2-on': 3}.get(cell['cell_id'])
+                    or len(state.dispatches) != disposition.get('charged_attempts')):
                 raise ValueError('Q18_UNAVAILABLE_STATE_CONTRADICTION')
             status, feasibility = 'REVIEWED_CAPTURE_UNAVAILABLE', 'REVIEWED_CAPTURE_UNAVAILABLE'
         result[cell['cell_id']] = {'reviewed_unavailable': disposition, 'terminal_status': status, 'feasibility_status': feasibility,

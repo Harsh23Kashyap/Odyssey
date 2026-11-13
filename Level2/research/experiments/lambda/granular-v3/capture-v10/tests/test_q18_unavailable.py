@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from controller import cell_terminal_states
 from qualification import overhead_report
-from q18_unavailable import approved_unavailable, CELL, STATUS, APPROVAL_SHA
+from q18_unavailable import approved_off_unavailable as approved_unavailable, CELL, STATUS, APPROVAL_SHA
 
 ROOT = Path(__file__).resolve().parents[1]
 

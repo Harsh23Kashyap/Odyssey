@@ -1,0 +1,23 @@
+{
+  "status": "OWNER_APPROVED_EXACT_DISPOSITION",
+  "recorded_utc": "2026-11-13T18:37:33.250219+00:00",
+  "cell_id": "Q18-sf10-m1769-n2-on",
+  "disposition": "REVIEWED_CAPTURE_UNAVAILABLE",
+  "proposal_sha256": "8d7e0f9fc2733206a7995539565cb353a7c8de5890c438d359a00620d23647c0",
+  "owner_answer": "Approve this exact on-cell disposition",
+  "charged_attempts": 3,
+  "cell_cap": 8,
+  "unused_attempt_slots": 5,
+  "further_attempts_permitted": false,
+  "original_off_cell_charges": 6,
+  "original_off_cell_cap": 9,
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "automatic_future_exceptions": false,
+  "missing_matched_comparison_count_for_this_configuration": 1,
+  "physical_infeasibility_claim": false,
+  "oom_inference_from_extension_crashes": false,
+  "timings_promoted": false,
+  "charges_refunded": false,
+  "remaining_campaign_subject_to_all_other_gates": true
+}

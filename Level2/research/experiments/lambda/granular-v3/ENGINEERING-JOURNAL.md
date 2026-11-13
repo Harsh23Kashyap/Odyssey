@@ -2,6 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Owner approved exact Q18 tracing-on unavailable disposition on 2026-11-14. Immutable approval SHA d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da preserves on3/cap8/five unused, off6/cap9, overhead2291/global15584, no automatic exceptions. Exact validator, controller skip, per-cell terminal accounting and one-missing-pair qualification reporting implemented; 31 focused tests passed. Formal prepare/references/verify-local pipeline is live in session52572 with reserve/external-network denial. Earlier pending-approval statements below are historical. Capture remains stopped until refreshed admission passes. Whole-plan approximately35percent estimate unchanged.
+
+
 Current engineering checkpoint: the post-recovery stop guard is fully verified and admitted for the current controller. Formal46fcd passed941 Python/490 native; freeze8cfbcee8dcaf4b4e99c494cd3536a44b and buildfa1cfb0c36bb456aa5c88c79a326d2e0 passed the exact22-path patch. Seven gates refreshed, forecast274b137ffc0547b1921fd6c221be0668 and archived-input-locator validation2535a91fa4be4b6198908d7ed02da7d7 passed. Deployment readbackad6cd0f136b045a2aaa820ca1caa29e9 verified the same four worker versions. Renewal f0611af58a9847b7aef2d64f11ae662d preserved the same eight scopes; original-a92-only renewal ca65803a901e4131972832a96519479b explicitly proved ee118de1 remains blocking and both the ledger SHA bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93 and durable stop remain unchanged. No new query or recovery is authorized. There are no unresolved dispatches. The independently reviewed exact on-cell unavailable proposal remains unapplied/pending; it preserves three charges/cap8/five unused slots and off6/cap9, overhead2291/global15584. Full research objective remains incomplete; approximately35percent whole-plan estimate and qualification-pending ETA unchanged.
 
 
