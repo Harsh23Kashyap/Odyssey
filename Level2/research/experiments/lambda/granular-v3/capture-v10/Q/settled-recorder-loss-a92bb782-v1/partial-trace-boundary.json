@@ -1,0 +1,9 @@
+{
+  "partial_chunks": 112,
+  "reported_partial_events": 958929,
+  "largest_durable_sequence": 958928,
+  "complete_trace": false,
+  "unexported_suffix": "UNKNOWN",
+  "unfinished_spans": "NOT_RECONSTRUCTED_WITHOUT_FINAL_DICTIONARY",
+  "benchmark_eligible": false
+}

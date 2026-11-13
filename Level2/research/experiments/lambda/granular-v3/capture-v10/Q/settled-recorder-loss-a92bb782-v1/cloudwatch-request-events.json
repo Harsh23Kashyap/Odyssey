@@ -1,0 +1,26 @@
+{
+    "events": [
+        {
+            "logStreamName": "2026/11/13/[1]3288d339b68b4bdaaff2e9b447c8828b",
+            "timestamp": 1794580398909,
+            "message": "START RequestId: ad9fbe93-afa8-4df9-8068-2f26a254556a Version: 1\n",
+            "ingestionTime": 1794580408024,
+            "eventId": "40020480214347052080159030655236236236893997688273633280"
+        },
+        {
+            "logStreamName": "2026/11/13/[1]3288d339b68b4bdaaff2e9b447c8828b",
+            "timestamp": 1794580495551,
+            "message": "END RequestId: ad9fbe93-afa8-4df9-8068-2f26a254556a\n",
+            "ingestionTime": 1794580504564,
+            "eventId": "40020482369535669556555512416240996473930284165032181760"
+        },
+        {
+            "logStreamName": "2026/11/13/[1]3288d339b68b4bdaaff2e9b447c8828b",
+            "timestamp": 1794580495551,
+            "message": "REPORT RequestId: ad9fbe93-afa8-4df9-8068-2f26a254556a\tDuration: 96640.13 ms\tBilled Duration: 96641 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+            "ingestionTime": 1794580504564,
+            "eventId": "40020482369535669556555512416240996473930284165032181761"
+        }
+    ],
+    "searchedLogStreams": []
+}

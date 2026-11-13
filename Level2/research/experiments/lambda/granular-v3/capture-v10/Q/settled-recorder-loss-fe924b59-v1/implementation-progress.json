@@ -1,5 +1,5 @@
 {
-  "status": "LIVE_OVERHEAD_CAPTURE_WITH_NEW_QUALIFYING_OUTCOMES",
+  "status": "PAUSED_NEW_ON_CELL_EXTENSION_CRASH_REQUIRES_REVIEW",
   "recorded_utc": "2026-11-13T12:45:48.803762+00:00",
   "formal_verification_exec_session": 49611,
   "targeted_tests_passed": 51,
@@ -10,7 +10,7 @@
     "errors": 3,
     "cause": "stale controller source pins; exact pins refreshed and affected tests passed"
   },
-  "lambda_dispatched": false,
+  "lambda_dispatched": true,
   "capture_activated": true,
   "goal_complete": false,
   "formal_verification_action": "445904db18a641608a968870cd7f2fa6",
@@ -63,13 +63,13 @@
   "review_rebind_exec_session": 29640,
   "review_rebind_action": "42f5bb61acb843dcb40f03d90c3d7a04",
   "overhead_exec_session": 80987,
-  "capture_controller_started": true,
+  "capture_controller_started": false,
   "new_dispatch_observed": true,
   "reserve_file_reads_os_denied": true,
   "overhead_action": "35342fc04a0a49c8beccc33f6842b04a",
-  "observed_new_query_dispatches": 52,
-  "observed_new_outcomes": 51,
-  "observed_inflight_query": 1,
+  "observed_new_query_dispatches": 66,
+  "observed_new_outcomes": 66,
+  "observed_inflight_query": 0,
   "new_complete_treatment_cells": [
     "Q9-sf2-m6144-n1-off",
     "Q9-sf5-m6144-n2-on",
@@ -80,18 +80,27 @@
     "Q9-sf5-m6144-n1-off",
     "Q9-sf2-m10240-n2-on",
     "Q3-sf1-m1769-n2-off",
-    "Q9-sf1-m6144-n1-on"
+    "Q9-sf1-m6144-n1-on",
+    "Q6-sf2-m3072-n2-on",
+    "Q9-sf1-m3072-n2-off",
+    "Q9-sf10-m1769-n2-off"
   ],
   "q18_unavailable_control_new_attempts": 0,
   "evidence_commit": "77573a261",
   "evidence_push_verified": true,
-  "observed_utc": "2026-11-13T14:13:59.043586+00:00",
-  "observed_benchmark_eligible_outcomes": 51,
+  "observed_utc": "2026-11-13T14:45:33.366978+00:00",
+  "observed_benchmark_eligible_outcomes": 65,
   "auxiliary_preflight": {
     "status": "EXISTING_ARTIFACT_BINDINGS_VERIFIED",
     "artifact_count": 191,
     "gate_written": false,
     "cloud_execution": false,
     "receipt": "Q/auxiliary-preflight-current-controller-20261113-v1.json"
+  },
+  "latest_settled_failure": {
+    "cell_id": "Q18-sf10-m1769-n2-on",
+    "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+    "assessment": "Q/settled-recorder-loss-a92bb782-v1/assessment.json",
+    "preservation_complete": true
   }
 }
