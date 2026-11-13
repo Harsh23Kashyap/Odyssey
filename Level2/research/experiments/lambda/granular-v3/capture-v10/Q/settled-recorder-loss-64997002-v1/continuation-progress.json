@@ -1,20 +1,14 @@
 {
-  "status": "Q6_SF10_LOW_MEMORY_TRACING_ON_COMPLETE_CAPTURE_CONTINUES",
-  "cell_id": "Q6-sf10-m1769-n2-on",
-  "new_conditioning": 2,
-  "new_retained": 3,
-  "qualification_errors": [],
-  "latest_record": {
-    "record_type": "DISPATCH",
-    "attempt_id": "d396a8e4-a120-4379-8d97-20600f14e163",
-    "cell_id": "Q9-sf2-m10240-n1-on",
-    "cohort": null,
-    "qualification": null,
-    "raw_sha256": "703cb0fe25a7873aebdfd93bc6de6653fec1bde87067df7f1afe392726b40ec6"
-  },
-  "capture_session": 16732,
+  "status": "CAPTURE_TERMINAL_S3_CONNECTION_CLOSED_EXACT_RESPONSE_RECONCILIATION_RUNNING",
+  "capture_session_terminal": 16732,
+  "reconcile_session": 88275,
+  "unresolved_attempt": "22206e83-346d-4ae6-a5fc-cacce27497a3",
+  "cell_id": "Q18-sf1-m1769-n1-on",
+  "latest_complete_cell": "Q9-sf2-m10240-n1-on",
+  "aws_account_verified": "356764711652",
+  "query_reinvoked": false,
   "caps_changed": false,
   "reserve_access": false,
   "full_campaign_complete": false,
-  "verified_utc": "2026-11-13T23:02:57.049101+00:00"
+  "updated_utc": "2026-11-13T23:11:20.376760+00:00"
 }

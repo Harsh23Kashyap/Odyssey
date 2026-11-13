@@ -1,0 +1,9 @@
+{
+  "status": "Q9_TREATMENT_COMPLETE_NEXT_ATTEMPT_REQUIRES_RESPONSE_RECONCILIATION",
+  "cell_id": "Q9-sf2-m10240-n1-on",
+  "new_conditioning": 2,
+  "new_retained": 3,
+  "next_unresolved_attempt": "22206e83-346d-4ae6-a5fc-cacce27497a3",
+  "query_retry": false,
+  "full_campaign_complete": false
+}

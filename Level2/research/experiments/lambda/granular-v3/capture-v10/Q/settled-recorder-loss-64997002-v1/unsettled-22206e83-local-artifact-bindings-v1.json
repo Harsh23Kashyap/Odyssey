@@ -1,0 +1,54 @@
+{
+  "status": "FINAL_RESPONSE_BYTES_PRESERVED_NOT_YET_SETTLED",
+  "attempt_id": "22206e83-346d-4ae6-a5fc-cacce27497a3",
+  "artifacts": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/application-completion.original.json",
+      "bytes": 9135,
+      "sha256": "da49851795110dd75518997158aca092a3bb50b452aff761320c9d0954b5b537"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/application-timing-join.json",
+      "bytes": 13923,
+      "sha256": "693d169dccc9e2891641f8b313b1fffa787767c8c7f6f75a657a0f7dcfa957db"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/controller-error.json",
+      "bytes": 254,
+      "sha256": "a973bd7127cead0fc274df589ee09971f059e33136c4afa94ac65026bc56133d"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/helper-capture-join.json",
+      "bytes": 1217,
+      "sha256": "0897b455f60868126be8c76ccb412b1462d5a2bd789af94592c0fea759b6afdc"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/invoke-controller-timing.json",
+      "bytes": 337,
+      "sha256": "4b7f7679c07e5e3f3b132d32c10f5d54a9b5f5b0d652d3b5c6614c72475958ad"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/invoke-metadata.json",
+      "bytes": 3130,
+      "sha256": "eaf42c79a5a3fa80e46ece31128e27247d46d507e93d94ee6069f10be020eebf"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/invoke-response.bin",
+      "bytes": 21467,
+      "sha256": "8affcfc5da0f0dd989a3516a05049f0b185b4716c2aaa5c4ced8c99d0175376f"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/platform-tail.log",
+      "bytes": 915,
+      "sha256": "2588335dadce9cfd75ff1c610e7773cdad517cdeb88bbec5b59aac457ec068ab"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m1769-n1-on/22206e83-346d-4ae6-a5fc-cacce27497a3/request.json",
+      "bytes": 62515,
+      "sha256": "97534d11aab31ee2a60e8d89ffed163c15a8ea3cfd8db90f5d7e76d9d0e32b66"
+    }
+  ],
+  "query_retry": false,
+  "caps_changed": false,
+  "verified_utc": "2026-11-13T23:10:57.694463+00:00"
+}
