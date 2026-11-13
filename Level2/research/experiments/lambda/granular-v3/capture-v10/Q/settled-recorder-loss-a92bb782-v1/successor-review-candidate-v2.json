@@ -1,0 +1,278 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_PASSED_FORMAL_VERIFICATION_RUNNING",
+  "scope": "Exact owner-approved tracing-on settled crash recovery only. Native packages, allocation, attempt caps and missing off/on disclosure unchanged.",
+  "parent": {
+    "bytes": 694,
+    "path": "Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+    "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+  },
+  "source_patch": {
+    "python/allocation_runtime_continuity.py": {
+      "after": {
+        "path": "python/allocation_runtime_continuity.py",
+        "bytes": 10241,
+        "sha256": "ddd31375c3d43bf16fe697bf19bb087421627242a6b00e5a156e1a99bdfc85ef",
+        "archived_path": "evidence/source/objects/ddd31375c3d43bf16fe697bf19bb087421627242a6b00e5a156e1a99bdfc85ef"
+      },
+      "before": null
+    },
+    "python/campaign.py": {
+      "after": {
+        "path": "python/campaign.py",
+        "bytes": 148792,
+        "sha256": "b963d15018c6c0da14767d2b748f262fb8db385623943999ef0738327c97539f",
+        "archived_path": "evidence/source/objects/b963d15018c6c0da14767d2b748f262fb8db385623943999ef0738327c97539f"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958",
+        "bytes": 143524,
+        "path": "python/campaign.py",
+        "sha256": "18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958"
+      }
+    },
+    "python/combined_allocation_qualification.py": {
+      "after": {
+        "path": "python/combined_allocation_qualification.py",
+        "bytes": 17595,
+        "sha256": "18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83",
+        "archived_path": "evidence/source/objects/18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83"
+      },
+      "before": null
+    },
+    "python/controller.py": {
+      "after": {
+        "path": "python/controller.py",
+        "bytes": 222143,
+        "sha256": "8955da1e0cccdfe97a0d4d57a9ce142b123051ec11a1603bb4c033a1e549ae28",
+        "archived_path": "evidence/source/objects/8955da1e0cccdfe97a0d4d57a9ce142b123051ec11a1603bb4c033a1e549ae28"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a",
+        "bytes": 218631,
+        "path": "python/controller.py",
+        "sha256": "02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a"
+      }
+    },
+    "python/expected_failure_accounting.py": {
+      "after": {
+        "path": "python/expected_failure_accounting.py",
+        "bytes": 37364,
+        "sha256": "b192f314048facef96ea41a48382b12be56b3aa4691178f94b2fded50f783194",
+        "archived_path": "evidence/source/objects/b192f314048facef96ea41a48382b12be56b3aa4691178f94b2fded50f783194"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9"
+      }
+    },
+    "python/expected_fault_accounting.py": {
+      "after": {
+        "path": "python/expected_fault_accounting.py",
+        "bytes": 37201,
+        "sha256": "b9a022b3a9775bb5567cd69fc47fe3e7eb79012ada512890074f28f8658b79d1",
+        "archived_path": "evidence/source/objects/b9a022b3a9775bb5567cd69fc47fe3e7eb79012ada512890074f28f8658b79d1"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13",
+        "bytes": 34621,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13"
+      }
+    },
+    "python/fresh_qualification_budget_policy.py": {
+      "after": {
+        "path": "python/fresh_qualification_budget_policy.py",
+        "bytes": 18859,
+        "sha256": "a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe",
+        "archived_path": "evidence/source/objects/a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13",
+        "bytes": 18431,
+        "path": "python/fresh_qualification_budget_policy.py",
+        "sha256": "c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13"
+      }
+    },
+    "python/model_production_adapter/issuer-pins.json": {
+      "after": {
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "bytes": 689,
+        "sha256": "3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829",
+        "archived_path": "evidence/source/objects/3bb4fa461341ef4c4aff380251cd05ff5a531085063eb304a94464aa37bf8829"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      }
+    },
+    "python/model_production_adapter/population.py": {
+      "after": {
+        "path": "python/model_production_adapter/population.py",
+        "bytes": 5011,
+        "sha256": "5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97",
+        "archived_path": "evidence/source/objects/5169e0efe46e6e6d7bd1b8ee2c8c521a0caed2b2778b24657e72c1712fd60c97"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+        "bytes": 4249,
+        "path": "python/model_production_adapter/population.py",
+        "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+      }
+    },
+    "python/model_production_adapter/population_assembler.py": {
+      "after": {
+        "path": "python/model_production_adapter/population_assembler.py",
+        "bytes": 8047,
+        "sha256": "79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d",
+        "archived_path": "evidence/source/objects/79358bb61a9f8e39ec2427fec0a961ed7f6b5309d2886fe57da7042209e15c1d"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+        "bytes": 6851,
+        "path": "python/model_production_adapter/population_assembler.py",
+        "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+      }
+    },
+    "python/q18_crash_recovery.py": {
+      "after": {
+        "path": "python/q18_crash_recovery.py",
+        "bytes": 9843,
+        "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e",
+        "archived_path": "evidence/source/objects/338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
+      },
+      "before": null
+    },
+    "python/q18_unavailable.py": {
+      "after": {
+        "path": "python/q18_unavailable.py",
+        "bytes": 3566,
+        "sha256": "efd7a6bd962786bfa6ae995a8360cbc9002893607791be5cd994fd3b52754f4d",
+        "archived_path": "evidence/source/objects/efd7a6bd962786bfa6ae995a8360cbc9002893607791be5cd994fd3b52754f4d"
+      },
+      "before": null
+    },
+    "python/qualification.py": {
+      "after": {
+        "path": "python/qualification.py",
+        "bytes": 45330,
+        "sha256": "fc2a4a08f3ba0839a3b259eef85e1a963f6c30926ab445fc1648b5271bcebb17",
+        "archived_path": "evidence/source/objects/fc2a4a08f3ba0839a3b259eef85e1a963f6c30926ab445fc1648b5271bcebb17"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+        "bytes": 43141,
+        "path": "python/qualification.py",
+        "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+      }
+    },
+    "python/runtime99_controller_bridge.py": {
+      "after": {
+        "path": "python/runtime99_controller_bridge.py",
+        "bytes": 34137,
+        "sha256": "83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6",
+        "archived_path": "evidence/source/objects/83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86",
+        "bytes": 32773,
+        "path": "python/runtime99_controller_bridge.py",
+        "sha256": "d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86"
+      }
+    },
+    "tests/test_confirmation_population.py": {
+      "after": {
+        "path": "tests/test_confirmation_population.py",
+        "bytes": 15659,
+        "sha256": "2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3",
+        "archived_path": "evidence/source/objects/2a19a0f44a8608e6481a76e4c1ae172793cded50299af61d3145c0e9bb1a6cb3"
+      },
+      "before": null
+    },
+    "tests/test_q18_crash_recovery.py": {
+      "after": {
+        "path": "tests/test_q18_crash_recovery.py",
+        "bytes": 3975,
+        "sha256": "8b097895af3d1ab6b76a0b5255e580266cd7d8901a384bd75ab465cb04cbf0ff",
+        "archived_path": "evidence/source/objects/8b097895af3d1ab6b76a0b5255e580266cd7d8901a384bd75ab465cb04cbf0ff"
+      },
+      "before": null
+    },
+    "tests/test_q18_unavailable.py": {
+      "after": {
+        "path": "tests/test_q18_unavailable.py",
+        "bytes": 5479,
+        "sha256": "abd10e8566f715fb2555b4cd200b592469532b787069638a11afed18e136a227",
+        "archived_path": "evidence/source/objects/abd10e8566f715fb2555b4cd200b592469532b787069638a11afed18e136a227"
+      },
+      "before": null
+    },
+    "tests/test_readiness_budget_epoch_admission.py": {
+      "after": {
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "bytes": 66698,
+        "sha256": "588f0e40fcd04ab2218ada32d3c3b77762094e382efdbad92210d5b8aa2d5033",
+        "archived_path": "evidence/source/objects/588f0e40fcd04ab2218ada32d3c3b77762094e382efdbad92210d5b8aa2d5033"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef",
+        "bytes": 65655,
+        "path": "tests/test_readiness_budget_epoch_admission.py",
+        "sha256": "cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef"
+      }
+    },
+    "tests/test_runtime99_controller_bridge.py": {
+      "after": {
+        "path": "tests/test_runtime99_controller_bridge.py",
+        "bytes": 54896,
+        "sha256": "01276b2e5e290a7a87024965d1d6ec1238d5537ff78e9d126fb93c994814eaa4",
+        "archived_path": "evidence/source/objects/01276b2e5e290a7a87024965d1d6ec1238d5537ff78e9d126fb93c994814eaa4"
+      },
+      "before": {
+        "archived_path": "evidence/source/objects/7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7",
+        "bytes": 54384,
+        "path": "tests/test_runtime99_controller_bridge.py",
+        "sha256": "7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7"
+      }
+    },
+    "python/q18_on_crash_recovery.py": {
+      "before": null,
+      "after": {
+        "path": "python/q18_on_crash_recovery.py",
+        "bytes": 6933,
+        "sha256": "73905dd1eee0e9cded3175bec0616fd66e88cf83291786a3c84f664edcc59158",
+        "archived_path": "evidence/source/objects/73905dd1eee0e9cded3175bec0616fd66e88cf83291786a3c84f664edcc59158"
+      }
+    },
+    "tests/test_q18_on_crash_recovery.py": {
+      "before": null,
+      "after": {
+        "path": "tests/test_q18_on_crash_recovery.py",
+        "bytes": 7213,
+        "sha256": "e091a5d56bffcad44d383b9f55809018b97b69d714da257997cc32563c4cd682",
+        "archived_path": "evidence/source/objects/e091a5d56bffcad44d383b9f55809018b97b69d714da257997cc32563c4cd682"
+      }
+    }
+  },
+  "independent_review_ref": {
+    "path": "Q/settled-recorder-loss-a92bb782-v1/independent-implementation-review-v2.json",
+    "bytes": 1947,
+    "sha256": "253ddd5b775ef5744bd33a0e437c15a9ad6820b5586388a50b6956899876efc9"
+  },
+  "owner_approval_ref": {
+    "path": "Q/settled-recorder-loss-a92bb782-v1/owner-approval-20261113.json",
+    "bytes": 624,
+    "sha256": "d5da5a23ffaccbb87b0c5cc3626084f2e3115981ce2df3fd403100e593c84567"
+  },
+  "prior_review_ref": {
+    "path": "Q/settled-recorder-loss-fe924b59-v1/prefreeze-review-v19-v5.json",
+    "bytes": 12977,
+    "sha256": "858b94c4601fc1ef9446066c85c3aeb0e1b252b9c612ed578c3c8673f6cef4db"
+  },
+  "campaign_admission": false,
+  "formal_verification_action": "28ae646195494773ac7e23a8a55de691",
+  "fixture_isolation_delta": "Missing-review check uses a disposable root; no production behavior change."
+}

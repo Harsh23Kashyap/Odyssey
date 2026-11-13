@@ -1,0 +1,49 @@
+{
+  "action_id": "836c2f4165d248e38f00de6ca035d152",
+  "argv": [
+    "Q/settled-recorder-loss-a92bb782-v1/activate_exact_recovery.py"
+  ],
+  "completed_utc_ns": 1794590996466543000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 67009464042,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/activate_exact_recovery.py",
+      "sha256": "a4c0b87ac67aefbc587771bb39f1f5399592d9d5479244884b3bcfa8cd2337b2"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/owner-approval-20261113.json",
+      "sha256": "d5da5a23ffaccbb87b0c5cc3626084f2e3115981ce2df3fd403100e593c84567"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/proposed-recovery.json",
+      "sha256": "fb5330ad40ea07c23d6c839c36f431e87202add84adb8cc9178b5ccea7764b7e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/independent-implementation-review-v2.json",
+      "sha256": "253ddd5b775ef5744bd33a0e437c15a9ad6820b5586388a50b6956899876efc9"
+    }
+  ],
+  "operation": "activate-exact-q18-on-recovery",
+  "outputs": [
+    {
+      "bytes": 1363,
+      "path": "evidence/reviews/q18-on-settled-extension-recovery.json",
+      "sha256": "6bc73682a3a2a889f27039be5d7cbf221d64cbfa2326b9cb112495a5730bdda5"
+    }
+  ],
+  "result": {
+    "automatic_future_recovery": false,
+    "caps_changed": false,
+    "charges_refunded": false,
+    "ledger_sha256_unchanged": "992bbe1803df365a03aff418c1c6da0f93864402c320a06bd9a8e9eb7fb098d1",
+    "query_invoked": false,
+    "status": "EXACT_APPROVED_SETTLED_FAILURE_REVIEW_ACTIVATED_NO_QUERY",
+    "trace_promoted": false
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794590929452559000,
+  "status": "SUCCEEDED",
+  "why": "Activate only the preserved owner-approved settled crash after current source/build/deployment/readiness admission; no query invocation."
+}

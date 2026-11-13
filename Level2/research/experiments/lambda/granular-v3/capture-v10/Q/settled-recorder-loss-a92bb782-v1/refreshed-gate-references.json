@@ -1,0 +1,37 @@
+{
+  "readiness": {
+    "path": "evidence/gates/readiness.json",
+    "bytes": 286,
+    "sha256": "7d170441e1bf7f8b7042225050229aa13e4a17a3404b472fadc225a0a1f9d401"
+  },
+  "stress": {
+    "path": "evidence/gates/stress.json",
+    "bytes": 283,
+    "sha256": "fb80094de9bc5e8e7f11f874dae2e068081db8134cb64346c57f651f974eb517"
+  },
+  "calibration": {
+    "path": "evidence/gates/calibration.json",
+    "bytes": 288,
+    "sha256": "ada4c359957ee8c5e8e2f3d3ab781826f3a64ab32dabec63d35dee58716d9590"
+  },
+  "faults": {
+    "path": "evidence/gates/faults.json",
+    "bytes": 283,
+    "sha256": "5a40f62091e33dd0da384602c232e736ccc4454b88439db3b83f130bbc1041d1"
+  },
+  "platform-readiness": {
+    "path": "evidence/gates/platform-readiness.json",
+    "bytes": 1266,
+    "sha256": "b041e64af701ae023b44a57da40254a5da02d4b86b7a113cb8c6434d5a33eeec"
+  },
+  "platform-calibration": {
+    "path": "evidence/gates/platform-calibration.json",
+    "bytes": 1274,
+    "sha256": "aadc214e7c20fc38def5c2714b87004405bda8d81bd2be82ec2d3fad13ddfdb3"
+  },
+  "platform-faults": {
+    "path": "evidence/gates/platform-faults.json",
+    "bytes": 1192,
+    "sha256": "449bec8345e73b25a754f121014d647134a5b86c9cbbea86083ff28a372a4697"
+  }
+}

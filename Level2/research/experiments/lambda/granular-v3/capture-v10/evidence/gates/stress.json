@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "stress",
-  "receipt_path": "evidence/actions/933684f4d6cc425bbecbaa7f4a119c57/terminal.json",
-  "receipt_sha256": "52c2df9e9766236526256b7d41f9a1aa4248724d77a03de4297095d7d7f6ef03"
+  "receipt_path": "evidence/actions/6467f8c76b694d6e97d1ced0e7fee026/terminal.json",
+  "receipt_sha256": "5a7f5e76158c4ad6049b92e62acff441f21cdb5216de8c5fe1ddbfd56dd487c3"
 }

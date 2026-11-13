@@ -1,0 +1,17 @@
+[
+  {
+    "archived_path": "evidence/actions/505ec932684a499ba899c69307597fbd/input-snapshots/e558a74ed1372e24cb23ceed500edc973a9312ff3818e01e074e18314a8f19c1",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fe924b59-v1/restore_native_parent.py",
+    "sha256": "e558a74ed1372e24cb23ceed500edc973a9312ff3818e01e074e18314a8f19c1"
+  },
+  {
+    "archived_path": "evidence/actions/505ec932684a499ba899c69307597fbd/input-snapshots/0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+    "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+  },
+  {
+    "archived_path": "evidence/actions/505ec932684a499ba899c69307597fbd/input-snapshots/6c6e074885457665e7cf609f07f80aea00c4b722ab040af9a2ecc8c06573cbec",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+    "sha256": "6c6e074885457665e7cf609f07f80aea00c4b722ab040af9a2ecc8c06573cbec"
+  }
+]

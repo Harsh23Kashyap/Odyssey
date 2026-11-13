@@ -1,0 +1,50 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_PASSED_NOT_ADMISSION",
+  "reviewer": "q18_review_luna",
+  "root": "root",
+  "reviewed_utc": "2026-11-13T17:11:24.568653+00:00",
+  "source_refs": [
+    {
+      "path": "python/q18_on_crash_recovery.py",
+      "sha256": "73905dd1eee0e9cded3175bec0616fd66e88cf83291786a3c84f664edcc59158",
+      "bytes": 6933
+    },
+    {
+      "path": "tests/test_q18_on_crash_recovery.py",
+      "sha256": "e091a5d56bffcad44d383b9f55809018b97b69d714da257997cc32563c4cd682",
+      "bytes": 7213
+    },
+    {
+      "path": "python/controller.py",
+      "sha256": "8955da1e0cccdfe97a0d4d57a9ce142b123051ec11a1603bb4c033a1e549ae28",
+      "bytes": 222143
+    },
+    {
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "b192f314048facef96ea41a48382b12be56b3aa4691178f94b2fded50f783194",
+      "bytes": 37364
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "sha256": "b9a022b3a9775bb5567cd69fc47fe3e7eb79012ada512890074f28f8658b79d1",
+      "bytes": 37201
+    },
+    {
+      "path": "python/campaign.py",
+      "sha256": "b963d15018c6c0da14767d2b748f262fb8db385623943999ef0738327c97539f",
+      "bytes": 148792
+    },
+    {
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "bytes": 11084
+    }
+  ],
+  "findings": "Exact one-settled-failure scope, false refund/promotion/infeasibility/future-recovery flags, preservation identities, and attributed timezone-aware source-bound receipt enforce approval. No concrete logic blocker found. Attribution delta reread passed.",
+  "independent_tests_run": false,
+  "root_targeted_tests_passed": 18,
+  "formal_verification_status": "RUNNING",
+  "formal_verification_exec_session": 67330,
+  "dispatch_authorized": false,
+  "fixture_isolation_delta_review": "PASS: missing-review negative check uses TemporaryDirectory; original row immutability assertion retained."
+}

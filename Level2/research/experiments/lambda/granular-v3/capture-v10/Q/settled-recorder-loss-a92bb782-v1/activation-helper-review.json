@@ -1,0 +1,10 @@
+{
+  "status": "INDEPENDENT_HELPER_REVIEW_PASS_NOT_ADMISSION",
+  "reviewer": "q18_review_luna",
+  "helper_sha256": "a4c0b87ac67aefbc587771bb39f1f5399592d9d5479244884b3bcfa8cd2337b2",
+  "independent_report_sha256": "253ddd5b775ef5744bd33a0e437c15a9ad6820b5586388a50b6956899876efc9",
+  "exact_seven_source_refs_required": true,
+  "review_root_and_reviewer_required": true,
+  "all_current_source_hashes_verified_before_receipt": true,
+  "query_invoked": false
+}

@@ -2,6 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Current recovery update: the owner explicitly approved only tracing-on crash a92bb782 recovery; immutable approval is committed/pushed as `495a87afc`. Routine engineering decisions are delegated, while specific reserve/budget/future-failure constraints remain binding. The exact predicate and controller integration are implemented, independently source-reviewed, and 18 targeted tests pass. Initial full run 936 tests had two failures and three errors from stale accounting source pins; that failed run is retained, the chain is corrected, and affected tests pass. Formal action `df220f5ffa6d49d987446c0a7eea2b62` is running in session58531 with network/reserve-data restrictions. Approval is no longer pending; verification, freeze/build, source-bound activation and other gates remain pending. No new query has been dispatched. Whole research objective remains incomplete.
+
+
 Reporting requirement after the Q18 disposition: the final report must state that Q18/SF10/1769 MB/N2 has no valid tracing-off control and no matched overhead ratio is imputed. Any later successful tracing-on cohort cannot restore that missing pair. The tracing-on extension-crash attempt remains excluded and is not physical-infeasibility evidence. Report overhead only for eligible matched cohorts, without claiming full-grid matched coverage. The explicit reporting text is preserved in `capture-v10/Q/settled-recorder-loss-a92bb782-v1/reporting-limitations.json`; this is a required limitation, not a completed scientific result. The separate owner recovery question is pending; no further query is dispatched.
 
 

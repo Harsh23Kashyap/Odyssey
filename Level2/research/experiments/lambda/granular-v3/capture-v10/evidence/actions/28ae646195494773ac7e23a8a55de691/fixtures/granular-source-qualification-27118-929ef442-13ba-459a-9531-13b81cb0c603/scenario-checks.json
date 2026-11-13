@@ -1,0 +1,160 @@
+{
+  "actual_sorted_rows": 65536,
+  "bounded_pool_bytes": 131072,
+  "correct_order_and_multiplicity": true,
+  "native_after_stream_drop": [
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(65536)",
+        "total_byte_size": "Exact(530432)"
+      },
+      "family": "sort",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-13 17:15:48.660557 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1794590148660557000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1794590148660557000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-13 17:15:48.739650 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1794590148739650000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1794590148739650000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "55.146796ms",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "55146796",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "55146796",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "65536",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "65536",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "65536",
+          "variant": "OutputRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "45",
+          "labels": [],
+          "name": "spill_count",
+          "native_name": "spill_count",
+          "native_value": "45",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "count",
+          "value": "45",
+          "variant": "SpillCount"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "979.0 KB",
+          "labels": [],
+          "name": "spilled_bytes",
+          "native_name": "spilled_bytes",
+          "native_value": "1002472",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "bytes",
+          "value": "1002472",
+          "variant": "SpilledBytes"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "114688",
+          "labels": [],
+          "name": "spilled_rows",
+          "native_name": "spilled_rows",
+          "native_value": "114688",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "114688",
+          "variant": "SpilledRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "batches_split",
+          "native_name": "batches_split",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        }
+      ],
+      "name": "SortExec",
+      "node_id": 0,
+      "parent_ids": [],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"v\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"v\", index: 0 }} }] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"v\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"v\", index: 0 }} }] }, leading_map: {Column { name: \"v\", index: 0 }: [0]} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: Some(LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"v\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"v\", index: 0 }} }) }",
+      "schema": "Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 530432,
+        "estimated_rows": 65536,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(65536)",
+        "total_byte_size": "Exact(530432)"
+      },
+      "family": "scan",
+      "metrics": [],
+      "name": "DataSourceExec",
+      "node_id": 1,
+      "parent_ids": [
+        0
+      ],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 530432,
+        "estimated_rows": 65536,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    }
+  ],
+  "native_spill_count": 45,
+  "sort_spill_write_read": true
+}

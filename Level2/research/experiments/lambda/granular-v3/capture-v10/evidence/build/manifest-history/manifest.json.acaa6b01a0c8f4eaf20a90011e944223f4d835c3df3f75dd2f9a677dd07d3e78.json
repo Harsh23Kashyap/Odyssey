@@ -1,0 +1,276 @@
+{
+  "architecture": "x86_64",
+  "bootstrap_build_profile": {
+    "codegen_units": 1,
+    "lto": "thin",
+    "opt_level": 3,
+    "package": "edinburgh-granular-v3",
+    "profile": "release"
+  },
+  "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+  "build_mode": "ADOPTED_VERIFIED_HOSTED_NATIVE_ARTIFACTS",
+  "build_toolchain": {
+    "archive_records": {
+      "cargo": {
+        "bytes": 11154668,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo.archive",
+        "sha256": "dee75c3c8f9f600ad75bc0c93249e767d3047845a4dd668327ce43ab039ba266",
+        "url": "https://static.rust-lang.org/dist/2026-05-28/cargo-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "cargo_lambda": {
+        "bytes": 14391998,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/cargo_lambda.archive",
+        "sha256": "b5c258c424ebaef39541c3641f33c51137ee6c426016f365628fedb2c737271d",
+        "url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.x86_64-unknown-linux-musl.tar.gz"
+      },
+      "rust-std": {
+        "bytes": 29740704,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rust-std.archive",
+        "sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+        "url": "https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "bytes": 80188348,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/rustc.archive",
+        "sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+        "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "zig": {
+        "bytes": 49086504,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/archives/zig.archive",
+        "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c",
+        "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz"
+      }
+    },
+    "host_target": "x86_64-unknown-linux-gnu",
+    "observed_versions": {
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "cargo_lambda": "cargo-lambda 1.9.2 (67129fc 2026-08-21Z)",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "zig": "0.14.1"
+    },
+    "official_pins": {
+      "channel_manifest_bytes": 857570,
+      "channel_manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+      "linux_tool_pins_sha256": "1ac63d27f8ed2fd2fed18ebe119b2537718a5b0dae8ed1c0d49a2ba9259ccb2d",
+      "rust_pins_sha256": "049abef7e9822f7647be4f21560875548350c391ba63756c4898051c26576f4e"
+    },
+    "provision_recipe_sha256": "1d337f06c963d42e4382f0d46a0462858b985d463838be3bd69602b68b8c22cb",
+    "provision_review_sha256": "93a2fc7d467f813e2ffe550631470341cd6476054f2e46e79b31a025c0725ef2",
+    "provision_scope": "candidate hosted compiler toolchain; no build or deployment",
+    "rust_std_archive_sha256": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+    "rust_std_libdir": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+    "rust_target": "x86_64-unknown-linux-gnu",
+    "rustc_verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "schema": "hosted-native-build-linux-toolchain-v1",
+    "status": "ROOT_REVIEWED_HOSTED_NATIVE_LINUX_TOOLCHAIN",
+    "tools": {
+      "cargo": {
+        "bytes": 42865872,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+        "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+        "version": "1.96.0 (30a34c682 2026-05-25)"
+      },
+      "cargo_lambda": {
+        "bytes": 34800448,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo-lambda",
+        "sha256": "1e1ec19ded407865a1491db3f5e7ef8a1f3b0ac9a78b199e743384ca8916b53b",
+        "version": "1.9.2"
+      },
+      "rustc": {
+        "bytes": 646032,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/rustc",
+        "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+        "version": "1.96.0 (ac68faa20 2026-05-25)"
+      },
+      "zig": {
+        "bytes": 164675136,
+        "path": "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+        "sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+        "version": "0.14.1"
+      }
+    }
+  },
+  "campaign_admission": false,
+  "command": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--features",
+    "lambda",
+    "--bin",
+    "bootstrap",
+    "--lambda-dir",
+    "/home/runner/work/_temp/native-output/lambda",
+    "--output-format",
+    "binary",
+    "-j",
+    "2"
+  ],
+  "controller_transition": {
+    "combined_allocation_review_ref": {
+      "bytes": 12977,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/prefreeze-review-v19-v5.json",
+      "sha256": "858b94c4601fc1ef9446066c85c3aeb0e1b252b9c612ed578c3c8673f6cef4db"
+    },
+    "parent_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+  },
+  "extension_build_profile": {
+    "codegen_units": 1,
+    "lto": "thin",
+    "opt_level": "z",
+    "package": "edinburgh-granular-v3",
+    "profile": "release"
+  },
+  "extension_command": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/bin/cargo",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--features",
+    "lambda",
+    "--bin",
+    "telemetry-extension",
+    "--lambda-dir",
+    "/home/runner/work/_temp/native-output/lambda",
+    "--output-format",
+    "binary",
+    "-j",
+    "2",
+    "--config",
+    "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+  ],
+  "extension_deployment_status": "PENDING_DEPLOYMENT",
+  "extension_install_path": "/opt/extensions/granular-telemetry",
+  "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
+  "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
+  "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+  "historical_mac_toolchain_provenance": [
+    {
+      "bytes": 12616969,
+      "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+    },
+    {
+      "bytes": 82418439,
+      "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    {
+      "bytes": 3600,
+      "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+      "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
+    },
+    {
+      "bytes": 3624,
+      "path": "evidence/dependencies/index.json",
+      "sha256": "f92d918571a5987ad8dee92bcba700c5a7dbec64adb9c1f7b14b24b1397775a5"
+    },
+    {
+      "bytes": 1349,
+      "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+      "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+    },
+    {
+      "bytes": 1356,
+      "path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+      "sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569"
+    },
+    {
+      "bytes": 1020,
+      "path": "evidence/receipts/approvals/shared-readiness-121-2026-10-19.json",
+      "sha256": "e04f9a66d42e6ef958ae1b74f37c6cf8f112668a328d94b6913ea141e581ec1d"
+    },
+    {
+      "bytes": 28174416,
+      "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+    },
+    {
+      "bytes": 181186528,
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+    }
+  ],
+  "hosted_adoption_contract": {
+    "bytes": 7184,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-contract-v3.json",
+    "sha256": "90b4eaf8d0ad424c777ac42f7e662f65c54ed3417060bf0fa7be6a91fa08996f"
+  },
+  "hosted_adoption_review": {
+    "bytes": 1057,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/build-root-review-v3.json",
+    "sha256": "21252a2b11abbcf52f81a1291c4d53177264046809b0646d9eb8328057d65d3b"
+  },
+  "hosted_prepackaged_provenance": {
+    "environment": {
+      "bytes": 892,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/verified-packages-v1/environment.json",
+      "sha256": "01769a39ad1af0af126e26579eaba6bd202f77b3269af673c5e158c1ec719013"
+    },
+    "outer_artifact_full_get_proof": {
+      "bytes": 826,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/actual-adoption-contracts-v1/package-proof-adapter-v1.json",
+      "sha256": "d85a033b17d5f1e17f53fc39f8ecea6a678f49966b32c6cf27f2c27498ff2f1b"
+    },
+    "packages_recompressed_locally": false,
+    "packaging_root_review": {
+      "bytes": 2233,
+      "path": "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/root-hosted-packaging-review-v1.json",
+      "sha256": "8d75f06f2740c91526aebc38ca7c7751385e8f8090f231c42650dab9f6402f2e"
+    }
+  },
+  "hosted_toolchain_manifest_ref": {
+    "bytes": 3769,
+    "path": "evidence/qualification/bounded-async-chunk-commit-v1/hosted-native-build-v1/workflow-v1/toolchain/root-reviewed-toolchain-manifest-v1.json",
+    "sha256": "a21082bb0152134af4898044016841e4696e7018ae6795b3d64a5f5fbcd58eb9"
+  },
+  "lambda_dir": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda",
+  "launcher_command": [
+    "/home/runner/work/_temp/edinburgh-granular-v3-toolchain/stage/zig/zig-x86_64-linux-0.14.1/zig",
+    "cc",
+    "-target",
+    "x86_64-linux-musl",
+    "-static",
+    "-Os",
+    "-fno-stack-protector",
+    "-Wl,--build-id=none",
+    "/home/runner/work/_temp/verified-source/src/bin/telemetry_limit_launcher.c",
+    "-o",
+    "/home/runner/work/_temp/native-output/telemetry-limit-launcher"
+  ],
+  "launcher_license_sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+  "launcher_rlimit_as_bytes": 41943040,
+  "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+  "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+  "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "pending_approval_references": [],
+  "platform_capture_mode": "telemetry_api",
+  "previous_build_manifest_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472",
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "reuse_identical_worker_requested": false,
+  "reuse_reason": null,
+  "schema_version": 5,
+  "source_freeze_sha256": "fd19f20291195101a9aebdde52607081f76901875a8f64f28573393440a927c2",
+  "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "verified_source_identity_sha256": "ff542e61b37be8a3cfd3ac7d9d607a4926fbc4a658e22789a6a8bf63616c71e3",
+  "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
+}

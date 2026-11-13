@@ -1,0 +1,30 @@
+{
+  "action_id": "836c2f4165d248e38f00de6ca035d152",
+  "argv": [
+    "Q/settled-recorder-loss-a92bb782-v1/activate_exact_recovery.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/activate_exact_recovery.py",
+      "sha256": "a4c0b87ac67aefbc587771bb39f1f5399592d9d5479244884b3bcfa8cd2337b2"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/owner-approval-20261113.json",
+      "sha256": "d5da5a23ffaccbb87b0c5cc3626084f2e3115981ce2df3fd403100e593c84567"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/proposed-recovery.json",
+      "sha256": "fb5330ad40ea07c23d6c839c36f431e87202add84adb8cc9178b5ccea7764b7e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-a92bb782-v1/independent-implementation-review-v2.json",
+      "sha256": "253ddd5b775ef5744bd33a0e437c15a9ad6820b5586388a50b6956899876efc9"
+    }
+  ],
+  "operation": "activate-exact-q18-on-recovery",
+  "schema_version": 3,
+  "started_utc_ns": 1794590929452559000,
+  "status": "STARTED",
+  "why": "Activate only the preserved owner-approved settled crash after current source/build/deployment/readiness admission; no query invocation."
+}

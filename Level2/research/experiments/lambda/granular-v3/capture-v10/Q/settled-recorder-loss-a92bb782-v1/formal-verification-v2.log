@@ -1,0 +1,3 @@
+{"status": "ALREADY_COMPLETED_AND_VERIFIED", "command": "prepare"}
+{"status": "ALREADY_COMPLETED_AND_VERIFIED", "command": "references"}
+{"action_id": "28ae646195494773ac7e23a8a55de691", "status": "SUCCEEDED", "result": {"status": "VERIFIED_LOCAL_ONLY"}}

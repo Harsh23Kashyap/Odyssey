@@ -1,0 +1,15 @@
+{
+  "aggregation_update_merge": true,
+  "compressed_pages": true,
+  "consecutive_invocation_isolation": true,
+  "dictionary_decode": true,
+  "join_build_probe": true,
+  "multi_partition": true,
+  "nonnullable_data": true,
+  "nullable_data": true,
+  "on_off_plan_and_result_parity": true,
+  "predicate_decode": true,
+  "projected_column_decode": true,
+  "strict_page_batch_identity": true,
+  "uncompressed_pages": true
+}

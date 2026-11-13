@@ -1,0 +1,13 @@
+test_changed_caps_or_campaign_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_changed_caps_or_campaign_rejected) ... ok
+test_controller_routes_only_exact_attempt_to_new_reviewer (test_q18_on_crash_recovery.ExactOnCrashTests.test_controller_routes_only_exact_attempt_to_new_reviewer) ... ok
+test_exact_preservation_is_valid_without_admission (test_q18_on_crash_recovery.ExactOnCrashTests.test_exact_preservation_is_valid_without_admission) ... ok
+test_mutated_or_reordered_pair_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_mutated_or_reordered_pair_rejected) ... ok
+test_other_attempt_never_inherits_approval (test_q18_on_crash_recovery.ExactOnCrashTests.test_other_attempt_never_inherits_approval) ... ok
+test_other_block_never_inherits_approval (test_q18_on_crash_recovery.ExactOnCrashTests.test_other_block_never_inherits_approval) ... ok
+test_promoted_timing_or_changed_failure_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_promoted_timing_or_changed_failure_rejected) ... ok
+test_source_review_and_hashes_required_for_admission (test_q18_on_crash_recovery.ExactOnCrashTests.test_source_review_and_hashes_required_for_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.256s
+
+OK

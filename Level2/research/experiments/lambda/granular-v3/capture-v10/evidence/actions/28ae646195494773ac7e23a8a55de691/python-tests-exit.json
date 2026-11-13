@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_utc_ns": 1794590027908042000,
+  "exit_code": 0,
+  "stderr_sha256": "f29bfbbf9478a37034717a2d9c23da20ce36f8f8e5286c687752f2501ea8b2dd",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

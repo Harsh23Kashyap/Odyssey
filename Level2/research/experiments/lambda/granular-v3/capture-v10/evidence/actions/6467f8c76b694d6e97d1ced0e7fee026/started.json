@@ -1,0 +1,54 @@
+{
+  "action_id": "6467f8c76b694d6e97d1ced0e7fee026",
+  "argv": [
+    "Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+    "readiness-capture",
+    "stress-capture",
+    "calibration-capture",
+    "fault-capture",
+    "readiness",
+    "calibration",
+    "faults",
+    "--apply"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+      "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/stress-calibration-terminal-revalidation-v1.json",
+      "sha256": "ed72b93f59a1b504f2ee9aa97419e538ffc274f07d5d7d8d8a7b3d8ba7ebf8a8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "fda76f8303ab5669a9274dba19ec2f5af7d2f03600ced86593f7838d920deef1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "468b34c89ebbb974ce561cb0cefae76b1f3a4673e84211e346bd76074a4df54e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/stress.jsonl",
+      "sha256": "272f58c8d6bb678f32f8ec5a04f19796c42361b6f815e63628efedf9b941381e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/stress.json",
+      "sha256": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/4ab5b972f2c54c3586828f11d15ba19e/terminal.json",
+      "sha256": "bfd4c01bd819972f9421d3a5b813c58f1e7599cffecc1f2c6862fe51248e79c3"
+    }
+  ],
+  "operation": "stress",
+  "schema_version": 3,
+  "started_utc_ns": 1794590555903395000,
+  "status": "STARTED",
+  "why": "Revalidate archived outputs against the current terminal block."
+}

@@ -1,0 +1,104 @@
+{
+  "future_count": {
+    "availability": "MEASURED",
+    "display": "37",
+    "name": "future_unrecognized_count_2040",
+    "native_name": "future_unrecognized_count_2040",
+    "native_value": "37",
+    "semantics": "native",
+    "unit": "native_count",
+    "value": "37",
+    "variant": "Count"
+  },
+  "future_custom": {
+    "availability": "MEASURED",
+    "display": "name:future_unrecognized_custom_2040 future-code=41",
+    "name": "future_unrecognized_custom_2040",
+    "native_name": "future_unrecognized_custom_2040",
+    "native_value": {
+      "as_usize": "41",
+      "display": "future-code=41"
+    },
+    "semantics": "native",
+    "unit": "UNDECLARED",
+    "value": {
+      "as_usize": "41",
+      "display": "future-code=41"
+    },
+    "variant": "Custom"
+  },
+  "measured_zero_count": {
+    "availability": "MEASURED",
+    "display": "0",
+    "name": "future_zero_count",
+    "native_name": "future_zero_count",
+    "native_value": "0",
+    "semantics": "native",
+    "unit": "native_count",
+    "value": "0",
+    "variant": "Count"
+  },
+  "minimum_measured_time": {
+    "availability": "MEASURED",
+    "display": "1ns",
+    "name": "future_timer",
+    "native_name": "future_timer",
+    "native_value": "1",
+    "semantics": "overlapping_elapsed_work",
+    "unit": "ns",
+    "value": "1",
+    "variant": "Time"
+  },
+  "native_contract": {
+    "add_duration_zero": "native API records at least one nanosecond",
+    "source": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+    "source_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+    "time_unit": "nanoseconds",
+    "time_zero": "native timer has no recorded duration"
+  },
+  "scope": "actual local native API serialization test; not AWS execution",
+  "unrecorded_elapsed_compute": {
+    "availability": "NOT_MEASURED",
+    "display": "NOT RECORDED",
+    "name": "elapsed_compute",
+    "native_name": "elapsed_compute",
+    "native_value": "0",
+    "semantics": "overlapping_elapsed_work",
+    "unit": "ns",
+    "value": null,
+    "variant": "ElapsedCompute"
+  },
+  "unrecorded_time": {
+    "availability": "NOT_MEASURED",
+    "display": "NOT RECORDED",
+    "name": "future_timer",
+    "native_name": "future_timer",
+    "native_value": "0",
+    "semantics": "overlapping_elapsed_work",
+    "unit": "ns",
+    "value": null,
+    "variant": "Time"
+  },
+  "unset_end": {
+    "availability": "NOT_MEASURED",
+    "display": "NONE",
+    "name": "end_timestamp",
+    "native_name": "end_timestamp",
+    "native_value": null,
+    "semantics": "native",
+    "unit": "unix_ns",
+    "value": null,
+    "variant": "EndTimestamp"
+  },
+  "unset_start": {
+    "availability": "NOT_MEASURED",
+    "display": "NONE",
+    "name": "start_timestamp",
+    "native_name": "start_timestamp",
+    "native_value": null,
+    "semantics": "native",
+    "unit": "unix_ns",
+    "value": null,
+    "variant": "StartTimestamp"
+  }
+}
