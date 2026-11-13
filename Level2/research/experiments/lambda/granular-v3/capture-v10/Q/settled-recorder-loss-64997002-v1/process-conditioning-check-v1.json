@@ -1,0 +1,16 @@
+{
+  "status": "ADDITIONAL_CONDITIONING_EXPLAINED_BY_PROCESS_CHANGE",
+  "cell_id": "Q3-sf5-m6144-n1-on",
+  "first_process": "1e9a767a-8bee-4459-a2a9-7d0d248c9a29",
+  "second_process": "067ee9e7-3c1c-4572-aeab-529238e731b3",
+  "lifecycle_sequence": [
+    "cold",
+    "cold",
+    "warm"
+  ],
+  "post_recovery_qualifying_conditioning": 3,
+  "retained_promoted": 0,
+  "interpretation": "Second cold process reset conditioning; its next warm run completed that process conditioning. Further dispatch remains subject to lifetime cap and all gates.",
+  "caps_changed": false,
+  "reserve_access": false
+}

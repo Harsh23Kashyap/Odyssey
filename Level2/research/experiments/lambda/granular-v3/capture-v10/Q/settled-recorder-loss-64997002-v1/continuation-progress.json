@@ -1,14 +1,15 @@
 {
-  "status": "ONE_FULLY_QUALIFIED_CONDITIONING_OUTCOME_NEXT_ATTEMPT_IN_FLIGHT",
-  "review_action_id": "0757806a670a44789c7df2a5ff3f28c8",
+  "status": "RECOVERED_CELL_COMPLETE_CURRENT_CONTROLLER_CONTINUES",
+  "cell_id": "Q3-sf5-m6144-n1-on",
+  "post_recovery_conditioning": 3,
+  "post_recovery_retained": 3,
+  "lifetime_dispatches": 8,
+  "lifetime_cap": 8,
+  "prior_failed_attempt_excluded_and_charged": true,
+  "next_cell_id": "Q1-sf2-m1769-n1-on",
+  "next_attempt_id": "407b6b68-04e6-42f0-9c7d-05d0b729ecdb",
   "capture_session": 16732,
-  "ledger_sha256_before_restart": "491d9136d186183b4a02ac88c5acf08a2c96eab498888df0db144baae80c437c",
-  "new_query_claimed": true,
-  "caps_changed": false,
   "reserve_access": false,
-  "updated_utc": "2026-11-13T22:15:50.061096+00:00",
-  "latest_attempt_id": "731d7403-539c-4226-af8c-85a1e7e244d2",
-  "latest_cell_id": "Q3-sf5-m6144-n1-on",
-  "successful_measurement_claimed": false,
-  "qualified_conditioning_attempt": "2118c3fa-9aae-4220-9756-5afe8e116b4f"
+  "full_campaign_complete": false,
+  "verified_utc": "2026-11-13T22:24:38.314959+00:00"
 }

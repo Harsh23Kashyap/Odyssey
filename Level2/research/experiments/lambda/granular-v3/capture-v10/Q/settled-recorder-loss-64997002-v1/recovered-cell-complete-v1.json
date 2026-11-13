@@ -1,0 +1,15 @@
+{
+  "status": "RECOVERED_CELL_COMPLETE_CURRENT_CONTROLLER_CONTINUES",
+  "cell_id": "Q3-sf5-m6144-n1-on",
+  "post_recovery_conditioning": 3,
+  "post_recovery_retained": 3,
+  "lifetime_dispatches": 8,
+  "lifetime_cap": 8,
+  "prior_failed_attempt_excluded_and_charged": true,
+  "next_cell_id": "Q1-sf2-m1769-n1-on",
+  "next_attempt_id": "407b6b68-04e6-42f0-9c7d-05d0b729ecdb",
+  "capture_session": 16732,
+  "reserve_access": false,
+  "full_campaign_complete": false,
+  "verified_utc": "2026-11-13T22:24:38.314959+00:00"
+}
