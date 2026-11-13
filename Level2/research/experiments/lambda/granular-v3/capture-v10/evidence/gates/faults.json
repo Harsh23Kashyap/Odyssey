@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "faults",
-  "receipt_path": "evidence/actions/2a2ed305c331460ab1b0f8e5675f62e3/terminal.json",
-  "receipt_sha256": "a78bec553e589e2ad40f7c6fa85761865971134ae5d153a08e2a368f4795217f"
+  "receipt_path": "evidence/actions/2cfd5604f27d45eda61c20f86c33894e/terminal.json",
+  "receipt_sha256": "b3f57bdbd5a51db641cb7574070c1624e1a838f2a590e414963d24c860a2b9f3"
 }

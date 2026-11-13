@@ -1,0 +1,26 @@
+{
+  "action_id": "d3ccc57be7e840498af1569986647d1a",
+  "argv": [
+    "Q/settled-recorder-loss-fe924b59-v1/restore_native_parent.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fe924b59-v1/restore_native_parent.py",
+      "sha256": "e558a74ed1372e24cb23ceed500edc973a9312ff3818e01e074e18314a8f19c1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+      "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "468b34c89ebbb974ce561cb0cefae76b1f3a4673e84211e346bd76074a4df54e"
+    }
+  ],
+  "operation": "select-preserved-native-parent",
+  "schema_version": 3,
+  "started_utc_ns": 1794593765160408000,
+  "status": "STARTED",
+  "why": "Preserve prior controller manifest and reuse only exact unchanged qualified native bytes."
+}

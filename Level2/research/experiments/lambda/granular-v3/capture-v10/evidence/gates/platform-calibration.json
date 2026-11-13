@@ -17,6 +17,6 @@
     "terminal_full_block": true
   },
   "name": "platform-calibration",
-  "receipt_path": "evidence/actions/6a72f1302fbb49dca0f66a3054e3d77a/terminal.json",
-  "receipt_sha256": "ceb0460adde06765411a9c443d94b364bd10b3f7a7fb19f40724c0c008482044"
+  "receipt_path": "evidence/actions/f4919f9fd82e4b4d933ce1743201c414/terminal.json",
+  "receipt_sha256": "5a9dd4ee0ea8eea279359b355366f9c78e1183eab212092ce5ddca4cfc39a09b"
 }

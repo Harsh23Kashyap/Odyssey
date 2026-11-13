@@ -1,0 +1,14 @@
+{
+  "status": "INDEPENDENT_ORIGINAL_RECOVERY_CONTINUITY_PASS",
+  "reviewer": "q18_review_luna",
+  "recorded_utc": "2026-11-13T18:21:48.273620+00:00",
+  "controller_sha256": "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514",
+  "recovery_module_sha256": "ae3e9e11c60c9724cc6a057b8c70d1bef81ea4dae99780f7af47ce2f6409910f",
+  "original_validation_functions_ast_unchanged": true,
+  "original_constants_and_approval_proposal_pins_unchanged": true,
+  "historical_commit": "17bc85612",
+  "original_receipt_sha256": "6bc73682a3a2a889f27039be5d7cbf221d64cbfa2326b9cb112495a5730bdda5",
+  "new_failures_acknowledged": false,
+  "stop_resumed": false,
+  "capture_authorized": false
+}

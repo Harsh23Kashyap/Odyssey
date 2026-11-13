@@ -1,0 +1,38 @@
+{
+  "action_id": "f0611af58a9847b7aef2d64f11ae662d",
+  "argv": [
+    "Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/rebind_existing_reviews.py",
+      "sha256": "0bb32cbb4951dbc70cb590c5d435989c2dc5be995bf3b481042d2ffdf2fd2aa3"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/independent-existing-review-rebind-audit.json",
+      "sha256": "6bd7b6d579be52283e5d9a1f462e49a0d23cb19fb44fcaa4b0dfc59d1a65f6d8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "ecc98e01368a75a9c833b8621bc8547632a37bb0e1f4ba9bf2aa5c6c7cea50d7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "34b07f1aae1f6945ea2fb444b7628cc5116e825b1190b2c05c3c7a021f0e0428"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "fbd16a0bb98c94d491b8432215ba4bfe8e033e7b700fab8c69bd4b83f3f54084"
+    }
+  ],
+  "operation": "rebind-existing-reviewed-losses",
+  "schema_version": 3,
+  "started_utc_ns": 1794594412515810000,
+  "status": "STARTED",
+  "why": "Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags."
+}

@@ -1,0 +1,26 @@
+{
+  "active_identities": {
+    "build": "468b34c89ebbb974ce561cb0cefae76b1f3a4673e84211e346bd76074a4df54e",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller": "8955da1e0cccdfe97a0d4d57a9ce142b123051ec11a1603bb4c033a1e549ae28",
+    "deployment": "cfcf31dc8e11144f1518675f0aae71ae15764826909d2315173dc7ceeb04c787",
+    "freeze": "fda76f8303ab5669a9274dba19ec2f5af7d2f03600ced86593f7838d920deef1",
+    "module": "73905dd1eee0e9cded3175bec0616fd66e88cf83291786a3c84f664edcc59158"
+  },
+  "approval_sha256": "d5da5a23ffaccbb87b0c5cc3626084f2e3115981ce2df3fd403100e593c84567",
+  "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+  "automatic_future_recovery": false,
+  "budget_refunded": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q18-sf10-m1769-n2-on",
+  "independent_source_review_passed": true,
+  "proposal_sha256": "fb5330ad40ea07c23d6c839c36f431e87202add84adb8cc9178b5ccea7764b7e",
+  "rationale": "Exact owner-approved settled extension crash preserved and independently source-reviewed; original attempt remains excluded and charged. Normal gated new capture only; later failures require fresh review.",
+  "reviewed_utc": "2026-11-13T17:29:55.058139+00:00",
+  "reviewers": [
+    "root",
+    "q18_review_luna"
+  ],
+  "status": "REVIEWED_EXACT_SETTLED_EXTENSION_CRASH",
+  "trace_promoted": false
+}

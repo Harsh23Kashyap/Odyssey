@@ -1,0 +1,12 @@
+{
+  "status": "INDEPENDENT_HELPER_REVIEW_PASS_NOT_CAPTURE_ADMISSION",
+  "reviewer": "q18_review_luna",
+  "helper_sha256": "296011d110d5dc60f917731b0934b77cf5e537ae403fd9a6c1070b3c84571694",
+  "audited_receipt_hash_required_before_mutation": true,
+  "original_a92_scope_only": true,
+  "same_later_ee_failure_remains_blocking": true,
+  "durable_stop_must_remain_identical": true,
+  "ledger_must_remain_identical": true,
+  "new_failure_acknowledged": false,
+  "new_capture_authorized": false
+}

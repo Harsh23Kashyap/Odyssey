@@ -1,0 +1,17 @@
+[
+  {
+    "archived_path": "evidence/actions/ca65803a901e4131972832a96519479b/input-snapshots/296011d110d5dc60f917731b0934b77cf5e537ae403fd9a6c1070b3c84571694",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/renew_original_recovery_binding.py",
+    "sha256": "296011d110d5dc60f917731b0934b77cf5e537ae403fd9a6c1070b3c84571694"
+  },
+  {
+    "archived_path": "evidence/actions/ca65803a901e4131972832a96519479b/input-snapshots/fa29fc2d91d4d88153510d17047310c4f593b11f9a9398556120d8a27311295d",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/independent-original-recovery-rebind-audit.json",
+    "sha256": "fa29fc2d91d4d88153510d17047310c4f593b11f9a9398556120d8a27311295d"
+  },
+  {
+    "archived_path": "evidence/actions/ca65803a901e4131972832a96519479b/input-snapshots/6bc73682a3a2a889f27039be5d7cbf221d64cbfa2326b9cb112495a5730bdda5",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/reviews/q18-on-settled-extension-recovery.json",
+    "sha256": "6bc73682a3a2a889f27039be5d7cbf221d64cbfa2326b9cb112495a5730bdda5"
+  }
+]

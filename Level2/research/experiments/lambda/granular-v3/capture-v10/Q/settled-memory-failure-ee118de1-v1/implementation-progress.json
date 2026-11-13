@@ -1,5 +1,5 @@
 {
-  "status": "GUARD_CORRECTION_FORMAL_VERIFICATION_PASSED_CAPTURE_STOPPED",
+  "status": "GUARD_FULLY_ADMITTED_SAME_LATER_FAILURE_BLOCKS_CAPTURE",
   "recorded_utc": "2026-11-13T18:05:02.870474+00:00",
   "terminal_capture_action": "30eb37b23e79466cb4d5f61f9252dceb",
   "new_dispatches": 2,
@@ -32,5 +32,25 @@
     "telemetry-fixed-heap-tests.stdout.log": 10,
     "telemetry-shared-ring-tests.stdout.log": 19,
     "recorder-tests.stdout.log": 87
-  }
+  },
+  "source_freeze_action": "8cfbcee8dcaf4b4e99c494cd3536a44b",
+  "source_freeze_complete": true,
+  "controller_build_action": "fa1cfb0c36bb456aa5c88c79a326d2e0",
+  "build_complete": true,
+  "gate_refresh_exec_session": 48578,
+  "scientific_disposition": "PENDING_EXPLICIT_DECISION",
+  "affected_gates_refreshed": true,
+  "forecast_exec_session": 56843,
+  "forecast_action": "274b137ffc0547b1921fd6c221be0668",
+  "input_heads_action": "2535a91fa4be4b6198908d7ed02da7d7",
+  "deploy_exec_session": 36810,
+  "deploy_action": "ad6cd0f136b045a2aaa820ca1caa29e9",
+  "deploy_verified": true,
+  "existing_reviews_rebind_exec_session": 51184,
+  "existing_reviews_rebind_action": "f0611af58a9847b7aef2d64f11ae662d",
+  "original_binding_renewal_exec_session": 86839,
+  "original_binding_renewal_action": "ca65803a901e4131972832a96519479b",
+  "original_binding_renewed_only": true,
+  "blocking_failure": "ee118de1-7c3c-441d-b046-e859423f9dcb",
+  "ledger_sha256": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93"
 }

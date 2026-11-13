@@ -8,7 +8,7 @@
   "cell_declared_infeasible": false,
   "cell_id": "Q3-sf10-m1769-n1-on",
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "controller_sha256": "8955da1e0cccdfe97a0d4d57a9ce142b123051ec11a1603bb4c033a1e549ae28",
+  "controller_sha256": "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514",
   "decision": "ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS",
   "evidence_refs": {
     "artifact_index": {
@@ -51,9 +51,9 @@
     "root",
     "q18_review_luna"
   ],
-  "reviewed_utc": "2026-11-13T17:27:57.815192+00:00",
+  "reviewed_utc": "2026-11-13T18:27:34.661059+00:00",
   "schema_version": 1,
-  "source_freeze_sha256": "fda76f8303ab5669a9274dba19ec2f5af7d2f03600ced86593f7838d920deef1",
+  "source_freeze_sha256": "ecc98e01368a75a9c833b8621bc8547632a37bb0e1f4ba9bf2aa5c6c7cea50d7",
   "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
   "trace_promoted": false
 }

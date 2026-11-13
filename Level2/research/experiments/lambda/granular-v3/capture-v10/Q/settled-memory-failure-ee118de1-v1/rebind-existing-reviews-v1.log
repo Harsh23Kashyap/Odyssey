@@ -1,0 +1,1 @@
+{"action_id": "f0611af58a9847b7aef2d64f11ae662d", "status": "SUCCEEDED", "result": {"status": "EIGHT_EXISTING_SOURCE_BINDINGS_RENEWED_NO_NEW_RECOVERY", "ledger_sha256_unchanged": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93", "query_invoked": false, "new_exceptions": false, "charges_refunded": false, "campaign_admission": false}}
