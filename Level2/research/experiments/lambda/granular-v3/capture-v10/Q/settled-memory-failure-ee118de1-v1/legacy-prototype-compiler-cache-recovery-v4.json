@@ -1,0 +1,52 @@
+{
+  "status": "REMOVED_REBUILDABLE_UNTRACKED_LEGACY_COMPILER_INTERMEDIATES",
+  "recorded_utc": "2026-11-13T21:13:24.030205+00:00",
+  "removed": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug",
+      "allocated_bytes_before": 468512768
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/zig-global-cache",
+      "allocated_bytes_before": 85602304
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/release/build",
+      "allocated_bytes_before": 76689408
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/release/deps",
+      "allocated_bytes_before": 464465920
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/release/.fingerprint",
+      "allocated_bytes_before": 3006464
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/release/incremental",
+      "allocated_bytes_before": 0
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/x86_64-unknown-linux-gnu/release/build",
+      "allocated_bytes_before": 68239360
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/x86_64-unknown-linux-gnu/release/deps",
+      "allocated_bytes_before": 1489342464
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/x86_64-unknown-linux-gnu/release/.fingerprint",
+      "allocated_bytes_before": 6950912
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/x86_64-unknown-linux-gnu/release/incremental",
+      "allocated_bytes_before": 0
+    }
+  ],
+  "free_bytes_before": 51603439616,
+  "free_bytes_after": 54140899328,
+  "release_executables_preserved": true,
+  "source_and_evidence_preserved": true,
+  "current_runtime_unchanged": true,
+  "reserve_touched": false
+}
