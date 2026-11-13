@@ -1,0 +1,13 @@
+{
+  "status": "READ_ONLY_LIVE_PROCESS_OBSERVATION_NOT_CAPTURE_RESULT",
+  "observed_utc": "2026-11-13T20:34:29.709988+00:00",
+  "pid": 71800,
+  "exec_session": 80751,
+  "observation": "One-second stack sample shows Python JSON scanner/decoder frames while CPU active. No dispatch or success inferred.",
+  "ledger_bytes": 594130040,
+  "new_rows": 0,
+  "sample_path": "overhead-startup-process-sample-v1.txt",
+  "sample_sha256": "9e4353deac20d4fb412bac915c50c19a2cf313fa1ac7c952dae2066ea8495f16",
+  "process_interrupted": false,
+  "reserve_read": false
+}

@@ -1,0 +1,20 @@
+{
+  "status": "REMOVED_REBUILDABLE_LEGACY_GRANULAR_TARGET_OUTPUTS",
+  "recorded_utc": "2026-11-13T20:42:25.830971+00:00",
+  "removed": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/release",
+      "allocated_bytes_before": 0
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/x86_64-unknown-linux-gnu",
+      "allocated_bytes_before": 110592
+    }
+  ],
+  "free_bytes_before": 51492937728,
+  "free_bytes_after": 51493036032,
+  "required_free_bytes": 51539607552,
+  "source_or_archived_evidence_deleted": false,
+  "runtime_worker_artifacts_deleted": false,
+  "query_invoked": false
+}

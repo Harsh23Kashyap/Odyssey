@@ -2,6 +2,9 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Overhead action145b4af0f03040b0854388cdbcd69b9d ended PAUSED_LOCAL_ARCHIVE_CACHE with zero new attempts and unchanged ledger. Disk free space was below the approved48GiB floor. Removed only rebuildable untracked Cargo target outputs and compacted loose Git objects; source, archived evidence, current worker artifacts and reserve preserved. Cache-policy receipt local-cache-policy-after-headroom-recovery-v1.json reports CACHE_WITHIN_POLICY with managed/pinned978663384 bytes and free51735392256 bytes. Floor and16GiB cap unchanged. Restarted normal overhead continuation after the terminal zero-attempt hold, not a query retry; new log overhead-after-headroom-recovery-v2.log. No new dispatch claimed yet.
+
+
 Exact Q18-on disposition fully admitted: stop acknowledgement90cf464699b840ac9a4f3310d187914e passed after the complete verification, freeze, build, gate refresh, forecast/input/deployment and eight-review rebind chain. Ledger SHA bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93 and caps unchanged. Both exact Q18 treatments are skipped as approved unavailable, all nine combined charges remain excluded, missing matched comparison counted once, no future exceptions. Saving the admission checkpoint before normal overhead continuation; no new query yet.
 
 

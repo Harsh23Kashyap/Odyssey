@@ -1,0 +1,60 @@
+{
+  "status": "REMOVED_ONLY_REBUILDABLE_UNTRACKED_CARGO_COMPILATION_OUTPUTS",
+  "recorded_utc": "2026-11-13T20:42:01.419992+00:00",
+  "removed": [
+    {
+      "path": "Level2/tpch-benchmark/target/debug",
+      "allocated_bytes_before": 1278795776
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/target/debug",
+      "allocated_bytes_before": 416092160
+    },
+    {
+      "path": "Level2/tpch-benchmark/target/release/build",
+      "allocated_bytes_before": 67031040
+    },
+    {
+      "path": "Level2/tpch-benchmark/target/release/deps",
+      "allocated_bytes_before": 251179008
+    },
+    {
+      "path": "Level2/tpch-benchmark/target/release/.fingerprint",
+      "allocated_bytes_before": 6987776
+    },
+    {
+      "path": "Level2/tpch-benchmark/target/release/incremental",
+      "allocated_bytes_before": 0
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/release/build",
+      "allocated_bytes_before": 76689408
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/release/.fingerprint",
+      "allocated_bytes_before": 3006464
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/release/incremental",
+      "allocated_bytes_before": 0
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/x86_64-unknown-linux-gnu/release/build",
+      "allocated_bytes_before": 35983360
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/x86_64-unknown-linux-gnu/release/.fingerprint",
+      "allocated_bytes_before": 6533120
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/target/x86_64-unknown-linux-gnu/release/incremental",
+      "allocated_bytes_before": 0
+    }
+  ],
+  "free_bytes_before": 49491599360,
+  "free_bytes_after": 51302924288,
+  "required_free_bytes": 51539607552,
+  "worker_manifest_sha256_unchanged": "3ad413921124994af6bd093b10af533f9381ee65afbf62d3a1c88a8ea5a92d57",
+  "source_evidence_reserve_deleted": false,
+  "query_invoked": false
+}

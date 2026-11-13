@@ -1,12 +1,12 @@
 {
-  "status": "EXACT_ON_DISPOSITION_FULLY_ADMITTED_STOP_ACKNOWLEDGED_READY_FOR_CAPTURE",
+  "status": "CACHE_POLICY_RECOVERED_NORMAL_OVERHEAD_RESTART_RUNNING",
   "recorded_utc": "2026-11-13T20:08:52.234714+00:00",
   "approval_path": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
   "focused_tests": 31,
   "focused_result": "PASSED",
   "formal_exec_session": 52572,
   "formal_log": "Q/settled-memory-failure-ee118de1-v1/formal-verification-on-disposition-v1.log",
-  "capture_resumed": false,
+  "capture_resumed": true,
   "remaining": [
     "deployment readback",
     "renew eight existing source bindings",
@@ -58,5 +58,18 @@
   "ledger_sha256_unchanged": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
   "resume_exec_session": 18745,
   "resume_action": "90cf464699b840ac9a4f3310d187914e",
-  "stop_acknowledged": true
+  "stop_acknowledged": true,
+  "admission_commit": "9957bc345",
+  "capture_exec_session": 88210,
+  "capture_command": "python/campaign.py overhead",
+  "capture_log": "Q/settled-memory-failure-ee118de1-v1/overhead-after-headroom-recovery-v2.log",
+  "new_dispatch_verified": false,
+  "capture_action": "145b4af0f03040b0854388cdbcd69b9d",
+  "capture_state": "PAUSED_LOCAL_ARCHIVE_CACHE",
+  "new_attempts": 0,
+  "local_recovery_free_bytes": 51742724096,
+  "git_compaction_exec_session": 92164,
+  "local_cache_policy": "CACHE_WITHIN_POLICY",
+  "previous_capture_action": "145b4af0f03040b0854388cdbcd69b9d",
+  "previous_capture_new_attempts": 0
 }

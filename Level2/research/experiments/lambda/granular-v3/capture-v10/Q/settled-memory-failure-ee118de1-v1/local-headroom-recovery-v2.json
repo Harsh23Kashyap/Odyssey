@@ -1,0 +1,13 @@
+{
+  "status": "REMOVED_REBUILDABLE_LEGACY_TPCH_RELEASE_OUTPUTS",
+  "recorded_utc": "2026-11-13T20:42:14.936800+00:00",
+  "path": "Level2/tpch-benchmark/target/release",
+  "allocated_bytes_before": 196096000,
+  "free_bytes_before": 51296559104,
+  "free_bytes_after": 51492630528,
+  "required_free_bytes": 51539607552,
+  "source_or_archived_evidence_deleted": false,
+  "runtime_worker_artifacts_deleted": false,
+  "limitation": "Legacy local tpch CLI binaries require rebuilding if invoked; current qualified runtime zip and archived reference results remain intact.",
+  "query_invoked": false
+}
