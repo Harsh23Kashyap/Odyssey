@@ -2,6 +2,54 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+
+Exact-response reconciliationef4d0f31b8844847b04b68158c0a0792 SUCCEEDED: Q18-sf1-m1769-n1-on attempt22206e83 settled fully qualified conditioning/errors empty without reinvocation/refund. All continuation dispatches are settled. Normal overhead restarted under reserve denial in session35383; startup validation is running, no new dispatch claimed yet. Original ConnectionClosedError remains preserved, caps/source unchanged, full goal incomplete.
+
+
+Q9-sf2-m10240-n1-on completed two conditioning and three retained measurements, all fully qualified. Controller session16732 then dispatched Q18-sf1-m1769-n1-on attempt22206e83-346d-4ae6-a5fc-cacce27497a3 and terminated with S3 ConnectionClosedError/SESSION_OBJECT_GET_FAILED while reading an archive-auditor result. Saved final invocation response reports successful query/full trace/archive; nine local artifact hashes and FINAL_INVOKE_RESPONSE proof preserved. Fresh STS confirmed correct account without login. Exact-response reconciliation is running in session88275 under reserve denial; no query retry or refund, no settled result claimed yet. Full campaign remains incomplete.
+
+
+Q6-sf10-m1769-n2-on completed two conditioning and three retained runs; all five fully qualified/errors empty. Conditioning was cold then warm within the same process. Session16732 advanced to Q9-sf2-m10240-n1-on attemptd396a8e4-a120-4379-8d97-20600f14e163. No new failure, cap change or reserve access; full overhead/research remain incomplete.
+
+
+Q6-sf10-m1769-n2-on attemptd041c2c5 settled qualifying conditioning: all eight qualification fields true/errors empty, including independent trace/archive/collector/platform/cleanup checks. Session16732 dispatched next attemptb579d3c3-2f62-4210-8486-b57d1771a817. No retained result claimed for this cell; full campaign incomplete.
+
+
+Q1-sf2-m6144-n2-off completed three conditioning and three retained runs, all fully qualified/errors empty. First two cold attempts had different process identities; third warm run conditioned the second process. No conditioning promoted. Session16732 advanced to Q6-sf10-m1769-n2-on attemptd041c2c5-f34f-4a70-a2bb-0e1a14c41826. No cap change or reserve access; full campaign incomplete.
+
+
+Q6-sf1-m3072-n1-off completed two conditioning and three retained runs, all fully qualified/errors empty. Controller session16732 advanced to Q1-sf2-m6144-n2-off attempt2f9dd55c-ebd4-4935-93c0-5fee94605ded. Raw row hashes and qualification states are in post-recovery-live-checkpoint.json. No new failure, cap change or reserve access; full campaign incomplete.
+
+
+Q1-sf2-m10240-n1-on completed two conditioning and three retained measurements, all five fully qualified/errors empty. Session16732 automatically advanced to Q6-sf1-m3072-n1-off attempt81b6dfd1-3cd0-4c94-858f-3b50de64a85d. No new failure, cap change or reserve access; overhead/full research remain incomplete.
+
+
+Q1-sf2-m1769-n1-on completed two conditioning and three retained measurements in this continuation; all five passed full qualification with no errors. Session16732 automatically dispatched Q1-sf2-m10240-n1-on attemptaf916153-0b6b-48a5-9a2b-9ce41c0b804f. No new failure/recovery exception, cap change or reserve access. Whole overhead and full research remain incomplete.
+
+
+Recovered Q3-sf5-m6144-n1-on is COMPLETE with three retained measurements, each passing all eight qualification fields/errors empty. This continuation used three conditioning and three retained attempts because one cold-process change reset conditioning; lifetime eight charges reach unchanged cap8, including earlier failed64997002 still excluded/charged. Session16732 automatically dispatched next Q1-sf2-m1769-n1-on attempt407b6b68-04e6-42f0-9c7d-05d0b729ecdb. Full overhead/research remain incomplete; reserve protected.
+
+
+Post-review attempt2118c3fa settled as qualifying conditioning: correctness, full trace/archive/collector, platform, identity, cleanup and eligibility all true, qualification errors empty. Controller session16732 automatically dispatched next Q3-sf5-m6144-n1-on attempt731d7403-539c-4226-af8c-85a1e7e244d2. Conditioning is not a retained result; full cell/campaign remain incomplete. Raw row hashes preserved in post-recovery-live-checkpoint.json.
+
+
+Normal overhead continuation session16732 passed startup validation and dispatched Q3-sf5-m6144-n1-on attempt2118c3fa-9aae-4220-9756-5afe8e116b4f. Outcome is pending; no successful cohort or timing claimed. Recovery review0757806a remains exact, failed64997002 stays excluded/charged, caps unchanged and reserve denied.
+
+
+Exact settled recorder-loss review published successfully by action0757806a670a44789c7df2a5ff3f28c8. All1086 overhead dispatches/outcomes remain settled; ledger SHA491d9136d186183b4a02ac88c5acf08a2c96eab498888df0db144baae80c437c unchanged by publication. Failed64997002 remains excluded/charged; caps and future failure review unchanged. Normal gated overhead continuation started in session16732 under reserve denial. Startup is live; no new query claimed yet.
+
+
+Recovery review for exact attempt64997002-9107-4576-b0a8-19e7821f6c17 is complete. All67 declared partial objects (130378097bytes,54chunks) passed full remote GET/SHA verification; this does not make the incomplete trace valid. Independent local review passed, with the two timed-out headless review jobs explicitly not counted as approvals. The closed19-pair ledger suffix is remotely archived and full-GET/SHA verified. Exact review publication is running in session19592 under reserve denial after isolated current-loader validation. No new query has been dispatched, no trace promoted, no charge refunded, no cap or scientific coverage changed; every future failure still requires its own review. Full research remains incomplete.
+
+Controller action7a8b5df3685b4790b62b3a751a7fc63c stopped PAUSED_RECORDER_FAILURE after Q3-sf5-m6144-n1-on attempt64997002-9107-4576-b0a8-19e7821f6c17. All19new dispatches are settled:18qualifying/oneexcluded. Query succeeded but fixed100ms producer wait timed out:741175attempted,724526written,16649rejected events. Trace incomplete; no promotion, refund, infeasibility claim, cap change or automatic future recovery. Raw pair and29local artifact bindings preserved under Q/settled-recorder-loss-64997002-v1. Read-only partial full-GET/SHA proof(session15826) and fresh conditional trusted-Codex review(session49517) are live. No new query dispatched while review is pending.
+
+
+Live overhead continuation completed third new treatment Q3-sf2-m6144-n1-off with2conditioning+3retained; all17new settled outcomes passed full qualification with no failures. Current session88217 advanced to Q3-sf5-m6144-n1-on attempt96fa0666-3ec2-4537-9f16-6a7ad97e917c. Exact new-row hashes and observed counts preserved in live-overhead-three-complete-treatments-v1.json. Overhead/full research remain incomplete; approved caps and reserve restriction unchanged.
+
+
+Live continuation completed Q18-sf1-m6144-n2-on with4conditioning and3retained observations, all eight qualification fields true/no errors/failures. New process after restart required its own two conditioning observations; these were not promoted to retained. Total new settled outcomes12, all qualifying, across two completed treatments (Q9SF2off and Q18SF1on). Controller session88217 advanced to another dispatch; full overhead block/research incomplete.
+
+
 Exact-response reconciliation83a26b5453f6493dab3d25ed9ea34c25 settled95c77615 as retained without reinvocation/refund; every qualification field passed with no error. New capture progress9dispatches/9outcomes: Q9SF2off2conditioning+3retained complete; Q18SF1m6144N2on2conditioning+2retained, one retained still needed. Preserved current release executables while removing rebuildable untracked legacy CloudWatch compiler intermediates, recovering2537459712 bytes and restoring about2.6GB above the unchanged48GiB floor. Normal overhead continuation restarted under reserve denial; no new query claimed yet.
 
 
