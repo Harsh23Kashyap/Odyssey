@@ -1,0 +1,14 @@
+{
+  "status": "NEXT_OVERHEAD_TREATMENT_COMPLETE_CAPTURE_CONTINUES",
+  "cell_id": "Q1-sf2-m1769-n1-on",
+  "new_conditioning": 2,
+  "new_retained": 3,
+  "qualification_errors": [],
+  "next_cell_id": "Q1-sf2-m10240-n1-on",
+  "next_attempt_id": "af916153-0b6b-48a5-9a2b-9ce41c0b804f",
+  "capture_session": 16732,
+  "caps_changed": false,
+  "reserve_access": false,
+  "full_campaign_complete": false,
+  "verified_utc": "2026-11-13T22:31:51.555595+00:00"
+}
