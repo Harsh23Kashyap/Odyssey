@@ -3195,6 +3195,14 @@ def export_block(root, block, output, unseal=None):
         if cohort['restart_review_sha256']:
             provenance_inputs.append(root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json'))
     transform_modules = ['controller.py', 'plan_diff.py', 'rust_debug.py', 'operations.py', 'actions.py']
+    from q18_on_crash_recovery import ATTEMPT as on_attempt, BASE as on_base, REVIEW_PATH as on_review
+    if block == 'overhead' and any(r.get('attempt_id') == on_attempt for r in records) and (root / on_review).is_file():
+        transform_modules.extend(['q18_on_crash_recovery.py', 'q18_crash_recovery.py'])
+        provenance_inputs.extend([root / on_review,
+            root / (on_base + 'owner-approval-20261113.json'),
+            root / (on_base + 'proposed-recovery.json')])
+        on_proposal = json.loads((root / (on_base + 'proposed-recovery.json')).read_bytes())
+        provenance_inputs.extend(root / ref['path'] for ref in on_proposal['evidence'].values())
     if unavailable_controls:
         from q18_unavailable import BASE
         transform_modules.extend(['q18_unavailable.py', 'q18_crash_recovery.py'])
@@ -3337,6 +3345,9 @@ def reviewed_recorder_capacity_loss(root, config, block, outcome, records):
     root = Path(root).resolve()
     if block == 'reserve':
         return False
+    from q18_on_crash_recovery import ATTEMPT as q18_on_attempt, reviewed_crash as reviewed_on_crash
+    if block == 'overhead' and outcome.get('attempt_id') == q18_on_attempt:
+        return reviewed_on_crash(root, config, block, outcome, records)
     from q18_crash_recovery import ATTEMPT as q18_attempt, reviewed_crash
     if block == 'overhead' and outcome.get('attempt_id') == q18_attempt:
         return reviewed_crash(root, config, block, outcome)
