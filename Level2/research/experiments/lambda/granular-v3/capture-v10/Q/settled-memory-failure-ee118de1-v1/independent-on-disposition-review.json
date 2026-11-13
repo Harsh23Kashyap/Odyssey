@@ -1,0 +1,14 @@
+{
+  "status": "INDEPENDENT_FACTUAL_PROPOSAL_REVIEW_PASS_SCOPE_ONLY",
+  "reviewer": "q18_review_luna",
+  "reviewed_proposal_sha256": "d01c1ac11c4f4584a3d9e383cfb7c20032edc4ef4ffa103111cbd15b1462e165",
+  "all_six_refs_and_raw_rows_verified": true,
+  "root_addressed_requested_unused_slots_clarification": true,
+  "revised_proposal_sha256": "8d7e0f9fc2733206a7995539565cb353a7c8de5890c438d359a00620d23647c0",
+  "classification": "one engine memory failure; two extension crashes; no physical infeasibility inference",
+  "charges": 3,
+  "cap": 8,
+  "unused_slots": 5,
+  "new_capture_authorized": false,
+  "revised_proposal_independently_confirmed": true
+}

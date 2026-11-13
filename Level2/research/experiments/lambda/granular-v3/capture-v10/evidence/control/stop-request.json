@@ -1,6 +1,9 @@
 {
+  "schema_version": 3,
   "campaign_id": "lambda-granular-v3-capture-r10",
   "operation": "STOP_AFTER_CURRENT_ATTEMPT",
-  "reason": "Warm AWS helper failed to allocate Rust alternative signal stacks under the unchanged40MiB address-space limit after a successful Q6; preserve in-flight attempt and stop before further dispatch for native warm-lifecycle diagnosis.",
-  "created_utc": "2026-10-25T18:54:14.617170+00:00"
+  "created_utc_ns": 1794591943130891000,
+  "reason": "Fresh review of Q18 tracing-on ee118de1 explicit ENGINE_MEMORY_EXHAUSTED outcome required by exact approved recovery scope. Settle any already-dispatched attempt; issue no further query. Preserve all charges, exclusions, caps and reserve protection.",
+  "goal_remains_active": true,
+  "all_attempt_caps_unchanged": true
 }

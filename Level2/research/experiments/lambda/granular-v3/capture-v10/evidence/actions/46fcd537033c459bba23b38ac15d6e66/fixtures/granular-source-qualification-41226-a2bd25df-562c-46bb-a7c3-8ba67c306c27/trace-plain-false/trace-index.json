@@ -1,0 +1,140 @@
+{
+  "schema_version": 3,
+  "invocation_id": "plain-false",
+  "enabled": false,
+  "complete": true,
+  "failure_reasons": [],
+  "attempted_events": 0,
+  "encoded_events": 0,
+  "written_events": 0,
+  "writer_pipeline_schema_version": 2,
+  "written_events_scope": "DURABLE_COMMITTED_CHUNK_PREFIX",
+  "rejected_events": 0,
+  "open_spans": 0,
+  "producer_wait_count": 0,
+  "producer_wait_ns": 0,
+  "producer_max_wait_ns": 0,
+  "clock_origin_unix_ns": "1794593160260524000",
+  "event_clock_origin_available": true,
+  "record_bytes": 176,
+  "configured_memory_budget_bytes": 33554432,
+  "telemetry_pool": null,
+  "telemetry_arena_capacity_bytes": 33554432,
+  "telemetry_arena_used_bytes": 16077432,
+  "remote_producer_arena_bytes": null,
+  "shared_ring_mapping_bytes": null,
+  "configured_producer_wait_ms": 100,
+  "queue_capacity": 28339,
+  "queue_kind": "local_recorder_event_queue",
+  "bounded_chunk_index_capacity": 2048,
+  "bounded_metadata_registry_capacity": 4096,
+  "queue_high_water_events": 0,
+  "queue_high_water_includes_inflight_reservations": true,
+  "local_spool_high_water_bytes": 0,
+  "sink_duration_ns": 0,
+  "sink_acknowledgements": [],
+  "sink_uploads": [],
+  "upload_queue_capacity": 0,
+  "upload_descriptor_reservation_bytes": 0,
+  "control_reserved_bytes": 32309,
+  "local_spool_remaining_bytes": 0,
+  "collector_costs": {
+    "clock_domain": "worker:plain-false",
+    "accounting": "NONRECURSIVE_PER_CHUNK; encoder and committer thread costs are separate; per-chunk sync includes durable file, index, and directory work; final trace-index serialization/sync is outside this finite record",
+    "writer_thread_cpu_ns": 14250,
+    "uploader_thread_cpu_ns": null,
+    "writer_elapsed_ns": 13828417,
+    "final_uploader_join_ns": 42,
+    "remote_drain_queue": null,
+    "chunk_committer": null,
+    "chunks": []
+  },
+  "chunks": [],
+  "boundaries": {},
+  "metadata": {
+    "plan/node/0": {
+      "input_index": 0,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "output_partitions": 1,
+      "parent": null
+    },
+    "plan/node/1": {
+      "input_index": 0,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "output_partitions": 2,
+      "parent": 0
+    },
+    "plan/node/10": {
+      "input_index": 0,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "output_partitions": 1,
+      "parent": 9
+    },
+    "plan/node/11": {
+      "input_index": 1,
+      "name": "DataSourceExec",
+      "node_id": 11,
+      "output_partitions": 1,
+      "parent": 9
+    },
+    "plan/node/2": {
+      "input_index": 0,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "output_partitions": 2,
+      "parent": 1
+    },
+    "plan/node/3": {
+      "input_index": 0,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "output_partitions": 2,
+      "parent": 2
+    },
+    "plan/node/4": {
+      "input_index": 0,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "output_partitions": 2,
+      "parent": 3
+    },
+    "plan/node/5": {
+      "input_index": 0,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "output_partitions": 2,
+      "parent": 4
+    },
+    "plan/node/6": {
+      "input_index": 0,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "output_partitions": 2,
+      "parent": 5
+    },
+    "plan/node/7": {
+      "input_index": 0,
+      "name": "RepartitionExec",
+      "node_id": 7,
+      "output_partitions": 2,
+      "parent": 6
+    },
+    "plan/node/8": {
+      "input_index": 0,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "output_partitions": 1,
+      "parent": 7
+    },
+    "plan/node/9": {
+      "input_index": 0,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "output_partitions": 1,
+      "parent": 8
+    }
+  }
+}

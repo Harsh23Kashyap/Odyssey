@@ -1,0 +1,25 @@
+
+running 9 tests
+test tests::allocations_are_thread_safe_and_can_be_freed_on_another_thread ... ok
+test tests::checked_size_arithmetic_denies_without_corrupting_the_free_list ... ok
+test tests::failed_growth_preserves_old_allocation_and_shrink_succeeds ... ok
+test tests::frees_coalesce_fragmented_neighbors ... ok
+test tests::global_adapter_uses_fixed_heap_only_inside_scope_and_frees_across_scope ... ok
+test tests::honors_large_alignment_and_reports_charged_bytes ... ok
+test tests::requires_exact_page_multiple_and_reports_mapping_capacity ... ok
+test tests::safe_handles_zero_new_and_reused_bytes_including_growth_tail ... ok
+test tests::scoped_future_scopes_each_poll ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test src/lib.rs - AllocationScope (line 721) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

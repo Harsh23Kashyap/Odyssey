@@ -1,0 +1,86 @@
+{
+  "status": "LOCAL_ARTIFACTS_AND_EXISTING_IN_REGION_AUDITOR_RECEIPT_VERIFIED",
+  "artifact_index": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/artifact-index.json",
+    "sha256": "a9b81573427e5f2a2e1fc261deb86b2c09be719c778b68c3004deb6a4993527c"
+  },
+  "local_artifacts": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/b294aeb751a6fd87e933f5bf4537bc85c5cb2440384f744e2197d09a84e6716c",
+      "bytes": 977687,
+      "sha256": "b294aeb751a6fd87e933f5bf4537bc85c5cb2440384f744e2197d09a84e6716c"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/3afb90cac9619faec62dda5c0b66435940232244e2a5ae903bac655aa6526861",
+      "bytes": 9165,
+      "sha256": "3afb90cac9619faec62dda5c0b66435940232244e2a5ae903bac655aa6526861"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/a25e189aedd094add8cc8e69a55a5246789b84b42bc13d5798b072c5e7a85a5c",
+      "bytes": 6248,
+      "sha256": "a25e189aedd094add8cc8e69a55a5246789b84b42bc13d5798b072c5e7a85a5c"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/9d3c330fe175250929cdbeb07642fc7e2bf943e69cbdcd3ab3df64ca0e01bf4b",
+      "bytes": 98728,
+      "sha256": "9d3c330fe175250929cdbeb07642fc7e2bf943e69cbdcd3ab3df64ca0e01bf4b"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/25f69da92500df54ef6b5015338a3e6fb20e4589fc8ae6f22d18b8876c225ac1",
+      "bytes": 9460,
+      "sha256": "25f69da92500df54ef6b5015338a3e6fb20e4589fc8ae6f22d18b8876c225ac1"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/24dbfbb30bfbd0ff3152809ccde01c3cdfc895dd00ed7b95ce98cbcd105a3270",
+      "bytes": 82263,
+      "sha256": "24dbfbb30bfbd0ff3152809ccde01c3cdfc895dd00ed7b95ce98cbcd105a3270"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/52d6cae68114f58e6e29fcd71c3d831cbce76427a3fc6bba8d1228599ee45e79",
+      "bytes": 342079,
+      "sha256": "52d6cae68114f58e6e29fcd71c3d831cbce76427a3fc6bba8d1228599ee45e79"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/d236008d0a6a3ebbb414538b70550d98fc2b8fb2c941745586a709d890490a74",
+      "bytes": 26816,
+      "sha256": "d236008d0a6a3ebbb414538b70550d98fc2b8fb2c941745586a709d890490a74"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/306469855538b6eb2415afebe225da0d5b83d6d750291e9636c5a0b128322a5e",
+      "bytes": 113120,
+      "sha256": "306469855538b6eb2415afebe225da0d5b83d6d750291e9636c5a0b128322a5e"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/81bdee75abfa7ea2271f277cb56dce7189e991a7b3d883510435d71d02ca9f21",
+      "bytes": 207979,
+      "sha256": "81bdee75abfa7ea2271f277cb56dce7189e991a7b3d883510435d71d02ca9f21"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/2ea37ffca32fcf5539a75aa5d5ee0de543afbe45f3c40ec56e27d4d768c510f2",
+      "bytes": 115309,
+      "sha256": "2ea37ffca32fcf5539a75aa5d5ee0de543afbe45f3c40ec56e27d4d768c510f2"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/c8941c9a55ff96087c4ad7b634a73c896ba03a76899bf31071fc08d0e40acd5b",
+      "bytes": 4807,
+      "sha256": "c8941c9a55ff96087c4ad7b634a73c896ba03a76899bf31071fc08d0e40acd5b"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/objects/c3928a52e94f004a5dc5867392dc1a107a8d298057c8069cc4f261e1d9368699",
+      "bytes": 4952793,
+      "sha256": "c3928a52e94f004a5dc5867392dc1a107a8d298057c8069cc4f261e1d9368699"
+    }
+  ],
+  "local_artifact_count": 13,
+  "existing_auditor_receipt": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/trace-auditor-receipt.json",
+    "sha256": "247407e5db06d025ba5aa9427e4114220fce0e156c1e6c574b3a444ad589b769"
+  },
+  "existing_auditor_byte_verification_complete": true,
+  "existing_auditor_objects": 135,
+  "remote_only_trace_objects": 132,
+  "fresh_remote_get_performed_by_this_check": false,
+  "query_success": false,
+  "benchmark_eligible": false,
+  "physical_infeasibility_inferred": false
+}

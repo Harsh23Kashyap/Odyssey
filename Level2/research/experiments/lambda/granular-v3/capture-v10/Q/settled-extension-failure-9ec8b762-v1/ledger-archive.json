@@ -1,0 +1,15 @@
+{
+  "source_path": "evidence/raw/overhead.jsonl",
+  "source_bytes": 594130040,
+  "source_sha256": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
+  "gzip_path": "/tmp/edinburgh-9ec-overhead-ledger.jsonl.gz",
+  "gzip_bytes": 51778683,
+  "gzip_sha256": "1f9b8a35db10e25a14c87ba08547ec58459d3769279a9bb1a816ffe5407e2395",
+  "recorded_utc": "2026-11-13T18:02:07.070285+00:00",
+  "query_invoked": false,
+  "status": "FULL_REMOTE_GET_GZIP_SOURCE_SHA256_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "engineering/settled-extension-failure-9ec8b762-v1/ledger-prefix/1f9b8a35db10e25a14c87ba08547ec58459d3769279a9bb1a816ffe5407e2395/overhead-ledger-prefix.jsonl.gz",
+  "etag": "\"c1f57dd79ffe6fd5dc68ac4d340f9b6e\"",
+  "verified_utc": "2026-11-13T18:06:19.544901+00:00"
+}

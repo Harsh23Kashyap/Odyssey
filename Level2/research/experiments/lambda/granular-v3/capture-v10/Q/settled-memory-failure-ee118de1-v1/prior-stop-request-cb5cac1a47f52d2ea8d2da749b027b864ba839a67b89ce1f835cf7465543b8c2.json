@@ -1,0 +1,9 @@
+{
+  "schema_version": 3,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "operation": "STOP_AFTER_CURRENT_ATTEMPT",
+  "created_utc_ns": 1794165305542925000,
+  "reason": "Prioritize user-requested full mentor-email and plan scope review. Settle the current invocation and preserve all evidence before any new measurement dispatch. Research goal remains active; no caps or source changes.",
+  "goal_remains_active": true,
+  "all_attempt_caps_unchanged": true
+}

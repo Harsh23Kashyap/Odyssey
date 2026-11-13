@@ -1,0 +1,13 @@
+{
+  "status": "STOPPED_ALL_TWO_NEW_DISPATCHES_SETTLED",
+  "terminal_action": "30eb37b23e79466cb4d5f61f9252dceb",
+  "terminal_state": "PAUSED_RECORDER_FAILURE",
+  "source_path": "evidence/raw/overhead.jsonl",
+  "source_bytes": 594130040,
+  "source_sha256": "bf79bb9d01dbae11466cb7cf439d747f1c0dbbbe3e4f46ea1565ec1d9d066d93",
+  "new_dispatches": 2,
+  "new_outcomes": 2,
+  "unresolved_new_dispatches": 0,
+  "new_query_successes": 0,
+  "guard_correction_status": "IMPLEMENTED_NOT_VERIFIED_NOT_ADMITTED"
+}

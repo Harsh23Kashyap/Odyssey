@@ -1,0 +1,41 @@
+{
+  "status": "SETTLED_ENGINE_MEMORY_FAILURE_FRESH_REVIEW_REQUIRED",
+  "attempt_id": "ee118de1-7c3c-441d-b046-e859423f9dcb",
+  "cell_id": "Q18-sf10-m1769-n2-on",
+  "recorded_utc": "2026-11-13T17:47:33.715025+00:00",
+  "raw_pair": [
+    {
+      "record_type": "DISPATCH",
+      "sha256": "fe9445cb81ed9f8242bc206f6b997e8e23dce4a940becfa106ff7bab1f928bd2"
+    },
+    {
+      "record_type": "OUTCOME",
+      "sha256": "c72600b15d5f52fc75571b1152c4f0cde3111105681cf9c55835365bc6a540d5"
+    }
+  ],
+  "failure": {
+    "category": "ENGINE_MEMORY_EXHAUSTED",
+    "message": "Resources exhausted: Failed to allocate additional 272.0 MB for HashJoinInput[0] with 563.0 MB already allocated for this reservation - 108.7 MB remain available for the total pool"
+  },
+  "qualification": {
+    "query_correct": false,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": []
+  },
+  "cohort": "excluded",
+  "artifact_index_path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/ee118de1-7c3c-441d-b046-e859423f9dcb/artifact-index.json",
+  "next_attempt_dispatched_before_stop": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+  "guard_gap": "Expected resource failures were not stopped by the exact recovery fresh-review policy.",
+  "stop_requested": true,
+  "caps_changed": false,
+  "charges_refunded": false,
+  "timings_promoted": false,
+  "physical_infeasibility_inferred": false,
+  "remote_preservation_audit_complete": false
+}

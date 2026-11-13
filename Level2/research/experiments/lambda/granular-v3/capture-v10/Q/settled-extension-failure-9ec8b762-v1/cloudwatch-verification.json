@@ -1,0 +1,14 @@
+{
+  "status": "EXACT_REQUEST_TERMINAL_REPORT_CORROBORATED",
+  "request_id": "9c07f3c6-afe5-46b5-a388-2dc0076f832b",
+  "events": 3,
+  "response_sha256": "dbb0ec4829cefee4c464c792ce7d1ff5c4c1f803000dad73fad334bcf253a38e",
+  "terminal_report": {
+    "logStreamName": "2026/11/13/[1]ee23adbcb04546bcb06cb3b70e943f2a",
+    "timestamp": 1794592040547,
+    "message": "REPORT RequestId: 9c07f3c6-afe5-46b5-a388-2dc0076f832b\tDuration: 123394.69 ms\tBilled Duration: 123395 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+    "ingestionTime": 1794592049559,
+    "eventId": "40020739831549783611805572910584704933464208522500767745"
+  },
+  "resource_exhaustion_proven": false
+}

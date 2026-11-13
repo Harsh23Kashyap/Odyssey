@@ -1,0 +1,33 @@
+test_changed_approval_rejected (test_q18_crash_recovery.Q18RecoveryTests.test_changed_approval_rejected) ... ok
+test_changed_proposal_rejected (test_q18_crash_recovery.Q18RecoveryTests.test_changed_proposal_rejected) ... ok
+test_five_successes_require_cap_nine_and_keep_four_charges (test_q18_crash_recovery.Q18RecoveryTests.test_five_successes_require_cap_nine_and_keep_four_charges) ... ok
+test_missing_approval_preserves_legacy_fixture (test_q18_crash_recovery.Q18RecoveryTests.test_missing_approval_preserves_legacy_fixture) ... ok
+test_missing_review_does_not_acknowledge_crash (test_q18_crash_recovery.Q18RecoveryTests.test_missing_review_does_not_acknowledge_crash) ... ok
+test_only_approved_cell_receives_one_slot (test_q18_crash_recovery.Q18RecoveryTests.test_only_approved_cell_receives_one_slot) ... ok
+test_other_crash_does_not_receive_recovery (test_q18_crash_recovery.Q18RecoveryTests.test_other_crash_does_not_receive_recovery) ... ok
+test_changed_caps_or_campaign_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_changed_caps_or_campaign_rejected) ... ok
+test_controller_routes_only_exact_attempt_to_new_reviewer (test_q18_on_crash_recovery.ExactOnCrashTests.test_controller_routes_only_exact_attempt_to_new_reviewer) ... ok
+test_exact_preservation_is_valid_without_admission (test_q18_on_crash_recovery.ExactOnCrashTests.test_exact_preservation_is_valid_without_admission) ... ok
+test_mutated_or_reordered_pair_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_mutated_or_reordered_pair_rejected) ... ok
+test_other_attempt_never_inherits_approval (test_q18_on_crash_recovery.ExactOnCrashTests.test_other_attempt_never_inherits_approval) ... ok
+test_other_block_never_inherits_approval (test_q18_on_crash_recovery.ExactOnCrashTests.test_other_block_never_inherits_approval) ... ok
+test_promoted_timing_or_changed_failure_rejected (test_q18_on_crash_recovery.ExactOnCrashTests.test_promoted_timing_or_changed_failure_rejected) ... ok
+test_source_review_and_hashes_required_for_admission (test_q18_on_crash_recovery.ExactOnCrashTests.test_source_review_and_hashes_required_for_admission) ... ok
+test_anchor_and_scope_boundaries (test_q18_post_recovery_stop.PostRecoveryStopTests.test_anchor_and_scope_boundaries) ... ok
+test_existing_failure_stops_before_clients (test_q18_post_recovery_stop.PostRecoveryStopTests.test_existing_failure_stops_before_clients) ... ok
+test_incomplete_or_incorrect_later_outcomes_stop (test_q18_post_recovery_stop.PostRecoveryStopTests.test_incomplete_or_incorrect_later_outcomes_stop) ... ok
+test_invalid_review_stops_before_clients (test_q18_post_recovery_stop.PostRecoveryStopTests.test_invalid_review_stops_before_clients) ... ok
+test_just_settled_resource_failure_closes_and_never_dispatches_again (test_q18_post_recovery_stop.PostRecoveryStopTests.test_just_settled_resource_failure_closes_and_never_dispatches_again) ... ok
+test_changed_outcome_invalidates_review (test_q18_unavailable.UnavailableControlTests.test_changed_outcome_invalidates_review) ... ok
+test_exact_six_charges_remain_excluded (test_q18_unavailable.UnavailableControlTests.test_exact_six_charges_remain_excluded) ... ok
+test_full_accounting_discloses_one_missing_comparison (test_q18_unavailable.UnavailableControlTests.test_full_accounting_discloses_one_missing_comparison) ... ok
+test_future_attempt_invalidates_review (test_q18_unavailable.UnavailableControlTests.test_future_attempt_invalidates_review) ... ok
+test_incomplete_companion_still_blocks_accounting (test_q18_unavailable.UnavailableControlTests.test_incomplete_companion_still_blocks_accounting) ... ok
+test_other_block_has_no_exception (test_q18_unavailable.UnavailableControlTests.test_other_block_has_no_exception) ... ok
+test_unaffected_readiness_binding_keeps_original_format (test_q18_unavailable.UnavailableControlTests.test_unaffected_readiness_binding_keeps_original_format) ... ok
+test_unapproved_second_exception_blocks_accounting (test_q18_unavailable.UnavailableControlTests.test_unapproved_second_exception_blocks_accounting) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 5.427s
+
+OK

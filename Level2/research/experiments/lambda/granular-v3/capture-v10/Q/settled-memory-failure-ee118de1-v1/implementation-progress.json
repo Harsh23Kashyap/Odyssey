@@ -1,0 +1,36 @@
+{
+  "status": "GUARD_CORRECTION_FORMAL_VERIFICATION_PASSED_CAPTURE_STOPPED",
+  "recorded_utc": "2026-11-13T18:05:02.870474+00:00",
+  "terminal_capture_action": "30eb37b23e79466cb4d5f61f9252dceb",
+  "new_dispatches": 2,
+  "new_outcomes": 2,
+  "unresolved_dispatches": 0,
+  "targeted_tests": {
+    "tests": 28,
+    "status": "PASSED"
+  },
+  "formal_verification_exec_session": 2129,
+  "new_crash_remote_objects": {
+    "count": 128,
+    "bytes": 80885963,
+    "status": "FULL_GET_SHA256_VERIFIED"
+  },
+  "ledger_archive_exec_session": 44229,
+  "new_capture_authorized": false,
+  "goal_complete": false,
+  "formal_verification_action": "46fcd537033c459bba23b38ac15d6e66",
+  "ledger_archive_status": "FULL_REMOTE_GET_GZIP_SOURCE_SHA256_VERIFIED",
+  "ledger_archive_path": "Q/settled-extension-failure-9ec8b762-v1/ledger-archive.json",
+  "formal_python_tests": {
+    "tests": 941,
+    "status": "PASSED",
+    "elapsed_seconds": 147.592
+  },
+  "formal_verification_complete": true,
+  "native_tests": {
+    "rust-tests.stdout.log": 374,
+    "telemetry-fixed-heap-tests.stdout.log": 10,
+    "telemetry-shared-ring-tests.stdout.log": 19,
+    "recorder-tests.stdout.log": 87
+  }
+}

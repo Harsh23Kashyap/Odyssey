@@ -1,0 +1,45 @@
+{
+  "status": "INDEPENDENT_GUARD_CORRECTION_REVIEW_PASS_NOT_ADMISSION",
+  "reviewer": "q18_review_luna",
+  "reviewed_utc": "2026-11-13T18:00:50.208783+00:00",
+  "source_refs": [
+    {
+      "path": "python/controller.py",
+      "sha256": "a77f28270b5924b503401a9ecb19c255d48b0f9a08acf026eefa541eee717514",
+      "bytes": 224539
+    },
+    {
+      "path": "python/q18_on_crash_recovery.py",
+      "sha256": "ae3e9e11c60c9724cc6a057b8c70d1bef81ea4dae99780f7af47ce2f6409910f",
+      "bytes": 8498
+    },
+    {
+      "path": "tests/test_q18_post_recovery_stop.py",
+      "sha256": "485c73b83bb4046638d82ab3ab874d62ce5dc1848ba3eb4ad3d37c69a471d155",
+      "bytes": 6560
+    },
+    {
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "069a2cc5ec2f4d0e5b4976591b47e31be9fe9ec85c35eb64ef46fe119de8eabe",
+      "bytes": 37364
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "sha256": "49122c9fecbb8f80bcb0c545f4f1fc826a0abd5a46e0b057575a1c38b7eae061",
+      "bytes": 37201
+    },
+    {
+      "path": "python/campaign.py",
+      "sha256": "35b9e29ac73ba9c5dd90440dd8f296b0c3c184bb34051a43adf7c13df82fbdae",
+      "bytes": 148792
+    }
+  ],
+  "existing_ledger_stops_before_clients": true,
+  "just_settled_failure_preserved_charged_closes_before_next_dispatch": true,
+  "source_bound_anchor_required": true,
+  "missing_duplicate_invalid_anchors_fail_closed": true,
+  "scope": "Post-a92 failures in exact Q18 tracing-on cell only. No new recovery, cap change, refund, timing promotion or physical-infeasibility inference.",
+  "independent_tests_run": false,
+  "root_targeted_tests": "See targeted-guard-tests-v2.log",
+  "new_recovery_authorized": false
+}

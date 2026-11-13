@@ -1,0 +1,7 @@
+{
+  "status": "NINE_INERT_GUARD_CHECKS_PASSED_NOT_INTEGRATED",
+  "checks": 9,
+  "real_resource_failure_detected": true,
+  "query_invoked": false,
+  "active_source_changed": false
+}

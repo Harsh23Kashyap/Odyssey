@@ -1,0 +1,92 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_APPLIED",
+  "scope": "Only Q18-sf10-m1769-n2-on reviewed capture unavailable; retain existing off-only disposition and disclose this single configuration has neither a valid on cohort nor a matched comparison.",
+  "cell_id": "Q18-sf10-m1769-n2-on",
+  "disposition": "REVIEWED_CAPTURE_UNAVAILABLE",
+  "charged_attempts": 3,
+  "cell_cap": 8,
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "retained_successes": 0,
+  "conditioning_successes": 0,
+  "classification_not_claimed": [
+    "OOM for either extension crash",
+    "physical or universal infeasibility",
+    "successful query",
+    "complete matched comparison"
+  ],
+  "charges_refunded": false,
+  "timings_promoted": false,
+  "imputation_permitted": false,
+  "automatic_future_exceptions": false,
+  "other_cells_unchanged": true,
+  "remaining_campaign_subject_to_all_other_gates": true,
+  "original_off_cell_charges": 6,
+  "original_off_cell_cap": 9,
+  "settled_rows": [
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+      "raw_row_sha256": "894f273a73b43408212c86b080c27408c5a2edf65310b033d6a99886a592fe73"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+      "raw_row_sha256": "bc592b507b2ef28dbc052fec95f297d9642b46a9718892945ce1da608e241374"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "ee118de1-7c3c-441d-b046-e859423f9dcb",
+      "raw_row_sha256": "fe9445cb81ed9f8242bc206f6b997e8e23dce4a940becfa106ff7bab1f928bd2"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "ee118de1-7c3c-441d-b046-e859423f9dcb",
+      "raw_row_sha256": "c72600b15d5f52fc75571b1152c4f0cde3111105681cf9c55835365bc6a540d5"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+      "raw_row_sha256": "a60ba37242444c8dddce964ccc3d6298975172d9c2bea09a0762ebeb01d12db5"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+      "raw_row_sha256": "8bc8185c221e9470e12c58af7bf2b48f892972b24b8f6a36c85918467bcdca90"
+    }
+  ],
+  "evidence": {
+    "Q/settled-recorder-loss-a92bb782-v1/assessment.json": {
+      "path": "Q/settled-recorder-loss-a92bb782-v1/assessment.json",
+      "bytes": 41754,
+      "sha256": "7ffa68145782528878750dc9a360a85d3e93a84cea0b721304b8d0c212c7c3a1"
+    },
+    "Q/settled-memory-failure-ee118de1-v1/assessment.json": {
+      "path": "Q/settled-memory-failure-ee118de1-v1/assessment.json",
+      "bytes": 1613,
+      "sha256": "3dbcab5a1a5143d2cc21cb00d5ed6021ddb52370e03ca5cca62bf6cd7124bdea"
+    },
+    "Q/settled-memory-failure-ee118de1-v1/artifact-preservation-check.json": {
+      "path": "Q/settled-memory-failure-ee118de1-v1/artifact-preservation-check.json",
+      "bytes": 4704,
+      "sha256": "6f242482e6107d38d5447e33d2345f92ad7541b58111502412f4ca61e342102b"
+    },
+    "Q/settled-extension-failure-9ec8b762-v1/assessment.json": {
+      "path": "Q/settled-extension-failure-9ec8b762-v1/assessment.json",
+      "bytes": 46455,
+      "sha256": "813f97fba6a34670dbd335ebec7ccf4eaf6ef334d04c0b93035d5ba50d8f251d"
+    },
+    "Q/settled-extension-failure-9ec8b762-v1/ledger-archive.json": {
+      "path": "Q/settled-extension-failure-9ec8b762-v1/ledger-archive.json",
+      "bytes": 805,
+      "sha256": "1503c1a58f269e71d47efe502e88c2d719d56a657aaddfae2ad6360621c06749"
+    },
+    "evidence/actions/30eb37b23e79466cb4d5f61f9252dceb/terminal.json": {
+      "path": "evidence/actions/30eb37b23e79466cb4d5f61f9252dceb/terminal.json",
+      "bytes": 21164,
+      "sha256": "32dd1e26f37b4190959e9caf5b0fa53561e7d11f8714d7daf813f1096bbec481"
+    }
+  },
+  "rationale": "Three charged attempts produced one explicit engine pool exhaustion and two explicit extension crashes, no qualifying successes. Do not spend further attempts automatically or reinterpret crashes as resource infeasibility. This requires an explicit scientific-coverage disposition beyond the earlier off-only approval.",
+  "dispatch_authorized": false
+}

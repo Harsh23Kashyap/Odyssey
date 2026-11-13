@@ -1,0 +1,5 @@
+   Compiling telemetry-fixed-heap v0.1.0 (/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap)
+    Finished `test` profile [unoptimized] target(s) in 0.36s
+     Running unittests src/lib.rs (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/q18-failure-guard-native-3rqhx1wk/debug/deps/telemetry_fixed_heap-631819eff280a1bd)
+     Running unittests src/bin/heap_qualify.rs (/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/q18-failure-guard-native-3rqhx1wk/debug/deps/heap_qualify-9a6ca8a219d15c17)
+   Doc-tests telemetry_fixed_heap
