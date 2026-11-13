@@ -1,0 +1,19 @@
+{
+  "schema": "settled-extension-crash-owner-amendment-v1",
+  "status": "USER_APPROVED_NOT_YET_ACTIVATED",
+  "recorded_utc": "2026-11-13T09:06:10.970753+00:00",
+  "source": "Explicit user message in this chat, immediately before the goal was resumed",
+  "verbatim": "Raise only `Q18-sf10-m1769-n2-off` from 8 to 9 attempts and permit recovery from its preserved extension crash. Keep all earlier attempts charged, the overhead ceiling at 2,291, and the global ceiling at 15,584.",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block": "overhead",
+  "cell_id": "Q18-sf10-m1769-n2-off",
+  "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+  "old_cell_cap": 8,
+  "new_cell_cap": 9,
+  "shared_overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "historical_attempts_refunded": false,
+  "automatic_future_recovery": false,
+  "campaign_admission": false,
+  "proposal_sha256": "baf43939a4cfc10a368b4a494b7f8ff465210c4baf339037cfaccd262fdc793e"
+}
