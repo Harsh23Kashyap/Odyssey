@@ -441,6 +441,118 @@
         "qualification_errors": []
       },
       "raw_sha256": "3f6ae5a5ba78b90149660fce5a8f423cd5eb9351d913aeeb0136339d9c029374"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "9abbcf2e-751a-42dd-878f-a11de175ead0",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "5fb5b124d37caa862aaa7809bb176936a45da4c625f37d32088a42404f497392"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "9abbcf2e-751a-42dd-878f-a11de175ead0",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": "conditioning",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "ba4c315013e08a690c685ae462cd44f66b1c93a407d5f6b148dc5cd69476ad51"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "5c055878-c1e6-438a-abf4-fa600f56bbbc",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "3051be1606bc2618f025e5611d37b14f6e88080a1024068782f4022229a43a67"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "5c055878-c1e6-438a-abf4-fa600f56bbbc",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": "retained",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "0bd63b5564ae1b65185ecdf8226cb6e9513451a476d7657f5686f33bfe4c598f"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "0aeb062f-7276-4464-b979-bead7c7fd88b",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "ca8cd95715332024d1d7b824e01f071f4047cda9d88ca345ff281bd37974707f"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "0aeb062f-7276-4464-b979-bead7c7fd88b",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": "retained",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "6a1b855c063e127521e877114f5d1b2544581fc4cec5b709d08d1e8c109b44cb"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "1fa1b338-d5be-436d-967c-61b285e280fe",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "cac0c04ec5f9b2510fb3a39718eb7616d4458f591247ac5c2c20a2515334aeb4"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "1fa1b338-d5be-436d-967c-61b285e280fe",
+      "cell_id": "Q6-sf1-m3072-n1-off",
+      "cohort": "retained",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "raw_sha256": "208fe4c886a6d53e6519dd782db07ddf3b97f2ac906546a14391e46a89eb5037"
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "2f9dd55c-ebd4-4935-93c0-5fee94605ded",
+      "cell_id": "Q1-sf2-m6144-n2-off",
+      "cohort": null,
+      "qualification": null,
+      "raw_sha256": "b8449f3a89a15e42c91c5fbd8c6a5755e36fe94553d072c02df8fd83f7e22b75"
     }
   ],
   "full_campaign_complete": false,

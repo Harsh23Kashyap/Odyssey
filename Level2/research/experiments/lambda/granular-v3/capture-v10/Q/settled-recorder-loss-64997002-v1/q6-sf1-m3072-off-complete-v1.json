@@ -1,0 +1,20 @@
+{
+  "status": "Q6_TRACING_OFF_TREATMENT_COMPLETE_CAPTURE_CONTINUES",
+  "cell_id": "Q6-sf1-m3072-n1-off",
+  "new_conditioning": 2,
+  "new_retained": 3,
+  "qualification_errors": [],
+  "latest_record": {
+    "record_type": "DISPATCH",
+    "attempt_id": "2f9dd55c-ebd4-4935-93c0-5fee94605ded",
+    "cell_id": "Q1-sf2-m6144-n2-off",
+    "cohort": null,
+    "qualification": null,
+    "raw_sha256": "b8449f3a89a15e42c91c5fbd8c6a5755e36fe94553d072c02df8fd83f7e22b75"
+  },
+  "capture_session": 16732,
+  "caps_changed": false,
+  "reserve_access": false,
+  "full_campaign_complete": false,
+  "verified_utc": "2026-11-13T22:42:00.124542+00:00"
+}
