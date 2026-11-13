@@ -128749,10 +128749,10 @@
       "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
     },
     {
-      "archived_path": "evidence/source/objects/826de41598e88c48a0e7e2c22a7a87bc1a87b9d749c6c320595009562f454a2b",
-      "bytes": 148222,
+      "archived_path": "evidence/source/objects/5ffd17c695f5bcd668fb62dcb2f0af3749881ef5499186188cd4a90fe0ddae6e",
+      "bytes": 148792,
       "path": "python/campaign.py",
-      "sha256": "826de41598e88c48a0e7e2c22a7a87bc1a87b9d749c6c320595009562f454a2b"
+      "sha256": "5ffd17c695f5bcd668fb62dcb2f0af3749881ef5499186188cd4a90fe0ddae6e"
     },
     {
       "archived_path": "evidence/source/objects/18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83",
@@ -128761,10 +128761,10 @@
       "sha256": "18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83"
     },
     {
-      "archived_path": "evidence/source/objects/c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c",
-      "bytes": 219197,
+      "archived_path": "evidence/source/objects/93f41cff4e97a5d44991ebcbe71d5b29ed23164e60060dcb0cabe71ce712d2cf",
+      "bytes": 221219,
       "path": "python/controller.py",
-      "sha256": "c7714e2d0237d55c452e7b05d4f3ac887f2e9fd4bcc9955daa4b194700cb9f4c"
+      "sha256": "93f41cff4e97a5d44991ebcbe71d5b29ed23164e60060dcb0cabe71ce712d2cf"
     },
     {
       "archived_path": "evidence/source/objects/fd5613b9136b1c61cbfe906d57666f6ee0cbf6744e12d96fdf601aaa51be9d0e",
@@ -128803,16 +128803,16 @@
       "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
     },
     {
-      "archived_path": "evidence/source/objects/d51dacb7c6881ff987ecf4108cd78da8a6ceda75d778df4913d5b23c50219b44",
+      "archived_path": "evidence/source/objects/8ce085193373737a3b6072877501c7107b8a91d3036d2cfdd3558c73fde02396",
       "bytes": 37364,
       "path": "python/expected_failure_accounting.py",
-      "sha256": "d51dacb7c6881ff987ecf4108cd78da8a6ceda75d778df4913d5b23c50219b44"
+      "sha256": "8ce085193373737a3b6072877501c7107b8a91d3036d2cfdd3558c73fde02396"
     },
     {
-      "archived_path": "evidence/source/objects/6f304d7473b6bdcee1ea9f13509df6e6b5b99af613035ffeb286998b61fa0171",
+      "archived_path": "evidence/source/objects/60d31a94a21047ed77c7b5bbd42e7a7c6b9fc788da1846f38d905ce86190105f",
       "bytes": 37201,
       "path": "python/expected_fault_accounting.py",
-      "sha256": "6f304d7473b6bdcee1ea9f13509df6e6b5b99af613035ffeb286998b61fa0171"
+      "sha256": "60d31a94a21047ed77c7b5bbd42e7a7c6b9fc788da1846f38d905ce86190105f"
     },
     {
       "archived_path": "evidence/source/objects/689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
@@ -129199,10 +129199,16 @@
       "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
     },
     {
-      "archived_path": "evidence/source/objects/2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
-      "bytes": 43141,
+      "archived_path": "evidence/source/objects/efd7a6bd962786bfa6ae995a8360cbc9002893607791be5cd994fd3b52754f4d",
+      "bytes": 3566,
+      "path": "python/q18_unavailable.py",
+      "sha256": "efd7a6bd962786bfa6ae995a8360cbc9002893607791be5cd994fd3b52754f4d"
+    },
+    {
+      "archived_path": "evidence/source/objects/fc2a4a08f3ba0839a3b259eef85e1a963f6c30926ab445fc1648b5271bcebb17",
+      "bytes": 45330,
       "path": "python/qualification.py",
-      "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+      "sha256": "fc2a4a08f3ba0839a3b259eef85e1a963f6c30926ab445fc1648b5271bcebb17"
     },
     {
       "archived_path": "evidence/source/objects/f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82",
@@ -129941,6 +129947,12 @@
       "bytes": 3975,
       "path": "tests/test_q18_crash_recovery.py",
       "sha256": "8b097895af3d1ab6b76a0b5255e580266cd7d8901a384bd75ab465cb04cbf0ff"
+    },
+    {
+      "archived_path": "evidence/source/objects/abd10e8566f715fb2555b4cd200b592469532b787069638a11afed18e136a227",
+      "bytes": 5479,
+      "path": "tests/test_q18_unavailable.py",
+      "sha256": "abd10e8566f715fb2555b4cd200b592469532b787069638a11afed18e136a227"
     },
     {
       "archived_path": "evidence/source/objects/750178cb30a9e17e9e9b0f110fa6d27e0fdf7b8c2d2e0af2cca0fd4dc27c67d9",

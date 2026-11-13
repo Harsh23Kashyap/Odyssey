@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny file-read-data file-write* (regex #"/evidence/sealed-reserve(/|$)"))
+(deny file-read-data file-write* (regex #"/evidence/attempts/reserve(/|$)"))
+(deny file-read-data file-write* (regex #"/evidence/raw/reserve[.]jsonl$"))
+(deny file-read-data file-write* (regex #"/evidence/gates/reserve[.]json$"))

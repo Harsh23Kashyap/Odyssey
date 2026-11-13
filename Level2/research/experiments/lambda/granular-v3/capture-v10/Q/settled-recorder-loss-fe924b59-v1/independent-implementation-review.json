@@ -1,0 +1,45 @@
+{
+  "status": "INDEPENDENT_READ_ONLY_REVIEW_COMPLETED_ROOT_RESOLUTION_RECORDED",
+  "recorded_utc": "2026-11-13T12:14:54.252295+00:00",
+  "reviewer": "q18_review_luna",
+  "review_scope": "Exact-cell evidence binding, no promotion/refund/infeasibility, skip behavior, missing comparison reporting and export provenance",
+  "source_refs": [
+    {
+      "path": "python/q18_unavailable.py",
+      "bytes": 3566,
+      "sha256": "efd7a6bd962786bfa6ae995a8360cbc9002893607791be5cd994fd3b52754f4d"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 221173,
+      "sha256": "d035e0f738fa5a7ccee4470f3ed0f14065fe1e0a2d3898e5f3ef85543032112a"
+    },
+    {
+      "path": "python/qualification.py",
+      "bytes": 45330,
+      "sha256": "fc2a4a08f3ba0839a3b259eef85e1a963f6c30926ab445fc1648b5271bcebb17"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 148791,
+      "sha256": "8d640f3a646fb94eb56af856bffe6884cd567438f214b43be50d855dc30c2121"
+    },
+    {
+      "path": "tests/test_q18_unavailable.py",
+      "bytes": 3945,
+      "sha256": "1444a5d335895f1181b26a95bc07012e241c9a0eef9ba230f594369ad70fe50a"
+    }
+  ],
+  "review_findings": [
+    "No unsafe sample promotion, budget refund, broader recovery, or other-cell exception found.",
+    "Qualification/report/export limitation disclosure and conditional provenance concern addressed.",
+    "Primary capture state remains CAPTURE_COMPLETE; reviewer noted consumers must use explicit limitation fields."
+  ],
+  "root_resolution": "Retain primary capture state compatibility: CAPTURE_COMPLETE already includes cap-exhausted unknown/infeasible cells and is not scientific qualification. capture_completion_status and reviewed_unavailable_controls explicitly identify the approved missing control. Qualification primary status is QUALIFIED_INSTRUMENTED_TIMINGS_WITH_REVIEWED_UNAVAILABLE_CONTROL and original_full_matched_comparison_satisfied is false.",
+  "independent_tests_run": false,
+  "root_targeted_tests_passed": 51,
+  "formal_verification_action": "7624599b710f4512b107518483c381d4",
+  "formal_verification_complete": false,
+  "capture_activated": false,
+  "campaign_admission": false
+}

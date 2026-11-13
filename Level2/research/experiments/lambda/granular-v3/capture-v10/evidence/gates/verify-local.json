@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "verify-local",
-  "receipt_path": "evidence/actions/15d9d989420247a6a590b194d7878a54/terminal.json",
-  "receipt_sha256": "25805a24f4245399f177f7262c31e90f92e3bc062e9da7e4d6bfc691bad36471"
+  "receipt_path": "evidence/actions/445904db18a641608a968870cd7f2fa6/terminal.json",
+  "receipt_sha256": "b8465f0d9802612afef822783e3d4fc4cf6813e3191160997e5326e0b6626160"
 }

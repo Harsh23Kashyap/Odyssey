@@ -1,0 +1,8 @@
+{
+  "collector_decoded_payload_exact": true,
+  "collector_file_backed_body": true,
+  "collector_payload_sha256_verified": true,
+  "collector_sdk_put_head_distinct": true,
+  "collector_sdk_retry": true,
+  "collector_status_request_id_retained": true
+}

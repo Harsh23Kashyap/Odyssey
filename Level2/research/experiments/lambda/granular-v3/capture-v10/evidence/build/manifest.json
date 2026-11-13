@@ -113,9 +113,9 @@
   ],
   "controller_transition": {
     "combined_allocation_review_ref": {
-      "bytes": 11767,
-      "path": "Q/settled-recorder-loss-c7bf902c-v1/prefreeze-review-v16.json",
-      "sha256": "64bb2c9294a3d4f443c11ae02a2cdfac5e3d8c2496ac1ac2f76ec8bed0f878fa"
+      "bytes": 12977,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/prefreeze-review-v19-v5.json",
+      "sha256": "858b94c4601fc1ef9446066c85c3aeb0e1b252b9c612ed578c3c8673f6cef4db"
     },
     "parent_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
   },
@@ -268,9 +268,9 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "7b137f34e573a2baa9dd9a2e4ce2d8ae7144928ed1bf03dc465892e2656f0139",
+  "source_freeze_sha256": "fd19f20291195101a9aebdde52607081f76901875a8f64f28573393440a927c2",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
-  "verified_source_identity_sha256": "52a6bf3563c87fde4983cdfcc280f6c36755d8f610e286feb76710a89c0156ce",
+  "verified_source_identity_sha256": "ff542e61b37be8a3cfd3ac7d9d607a4926fbc4a658e22789a6a8bf63616c71e3",
   "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
 }

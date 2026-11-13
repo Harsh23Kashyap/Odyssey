@@ -1,0 +1,69 @@
+{
+  "status": "GATED_OVERHEAD_CONTROLLER_RUNNING",
+  "recorded_utc": "2026-11-13T12:45:48.803762+00:00",
+  "formal_verification_exec_session": 49611,
+  "targeted_tests_passed": 51,
+  "q18_tests_passed": 14,
+  "prior_full_python_run": {
+    "tests": 927,
+    "failures": 2,
+    "errors": 3,
+    "cause": "stale controller source pins; exact pins refreshed and affected tests passed"
+  },
+  "lambda_dispatched": false,
+  "capture_activated": true,
+  "goal_complete": false,
+  "formal_verification_action": "445904db18a641608a968870cd7f2fa6",
+  "prior_formal_verification": {
+    "action": "273fc6fb7a1147ef8deda1dd747cdc45",
+    "tests": 927,
+    "errors": 2,
+    "cause": "Q18 provenance dependency incorrectly required in unrelated export fixtures; conditional provenance corrected",
+    "status": "FAILED_RETAINED"
+  },
+  "aws_identity_verified": {
+    "account": "356764711652",
+    "principal": "harsh",
+    "region": "us-west-1"
+  },
+  "latest_targeted_tests": {
+    "tests": 122,
+    "status": "PASSED"
+  },
+  "latest_formal_attempt": {
+    "action": "7624599b710f4512b107518483c381d4",
+    "tests": 927,
+    "errors": 1,
+    "cause": "qualification test fixture lacks new field; result now derives explicit full-comparison flag from coverage and unavailable set",
+    "status": "FAILED_RETAINED"
+  },
+  "formal_python_tests": {
+    "tests": 928,
+    "elapsed_seconds": 136.924,
+    "status": "PASSED"
+  },
+  "native_verification_complete": true,
+  "source_freeze_action": "643cbc6fea5b44cd8636c102cfb65b9e",
+  "controller_build_action": "b9e5d81c5e1c4f618f7889bfbb09b663",
+  "formal_verification_complete": true,
+  "prior_verified_source_action": "44fdc1b759ed49bc8f99c622e299b457",
+  "native_source_changed": false,
+  "approval_commit": "1bbe17f24",
+  "approval_push_verified": true,
+  "source_freeze_exec_session": 24047,
+  "build_exec_session": 40643,
+  "implementation_commit": "b253f2934",
+  "implementation_push_verified": true,
+  "gate_refresh_exec_session": 20720,
+  "gate_refresh_complete": true,
+  "forecast_action": "155997fe07074f888c5463d02d3d975e",
+  "input_heads_exec_session": 4496,
+  "input_heads_action": "ee4b529e2b5f45229d43d5c47798d16b",
+  "deploy_action": "5c33394964ad44c1a83e918ab07d49b6",
+  "review_rebind_exec_session": 29640,
+  "review_rebind_action": "42f5bb61acb843dcb40f03d90c3d7a04",
+  "overhead_exec_session": 80987,
+  "capture_controller_started": true,
+  "new_dispatch_observed": false,
+  "reserve_file_reads_os_denied": true
+}

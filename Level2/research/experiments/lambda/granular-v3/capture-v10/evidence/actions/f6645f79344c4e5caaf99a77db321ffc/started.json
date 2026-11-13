@@ -1,0 +1,54 @@
+{
+  "action_id": "f6645f79344c4e5caaf99a77db321ffc",
+  "argv": [
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+    "readiness-capture",
+    "stress-capture",
+    "calibration-capture",
+    "fault-capture",
+    "readiness",
+    "calibration",
+    "faults",
+    "--apply"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+      "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/platform-revalidation-baseline-v1.json",
+      "sha256": "a74410de3fc3e2301a9a26eea5f24d0a0fe7addaaf83f0704c8ce2004d9d392c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "fd19f20291195101a9aebdde52607081f76901875a8f64f28573393440a927c2"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "acaa6b01a0c8f4eaf20a90011e944223f4d835c3df3f75dd2f9a677dd07d3e78"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/readiness.jsonl",
+      "sha256": "a0947d684ab57261ac4a21fbbbd23ae27fd3674267caac42a327e275c227789b"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/readiness.json",
+      "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/11903f617fe949818d1a19efe97cabae/terminal.json",
+      "sha256": "5eaa021c8e9d331f44458e74d75a2ac7927ca72b0092fdb39fa446312e0cb10f"
+    }
+  ],
+  "operation": "platform-readiness",
+  "schema_version": 3,
+  "started_utc_ns": 1794573475945657000,
+  "status": "STARTED",
+  "why": "Revalidate archived outputs against the current terminal block."
+}

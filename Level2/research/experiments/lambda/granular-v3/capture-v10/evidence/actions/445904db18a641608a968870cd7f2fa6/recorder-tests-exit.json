@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "crates/granular-trace/Cargo.toml"
+  ],
+  "completed_utc_ns": 1794573172974419000,
+  "exit_code": 0,
+  "stderr_sha256": "d741126da053b002f58dfc9a9d0f58e2d7353440fe37c8f1d85eeda1fabccafc",
+  "stdout_sha256": "969ca3b30d842a1373c452fdc9bddb3e6911942bb4d9e5428df06c8fdb433562"
+}
