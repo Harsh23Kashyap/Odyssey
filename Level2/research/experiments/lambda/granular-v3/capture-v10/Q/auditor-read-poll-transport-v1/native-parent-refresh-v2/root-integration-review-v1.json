@@ -1,0 +1,43 @@
+{
+  "additional_source_files": [
+    {
+      "bytes": 32554,
+      "path": "python/current_native_parent_reuse.py",
+      "sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1"
+    },
+    {
+      "bytes": 18854,
+      "path": "python/native_test_evidence_reuse.py",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "bytes": 9132,
+      "path": "tests/test_current_native_parent_reuse.py",
+      "sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1"
+    }
+  ],
+  "campaign_admission": false,
+  "canonical_verify_local_pending": true,
+  "corrected_findings": [
+    "Added source files must be byte-hashed and included in current row count",
+    "Parent audit retains exact provenance fields and immutable freeze ordering",
+    "Installed tests resolve production python paths",
+    "Invalid directory and growing-file reads remain bounded"
+  ],
+  "independent_focused_tests": {
+    "exit_code": 0,
+    "log_sha256": "e34c2216e91ed93c7b99bbbea56cde19ecd4e481379c63658e6bcd19766f45e9",
+    "tests": 12
+  },
+  "legacy_module_ast_unchanged_except_verify_rename_and_new_dispatch": true,
+  "parent_action_id": "349fd275a3764179a0e30133a9b5712b",
+  "parent_source_audit_serialization_matches_immutable_proof": true,
+  "proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "reviewed_utc": "2026-11-14T00:17:32.461319+00:00",
+  "reviewer": "root",
+  "scope": "Exact nine source deltas only; unchanged native and Cargo sources; reused native tests not fresh",
+  "six_existing_repair_size_hash_pins_match": true,
+  "status": "ROOT_REVIEWED_EXACT_NATIVE_REUSE_INTEGRATION_PASS"
+}

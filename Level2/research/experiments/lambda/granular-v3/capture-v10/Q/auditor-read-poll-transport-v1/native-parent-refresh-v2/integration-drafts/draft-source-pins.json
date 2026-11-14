@@ -1,0 +1,25 @@
+{
+  "additional_source_files": [
+    {
+      "bytes": 32554,
+      "path": "python/current_native_parent_reuse.py",
+      "sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1"
+    },
+    {
+      "bytes": 18854,
+      "path": "python/native_test_evidence_reuse.py",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "bytes": 9132,
+      "path": "tests/test_current_native_parent_reuse.py",
+      "sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1"
+    }
+  ],
+  "proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "review_receipt_sha256": "a45880568916cd2b9ff802adda3a04dfb068363dca0c2d42975cf379010b9632",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-14T00:17:32.461319+00:00",
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_NATIVE_PARENT_REUSE_SOURCE_PINS"
+}

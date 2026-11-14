@@ -190,7 +190,7 @@ def _verify_current_native(root: Path) -> dict:
          "NATIVE_QUALIFICATION_IDENTITY")
     return hashes
 
-def verify(root: Path, current_identity: dict, output_path: Path | None = None) -> dict:
+def _verify_legacy(root: Path, current_identity: dict, output_path: Path | None = None) -> dict:
     root = Path(root).resolve(strict=True)
     free = check_floor(root)
     manifest_raw = _read(root, PARENT_MANIFEST, PARENT_MANIFEST_SHA256)
@@ -287,3 +287,22 @@ def verify(root: Path, current_identity: dict, output_path: Path | None = None) 
             *[PARENT_ACTION + "/" + s + suffix for s in STEP_EXPECTED for suffix in
               ("-started.json", "-exit.json", ".stdout.log", ".stderr.log")]],
     }
+
+
+# Narrow source marker for this exact Python-only auditor polling repair. The
+# original 0bae2434 legacy verifier remains byte-for-byte in _verify_legacy.
+_CURRENT_PARENT_POLL_SOURCE_SHA256 = (
+    "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
+)
+
+
+def verify(root: Path, current_identity: dict, output_path: Path | None = None) -> dict:
+    """Dispatch this one exact source marker; otherwise preserve legacy reuse."""
+    rows = current_identity.get("artifacts") if isinstance(current_identity, dict) else None
+    if not isinstance(rows, list):
+        return _verify_legacy(root, current_identity, output_path)
+    if any(isinstance(row, dict) and row.get("path") == "python/archive_auditor_session.py"
+           and row.get("sha256") == _CURRENT_PARENT_POLL_SOURCE_SHA256 for row in rows):
+        from current_native_parent_reuse import verify as verify_current_parent
+        return verify_current_parent(root, current_identity, output_path)
+    return _verify_legacy(root, current_identity, output_path)
