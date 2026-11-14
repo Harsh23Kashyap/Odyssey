@@ -634041,3 +634041,10 @@ Normal classifier verification confirms Q6/SF1/10,240 MB/N2/tracing-off COMPLETE
 Preserved exact closed ledger bytes 685904914 through 700292571 (14,387,657 bytes, SHA256 `473ebcd8f87447d36021a69767bdbc71547c1d8418c3a3e31a5a04f7b16867ba`), linked to the preceding verified prefix. The suffix contains 31 dispatch/outcome pairs: thirteen conditioning and eighteen retained outcomes, all qualified. Its 1,192,970-byte gzip was conditionally created in S3, fully downloaded and SHA256 verified, and locally fully decompressed to the original hash. Source proof: `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-after-twenty-eighth-cohort-source-proof-v1.json`; receipts: `closed-suffix-archives-v1/2a1d81ed1a16464c9501cc5a5269701f/`. This is partial preservation, not full campaign archive closure. Local payloads remain retained; no query invocation, live-ledger mutation or reserve access occurred in the archive operation.
 
 The same capture PID 47276 remains live; the current observation shows 156 new dispatches, 155 outcomes, and pending attempt `2ef085a3-a246-4589-a420-fc51b1d93f48`. Full-goal completion remains unclaimed.
+
+
+### 2026-11-14 10:37 UTC — Q6 SF5 1769 MB control cohort complete
+
+Normal classifier verification confirms Q6/SF5/1,769 MB/N2/tracing-off COMPLETE and FEASIBLE_COMPLETE, with three retained measurements from five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN diagnostic counter is not an explicit failure count. Exact ledger bindings and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/twenty-ninth-complete-post-repair-cell-v1.json`. Whole-grid and whole-project completion remain unclaimed.
+
+The same live controller advanced to Q1/SF5/6,144 MB/N2/tracing-on, attempt `c51ced4c-c110-455e-9571-36ea467aa270`. Source, caps, prior charges and reserve restrictions remain unchanged.
