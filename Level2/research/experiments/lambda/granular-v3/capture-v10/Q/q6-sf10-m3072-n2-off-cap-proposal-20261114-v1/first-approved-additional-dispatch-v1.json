@@ -1,0 +1,21 @@
+{
+  "status": "FIRST_APPROVED_ADDITIONAL_ATTEMPT_DISPATCHED_OUTCOME_PENDING",
+  "observed_utc": "2026-11-14T12:09:03.433005+00:00",
+  "row": {
+    "attempt_id": "0ddc955b-f844-4b88-b512-2f9b4923f737",
+    "benchmark_eligible": null,
+    "cell_id": "Q6-sf10-m3072-n2-off",
+    "cohort": null,
+    "raw_record_sha256_excluding_newline": "7c1b8dea4a5f56f289d76718be392aa262e5bb6b2ee22b1c6535f4bb154c7870",
+    "record_type": "DISPATCH",
+    "trace_complete": null
+  },
+  "absolute_cell_cap": 12,
+  "earlier_charges_preserved": 8,
+  "excluded_recovery_remains_excluded": true,
+  "shared_overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "capture_pid": 83068,
+  "capture_session": 59190,
+  "reserve_accessed": false
+}
