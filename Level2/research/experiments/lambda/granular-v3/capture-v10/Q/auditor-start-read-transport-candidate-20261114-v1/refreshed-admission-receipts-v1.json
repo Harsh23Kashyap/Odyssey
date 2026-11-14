@@ -1,0 +1,86 @@
+{
+  "status": "REFRESHED_GATE_RECEIPTS_PRESERVED",
+  "recorded_utc": "2026-11-14T17:09:42.958624+00:00",
+  "refs": [
+    {
+      "gate": "verify-local",
+      "receipt_path": "evidence/actions/a65b3096885a4bc99ca6783779d9f701/terminal.json",
+      "receipt_sha256": "f084b1b36775aeda986eabdee9c20adf4cf6888da1ab08c7eabe832b9b4ad084"
+    },
+    {
+      "gate": "freeze-source",
+      "receipt_path": "evidence/actions/5c3621804a824ab6b74386a0dc885f2f/terminal.json",
+      "receipt_sha256": "88869f53889f9c413a6c0d1ad6ef546c2240a0800c4de167d932af55a350e07c"
+    },
+    {
+      "gate": "build",
+      "receipt_path": "evidence/actions/743e01cf288745fda31c391dd5af656a/terminal.json",
+      "receipt_sha256": "78f3844f409b9fe7eade20c4cc8bf8d916f97c9595d9cf25393be2a74038a8ba"
+    },
+    {
+      "gate": "readiness",
+      "receipt_path": "evidence/actions/147eb4fde44f48a48619478a0dd78279/terminal.json",
+      "receipt_sha256": "29c9fc9329466df8fe98ac6ef1116e8ef702249f765dd90d4c4296bef0263b9d"
+    },
+    {
+      "gate": "stress",
+      "receipt_path": "evidence/actions/46320d77aedc4d5a8362d819737cecfa/terminal.json",
+      "receipt_sha256": "79639c6492b1ade017a45d8d9d384d1792cd6c665802e43d69aa0e50005d044b"
+    },
+    {
+      "gate": "calibration",
+      "receipt_path": "evidence/actions/6ae4fc7c26c743f7af64dce512b9f531/terminal.json",
+      "receipt_sha256": "2f26b54d9adcfd6d4629a558ce554ae95829318ee78129a9d34dc5859a28bb6b"
+    },
+    {
+      "gate": "faults",
+      "receipt_path": "evidence/actions/28c0b42e894a4acab895e10bf9eb28c5/terminal.json",
+      "receipt_sha256": "b049360798f0e1b83454927d3a564c2e97055368c1bc763c117a5f967ea58bff"
+    },
+    {
+      "gate": "platform-readiness",
+      "receipt_path": "evidence/actions/72bfc93f834145959d59e22737786034/terminal.json",
+      "receipt_sha256": "ef52add9bd205d4226381f19d829ae18cccc89b5b770bcac12cb60e7ef81d250"
+    },
+    {
+      "gate": "platform-calibration",
+      "receipt_path": "evidence/actions/69eb4f7574ba479b97bf480b9d1865e8/terminal.json",
+      "receipt_sha256": "a3818a828032234d0f26a6c3131eabfffd8f17738329434daca77c7b9a83d44d"
+    },
+    {
+      "gate": "platform-faults",
+      "receipt_path": "evidence/actions/f3d6ce67de564bc08089cbdefc083060/terminal.json",
+      "receipt_sha256": "3e2aa3bbb112ca6e99a3a3b89c23d8cd80f3a5cb40f49a88c22efa8fce840dcf"
+    },
+    {
+      "gate": "forecast",
+      "receipt_path": "evidence/actions/ab3669bfe6bb4840979b4143a17a01b1/terminal.json",
+      "receipt_sha256": "c5efd60d57e45d90ec39def6f05c76f1234f2223c9718d3869bb1a2b5e73f78c"
+    },
+    {
+      "gate": "input-heads",
+      "receipt_path": "evidence/actions/e7f1933e3255472ca507bda4660c0f40/terminal.json",
+      "receipt_sha256": "963002eea1e6ba0f3fcf949e1baf7d811c7301238422054b69df631c8ff16db4"
+    },
+    {
+      "gate": "inputs",
+      "receipt_path": "evidence/actions/fc4d916088f54efc80a5080ac31f216a/terminal.json",
+      "receipt_sha256": "d3da52cc5df1d4cbda0c0eb52efec383b09a721f985322e872d422c9d6cb111d"
+    },
+    {
+      "gate": "operator-mapping",
+      "receipt_path": "evidence/actions/721044e9e8374d2bb0944248489af955/terminal.json",
+      "receipt_sha256": "947a14af25071e3ddc6db5794b245baa6b7abc9b1bcb2fcc31d0d8b4e950d744"
+    },
+    {
+      "gate": "deploy",
+      "receipt_path": "evidence/actions/227df1a669fa4b86a7321156aab20303/terminal.json",
+      "receipt_sha256": "1f3007c14cb216f4d0ee046007b96f3a330ee0d248ee7239f3a284279d710933"
+    }
+  ],
+  "review_rebind_action": "726a03bb5ee940cca8cfcf0f24ae9ec7",
+  "capture_session": 25286,
+  "capture_status": "NORMAL_CONTROLLER_STARTED_STARTUP_CHECKS_PENDING",
+  "query_success_claimed": false,
+  "reserve_accessed": false
+}
