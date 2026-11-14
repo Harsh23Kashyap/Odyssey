@@ -1,0 +1,12 @@
+{
+  "status": "NORMAL_OVERHEAD_STARTUP_LIVE",
+  "observed_utc": "2026-11-14T07:46:12.032465+00:00",
+  "action_id": "ecd82ab76c20493ea4db4271b738c048",
+  "started_path": "evidence/actions/ecd82ab76c20493ea4db4271b738c048/started.json",
+  "session_id": 26069,
+  "prior_capture_terminal": "8b18a44bc8ba4d3b8d53473795b4a6b1",
+  "preflight": "Q/storage-headroom-restored-20261114-v1/preflight-v1.json",
+  "source_changed": false,
+  "caps_changed": false,
+  "reserve_accessed": false
+}

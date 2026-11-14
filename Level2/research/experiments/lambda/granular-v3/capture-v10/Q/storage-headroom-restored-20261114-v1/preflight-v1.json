@@ -1,0 +1,36 @@
+{
+  "status": "UNCHANGED_RESUMPTION_PREFLIGHT_PASSED",
+  "observed_utc": "2026-11-14T07:45:29.944343+00:00",
+  "unresolved_query_guard": {
+    "scanned_blocks": [
+      "auxiliary",
+      "calibration",
+      "confirmation",
+      "discovery",
+      "faults",
+      "overhead",
+      "readiness",
+      "stress"
+    ],
+    "unresolved": {}
+  },
+  "cache": {
+    "status": "CACHE_WITHIN_POLICY",
+    "managed_local_bytes": 978663384,
+    "pinned_trace_bytes": 978663384,
+    "free_bytes": 59832336384,
+    "max_bytes": 17179869184,
+    "scope": "MANAGED_TRACE_AND_DATASET_PAYLOADS",
+    "approved_total_max_bytes": 17179869184,
+    "proof_reserved_bytes": 0,
+    "proof_actual_bytes": 0,
+    "combined_actual_bytes": 978663384,
+    "artifact_paths": []
+  },
+  "ledger_sha256": "905857753c08991d3861fa5145328fa118f97536321d9acfcd3e9d413bd24da0",
+  "ledger_unchanged": true,
+  "free_bytes": 59832197120,
+  "source_changed": false,
+  "caps_changed": false,
+  "reserve_accessed": false
+}
