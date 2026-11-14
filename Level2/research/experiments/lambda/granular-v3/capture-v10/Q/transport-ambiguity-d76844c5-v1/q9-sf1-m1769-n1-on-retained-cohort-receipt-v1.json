@@ -1,0 +1,92 @@
+{
+  "caps_changed": false,
+  "cell_id": "Q9-sf1-m1769-n1-on",
+  "cohort_counts": {
+    "conditioning": 2,
+    "retained": 3
+  },
+  "dispatches": 5,
+  "observed_utc": "2026-11-14T13:46:55.396888+00:00",
+  "outcomes": 5,
+  "query_invoked": false,
+  "raw_ledger_bindings": [
+    {
+      "attempt_id": "6589852d-c05d-446f-ac5e-5ecc3f90f5f3",
+      "end_offset": 737018048,
+      "record_type": "DISPATCH",
+      "sha256_excluding_newline": "3bd333c7cf407f66e683ab653fbcfd86f73e7e19de58866fe85a3320612b22ca",
+      "start_offset": 737017259
+    },
+    {
+      "attempt_id": "6589852d-c05d-446f-ac5e-5ecc3f90f5f3",
+      "end_offset": 737695663,
+      "record_type": "OUTCOME",
+      "sha256_excluding_newline": "8d4f678ec8f4a46fe90030542c3819b7afd62b0b1dc6d0374d20174e2227c351",
+      "start_offset": 737018048
+    },
+    {
+      "attempt_id": "d8267245-d231-4269-b130-7a3023cf9bc2",
+      "end_offset": 737696452,
+      "record_type": "DISPATCH",
+      "sha256_excluding_newline": "78b09d315d54dd13e5cb60c544d1a3a829e2b83f5b99b06289d95b1e40e29e42",
+      "start_offset": 737695663
+    },
+    {
+      "attempt_id": "d8267245-d231-4269-b130-7a3023cf9bc2",
+      "end_offset": 738374211,
+      "record_type": "OUTCOME",
+      "sha256_excluding_newline": "ac974a13c7ca2206f46731417e8b0d3f791ea797b269b42ee6a63e5dbb66cfb7",
+      "start_offset": 737696452
+    },
+    {
+      "attempt_id": "e15d56e3-a993-425a-b0ff-c5c68acd5054",
+      "end_offset": 738375000,
+      "record_type": "DISPATCH",
+      "sha256_excluding_newline": "1501a51aa39bfe84a9fdd1ff47e62ba185cc7cf1515b0a0e523e082966503dee",
+      "start_offset": 738374211
+    },
+    {
+      "attempt_id": "e15d56e3-a993-425a-b0ff-c5c68acd5054",
+      "end_offset": 739052890,
+      "record_type": "OUTCOME",
+      "sha256_excluding_newline": "591d873043c9a9ff4b586c9b110cf113600bda8cc6cbf83bc75926a64128e2b8",
+      "start_offset": 738375000
+    },
+    {
+      "attempt_id": "f8eb427c-d247-49de-8b73-b2dd346dc9cf",
+      "end_offset": 739053679,
+      "record_type": "DISPATCH",
+      "sha256_excluding_newline": "9888d47aabab12e3dce2f41ae70bbf50f71cff013a17738678a88d0ab57c2937",
+      "start_offset": 739052890
+    },
+    {
+      "attempt_id": "f8eb427c-d247-49de-8b73-b2dd346dc9cf",
+      "end_offset": 739731684,
+      "record_type": "OUTCOME",
+      "sha256_excluding_newline": "dd23fb8ee4968a7fb0bb4146591f4ec35f86365201527c2e0066505c8016786e",
+      "start_offset": 739053679
+    },
+    {
+      "attempt_id": "4d1af912-8e70-4a1f-b12f-0d2889c7bcfb",
+      "end_offset": 739732473,
+      "record_type": "DISPATCH",
+      "sha256_excluding_newline": "3352be6ff98ec50413e5bb3d16dbf1c79655329be257b4b875609eac9ac3ab6b",
+      "start_offset": 739731684
+    },
+    {
+      "attempt_id": "4d1af912-8e70-4a1f-b12f-0d2889c7bcfb",
+      "end_offset": 740410614,
+      "record_type": "OUTCOME",
+      "sha256_excluding_newline": "1ab1b84f39561978f2191655db5eee63c138de29ac52ee50bd633c2dc624d639",
+      "start_offset": 739732473
+    }
+  ],
+  "reserve_accessed": false,
+  "retained_attempt_ids": [
+    "e15d56e3-a993-425a-b0ff-c5c68acd5054",
+    "f8eb427c-d247-49de-8b73-b2dd346dc9cf",
+    "4d1af912-8e70-4a1f-b12f-0d2889c7bcfb"
+  ],
+  "scope": "Exact observed post-repair cell ledger records; no gate write or full campaign completion assertion.",
+  "status": "THREE_QUALIFIED_RETAINED_OUTCOMES_OBSERVED_IN_POST_REPAIR_LEDGER"
+}
