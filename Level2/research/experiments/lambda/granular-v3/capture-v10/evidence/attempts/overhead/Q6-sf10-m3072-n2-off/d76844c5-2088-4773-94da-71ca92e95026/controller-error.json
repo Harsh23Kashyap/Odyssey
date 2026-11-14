@@ -1,0 +1,7 @@
+{
+  "attempt_id": "d76844c5-2088-4773-94da-71ca92e95026",
+  "message": "Read timeout on endpoint URL: \"https://lambda.us-west-1.amazonaws.com/2015-03-31/functions/harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072/invocations?Qualifier=1\"",
+  "pending": true,
+  "recovery": "Positive final evidence or definite pre-execution rejection required; no blind retry.",
+  "type": "ReadTimeoutError"
+}

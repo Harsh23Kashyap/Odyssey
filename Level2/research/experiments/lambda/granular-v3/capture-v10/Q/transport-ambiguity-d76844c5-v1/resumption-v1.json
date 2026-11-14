@@ -1,0 +1,15 @@
+{
+  "status": "NORMAL_OVERHEAD_RESTARTED_AFTER_EXISTING_FINAL_WORKER_ARTIFACT_RECONCILIATION",
+  "observed_utc": "2026-11-14T08:23:23.965941+00:00",
+  "prior_action_id": "ecd82ab76c20493ea4db4271b738c048",
+  "reconcile_action_id": "e7d69987263749d88fbb26984a477374",
+  "recovered_attempt_id": "d76844c5-2088-4773-94da-71ca92e95026",
+  "recovered_cohort": "excluded",
+  "recovered_attempt_refunded": false,
+  "new_action_id": "1288a65a0c1440c0bd688606ced0b828",
+  "new_session_id": 28472,
+  "new_measurement_proven": false,
+  "source_changed": false,
+  "caps_changed": false,
+  "reserve_accessed": false
+}

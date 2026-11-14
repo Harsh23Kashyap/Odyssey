@@ -1,0 +1,113 @@
+{
+  "status": "READ_ONLY_EXACT_ATTEMPT_VISIBILITY",
+  "observed_utc": "2026-11-14T08:19:21.722012+00:00",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "s3": {
+    "prefix": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026",
+    "truncated": false,
+    "objects": [
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/application-completion/3e798c24-d699-4f59-99cd-954d6ce0d73a.json",
+        "bytes": 9208,
+        "etag": "\"be53d2e69d4ca214ae4dd4a925dfc83b\"",
+        "last_modified": "2026-11-14T08:03:11+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/observation.json",
+        "bytes": 158729,
+        "etag": "\"453dc93c899224d80ccc3b3bc42b1edf\"",
+        "last_modified": "2026-11-14T08:03:11+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/platform/0d265abe-3d1e-4674-b587-ed5978490d0f-3e798c24-d699-4f59-99cd-954d6ce0d73a.json",
+        "bytes": 725,
+        "etag": "\"dc29af2d8e4fec346e680fdd9317c6ca\"",
+        "last_modified": "2026-11-14T08:09:14+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/platform/59ad2170-dc7f-4973-8d5c-2d5a6fe213d5-3e798c24-d699-4f59-99cd-954d6ce0d73a.json",
+        "bytes": 846,
+        "etag": "\"efea772df919dea378f41ee95da8014f\"",
+        "last_modified": "2026-11-14T08:03:12+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/platform/6e4b48e0-2022-4485-9622-4618375581f8-3e798c24-d699-4f59-99cd-954d6ce0d73a.json",
+        "bytes": 643,
+        "etag": "\"c2f47f4b4bc250046ab96f4ab0b4340a\"",
+        "last_modified": "2026-11-14T08:02:25+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/pre-collection.json",
+        "bytes": 18113,
+        "etag": "\"0b92dbf653084879930c8f5514471901\"",
+        "last_modified": "2026-11-14T08:03:08+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/chunks.jsonl",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/collector-s3.jsonl",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/extension-artifact-acks.jsonl",
+        "bytes": 6204,
+        "etag": "\"0d294a03b58ed191a3fd59fd724e38f5\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/finalization.json",
+        "bytes": 5501,
+        "etag": "\"17c919675bc4bb6d58f6fa3d67f6f6b3\"",
+        "last_modified": "2026-11-14T08:03:09+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/helper-capture-receipt.json",
+        "bytes": 9388,
+        "etag": "\"87d1049e5c3e3ced0e88c9632e4f5330\"",
+        "last_modified": "2026-11-14T08:03:12+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/helper-trace-artifacts.json",
+        "bytes": 4752,
+        "etag": "\"be7095e648806678d924f8fef16e0a55\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/retained-chunks.jsonl",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/target-process.jsonl",
+        "bytes": 2472458,
+        "etag": "\"8fbac265e9d02b9075e0052ea3c95483\"",
+        "last_modified": "2026-11-14T08:03:12+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/trace-index.json",
+        "bytes": 9351,
+        "etag": "\"ac8a395fdd68d42716d9524a77823fa5\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      },
+      {
+        "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/trace/uploads.jsonl",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+        "last_modified": "2026-11-14T08:03:10+00:00"
+      }
+    ]
+  },
+  "cloudwatch": {
+    "exact_attempt_filter": true,
+    "events": [],
+    "next_token_present": false
+  }
+}

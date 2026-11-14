@@ -1,0 +1,14 @@
+{
+  "status": "VERIFIED_WAIT_LIVE_CONTROLLER_NO_FINAL_RESPONSE_YET",
+  "observed_utc": "2026-11-14T08:12:34.961732+00:00",
+  "action_id": "ecd82ab76c20493ea4db4271b738c048",
+  "session_id": 26069,
+  "pid": 41481,
+  "pending_attempt_ids": [
+    "d76844c5-2088-4773-94da-71ca92e95026"
+  ],
+  "request_present": true,
+  "invoke_response_present": false,
+  "query_retried": false,
+  "reserve_accessed": false
+}

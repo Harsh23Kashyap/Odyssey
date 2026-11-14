@@ -1,0 +1,32 @@
+{
+  "status": "ORIGINAL_TRANSPORT_FAILURE_PRESERVED_NOT_RETRIED",
+  "observed_utc": "2026-11-14T08:18:57.251244+00:00",
+  "action_id": "ecd82ab76c20493ea4db4271b738c048",
+  "attempt_id": "d76844c5-2088-4773-94da-71ca92e95026",
+  "files": [
+    {
+      "path": "evidence/attempts/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/request.json",
+      "bytes": 20255,
+      "sha256": "1cb9bb92fc41b909bb53ebe434848fd94b6957738a58d4fe4f3c2e2c2268214d"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/controller-error.json",
+      "bytes": 403,
+      "sha256": "ff6364f394fa36a657b53cd0b80693ea359075b11086614da22ed23f5df71d21"
+    },
+    {
+      "path": "Q/storage-headroom-restored-20261114-v1/overhead-resume-v1.log",
+      "bytes": 10900,
+      "sha256": "bde8ff6072db3825ab3eb1b4d97a15f739807e127c93a5b546de1c2465add5b9"
+    },
+    {
+      "path": "evidence/actions/ecd82ab76c20493ea4db4271b738c048/terminal.json",
+      "bytes": 21118,
+      "sha256": "57d52f032bcda74bfc17287fa08319cb8f99fd53315f225693118e013ee0913c"
+    }
+  ],
+  "invoke_response_present": false,
+  "query_retried": false,
+  "outcome_inferred": false,
+  "reserve_accessed": false
+}

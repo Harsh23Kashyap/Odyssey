@@ -1,0 +1,20 @@
+{
+  "kind": "FINAL_WORKER_ARTIFACT",
+  "attempt_id": "d76844c5-2088-4773-94da-71ca92e95026",
+  "worker_final_object_sha256": "237bdbe0abc90c57c9dcdf856c81ce35e7fed263ed1f118eda52e19c31a0b93e",
+  "bytes": 158729,
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q6-sf10-m3072-n2-off/d76844c5-2088-4773-94da-71ca92e95026/observation.json",
+  "version_id": null,
+  "etag": "\"453dc93c899224d80ccc3b3bc42b1edf\"",
+  "verified_utc": "2026-11-14T08:20:20.740844+00:00",
+  "identity_fields_verified": [
+    "attempt_id",
+    "cell_id",
+    "block",
+    "campaign_id"
+  ],
+  "original_invoke_response_reconstructed": false,
+  "query_reinvocation_authorized": false,
+  "missing_cleanup_or_roundtrip_not_promoted": true
+}

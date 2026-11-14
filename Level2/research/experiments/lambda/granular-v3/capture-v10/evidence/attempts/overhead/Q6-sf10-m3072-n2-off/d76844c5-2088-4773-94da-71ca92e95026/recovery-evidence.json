@@ -1,0 +1,8 @@
+{
+  "controller_round_trip_status": "UNKNOWN_IF_NOT_PERSISTED",
+  "final_cleanup_status": "UNKNOWN",
+  "kind": "FINAL_WORKER_ARTIFACT",
+  "proof_sha256": "5e264cb31e2b9148020382a413950b8d1fcff1cf9cf0c0870969a6525fff344d",
+  "request_sha256": "1cb9bb92fc41b909bb53ebe434848fd94b6957738a58d4fe4f3c2e2c2268214d",
+  "worker_final_object_sha256": "237bdbe0abc90c57c9dcdf856c81ce35e7fed263ed1f118eda52e19c31a0b93e"
+}

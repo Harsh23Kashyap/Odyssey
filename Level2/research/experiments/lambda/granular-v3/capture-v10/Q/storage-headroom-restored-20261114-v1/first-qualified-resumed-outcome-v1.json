@@ -1,0 +1,22 @@
+{
+  "status": "FIRST_RESUMED_OUTCOME_QUALIFIED",
+  "observed_utc": "2026-11-14T08:01:28.880167+00:00",
+  "action_id": "ecd82ab76c20493ea4db4271b738c048",
+  "attempt_id": "35e31fd4-1208-407d-916d-10b2bfb15112",
+  "cell_id": "Q6-sf10-m3072-n2-off",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_row_sha256_excluding_newline": "38bc5f7a2f0d1b8d4895b76421b3c8155c69bce101a71437c2021bc20988e95a",
+  "free_bytes": 137575251968,
+  "reserve_accessed": false
+}
