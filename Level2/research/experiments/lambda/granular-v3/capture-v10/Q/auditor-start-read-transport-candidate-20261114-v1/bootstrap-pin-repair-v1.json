@@ -1,0 +1,16 @@
+{
+  "status": "AUDITOR_BOOTSTRAP_PINS_UPDATED_PENDING_OFFICIAL_SUITE",
+  "failed_official_action": "ce875b9cdaba413aab85e76b5a33baf6",
+  "failed_suite_tests": 1005,
+  "failed_suite_errors": 11,
+  "failure": "AUDITOR_SESSION_VALIDATOR_HASH_MISMATCH",
+  "repair": "Update current-generation selector and policy exact-client SHA only",
+  "focused_bootstrap_tests": 35,
+  "focused_bootstrap_result": "PASSED",
+  "changed_pins": {
+    "python/current_generation_archive_auditor.py": "c00c3465c065648df61e337e118e4a981a4e6f1a51dcb382a1b41cb4019f638a",
+    "python/current_generation_archive_auditor_policy.json": "16604ad42ef9dd472b0d4fe2a60d491b9f1dee67650317e8d67b83a811603adb"
+  },
+  "query_invoked": false,
+  "reserve_accessed": false
+}
