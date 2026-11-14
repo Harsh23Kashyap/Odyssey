@@ -1,0 +1,111 @@
+{
+  "aws_or_lambda_called": false,
+  "findings": [
+    {
+      "blocking": false,
+      "issue": "The new pin file is named source-pins.json and will be root-approved before use, but the output field remains draft_source_pins_sha256. That will mislabel an approved receipt hash. Rename to source_pins_sha256 before the final source-pin review/freeze, or preserve the old field only as an explicitly documented compatibility alias.",
+      "location": "python/current_native_parent_reuse.py return field draft_source_pins_sha256",
+      "severity": "LOW"
+    },
+    {
+      "blocking": false,
+      "issue": "The extension timestamp is only checked as a nonempty string and schema_version uses equality rather than exact int type. The production sidecar is byte/length pinned by constants, so malformed values cannot pass without changing and re-reviewing the checker; structural ISO-8601 UTC and exact-int checks plus negative tests would improve the pure validator.",
+      "location": "validate_source_extension",
+      "severity": "INFO"
+    }
+  ],
+  "gate_published": false,
+  "limitations": [
+    "The logical future identity report is not a live current-byte/CAS audit; that remains pending safe installation.",
+    "Source pins remain DRAFT, so this is not activation-ready and confers no native proof, deployment, or campaign gate.",
+    "The original parent proof and BASE6 compatibility receipt must remain immutable."
+  ],
+  "production_modified": false,
+  "reserve_accessed": false,
+  "reviewed_utc": "2026-11-14T01:59:53.532990+00:00",
+  "reviewer": "q18_review_luna",
+  "schema_version": 1,
+  "source_and_proof_checks": {
+    "BASE6_set_and_21_member_parent_manifest_unchanged": true,
+    "actual_full_live_byte_audit_performed": false,
+    "additional_path_set_exactly_seven": true,
+    "current_activation_fails_closed_until_pins_approved": true,
+    "dispatcher_hash_matches_installed_module": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6",
+    "expected_new_path_set_exactly_four": true,
+    "extension_sidecar_pins_exact_four_paths_and_checks_parent_and_current_identity": true,
+    "logical_future_identity_has_46031_rows_vs_parent_46027": true,
+    "native_and_cargo_identity_rows_unchanged_in_logical_validation": true,
+    "new_source_pins_status": "DRAFT_SOURCE_PINS_NOT_APPROVED",
+    "parent_native_action": "349fd275a3764179a0e30133a9b5712b",
+    "parent_native_tests_fresh_in_parent_and_reused_only": 490
+  },
+  "source_artifacts": [
+    {
+      "bytes": 32554,
+      "path": "python/current_native_parent_reuse.py",
+      "sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1"
+    },
+    {
+      "bytes": 35126,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/current_native_parent_reuse.py",
+      "sha256": "a66df0a045889cad53ecec414fafb1a6fe147703a2034491e42edbea6ff1c44d"
+    },
+    {
+      "bytes": 9132,
+      "path": "tests/test_current_native_parent_reuse.py",
+      "sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1"
+    },
+    {
+      "bytes": 11387,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/tests/test_current_native_parent_reuse.py",
+      "sha256": "35a766b2e653b393ceb1dd1a3931af8186f2def019745afb286fea73a2479653"
+    },
+    {
+      "bytes": 18854,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/native_test_evidence_reuse.py",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "bytes": 1451,
+      "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/source-extension.json",
+      "sha256": "f40385ddef6434608a12957e63cb725994a495f5e24860d3e28beeb4650046c7"
+    },
+    {
+      "bytes": 1455,
+      "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/source-pins.json",
+      "sha256": "c811089972c5da12ad8854dcacc6f792d02ff7f61ae35bbff1f27c74c2e39bb3"
+    },
+    {
+      "bytes": 9859379,
+      "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/future-source-identity.json",
+      "sha256": "68596fd8fff4f304f2accb4c9abe505da4c70ffb9ce6a52629b4fb92f11eb3b8"
+    },
+    {
+      "bytes": 1349,
+      "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/logical-validation-v1.json",
+      "sha256": "685e8aec0d469d6b77eb573cf141b79478ce0895123f5ade40fe3141b70923cc"
+    },
+    {
+      "bytes": 1611,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/manifest-v2.json",
+      "sha256": "66d2c33f6ab41bd8eebc2058284150e40e539368eab8d6363aae59850c774465"
+    },
+    {
+      "bytes": 11233,
+      "path": "Q/artifact-body-read-transport-v1/combined-packet-tests-v1.log",
+      "sha256": "d6e985505fb875d1c44f257281cff15258ec2701f0e3e3ca6902497a9ec4e4ed"
+    },
+    {
+      "bytes": 9220,
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/manifest.json",
+      "sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0"
+    }
+  ],
+  "status": "INDEPENDENT_STRICT_REUSE_REVIEW_NO_SAFETY_BLOCKER",
+  "test_evidence": {
+    "independently_rerun": false,
+    "passed": 66,
+    "reported": true,
+    "scope": "50 packet tests plus 16 strict reuse tests; network/reserve denied per packet report"
+  }
+}

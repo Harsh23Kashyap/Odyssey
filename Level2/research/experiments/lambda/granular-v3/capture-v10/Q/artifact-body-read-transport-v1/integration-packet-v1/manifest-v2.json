@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-11-14T01:57:28.401768+00:00",
+  "files": [
+    {
+      "bytes": 35126,
+      "path": "python/current_native_parent_reuse.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "a66df0a045889cad53ecec414fafb1a6fe147703a2034491e42edbea6ff1c44d"
+    },
+    {
+      "bytes": 25604,
+      "path": "python/forecast.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+    },
+    {
+      "bytes": 18854,
+      "path": "python/native_test_evidence_reuse.py",
+      "role": "UNCHANGED_DISPATCH_SUPPORT",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "bytes": 60305,
+      "path": "python/remote_archive.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+    },
+    {
+      "bytes": 12780,
+      "path": "tests/test_artifact_read_retry.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
+    },
+    {
+      "bytes": 11387,
+      "path": "tests/test_current_native_parent_reuse.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "35a766b2e653b393ceb1dd1a3931af8186f2def019745afb286fea73a2479653"
+    },
+    {
+      "bytes": 6540,
+      "path": "tests/test_forecast_read_retry.py",
+      "role": "FUTURE_INTEGRATION_SOURCE",
+      "sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b"
+    }
+  ],
+  "status": "ISOLATED_EXPANDED_PACKET_NOT_INSTALLED_NOT_GATE"
+}

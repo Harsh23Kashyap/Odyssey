@@ -1,0 +1,219 @@
+{
+  "aws_or_lambda_called": false,
+  "created_utc": "2026-11-14T01:54:54.776869+00:00",
+  "critical_pitfalls": [
+    "Do not mutate native-parent-refresh-v2/manifest.json, its 21-member bundle, its BASE6 audit, or historical source pins/review.",
+    "Do not leave _audit_added_source_bytes hardcoded two-new-path set stale; four new paths must be byte-hashed and included in current row count.",
+    "Ensure exact retry extension pins pre-change hashes from parent identity and final post-change bytes; no arbitrary Python edits can fit a loose addition set.",
+    "Refresh pins only after verifier and tests stabilize; verifier hash is an external pin row, never a constant inside itself.",
+    "Do not include forecast_retry_helper.py: root selected the tested inline sensitivity function in forecast.py; it is not an active source dependency.",
+    "Official verification must run Python tests fresh; reused native test evidence is only from action 349fd and does not qualify deployment or campaign admission by itself."
+  ],
+  "current_pre_change_baseline": {
+    "current_build": {
+      "bytes": 12423,
+      "path": "evidence/build/manifest.json",
+      "sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b"
+    },
+    "current_build_verified_source_identity_sha256": "411e665201171c0e408adf8e9b15123927689d71f9ab879598ee4538da72dc00",
+    "current_freeze": {
+      "bytes": 15152846,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a"
+    },
+    "current_integration_source_pins": [
+      {
+        "bytes": 32554,
+        "path": "python/current_native_parent_reuse.py",
+        "sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1"
+      },
+      {
+        "bytes": 18854,
+        "path": "python/native_test_evidence_reuse.py",
+        "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+      },
+      {
+        "bytes": 9132,
+        "path": "tests/test_current_native_parent_reuse.py",
+        "sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1"
+      }
+    ],
+    "immutable_base6_delta_paths": [
+      "python/allocation_runtime_continuity.py",
+      "python/archive_auditor_session.py",
+      "python/campaign.py",
+      "python/current_generation_archive_auditor.py",
+      "python/current_generation_archive_auditor_policy.json",
+      "tests/test_archive_auditor_session.py"
+    ],
+    "old_root_reviewed_source_pins": {
+      "bytes": 912,
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/integration-drafts/draft-source-pins.json",
+      "sha256": "269584b3a80ed814a4763628875cb065546c90e9003c04d4a4b085663452b365"
+    }
+  },
+  "future_exact_delta": {
+    "case_specific_retry_paths": [
+      {
+        "candidate_packet": {
+          "bytes": 60305,
+          "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/remote_archive.py",
+          "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+        },
+        "parent": {
+          "bytes": 57700,
+          "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+        },
+        "path": "python/remote_archive.py"
+      },
+      {
+        "candidate_packet": {
+          "bytes": 25604,
+          "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/forecast.py",
+          "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+        },
+        "parent": {
+          "bytes": 21325,
+          "sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016"
+        },
+        "path": "python/forecast.py"
+      },
+      {
+        "candidate_packet": {
+          "bytes": 12780,
+          "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/tests/test_artifact_read_retry.py",
+          "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
+        },
+        "parent": "NEW_PATH_ABSENT_FROM_PARENT_IDENTITY",
+        "path": "tests/test_artifact_read_retry.py"
+      },
+      {
+        "candidate_packet": {
+          "bytes": 6540,
+          "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/tests/test_forecast_read_retry.py",
+          "sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b"
+        },
+        "parent": "NEW_PATH_ABSENT_FROM_PARENT_IDENTITY",
+        "path": "tests/test_forecast_read_retry.py"
+      }
+    ],
+    "current_integration3": [
+      {
+        "bytes": 32554,
+        "path": "python/current_native_parent_reuse.py",
+        "sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1"
+      },
+      {
+        "bytes": 18854,
+        "path": "python/native_test_evidence_reuse.py",
+        "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+      },
+      {
+        "bytes": 9132,
+        "path": "tests/test_current_native_parent_reuse.py",
+        "sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1"
+      }
+    ],
+    "dispatcher_policy": "Keep native_test_evidence_reuse.py at current exact hash unless a necessary minimal change is shown. Its exact poll marker still routes to the same strict verifier. Preserve the legacy branch.",
+    "immutable_base6": [
+      "python/allocation_runtime_continuity.py",
+      "python/archive_auditor_session.py",
+      "python/campaign.py",
+      "python/current_generation_archive_auditor.py",
+      "python/current_generation_archive_auditor_policy.json",
+      "tests/test_archive_auditor_session.py"
+    ],
+    "new_path_set_exactly": [
+      "python/current_native_parent_reuse.py",
+      "tests/test_current_native_parent_reuse.py",
+      "tests/test_artifact_read_retry.py",
+      "tests/test_forecast_read_retry.py"
+    ],
+    "required_checker_changes": [
+      "Keep original manifest exact_changed_paths == BASE6, unchanged.",
+      "Add a distinct, exact case retry source extension for remote_archive.py and forecast.py, each before-pinned to the verified parent identity and after-pinned to final integrated hash.",
+      "Expand only this verifier\u2019s exact changed-set union by those two named files and the two named test files; no generic controller allowlist.",
+      "Create new versioned source pins binding the current integration module/test rows and all four packet rows; added-source audit must expect exactly 4 new paths and hash them.",
+      "Update strict reuse tests to assert full 13-path set, exact parent preimages for the two modified modules, four new paths, and unchanged native/Cargo rows."
+    ],
+    "set_composition": "BASE6 + current integration 3 + two exact retry production paths + two exact new tests = 13.",
+    "total_changed_paths_from_parent": 13
+  },
+  "immutable_parent_native_proof": {
+    "fresh_native_tests_in_current_repair": false,
+    "fresh_native_tests_in_parent": 490,
+    "manifest": {
+      "bytes": 9220,
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/manifest.json",
+      "sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0"
+    },
+    "native_sources_unchanged_required": true,
+    "parent_action_id": "349fd275a3764179a0e30133a9b5712b",
+    "parent_build_sha256": "3ad413921124994af6bd093b10af533f9381ee65afbf62d3a1c88a8ea5a92d57",
+    "parent_freeze_sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0",
+    "parent_identity_sha256": "193cb3ad0ce952e48007aeef9a6ba2ccf3a4424cd696a3fdb4e41844d08a2e2f",
+    "root_review": {
+      "bytes": 1760,
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/root-integration-review-v1.json",
+      "sha256": "a45880568916cd2b9ff802adda3a04dfb068363dca0c2d42975cf379010b9632"
+    }
+  },
+  "isolated_packet": {
+    "manifest": {
+      "bytes": 1140,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/manifest.json",
+      "sha256": "0ae2bfb278c12a7b1c8fd8a0af4b1a1725782f203085914144701ecd46491904"
+    },
+    "modules_and_tests": [
+      {
+        "bytes": 60305,
+        "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/remote_archive.py",
+        "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+      },
+      {
+        "bytes": 25604,
+        "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/python/forecast.py",
+        "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+      },
+      {
+        "bytes": 12780,
+        "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/tests/test_artifact_read_retry.py",
+        "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
+      },
+      {
+        "bytes": 6540,
+        "path": "Q/artifact-body-read-transport-v1/integration-packet-v1/tests/test_forecast_read_retry.py",
+        "sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b"
+      }
+    ],
+    "modules_match_reviewed_candidates": true,
+    "network_denied": true,
+    "reported_focused_passes": 50,
+    "reserve_access_denied": true,
+    "result": {
+      "bytes": 934,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-result-v2.json",
+      "sha256": "7dd7485874f01c0e3201bc89d23b13843fd8f9bb3591fe2e75d07c2b3447eb2a"
+    },
+    "tests_log": {
+      "bytes": 8735,
+      "path": "Q/artifact-body-read-transport-v1/integration-packet-tests-v2.log",
+      "sha256": "efa194dab5469d1a56bda96b6ca91987c2a834ba64a2350727a7a776e3ec809f"
+    }
+  },
+  "no_active_source_changes": true,
+  "no_gate_or_deployment_authority": true,
+  "reserve_accessed": false,
+  "schema_version": 1,
+  "scope": "Exact refresh for the artifact-body read retry remote_archive.py + forecast.py and two meaningful test files. Preserve parent native evidence and the prior BASE6 source-binding receipt. No active source, gate, AWS or reserve access.",
+  "source_pin_and_receipt_order": [
+    "Retain v2 21-member parent manifest, bundle and root review unchanged as proof of the 349fd native result.",
+    "Finalize four packet files and strict verifier/test exact-set changes; run targeted tests and pin final byte hashes.",
+    "Create a versioned v3 source-pin and case retry-extension receipt; preserve v2 source-pin artifact. Extension states exactly remote_archive.py and forecast.py before/after rows against parent identity plus the four exact packet paths; no wildcard rows.",
+    "Root independently reviews final verifier/dispatcher/tests/packet/sidecar hashes and issues a new external source-pin review receipt; pins stay fail-closed until then. Avoid pin/review hash cycles: source-pin data references review receipt hash, while review receipt binds code rows/extension but not raw pins-file hash.",
+    "Refresh only verifier constants/pathsets and strict tests; keep parent manifest BASE6 changed_paths untouched. Run focused packet + strict reuse tests, then normal full fresh Python suite and campaign verify-local --reuse-identical-native-tests with before/after identity checks.",
+    "Require reuse receipt to identify parent action 349fd, 490 reused, and no fresh native claim. Prove Rust/Cargo/native source rows and five native artifact hashes unchanged.",
+    "Then create current source freeze/build and run applicable gates. Do not claim parent native tests fresh in this repair; no native rebuild/test is needed unless a native/Cargo row changes."
+  ],
+  "status": "FUTURE_STRICT_SOURCE_NATIVE_REUSE_REFRESH_PROPOSAL_NOT_INSTALLED"
+}

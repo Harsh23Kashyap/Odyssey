@@ -1,0 +1,38 @@
+{
+  "base_proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "parent_identity_sha256": "193cb3ad0ce952e48007aeef9a6ba2ccf3a4424cd696a3fdb4e41844d08a2e2f",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-14T01:54:43.594726+00:00",
+  "schema_version": 1,
+  "source_rows": [
+    {
+      "current_bytes": 60305,
+      "current_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+      "parent_bytes": 57700,
+      "parent_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "path": "python/remote_archive.py"
+    },
+    {
+      "current_bytes": 25604,
+      "current_sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec",
+      "parent_bytes": 21325,
+      "parent_sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016",
+      "path": "python/forecast.py"
+    },
+    {
+      "current_bytes": 12780,
+      "current_sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926",
+      "parent_bytes": null,
+      "parent_sha256": null,
+      "path": "tests/test_artifact_read_retry.py"
+    },
+    {
+      "current_bytes": 6540,
+      "current_sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b",
+      "parent_bytes": null,
+      "parent_sha256": null,
+      "path": "tests/test_forecast_read_retry.py"
+    }
+  ],
+  "status": "ROOT_REVIEWED_OBJECT_READ_SOURCE_EXTENSION"
+}

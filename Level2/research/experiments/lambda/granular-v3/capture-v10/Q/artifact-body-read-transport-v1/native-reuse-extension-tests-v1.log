@@ -1,0 +1,21 @@
+test_exact_bundle_tree_rejects_extra_member (test_current_native_parent_reuse.BoundedFilesystemEvidenceTests.test_exact_bundle_tree_rejects_extra_member) ... ok
+test_native_artifact_digest_mismatch_is_rejected (test_current_native_parent_reuse.BoundedFilesystemEvidenceTests.test_native_artifact_digest_mismatch_is_rejected) ... ok
+test_new_source_files_are_byte_hashed_after_identity_rows (test_current_native_parent_reuse.BoundedFilesystemEvidenceTests.test_new_source_files_are_byte_hashed_after_identity_rows) ... ok
+test_parent_directory_symlink_is_rejected (test_current_native_parent_reuse.BoundedFilesystemEvidenceTests.test_parent_directory_symlink_is_rejected) ... ok
+test_exact_poll_marker_dispatches_to_new_verifier (test_current_native_parent_reuse.DispatchTests.test_exact_poll_marker_dispatches_to_new_verifier) ... ok
+test_nonmatching_marker_preserves_legacy_path (test_current_native_parent_reuse.DispatchTests.test_nonmatching_marker_preserves_legacy_path) ... ok
+test_target_marker_failure_is_not_caught_or_fallen_back (test_current_native_parent_reuse.DispatchTests.test_target_marker_failure_is_not_caught_or_fallen_back) ... ok
+test_four_exact_extension_rows_match_both_identities (test_current_native_parent_reuse.ExactExtensionTests.test_four_exact_extension_rows_match_both_identities) ... ok
+test_unrelated_extension_path_is_rejected (test_current_native_parent_reuse.ExactExtensionTests.test_unrelated_extension_path_is_rejected) ... ok
+test_wrong_candidate_binding_is_rejected (test_current_native_parent_reuse.ExactExtensionTests.test_wrong_candidate_binding_is_rejected) ... ok
+test_wrong_parent_source_binding_is_rejected (test_current_native_parent_reuse.ExactExtensionTests.test_wrong_parent_source_binding_is_rejected) ... ok
+test_duplicate_identity_path_is_rejected (test_current_native_parent_reuse.ExactSourceDeltaTests.test_duplicate_identity_path_is_rejected) ... ok
+test_exact_thirteen_reviewed_source_changes_pass (test_current_native_parent_reuse.ExactSourceDeltaTests.test_exact_thirteen_reviewed_source_changes_pass) ... ok
+test_incorrect_repair_pin_is_rejected (test_current_native_parent_reuse.ExactSourceDeltaTests.test_incorrect_repair_pin_is_rejected) ... ok
+test_missing_additional_pin_is_rejected (test_current_native_parent_reuse.ExactSourceDeltaTests.test_missing_additional_pin_is_rejected) ... ok
+test_unexpected_cargo_change_is_rejected (test_current_native_parent_reuse.ExactSourceDeltaTests.test_unexpected_cargo_change_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.007s
+
+OK

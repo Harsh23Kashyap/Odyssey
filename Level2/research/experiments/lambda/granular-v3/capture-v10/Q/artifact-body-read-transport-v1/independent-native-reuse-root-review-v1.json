@@ -1,0 +1,13 @@
+{
+  "all_reviewed_artifacts_root_rehashed": true,
+  "fixes_pending": [
+    "receipt field naming",
+    "exact-int schema and ISO UTC review time validation"
+  ],
+  "observed_utc": "2026-11-14T02:01:08.796350+00:00",
+  "production_modified": false,
+  "reserve_accessed": false,
+  "review_sha256": "afdd386bf55963f3b5b79c17ac9527d0be89793f95ce3a3211ef28d6f57d4256",
+  "source_pins": "DRAFT_NOT_APPROVED",
+  "status": "SOURCE_REVIEW_ACCEPTED_NONBLOCKING_FIXES_PENDING_NOT_GATE"
+}
