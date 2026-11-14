@@ -1,0 +1,23 @@
+{
+  "status": "FIRST_POST_HEADROOM_RECOVERY_OUTCOME_QUALIFIED",
+  "observed_utc": "2026-11-14T03:17:16.093958+00:00",
+  "action_id": "8b18a44bc8ba4d3b8d53473795b4a6b1",
+  "attempt_id": "00176c40-b4f9-4541-83d9-b3c51e9505d1",
+  "cell_id": "Q3-sf5-m3072-n2-off",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_ledger_row_sha256_excluding_newline": "7de151a8d9a5f4c14d7f865bc25b1269defe083d4c537dc6f45998a3c7f84bfa",
+  "reserve_accessed": false,
+  "caps_changed": false,
+  "query_retried": false
+}

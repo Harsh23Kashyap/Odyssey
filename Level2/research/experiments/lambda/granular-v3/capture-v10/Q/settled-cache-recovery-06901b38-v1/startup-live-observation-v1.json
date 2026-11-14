@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED_WAIT_NORMAL_STARTUP",
+  "observed_utc": "2026-11-14T03:13:08.821672+00:00",
+  "action_id": "8b18a44bc8ba4d3b8d53473795b4a6b1",
+  "session_id": 21591,
+  "pid": 21724,
+  "terminal_exists": false,
+  "free_bytes": 51636711424,
+  "no_relaunch_performed": true,
+  "reserve_accessed": false
+}

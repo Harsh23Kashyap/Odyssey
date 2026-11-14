@@ -1,0 +1,20 @@
+{
+  "status": "NORMAL_ADMISSION_REACHED_FIRST_NEW_DISPATCH",
+  "observed_utc": "2026-11-14T03:16:14.407618+00:00",
+  "action_id": "8b18a44bc8ba4d3b8d53473795b4a6b1",
+  "session_id": 21591,
+  "pid": 21724,
+  "dispatch": {
+    "attempt_id": "00176c40-b4f9-4541-83d9-b3c51e9505d1",
+    "benchmark_eligible": null,
+    "cell_id": "Q3-sf5-m3072-n2-off",
+    "cohort": null,
+    "raw_record_sha256_excluding_newline": "d0b19e2434a90d0085cfd5cf4e9afcf98d59d74f9519e415143f27ad69e68fc6",
+    "record_type": "DISPATCH",
+    "trace_complete": null
+  },
+  "outcome_pending": true,
+  "reserve_accessed": false,
+  "caps_changed": false,
+  "original_settled_attempts_retried": false
+}
