@@ -1,0 +1,151 @@
+{
+  "baseline_bytes": 621518767,
+  "baseline_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+  "cell_completion_claim": false,
+  "cohort_counts": {
+    "conditioning": 2,
+    "retained": 2
+  },
+  "controller_action": "5050077e43db428abfad534a53dc3424",
+  "controller_pid": 4810,
+  "controller_session": 41727,
+  "full_campaign_complete": false,
+  "new_dispatches": 5,
+  "new_outcomes": 4,
+  "observed_utc": "2026-11-14T00:56:29.187976+00:00",
+  "pending_attempt_ids": [
+    "692c997b-531a-4a86-8e40-36d6a7ea51e3"
+  ],
+  "read_through_offset": 623416333,
+  "reserve_accessed": false,
+  "rows": [
+    {
+      "attempt_id": "4e555423-31f5-4030-95fc-7e456e89f3d1",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "raw_row_sha256_excluding_newline": "993bc53e2cf9bec4a7b6d413102cdd8d5f409b4490a836aaa987b100d2178196",
+      "record_type": "DISPATCH",
+      "row_end_offset": 621519559,
+      "row_start_offset": 621518767
+    },
+    {
+      "attempt_id": "4e555423-31f5-4030-95fc-7e456e89f3d1",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "conditioning",
+      "process_uuid": "8f49e955-c4ed-4769-a385-caab478690e9",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "raw_row_sha256_excluding_newline": "d3e519fe4c8c65623b1ddbb1429379f9cb4756d915d9218153953b1ea51cbf68",
+      "record_type": "OUTCOME",
+      "row_end_offset": 621993111,
+      "row_start_offset": 621519559
+    },
+    {
+      "attempt_id": "8ab278bd-c0e8-4365-85f0-b0821fbd7390",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "raw_row_sha256_excluding_newline": "a23972fed9d0297dc56a144c44d133fadc0d9e77f8d93cf1dccde890b94d76cb",
+      "record_type": "DISPATCH",
+      "row_end_offset": 621993903,
+      "row_start_offset": 621993111
+    },
+    {
+      "attempt_id": "8ab278bd-c0e8-4365-85f0-b0821fbd7390",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "conditioning",
+      "process_uuid": "8f49e955-c4ed-4769-a385-caab478690e9",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "raw_row_sha256_excluding_newline": "e0ab770b5b2609b7b661da4dcb56f8797cfaacfd2413088686539c3224f7231b",
+      "record_type": "OUTCOME",
+      "row_end_offset": 622467584,
+      "row_start_offset": 621993903
+    },
+    {
+      "attempt_id": "ee3d3f6d-d4f4-4e29-89a5-e825ccbb382f",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "raw_row_sha256_excluding_newline": "5eb0b4a221a0502511c6450a6a96e5d9d016488724f377538f60e2ae5e4567b3",
+      "record_type": "DISPATCH",
+      "row_end_offset": 622468376,
+      "row_start_offset": 622467584
+    },
+    {
+      "attempt_id": "ee3d3f6d-d4f4-4e29-89a5-e825ccbb382f",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "retained",
+      "process_uuid": "8f49e955-c4ed-4769-a385-caab478690e9",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "raw_row_sha256_excluding_newline": "63dd27b2b8761c37ac4a28aeff8b90ef8a0bf375ce7e3a6d9f2e79c6329ecedf",
+      "record_type": "OUTCOME",
+      "row_end_offset": 622942206,
+      "row_start_offset": 622468376
+    },
+    {
+      "attempt_id": "5fb7f4d1-caf3-4600-9222-787dd609cbbc",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "raw_row_sha256_excluding_newline": "9267b767232f77950c84233755b6eced63b15d38a6a66b9c940e19cf8581a6c2",
+      "record_type": "DISPATCH",
+      "row_end_offset": 622942998,
+      "row_start_offset": 622942206
+    },
+    {
+      "attempt_id": "5fb7f4d1-caf3-4600-9222-787dd609cbbc",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "cohort": "retained",
+      "process_uuid": "8f49e955-c4ed-4769-a385-caab478690e9",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      },
+      "raw_row_sha256_excluding_newline": "e0dcc85842f5980ff8b9c6881d96439c67e84d140546b776e4aa8e1aaea9f4be",
+      "record_type": "OUTCOME",
+      "row_end_offset": 623415541,
+      "row_start_offset": 622942998
+    },
+    {
+      "attempt_id": "692c997b-531a-4a86-8e40-36d6a7ea51e3",
+      "cell_id": "Q18-sf1-m1769-n1-on",
+      "raw_row_sha256_excluding_newline": "a970e3cb6b05df536f0c409b55ffacd679460660eddb9221f38d002ff94aa265",
+      "record_type": "DISPATCH",
+      "row_end_offset": 623416333,
+      "row_start_offset": 623415541
+    }
+  ],
+  "status": "LIVE_POST_REPAIR_COHORT_PROGRESS_ALL_CURRENT_OUTCOMES_QUALIFIED",
+  "worker_process_uuids": [
+    "8f49e955-c4ed-4769-a385-caab478690e9"
+  ]
+}

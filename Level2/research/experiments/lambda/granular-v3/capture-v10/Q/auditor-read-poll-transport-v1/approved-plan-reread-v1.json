@@ -1,0 +1,67 @@
+{
+  "budget_authority_note": "The plan contains historical base allocations and an initial readiness amendment; later explicit owner approvals and the current frozen runbook remain authoritative. This reread resets no cap or charge.",
+  "bytes": 54723,
+  "coverage_note": "Complete text read across the qualification continuation and this continuation; overlapping boundaries retained.",
+  "coverage_ranges": [
+    [
+      1,
+      180
+    ],
+    [
+      180,
+      400
+    ],
+    [
+      401,
+      670
+    ],
+    [
+      671,
+      990
+    ],
+    [
+      991,
+      1073
+    ],
+    [
+      1074,
+      1175
+    ],
+    [
+      1175,
+      1179
+    ]
+  ],
+  "full_remaining_execution_scope": [
+    "Finish matched on/off qualification with disclosed Q18 control gap",
+    "Instrumentation admission",
+    "124 measured auxiliary cells",
+    "160-cell discovery block",
+    "Grouped/nested model selection, coefficient and prediction freeze",
+    "160-cell current confirmation",
+    "160-cell reserve capture through integrity-only contract, never inspect/unseal reserve",
+    "Complete remote archive closure audit",
+    "Real network-disabled numerical replay and refit",
+    "Final scientific report, worked prediction and complete journal",
+    "Exact phase-owned resource cleanup only after archive verification"
+  ],
+  "gmail_check": {
+    "connected_account": "harshk@neatlogs.com",
+    "matching_message_ids": [],
+    "queries": [
+      "in:anywhere (\"Shyam Jesalpura\" OR \"Boris Grot\") (Lambda OR DataFusion OR Edinburgh)",
+      "in:anywhere (from:(jesalpura) OR to:(jesalpura) OR from:(boris.grot) OR to:(boris.grot))",
+      "in:anywhere (from:(ed.ac.uk) OR to:(ed.ac.uk)) (DataFusion OR Lambda OR Shyam OR Boris)"
+    ],
+    "scope": "No claim of complete original mentor correspondence review; no mail changes or communications performed."
+  },
+  "line_count": 1179,
+  "linked_external_documents_read_in_this_pass": false,
+  "original_mail_chain_read_in_this_pass": false,
+  "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+  "read_utc": "2026-11-14T00:45:47.980624+00:00",
+  "reserve_accessed": false,
+  "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+  "source_or_gate_changes": false,
+  "status": "APPROVED_PLAN_TEXT_REREAD_COMPLETE_SCOPE_UNCHANGED"
+}

@@ -1,0 +1,26 @@
+{
+  "attempt_id": "4e555423-31f5-4030-95fc-7e456e89f3d1",
+  "campaign_action": "5050077e43db428abfad534a53dc3424",
+  "cell_completion_claim": false,
+  "cell_id": "Q18-sf1-m1769-n1-on",
+  "cohort": "conditioning",
+  "full_campaign_completion_claim": false,
+  "qualification": {
+    "archive_complete": true,
+    "benchmark_eligible": true,
+    "cleanup_success": true,
+    "collector_s3_capture_complete": true,
+    "identity_complete": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "query_correct": true,
+    "trace_complete": true
+  },
+  "raw_row_sha256_excluding_newline": "d3e519fe4c8c65623b1ddbb1429379f9cb4756d915d9218153953b1ea51cbf68",
+  "reserve_accessed": false,
+  "row_end_offset": 621993111,
+  "row_start_offset": 621519559,
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "status": "FIRST_POST_REPAIR_CLOUD_OBSERVATION_QUALIFIED_CONDITIONING_NOT_RETAINED",
+  "verified_utc": "2026-11-14T00:53:25.200810+00:00"
+}

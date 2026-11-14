@@ -1,0 +1,115 @@
+{
+  "all_queries_settled": false,
+  "aws_identity": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "login_required": false,
+    "verified": true
+  },
+  "build_action": "8cf23adb38ed4d0a9d3dfdd1a26a9c35",
+  "build_manifest_sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b",
+  "build_status": "BUILT_NOT_DEPLOYED",
+  "capture_action": "5050077e43db428abfad534a53dc3424",
+  "capture_log": "Q/auditor-read-poll-transport-v1/overhead-after-transport-repair-v1.log",
+  "capture_pid": 4810,
+  "capture_running": true,
+  "capture_session": 41727,
+  "combined_controller_review_sha256": "bf5910d156989ad7f9e3debbc2a4ceb8fcdce3db4adb29fec4fa9489d3c2662f",
+  "combined_patch_paths": 31,
+  "completed_post_repair_cells": [
+    "Q18-sf1-m1769-n1-on"
+  ],
+  "current_pair_gate_count": 7,
+  "current_prefix_cohorts": {
+    "Q18-sf1-m1769-n1-on": {
+      "conditioning": 2,
+      "retained": 3
+    },
+    "Q9-sf2-m1769-n2-off": {
+      "conditioning": 2,
+      "retained": 1
+    }
+  },
+  "current_source_rows_audited": 46029,
+  "deploy_action": "ac382c86e8bc4f49aebb1ac440544195",
+  "first_qualified_post_repair_attempt": "4e555423-31f5-4030-95fc-7e456e89f3d1",
+  "forecast_action": "0599965295a248428fa33533ce725349",
+  "freeze_action": "733535342709484d8844b77e89c4f46c",
+  "freeze_sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+  "fresh_python_tests": 971,
+  "full_plan_complete": false,
+  "gate_receipts": {
+    "calibration": {
+      "action_id": "e6bf8008d54f469f8d8d9eb493d0b589",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "ebd1e0adcfd30b4d6bde6cb31fdfc46b8813dfacc3d62e7c4fab2c53e40bfaf2"
+    },
+    "faults": {
+      "action_id": "e5a530ae95954b638c32b8a4f9a574de",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "3765c42d457f752e0f4e6fb53d17dcf277fa163165a38f4dff839343ade93ad6"
+    },
+    "platform-calibration": {
+      "action_id": "960a91dab41b42b0a67e55bcfa958327",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "634a9b724701dc81e8cf351c886b12b6f8f3b4532c51f2ffc061b3828db22fa4"
+    },
+    "platform-faults": {
+      "action_id": "92d6fa9a70074a9baf508c17bb228457",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "cf98d994bb516467b27d203dd90357e190b24748930ba6581d741b27f926bfab"
+    },
+    "platform-readiness": {
+      "action_id": "eb83edaae78c457db72c3fed68325cb9",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "46bfbf1383d724bd5d22f15fe477e8f379b2c0e7cf9d88cbdf06e7b7bcdfd81f"
+    },
+    "readiness": {
+      "action_id": "8bf72bf9f245439e801cde7846cb1e91",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "bd3612271ddcd9be50679cac620374513c6f34f0ecb7e00320848637061d926f"
+    },
+    "stress": {
+      "action_id": "cdec850151cf486fb7944a984b5c89d7",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "08ba4184303a47adcc330218fa12cd74c8040e53867b5ace6943546c6d38ac9f"
+    }
+  },
+  "input_heads_action": "139823af7a52492193dbbf8043d59eaf",
+  "input_heads_scope": "Archived locator evidence revalidated; no fresh remote HEAD observation claimed",
+  "ledger_before_capture": {
+    "bytes": 621518767,
+    "sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440"
+  },
+  "main_scientific_campaign_admission": false,
+  "native_tests_fresh": false,
+  "native_tests_reused_from_parent": 490,
+  "new_cohort_counts": {
+    "conditioning": 2,
+    "retained": 2
+  },
+  "new_dispatches_observed": 9,
+  "new_outcomes_observed": 8,
+  "next_steps": [
+    "Follow live overhead action; do not restart on observation timeout",
+    "Observe new suffix with observe_overhead_suffix.py",
+    "Preserve and independently review any new failure under existing limits; no automatic future exception",
+    "Complete overhead, auxiliary measurement, discovery/model freeze, confirmation, integrity-only reserve capture, archive/replay/report/cleanup gates"
+  ],
+  "nine_review_bindings_published": true,
+  "overhead_admission_checks_in_progress": false,
+  "overhead_entrypoint_is_normal_gated_runbook": true,
+  "parent_source_rows_audited": 46027,
+  "pending_attempt_ids": [
+    "c8f17007-e0c6-45be-9776-9af3cc544f1c"
+  ],
+  "query_invoked": false,
+  "recent_patch_paths": 9,
+  "refresh_exit_code": 0,
+  "refresh_session": 32557,
+  "reserve_accessed": false,
+  "review_binding_action": "691025a7c9024180b2bed9ae0b9c8af2",
+  "status": "OVERHEAD_FIRST_POST_REPAIR_CELL_COMPLETE_AND_NEXT_CELL_LIVE",
+  "updated_utc": "2026-11-14T01:02:19.164148+00:00",
+  "verify_local_action": "270d8d013cf34902a640e5cb700efaf4"
+}
