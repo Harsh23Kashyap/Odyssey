@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59",
+  "change": "Use existing deadline-bounded three-read transport retry wrapper for START.json polling.",
+  "created_utc": "2026-11-14T15:24:05.166185+00:00",
+  "evidence_attempts": [
+    "846d2a36-2c4d-4d33-846e-bae214593b4e",
+    "37a4be88-1a8d-4d58-b647-5662e1b245e5"
+  ],
+  "installed": false,
+  "live_source_modified": false,
+  "qualification": "Python compilation only; integration tests and normal frozen-source admission still required.",
+  "reserve_accessed": false,
+  "scope": "Read-only GET only; no Lambda invocation retry, no budget or scientific-coverage change.",
+  "source_path": "python/archive_auditor_session.py",
+  "source_sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+  "status": "UNINSTALLED_START_READ_TRANSPORT_CANDIDATE"
+}

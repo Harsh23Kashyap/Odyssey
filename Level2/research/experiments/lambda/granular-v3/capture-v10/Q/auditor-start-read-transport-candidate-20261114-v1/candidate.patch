@@ -1,0 +1,11 @@
+--- a/python/archive_auditor_session.py
++++ b/python/archive_auditor_session.py
+@@ -974,7 +974,7 @@
+         deadline = self.clock() + self.timeout
+         start_key = self._keys(sid) + "/START.json"
+         while self.clock() < deadline:
+-            start = self._get_json(start_key, allow_missing=True, max_bytes=64 * 1024)
++            start = self._get_poll_json(start_key, deadline=deadline, allow_missing=True, max_bytes=64 * 1024)
+             if start is not None:
+                 if (start.get("session_id") != sid
+                         or start.get("session_source_sha256") != self.binding["session_runtime_source_sha256"]
