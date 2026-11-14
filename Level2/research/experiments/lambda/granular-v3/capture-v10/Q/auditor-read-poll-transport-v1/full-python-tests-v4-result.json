@@ -1,0 +1,30 @@
+{
+  "command": [
+    "sandbox-exec",
+    "-f",
+    "Q/settled-memory-failure-ee118de1-v1/verification-sandbox.sb",
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_utc": "2026-11-14T00:08:06.382244+00:00",
+  "duration_seconds": 151.11,
+  "exit_code": 0,
+  "log": {
+    "bytes": 164069,
+    "path": "Q/auditor-read-poll-transport-v1/full-python-tests-v4.log",
+    "sha256": "231e8869476fcd8901e717adf2a008f3cd6c9fb0948d1c93ab361a3e75921a49"
+  },
+  "native_tests_executed": false,
+  "production_native_reuse_integration_pending": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "source_commit": "9263d812c",
+  "source_delta_paths_vs_parent": 6,
+  "status": "FULL_PYTHON_REGRESSION_PASS_NOT_CANONICAL_VERIFY_LOCAL_GATE",
+  "tests": 959
+}
