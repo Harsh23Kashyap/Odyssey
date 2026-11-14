@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "tests": 1001,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 186.1540160000004,
+  "candidate_sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59",
+  "candidate_injected_as_module": true,
+  "live_source_modified": false,
+  "reserve_accessed": false,
+  "limitation": "Candidate injected in parent Python test process; subprocess tests may load unchanged live source. Not official frozen-source admission."
+}

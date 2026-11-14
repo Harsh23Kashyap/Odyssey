@@ -8,7 +8,7 @@
   ],
   "installed": false,
   "live_source_modified": false,
-  "qualification": "34 existing auditor tests and 3 focused START transport tests passed offline against candidate; normal frozen-source admission still required.",
+  "qualification": "1001 Python suite tests plus 3 focused START transport tests passed offline with candidate module injected. Live files unchanged; subprocesses may load original source. Official source freeze, qualification and admission still required.",
   "reserve_accessed": false,
   "scope": "Read-only GET only; no Lambda invocation retry, no budget or scientific-coverage change.",
   "source_path": "python/archive_auditor_session.py",
