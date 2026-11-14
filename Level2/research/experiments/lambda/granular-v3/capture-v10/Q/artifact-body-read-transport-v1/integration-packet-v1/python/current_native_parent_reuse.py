@@ -220,8 +220,13 @@ def validate_source_delta(parent_identity: dict, current_identity: dict,
 def validate_source_extension(data, parent_identity, current_identity):
     """Validate the four exact reviewed extension rows against both identities."""
     _need(isinstance(data, dict) and set(data) == {"schema_version", "status", "reviewed_by", "reviewed_utc", "parent_identity_sha256", "base_proof_manifest_sha256", "source_rows"}, "EXTENSION_SCHEMA")
-    _need(data["schema_version"] == 1 and data["status"] == "ROOT_REVIEWED_OBJECT_READ_SOURCE_EXTENSION" and data["parent_identity_sha256"] == PARENT_IDENTITY_SHA256 and data["base_proof_manifest_sha256"] == PROOF_MANIFEST_SHA256, "EXTENSION_PARENT_BINDING")
-    _need(isinstance(data["reviewed_by"], str) and data["reviewed_by"].strip() and isinstance(data["reviewed_utc"], str), "EXTENSION_REVIEW")
+    _need(type(data["schema_version"]) is int and data["schema_version"] == 1 and data["status"] == "ROOT_REVIEWED_OBJECT_READ_SOURCE_EXTENSION" and data["parent_identity_sha256"] == PARENT_IDENTITY_SHA256 and data["base_proof_manifest_sha256"] == PROOF_MANIFEST_SHA256, "EXTENSION_PARENT_BINDING")
+    try:
+        reviewed_dt = datetime.fromisoformat(data["reviewed_utc"]) if isinstance(data["reviewed_utc"], str) else None
+    except ValueError:
+        reviewed_dt = None
+    _need(isinstance(data["reviewed_by"], str) and data["reviewed_by"].strip()
+          and reviewed_dt is not None and reviewed_dt.utcoffset() == timezone.utc.utcoffset(None), "EXTENSION_REVIEW")
     rows = data["source_rows"]
     _need(isinstance(rows, list) and len(rows) == 4, "EXTENSION_ROWS")
     old, new = _identity_rows(parent_identity), _identity_rows(current_identity)
@@ -585,7 +590,7 @@ def verify(root: Path, current_identity: dict, output_path: Path | None = None) 
         "parent_source_freeze_sha256": PARENT_FREEZE_SHA256,
         "parent_build_manifest_sha256": PARENT_BUILD_SHA256,
         "parent_proof_manifest_sha256": PROOF_MANIFEST_SHA256,
-        "draft_source_pins_sha256": source_pins_sha256,
+        "source_pins_sha256": source_pins_sha256,
         "native_hashes": native_hashes,
         "steps": steps,
         "fresh_native_tests_executed": False,

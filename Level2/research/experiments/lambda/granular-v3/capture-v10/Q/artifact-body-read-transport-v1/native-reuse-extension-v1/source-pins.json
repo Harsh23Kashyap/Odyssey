@@ -1,9 +1,9 @@
 {
   "additional_source_files": [
     {
-      "bytes": 35126,
+      "bytes": 35393,
       "path": "python/current_native_parent_reuse.py",
-      "sha256": "a66df0a045889cad53ecec414fafb1a6fe147703a2034491e42edbea6ff1c44d"
+      "sha256": "7d872a657facc308384e31172d021e87b648f1f21b0de137a0c1ce619acd97c7"
     },
     {
       "bytes": 25604,
@@ -26,9 +26,9 @@
       "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
     },
     {
-      "bytes": 11387,
+      "bytes": 12387,
       "path": "tests/test_current_native_parent_reuse.py",
-      "sha256": "35a766b2e653b393ceb1dd1a3931af8186f2def019745afb286fea73a2479653"
+      "sha256": "06cac2d9774ee8219be99bab89756edb3f1b938bf05796024c3f144475351d11"
     },
     {
       "bytes": 6540,
@@ -37,9 +37,9 @@
     }
   ],
   "proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
-  "review_receipt_sha256": null,
-  "reviewed_by": null,
-  "reviewed_utc": null,
+  "review_receipt_sha256": "d90817c6bb1f10c2c9da488d13c5b25459b02b9ecda63b2776b067ca595eaeab",
+  "reviewed_by": "root",
+  "reviewed_utc": "2026-11-14T02:02:32.317972+00:00",
   "schema_version": 1,
-  "status": "DRAFT_SOURCE_PINS_NOT_APPROVED"
+  "status": "ROOT_REVIEWED_NATIVE_PARENT_REUSE_SOURCE_PINS"
 }

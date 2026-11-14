@@ -1,0 +1,55 @@
+{
+  "additional_source_files": [
+    {
+      "bytes": 35393,
+      "path": "python/current_native_parent_reuse.py",
+      "sha256": "7d872a657facc308384e31172d021e87b648f1f21b0de137a0c1ce619acd97c7"
+    },
+    {
+      "bytes": 25604,
+      "path": "python/forecast.py",
+      "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+    },
+    {
+      "bytes": 18854,
+      "path": "python/native_test_evidence_reuse.py",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "bytes": 60305,
+      "path": "python/remote_archive.py",
+      "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+    },
+    {
+      "bytes": 12780,
+      "path": "tests/test_artifact_read_retry.py",
+      "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
+    },
+    {
+      "bytes": 12387,
+      "path": "tests/test_current_native_parent_reuse.py",
+      "sha256": "06cac2d9774ee8219be99bab89756edb3f1b938bf05796024c3f144475351d11"
+    },
+    {
+      "bytes": 6540,
+      "path": "tests/test_forecast_read_retry.py",
+      "sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b"
+    }
+  ],
+  "combined_tests_passed": 68,
+  "full_current_byte_audit": "PENDING_SAFE_INSTALLATION",
+  "gate_or_deployment_approved": false,
+  "independent_review_sha256": "afdd386bf55963f3b5b79c17ac9527d0be89793f95ce3a3211ef28d6f57d4256",
+  "native_execution_claim": "490_FRESH_IN_PARENT_ONLY_NOT_RUN_HERE",
+  "parent_proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "production_modified": false,
+  "reserve_accessed": false,
+  "reviewed_by": "root",
+  "reviewed_pre_hardening_commit": "8ed055f1b",
+  "reviewed_utc": "2026-11-14T02:02:32.317972+00:00",
+  "root_hardening_scope": "Only validate_source_extension exact-int/ISO UTC checks and receipt field rename; other checker AST identical. Two negative tests added.",
+  "schema_version": 1,
+  "source_extension_sha256": "f40385ddef6434608a12957e63cb725994a495f5e24860d3e28beeb4650046c7",
+  "status": "ROOT_REVIEWED_NATIVE_PARENT_REUSE_SOURCE_PINS",
+  "test_log_sha256": "8d39f1d094ddb1dd9e9890f138709f47e6a56c8e3762d430a4e6afc0c3b6a7f3"
+}

@@ -130,6 +130,23 @@ class ExactExtensionTests(unittest.TestCase):
             current_reuse.validate_source_extension(data, parent, current)
 
 
+    def test_boolean_float_or_string_schema_is_rejected(self):
+        parent, current, _ = _valid_pair()
+        for value in (True, 1.0, "1"):
+            with self.subTest(value=value):
+                data = _extension_fixture(parent, current); data["schema_version"] = value
+                with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_PARENT_BINDING"):
+                    current_reuse.validate_source_extension(data, parent, current)
+
+    def test_review_timestamp_must_be_valid_timezone_aware_utc(self):
+        parent, current, _ = _valid_pair()
+        for value in (None, 42, "not-a-date", "2026-11-14T12:00:00", "2026-11-14T12:00:00+05:30"):
+            with self.subTest(value=value):
+                data = _extension_fixture(parent, current); data["reviewed_utc"] = value
+                with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_REVIEW"):
+                    current_reuse.validate_source_extension(data, parent, current)
+
+
 class BoundedFilesystemEvidenceTests(unittest.TestCase):
     def test_parent_directory_symlink_is_rejected(self):
         with tempfile.TemporaryDirectory(prefix="parent-link-", dir=DRAFT_DIR) as tmp:

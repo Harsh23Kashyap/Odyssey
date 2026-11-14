@@ -1,0 +1,33 @@
+{
+  "approved_pin_parser_passed": true,
+  "combined_tests_passed": 68,
+  "delta": {
+    "artifact_count": 46031,
+    "changed_paths": [
+      "python/allocation_runtime_continuity.py",
+      "python/archive_auditor_session.py",
+      "python/campaign.py",
+      "python/current_generation_archive_auditor.py",
+      "python/current_generation_archive_auditor_policy.json",
+      "python/current_native_parent_reuse.py",
+      "python/forecast.py",
+      "python/native_test_evidence_reuse.py",
+      "python/remote_archive.py",
+      "tests/test_archive_auditor_session.py",
+      "tests/test_artifact_read_retry.py",
+      "tests/test_current_native_parent_reuse.py",
+      "tests/test_forecast_read_retry.py"
+    ],
+    "native_and_cargo_sources_unchanged": true,
+    "parent_artifact_count": 46027
+  },
+  "full_current_byte_audit": "PENDING_SAFE_INSTALLATION",
+  "future_identity_sha256": "99b8fc5340832519efe770d37e1c65abbd9d1b891c04a2e3c6acdcd5466535ba",
+  "observed_utc": "2026-11-14T02:02:32.317972+00:00",
+  "production_modified": false,
+  "reserve_accessed": false,
+  "review_receipt_sha256": "d90817c6bb1f10c2c9da488d13c5b25459b02b9ecda63b2776b067ca595eaeab",
+  "sidecar_sha_length_verified": true,
+  "source_pins_sha256": "c93a3690464173b872fc5f4e5810e8fee5d861497478e95b1902f0952dbd9a84",
+  "status": "APPROVED_EXACT_CASE_SOURCE_PINS_NOT_INSTALLED_NOT_GATE"
+}
