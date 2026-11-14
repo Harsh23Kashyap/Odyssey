@@ -633986,3 +633986,10 @@ The same live controller advanced to Q9/SF2/3,072 MB/N1/tracing-on, attempt `d21
 The normal classifier confirms Q9/SF2/3,072 MB/N1/tracing-on COMPLETE and FEASIBLE_COMPLETE with three retained measurements from six charged attempts. All six new outcomes are benchmark eligible, three conditioning and three retained, with no explicit failure outcomes. The diagnostic default UNKNOWN counter is not a count of explicit failures. Exact ledger bindings and normal classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/twenty-first-complete-post-repair-cell-v1.json`. Full-grid and full-project completion remain unclaimed.
 
 The same live controller advanced to Q6/SF1/10,240 MB/N1/tracing-off; its first attempt `483752b6-4955-4aa3-aaa3-6b2c6951e434` settled as qualified conditioning. No cap, source, prior charge or reserve change occurred.
+
+
+### 2026-11-14 09:58 UTC — Q6 SF1 10240 MB control cohort complete
+
+Normal classifier verification confirms Q6/SF1/10,240 MB/N1/tracing-off COMPLETE and FEASIBLE_COMPLETE, with three retained measurements and five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN category counter is not an explicit failure count. Exact ledger bindings and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/twenty-second-complete-post-repair-cell-v1.json`. This is partial campaign progress, not whole-grid or whole-project completion.
+
+The same live controller advanced to Q18/SF10/10,240 MB/N1/tracing-off, attempt `c12c529f-f39e-40d5-a5cb-24170e4e098a`. Caps, prior charges, source and reserve restrictions remain unchanged.
