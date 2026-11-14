@@ -1,0 +1,25 @@
+{
+  "action_id": "8f3335cfc4224527b5b0d2e9b0a40562",
+  "all_outcomes_qualified": true,
+  "benchmark_eligible_outcomes": 19,
+  "bytes": 4818612,
+  "closed_full_prefix_sha256": "5ce81cce5351bdc677849eeb213a0bae988cb6e125b368c25ccb21fb9678aa68",
+  "dispatches": 19,
+  "end_offset": 712574419,
+  "live_ledger_mutated": false,
+  "outcome_cohort_counts": {
+    "conditioning": 10,
+    "retained": 9
+  },
+  "outcomes": 19,
+  "payload_path": "Q/artifact-body-read-transport-v1/closed-suffix-after-approved-q6-extension.jsonl",
+  "preceding_archive_action": "a874d9b270aa45e39a4fe3bc01e8e7ca",
+  "preceding_prefix_sha256": "b9de1a4ea6d9df220b0906b13eebce187dd6482c49753d99965907f35185a61f",
+  "preceding_source_proof_path": "Q/artifact-body-read-transport-v1/closed-suffix-through-thirty-second-cohort-source-proof-v1.json",
+  "preceding_source_proof_sha256": "6a5b0c75634bdde8c3f0b914e20755fd2442376e053343c410c03f06f06082e4",
+  "reserve_accessed": false,
+  "sha256": "687e8797ddf1ed0dece02d04b0b19362061bf0a4ebd33b7bc636b85717892a7c",
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "start_offset": 707755807,
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_VERIFIED_PREFIX"
+}
