@@ -1,0 +1,26 @@
+{
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_VERIFIED_PREFIX",
+  "action_id": "a874d9b270aa45e39a4fe3bc01e8e7ca",
+  "created_utc": "2026-11-14T11:00:09.503360+00:00",
+  "start_offset": 700292571,
+  "end_offset": 707755807,
+  "bytes": 7463236,
+  "sha256": "e4b4a66ce565426357e3d309dd1e2e73eca3fa37eb1e47b793d2fdbbeaf55157",
+  "closed_full_prefix_sha256": "b9de1a4ea6d9df220b0906b13eebce187dd6482c49753d99965907f35185a61f",
+  "preceding_prefix_sha256": "3a6d8a009aebf3fbbe177cfd8d77a3cc9bfc6503025374fe5de8832529377d91",
+  "preceding_source_proof_path": "Q/artifact-body-read-transport-v1/closed-suffix-after-twenty-eighth-cohort-source-proof-v1.json",
+  "preceding_source_proof_sha256": "9187c81dbd396b5360bb49606f77b00a52ea2acf6edff79351ebee0d3b830bf0",
+  "preceding_archive_action": "2a1d81ed1a16464c9501cc5a5269701f",
+  "payload_path": "Q/artifact-body-read-transport-v1/settled-overhead-suffix-through-thirty-second-cohort-v1.jsonl",
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "dispatches": 19,
+  "outcomes": 19,
+  "outcome_cohort_counts": {
+    "conditioning": 7,
+    "retained": 12
+  },
+  "benchmark_eligible_outcomes": 19,
+  "all_outcomes_qualified": true,
+  "live_ledger_mutated": false,
+  "reserve_accessed": false
+}

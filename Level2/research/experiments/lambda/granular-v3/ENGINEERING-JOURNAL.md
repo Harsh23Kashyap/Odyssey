@@ -634065,3 +634065,10 @@ The same live controller advanced to Q6/SF2/10,240 MB/N2/tracing-on, attempt `cc
 ### 2026-11-14 10:59 UTC — Q6 SF2 10240 MB tracing cohort complete
 
 Normal classifier verification confirms Q6/SF2/10,240 MB/N2/tracing-on COMPLETE and FEASIBLE_COMPLETE, with three retained measurements from five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN diagnostic counter is not an explicit failure count. Exact ledger bindings and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/thirty-second-complete-post-repair-cell-v1.json`. At this checkpoint all 173 new dispatches since the fixed observation baseline have outcomes; capture PID 47276 remains live. Whole-grid and whole-project completion remain unclaimed. Source, caps, prior charges and reserve restrictions remain unchanged.
+
+
+### 2026-11-14 11:01 UTC — Next 19 settled overhead pairs archived
+
+Preserved exact closed ledger bytes 700292571 through 707755807 (7,463,236 bytes, SHA256 `e4b4a66ce565426357e3d309dd1e2e73eca3fa37eb1e47b793d2fdbbeaf55157`), linked to the preceding verified prefix. The suffix contains 19 dispatch/outcome pairs: seven conditioning and twelve retained outcomes, all qualified. Its 820,143-byte gzip was conditionally created in S3, fully downloaded and SHA256 verified, and locally fully decompressed to the original hash. Source proof: `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-thirty-second-cohort-source-proof-v1.json`; receipts: `closed-suffix-archives-v1/a874d9b270aa45e39a4fe3bc01e8e7ca/`. This is partial preservation, not full campaign archive closure. Local payloads remain retained; no query invocation, live-ledger mutation or reserve access occurred in the archive operation.
+
+Capture PID 47276 remains live. Current observation shows 175 new dispatches and 174 outcomes, with attempt `fedb9cba-4164-4362-99a2-038499494533` pending. Full-goal completion remains unclaimed.
