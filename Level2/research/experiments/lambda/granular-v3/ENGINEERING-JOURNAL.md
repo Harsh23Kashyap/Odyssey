@@ -634060,3 +634060,8 @@ Normal classifier verification confirms Q1/SF5/6,144 MB/N2/tracing-on COMPLETE a
 Normal classifier verification confirms Q1/SF5/10,240 MB/N2/tracing-on COMPLETE and FEASIBLE_COMPLETE, with three retained measurements from five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN diagnostic counter is not an explicit failure count. Exact ledger bindings and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/thirty-first-complete-post-repair-cell-v1.json`. Whole-grid and whole-project completion remain unclaimed.
 
 The same live controller advanced to Q6/SF2/10,240 MB/N2/tracing-on, attempt `cc8e67b4-ca6b-4b52-aacd-c7b4ac6854da`. Source, caps, prior charges and reserve restrictions remain unchanged.
+
+
+### 2026-11-14 10:59 UTC — Q6 SF2 10240 MB tracing cohort complete
+
+Normal classifier verification confirms Q6/SF2/10,240 MB/N2/tracing-on COMPLETE and FEASIBLE_COMPLETE, with three retained measurements from five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN diagnostic counter is not an explicit failure count. Exact ledger bindings and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/thirty-second-complete-post-repair-cell-v1.json`. At this checkpoint all 173 new dispatches since the fixed observation baseline have outcomes; capture PID 47276 remains live. Whole-grid and whole-project completion remain unclaimed. Source, caps, prior charges and reserve restrictions remain unchanged.
