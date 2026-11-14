@@ -1,0 +1,43 @@
+{
+  "status": "TRANSPARENT_FILESYSTEM_COMPRESSION_COMPLETE",
+  "method": "ditto --hfsCompression; full SHA256 and length before atomic replacement",
+  "rows": [
+    {
+      "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/future-source-identity-v2.json",
+      "sha256": "99b8fc5340832519efe770d37e1c65abbd9d1b891c04a2e3c6acdcd5466535ba",
+      "bytes": 9859379,
+      "before_blocks": 19264,
+      "after_blocks": 8320,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/reference-snapshots/freeze.json",
+      "sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0",
+      "bytes": 15152267,
+      "before_blocks": 29600,
+      "after_blocks": 8312,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/verified-source-identity.json",
+      "sha256": "193cb3ad0ce952e48007aeef9a6ba2ccf3a4424cd696a3fdb4e41844d08a2e2f",
+      "bytes": 9858692,
+      "before_blocks": 19256,
+      "after_blocks": 8256,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c",
+      "bytes": 15145652,
+      "before_blocks": 29584,
+      "after_blocks": 8248,
+      "content_unchanged": true
+    }
+  ],
+  "free_bytes": 51551318016,
+  "required_min_free_bytes": 51539607552,
+  "source_content_changed": false,
+  "evidence_deleted": false,
+  "reserve_accessed": false
+}

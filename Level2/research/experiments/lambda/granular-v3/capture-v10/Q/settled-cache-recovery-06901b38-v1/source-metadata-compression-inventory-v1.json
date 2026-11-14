@@ -1,0 +1,46 @@
+{
+  "status": "READ_ONLY_SOURCE_METADATA_STAT_INVENTORY",
+  "rows": [
+    {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/canonical-preimages/freeze.json",
+      "bytes": 15148868,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/evidence/source/freeze.json",
+      "bytes": 15148868,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages/evidence/source/freeze.json",
+      "bytes": 15148868,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/source/freeze.json",
+      "bytes": 15148282,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/source/freeze.json",
+      "bytes": 15148282,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/source/freeze.json",
+      "bytes": 15147700,
+      "blocks": 29592
+    },
+    {
+      "path": "Q/current-t01-historical-freeze-binding-v1/inputs/Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "bytes": 15145652,
+      "blocks": 29584
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v1/bundle/parent-action/verified-source-identity.json",
+      "bytes": 9858692,
+      "blocks": 19256
+    }
+  ],
+  "reserve_accessed": false
+}

@@ -1,0 +1,22 @@
+{
+  "status": "UNCHANGED_CACHE_POLICY_PASSED_AFTER_LOSSLESS_COMPRESSION",
+  "observed_utc": "2026-11-14T03:03:27.585903+00:00",
+  "result": {
+    "status": "CACHE_WITHIN_POLICY",
+    "managed_local_bytes": 978663384,
+    "pinned_trace_bytes": 978663384,
+    "free_bytes": 51629223936,
+    "max_bytes": 17179869184,
+    "scope": "MANAGED_TRACE_AND_DATASET_PAYLOADS",
+    "approved_total_max_bytes": 17179869184,
+    "proof_reserved_bytes": 0,
+    "proof_actual_bytes": 0,
+    "combined_actual_bytes": 978663384,
+    "artifact_paths": []
+  },
+  "ledger_sha256": "1630288f37ed5bcf7d59c09644284249c1a3582ba64b0623186e8d216b0c5cfa",
+  "ledger_unchanged": true,
+  "source_content_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

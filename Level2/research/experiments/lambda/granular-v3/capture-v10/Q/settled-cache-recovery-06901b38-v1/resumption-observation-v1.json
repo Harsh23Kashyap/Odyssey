@@ -1,0 +1,13 @@
+{
+  "status": "NORMAL_OVERHEAD_RESTARTED_STARTUP_NOT_NEW_MEASUREMENT",
+  "observed_utc": "2026-11-14T03:04:16.016242+00:00",
+  "prior_action": "c1c522d6245c48d7b84e5877372e65c1",
+  "prior_state": "PAUSED_LOCAL_ARCHIVE_CACHE",
+  "all_monitored_worker_dispatches_settled": 43,
+  "new_action_started_path": "evidence/actions/8b18a44bc8ba4d3b8d53473795b4a6b1/started.json",
+  "session_id": 21591,
+  "free_bytes": 51629535232,
+  "reserve_accessed": false,
+  "source_content_changed": false,
+  "caps_changed": false
+}

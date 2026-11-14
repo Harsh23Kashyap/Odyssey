@@ -1,0 +1,17 @@
+{
+  "path": "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/future-source-identity.json",
+  "before": {
+    "sha256": "68596fd8fff4f304f2accb4c9abe505da4c70ffb9ce6a52629b4fb92f11eb3b8",
+    "bytes": 9859379,
+    "blocks": 19264
+  },
+  "after": {
+    "sha256": "68596fd8fff4f304f2accb4c9abe505da4c70ffb9ce6a52629b4fb92f11eb3b8",
+    "bytes": 9859379,
+    "blocks": 8200
+  },
+  "applied": true,
+  "free_bytes": 51514089472,
+  "method": "DITTO_TRANSPARENT_FILESYSTEM_COMPRESSION",
+  "content_unchanged": true
+}

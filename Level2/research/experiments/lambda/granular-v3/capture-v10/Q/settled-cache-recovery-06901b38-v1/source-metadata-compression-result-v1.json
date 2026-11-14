@@ -1,0 +1,75 @@
+{
+  "status": "SOURCE_METADATA_TRANSPARENT_COMPRESSION_COMPLETE",
+  "method": "ditto --hfsCompression; exact SHA and length before atomic replacement; original paths retained",
+  "rows": [
+    {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/graph-emission-v4/canonical-preimages/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "bytes": 15148868,
+      "before_blocks": 29592,
+      "after_blocks": 9344,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages-v2/evidence/source/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "bytes": 15148868,
+      "before_blocks": 29592,
+      "after_blocks": 9344,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/auxiliary-v12-installation-20261110-v1/preimages/evidence/source/freeze.json",
+      "sha256": "b53adbfc06d7b44fa97d4477780b3cd346eaddecca44ec6c8fd9ed843ab6bbd5",
+      "bytes": 15148868,
+      "before_blocks": 29592,
+      "after_blocks": 8288,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/recorder-backpressure-review-20261109-v1/activation-v11/preimage/evidence/source/freeze.json",
+      "sha256": "e5c85564d676b6537cc5e195f0022f418e4be671fef3876c13c188ad28b51cdf",
+      "bytes": 15148282,
+      "before_blocks": 29592,
+      "after_blocks": 8288,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/source/freeze.json",
+      "sha256": "7f4e1ae2b2f8b6ebb4f97dbb5b17c6417248f411055da52c6b43cf66363c7dc1",
+      "bytes": 15148282,
+      "before_blocks": 29592,
+      "after_blocks": 8288,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/runtime99-cohort-observer-transition-v1/pretransition-snapshots-v1/evidence/source/freeze.json",
+      "sha256": "75d130aaabf943daea8c538c73a16621614b09708033547e886d8322f39df8c5",
+      "bytes": 15147700,
+      "before_blocks": 29592,
+      "after_blocks": 8288,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/current-t01-historical-freeze-binding-v1/inputs/Q/current-output-role-pretransition-source-bytes-v1/evidence/source/freeze.json",
+      "sha256": "c0c072092a217efc6bf4edbcf8cbc90fcc6d0f4d18358edf190321114ae66e4c",
+      "bytes": 15145652,
+      "before_blocks": 29584,
+      "after_blocks": 8288,
+      "content_unchanged": true
+    },
+    {
+      "path": "Q/auditor-read-poll-transport-v1/native-parent-refresh-v1/bundle/parent-action/verified-source-identity.json",
+      "sha256": "193cb3ad0ce952e48007aeef9a6ba2ccf3a4424cd696a3fdb4e41844d08a2e2f",
+      "bytes": 9858692,
+      "before_blocks": 19256,
+      "after_blocks": 8216,
+      "content_unchanged": true
+    }
+  ],
+  "free_bytes": 51631669248,
+  "required_min_free_bytes": 51539607552,
+  "source_content_changed": false,
+  "evidence_deleted": false,
+  "reserve_accessed": false
+}
