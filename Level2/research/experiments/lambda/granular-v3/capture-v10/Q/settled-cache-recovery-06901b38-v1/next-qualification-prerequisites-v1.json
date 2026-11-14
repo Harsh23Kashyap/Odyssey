@@ -1,0 +1,15 @@
+{
+  "status": "NEXT_LOCAL_GATE_REFRESH_IDENTIFIED_CAPTURE_UNINTERRUPTED",
+  "observed_utc": "2026-11-14T03:24:42.785947+00:00",
+  "operator_mapping_gate": "STALE_INPUT_ALLOCATION_RUNTIME_CONTINUITY",
+  "normal_command_after_capture_lock_released": [
+    "python/campaign.py",
+    "operator-mapping"
+  ],
+  "following_command": "qualification with validated auxiliary-role manifest as applicable",
+  "campaign_lock_bypassed": false,
+  "active_capture_interrupted": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "full_goal_complete": false
+}

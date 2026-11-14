@@ -1,0 +1,8 @@
+{
+  "status": "OPERATOR_MAPPING_GATE_REQUIRES_REFRESH",
+  "error_type": "ValueError",
+  "error": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/allocation_runtime_continuity.py",
+  "observed_utc": "2026-11-14T03:24:22.526634+00:00",
+  "query_invoked": false,
+  "reserve_accessed": false
+}

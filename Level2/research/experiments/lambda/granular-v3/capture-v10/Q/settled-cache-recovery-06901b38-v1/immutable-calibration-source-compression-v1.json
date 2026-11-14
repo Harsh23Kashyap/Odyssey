@@ -1,0 +1,62 @@
+{
+  "status": "IMMUTABLE_NONRESERVE_CALIBRATION_SOURCE_BYTES_TRANSPARENTLY_COMPRESSED",
+  "observed_utc": "2026-11-14T03:28:44.578533+00:00",
+  "method": "ditto --hfsCompression with frozen SHA/length and mode checks before atomic replacement",
+  "rows": [
+    {
+      "path": "evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1/calibration.jsonl",
+      "bytes": 28639267,
+      "sha256": "9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c",
+      "before_blocks": 55944,
+      "after_blocks": 13464,
+      "content_unchanged": true
+    },
+    {
+      "path": "evidence/source/objects/9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c",
+      "bytes": 28639267,
+      "sha256": "9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c",
+      "before_blocks": 12656,
+      "after_blocks": 12656,
+      "content_unchanged": true
+    },
+    {
+      "path": "evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1/freeze.json",
+      "bytes": 7879958,
+      "sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "before_blocks": 15392,
+      "after_blocks": 4200,
+      "content_unchanged": true
+    },
+    {
+      "path": "evidence/source/objects/8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "bytes": 7879958,
+      "sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "before_blocks": 15392,
+      "after_blocks": 4200,
+      "content_unchanged": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/inputs-8e9c080bdedb/immutable-inputs/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/evidence/source/freeze.json",
+      "bytes": 7877068,
+      "sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "before_blocks": 15392,
+      "after_blocks": 4200,
+      "content_unchanged": true
+    },
+    {
+      "path": "evidence/source/objects/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "bytes": 7877068,
+      "sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "before_blocks": 15392,
+      "after_blocks": 4200,
+      "content_unchanged": true
+    }
+  ],
+  "free_bytes_before": 51549765632,
+  "free_bytes_after": 51594301440,
+  "evidence_deleted": false,
+  "paths_retained": true,
+  "source_content_changed": false,
+  "capture_interrupted": false,
+  "reserve_accessed": false
+}

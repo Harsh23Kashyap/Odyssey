@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "path": "config/preinvoke-catalog.json",
+      "bytes": 9609729,
+      "blocks": 18776,
+      "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd",
+      "aliases": [
+        "evidence/source/objects/447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+      ]
+    },
+    {
+      "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "bytes": 12616969,
+      "blocks": 24648,
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "aliases": [
+        "evidence/source/objects/6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+      ]
+    },
+    {
+      "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "bytes": 82418439,
+      "blocks": 160976,
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc",
+      "aliases": [
+        "evidence/source/objects/eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+      ]
+    },
+    {
+      "path": "evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1/calibration.jsonl",
+      "bytes": 28639267,
+      "blocks": 55944,
+      "sha256": "9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c",
+      "aliases": [
+        "evidence/source/objects/9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c"
+      ]
+    },
+    {
+      "path": "evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1/freeze.json",
+      "bytes": 7879958,
+      "blocks": 15392,
+      "sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "aliases": [
+        "evidence/source/objects/8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c"
+      ]
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/inputs-8e9c080bdedb/immutable-inputs/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/evidence/source/freeze.json",
+      "bytes": 7877068,
+      "blocks": 15392,
+      "sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "aliases": [
+        "evidence/source/objects/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "bytes": 7298681,
+      "blocks": 14256,
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "aliases": [
+        "python/archive_auditor_binding.json"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56",
+      "bytes": 28174416,
+      "blocks": 55032,
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56",
+      "aliases": [
+        "tools/cargo-lambda-v1.9.2/cargo-lambda"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/33f0f658b3d2108a4b7ba7809e2dcb5ad0431d9c474be5adc5efa2944f24f665",
+      "bytes": 12695688,
+      "blocks": 24800,
+      "sha256": "33f0f658b3d2108a4b7ba7809e2dcb5ad0431d9c474be5adc5efa2944f24f665",
+      "aliases": [
+        "vendor/registry-vendored/windows_x86_64_gnu-0.52.6/lib/libwindows.0.52.0.a"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd",
+      "bytes": 9609729,
+      "blocks": 18776,
+      "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd",
+      "aliases": [
+        "config/preinvoke-catalog.json"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+      "bytes": 15030096,
+      "blocks": 29360,
+      "sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+      "aliases": []
+    },
+    {
+      "path": "evidence/source/objects/5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+      "bytes": 13204988,
+      "blocks": 25792,
+      "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+      "aliases": [
+        "vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "bytes": 12616969,
+      "blocks": 24648,
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "aliases": [
+        "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/7d91787728ab990bf57334e3f9502d3ba0f744bd431608732f3fa48176b4ca72",
+      "bytes": 7257171,
+      "blocks": 14176,
+      "sha256": "7d91787728ab990bf57334e3f9502d3ba0f744bd431608732f3fa48176b4ca72",
+      "aliases": [
+        "vendor/registry-vendored/chrono-tz-0.10.4/src/prebuilt/timezones.rs"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/820506ebd44db30b5f429891fe629f31be412e583001b13df7ed8847886ad178",
+      "bytes": 5558752,
+      "blocks": 10864,
+      "sha256": "820506ebd44db30b5f429891fe629f31be412e583001b13df7ed8847886ad178",
+      "aliases": [
+        "vendor/registry-vendored/windows_i686_msvc-0.52.6/lib/windows.0.52.0.lib"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "bytes": 7879958,
+      "blocks": 15392,
+      "sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+      "aliases": [
+        "evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1/freeze.json"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "bytes": 7877068,
+      "blocks": 15392,
+      "sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "aliases": [
+        "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/inputs-8e9c080bdedb/immutable-inputs/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/evidence/source/freeze.json"
+      ]
+    },
+    {
+      "path": "evidence/source/objects/eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc",
+      "bytes": 82418439,
+      "blocks": 160976,
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc",
+      "aliases": [
+        "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl"
+      ]
+    },
+    {
+      "path": "python/archive_auditor_binding.json",
+      "bytes": 7298681,
+      "blocks": 14256,
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+      "aliases": [
+        "evidence/source/objects/057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+      ]
+    },
+    {
+      "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "bytes": 28174416,
+      "blocks": 55032,
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56",
+      "aliases": [
+        "evidence/source/objects/2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+      ]
+    },
+    {
+      "path": "vendor/registry-vendored/chrono-tz-0.10.4/src/prebuilt/timezones.rs",
+      "bytes": 7257171,
+      "blocks": 14176,
+      "sha256": "7d91787728ab990bf57334e3f9502d3ba0f744bd431608732f3fa48176b4ca72",
+      "aliases": [
+        "evidence/source/objects/7d91787728ab990bf57334e3f9502d3ba0f744bd431608732f3fa48176b4ca72"
+      ]
+    },
+    {
+      "path": "vendor/registry-vendored/windows_i686_gnu-0.52.6/lib/libwindows.0.52.0.a",
+      "bytes": 13204988,
+      "blocks": 25792,
+      "sha256": "5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c",
+      "aliases": [
+        "evidence/source/objects/5a94ca1fca8c0f897380a2c857f246c0a34a0796218f2700d70cd724b5fe127c"
+      ]
+    },
+    {
+      "path": "vendor/registry-vendored/windows_i686_msvc-0.52.6/lib/windows.0.52.0.lib",
+      "bytes": 5558752,
+      "blocks": 10864,
+      "sha256": "820506ebd44db30b5f429891fe629f31be412e583001b13df7ed8847886ad178",
+      "aliases": [
+        "evidence/source/objects/820506ebd44db30b5f429891fe629f31be412e583001b13df7ed8847886ad178"
+      ]
+    },
+    {
+      "path": "vendor/registry-vendored/windows_x86_64_gnu-0.52.6/lib/libwindows.0.52.0.a",
+      "bytes": 12695688,
+      "blocks": 24800,
+      "sha256": "33f0f658b3d2108a4b7ba7809e2dcb5ad0431d9c474be5adc5efa2944f24f665",
+      "aliases": [
+        "evidence/source/objects/33f0f658b3d2108a4b7ba7809e2dcb5ad0431d9c474be5adc5efa2944f24f665"
+      ]
+    }
+  ],
+  "reserve_accessed": false
+}
