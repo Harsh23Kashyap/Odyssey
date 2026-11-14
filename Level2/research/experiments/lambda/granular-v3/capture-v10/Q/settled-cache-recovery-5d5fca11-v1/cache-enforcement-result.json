@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-14T03:31:27.569556+00:00",
+  "status": "FAILED",
+  "free_bytes_before": 49398247424,
+  "operation": "UNCHANGED_APPROVED_CACHE_ENFORCEMENT",
+  "query_invoked": false,
+  "gate_or_source_change": false,
+  "error_type": "CacheHoldError",
+  "error": "LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled",
+  "exception_chain": "Traceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-cache-recovery-5d5fca11-v1/enforce_existing_cache.py\", line 30, in <module>\n    result = enforce_cache(CAP, config)\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py\", line 950, in enforce_cache\n    raise CacheHoldError('LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled')\nremote_archive.CacheHoldError: LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled\n",
+  "finished_utc": "2026-11-14T03:31:54.415551+00:00",
+  "free_bytes_after": 49398194176
+}

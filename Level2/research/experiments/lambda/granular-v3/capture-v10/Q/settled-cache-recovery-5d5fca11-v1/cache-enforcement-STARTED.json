@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "started_utc": "2026-11-14T03:31:27.569556+00:00",
+  "status": "STARTED",
+  "free_bytes_before": 49398247424,
+  "operation": "UNCHANGED_APPROVED_CACHE_ENFORCEMENT",
+  "query_invoked": false,
+  "gate_or_source_change": false
+}

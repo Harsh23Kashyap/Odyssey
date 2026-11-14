@@ -1,0 +1,21 @@
+{
+  "action_id": "bd2ec8bd6d9c4ba6a72c3d148d3693a2",
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_VERIFIED_PREFIX",
+  "created_utc": "2026-11-14T03:32:51.659522+00:00",
+  "start_offset": 644928794,
+  "end_offset": 650503406,
+  "bytes": 5574612,
+  "sha256": "be7762ab00270346339f7394790ae163c4ab91bd4187fa5077430faa2437e223",
+  "closed_full_prefix_sha256": "905857753c08991d3861fa5145328fa118f97536321d9acfcd3e9d413bd24da0",
+  "preceding_prefix_sha256": "1630288f37ed5bcf7d59c09644284249c1a3582ba64b0623186e8d216b0c5cfa",
+  "preceding_source_proof_path": "Q/artifact-body-read-transport-v1/closed-nine-pair-source-proof-v1.json",
+  "preceding_source_proof_sha256": "411fc2bfee4aa8f6169b58be648ac13f1e27d7e3b98a363cef03964a94de226c",
+  "preceding_archive_action": "ec8c04caf3554124b9b56e27e80e4958",
+  "payload_path": "Q/artifact-body-read-transport-v1/settled-overhead-suffix-twelve-pairs-after-headroom-v1.jsonl",
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "dispatches": 12,
+  "outcomes": 12,
+  "all_outcomes_qualified": true,
+  "live_ledger_mutated": false,
+  "reserve_accessed": false
+}

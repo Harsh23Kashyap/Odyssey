@@ -1,0 +1,12 @@
+{
+  "status": "CURRENT_OPERATOR_MAPPING_GATE_VERIFIED_AFTER_NORMAL_REFRESH",
+  "observed_utc": "2026-11-14T03:32:32.253277+00:00",
+  "gate": {
+    "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "name": "operator-mapping",
+    "receipt_path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/terminal.json",
+    "receipt_sha256": "c08f2ee7f209ef9c358142160967a3684e6a5f8446ae5a66edb4881a1f1324de"
+  },
+  "query_invoked": false,
+  "reserve_accessed": false
+}
