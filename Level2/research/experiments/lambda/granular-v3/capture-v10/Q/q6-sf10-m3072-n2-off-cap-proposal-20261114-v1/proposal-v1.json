@@ -1,0 +1,23 @@
+{
+  "status": "DRAFT_OWNER_APPROVAL_REQUIRED_NOT_INSTALLED",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block": "overhead",
+  "cell_id": "Q6-sf10-m3072-n2-off",
+  "current_cap": 8,
+  "proposed_cap": 12,
+  "additional_attempts_maximum": 4,
+  "charged_attempts_at_proposal": 8,
+  "retained_at_proposal": 1,
+  "retained_target": 3,
+  "allowance_arithmetic": "At most two new conditioning attempts plus the two missing retained attempts; unused allowance stays unused.",
+  "shared_overhead_ceiling_unchanged": 2291,
+  "global_ceiling_unchanged": 15584,
+  "all_previous_attempts_remain_charged": true,
+  "excluded_d76844c5_not_promoted_or_reinvoked": true,
+  "other_cell_limits_unchanged": true,
+  "no_automatic_future_exceptions": true,
+  "source_or_configuration_installed": false,
+  "admission_gates_bypassed": false,
+  "implementation_timing": "At a natural stopped/settled capture boundary after owner approval, then normal qualification/admission; healthy current capture continues meanwhile.",
+  "audit_sha256": "55c68e7d70c1fafd813c7fb96bbbb29efbf16d085eee2f390af7e5ba3f3b8624"
+}
