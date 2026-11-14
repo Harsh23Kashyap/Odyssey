@@ -1,0 +1,18 @@
+{
+  "action_id": "e10cecbb4bfe42f2b936d34c365f5d35",
+  "all_outcomes_qualified": true,
+  "bytes": 7599072,
+  "created_utc": "2026-11-14T01:19:39.450323+00:00",
+  "dispatches": 10,
+  "end_offset": 629117839,
+  "live_ledger_mutated": false,
+  "outcomes": 10,
+  "payload_path": "Q/auditor-read-poll-transport-v1/settled-overhead-suffix-ten-pairs-v1.jsonl",
+  "preceding_prefix_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+  "preceding_prefix_verified_by_action": "691025a7c9024180b2bed9ae0b9c8af2",
+  "reserve_accessed": false,
+  "sha256": "c0b4fce767b7416b1baa25c91133e03e451fcd7120ee2cea53d498d4d8c301b6",
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "start_offset": 621518767,
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_VERIFIED_PREFIX"
+}

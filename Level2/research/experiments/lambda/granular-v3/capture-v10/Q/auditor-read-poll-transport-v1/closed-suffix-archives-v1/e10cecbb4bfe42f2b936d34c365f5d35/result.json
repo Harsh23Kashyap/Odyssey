@@ -1,0 +1,36 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "compressed_ref": {
+    "bytes": 517787,
+    "path": "Q/auditor-read-poll-transport-v1/closed-suffix-archives-v1/e10cecbb4bfe42f2b936d34c365f5d35/overhead-ledger-suffix.jsonl.gz",
+    "sha256": "707ea588068f7c49e81de23870a9eeefeffdf8fdcef9c306e53b4f5ff468a393"
+  },
+  "finished_utc": "2026-11-14T01:19:52.457148+00:00",
+  "gzip_mtime": 0,
+  "live_ledger_mutated": false,
+  "local_decode_verification": "FULL_DECOMPRESSED_BYTES_SHA256_MATCH",
+  "put_status": "CREATED_CONDITIONALLY",
+  "query_invoked": false,
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 517787,
+    "etag": "\"5a5622edfcef2400fd7e6abd0c25d898\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/auditor-read-poll-transport-v1/ledger-suffix/707ea588068f7c49e81de23870a9eeefeffdf8fdcef9c306e53b4f5ff468a393/overhead-ledger-suffix.jsonl.gz",
+    "sha256": "707ea588068f7c49e81de23870a9eeefeffdf8fdcef9c306e53b4f5ff468a393",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "One exact closed overhead suffix bound to an independently preserved preceding baseline; not full campaign archive closure.",
+  "source_proof_ref": {
+    "path": "Q/auditor-read-poll-transport-v1/closed-ten-pair-source-proof-v1.json",
+    "sha256": "12e38dc785e7e3ebfe320a7b26c8b436c7fcc1936a9b2588ce26aa1eaf2aebd3"
+  },
+  "source_ref": {
+    "bytes": 7599072,
+    "path": "Q/auditor-read-poll-transport-v1/settled-overhead-suffix-ten-pairs-v1.jsonl",
+    "sha256": "c0b4fce767b7416b1baa25c91133e03e451fcd7120ee2cea53d498d4d8c301b6"
+  },
+  "status": "IMMUTABLE_LEDGER_SUFFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+}

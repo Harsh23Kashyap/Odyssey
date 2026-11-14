@@ -1,0 +1,63 @@
+{
+  "artifacts": [
+    {
+      "bytes": 9227,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/application-completion.original.json",
+      "sha256": "7663cb83a94801dc84372edc5b947e26516bbea23489594133423b34d0e528ec"
+    },
+    {
+      "bytes": 14015,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/application-timing-join.json",
+      "sha256": "1813c66a6c813bd530cd128ceda92c803550488988e23ead7d983cfa4c55d8f1"
+    },
+    {
+      "bytes": 266,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/controller-error.json",
+      "sha256": "f443471c1ca2e8d58631f892daa275407eb0b141ac3f11fdbad567832495b9b5"
+    },
+    {
+      "bytes": 337,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/invoke-controller-timing.json",
+      "sha256": "8f443d1b22aea6d212d5c89edb980b65d9a3365244397d7ef7be1ac9ca341bba"
+    },
+    {
+      "bytes": 1402,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/invoke-metadata.json",
+      "sha256": "5c21c06cee1141b58d7d89e85613bd2ce5b6ee4a033c59e93a31528ee3c82b9f"
+    },
+    {
+      "bytes": 21652,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/invoke-response.bin",
+      "sha256": "85891e603fd8659e892b87c16771079b620f0baec00ea4a6ef40b326b13543b3"
+    },
+    {
+      "bytes": 267,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/platform-tail.log",
+      "sha256": "a71eb03fe4e4801d63a3310c2c3eed15742efb7915841972e53e332e2ac3c404"
+    },
+    {
+      "bytes": 212681,
+      "path": "evidence/attempts/overhead/Q9-sf2-m1769-n2-off/2f989fa7-bbde-4878-a9bf-c6803b4d2845/request.json",
+      "sha256": "f8ab35eca51f6d556a214787f1b232b06111354f3c97747ef4bbd50e390cf81d"
+    }
+  ],
+  "attempt_id": "2f989fa7-bbde-4878-a9bf-c6803b4d2845",
+  "caps_changed": false,
+  "capture_action": "5050077e43db428abfad534a53dc3424",
+  "capture_terminal": "FAILED",
+  "charges_refunded": false,
+  "controller_operation": "remote_archive.verify_remote_reference streamed S3 artifact body",
+  "query_retry": false,
+  "reserve_accessed": false,
+  "saved_callback_flags": {
+    "archive_complete": true,
+    "benchmark_eligible": false,
+    "correctness_success": true,
+    "platform_join_complete": false,
+    "query_success": true,
+    "trace_complete": true
+  },
+  "status": "FINAL_RESPONSE_PRESERVED_UNSETTLED_AFTER_HELPER_ARTIFACT_READ_TIMEOUT",
+  "verified_utc": "2026-11-14T01:07:15.745133+00:00",
+  "worker_response_is_not_settlement_qualification": true
+}

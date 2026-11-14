@@ -2,15 +2,15 @@
   "baseline_bytes": 621518767,
   "baseline_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
   "baseline_verified_by_action": "691025a7c9024180b2bed9ae0b9c8af2",
-  "new_dispatches": 9,
-  "new_outcomes": 8,
-  "observed_utc": "2026-11-14T01:00:41.131620+00:00",
+  "new_dispatches": 16,
+  "new_outcomes": 15,
+  "observed_utc": "2026-11-14T01:29:17.506089+00:00",
   "partial_tail_bytes": 0,
   "pending_attempt_ids": [
-    "c8f17007-e0c6-45be-9776-9af3cc544f1c"
+    "879f40cf-1b34-4a1c-8f4e-85cd5b7fbd52"
   ],
   "query_invoked_by_observer": false,
-  "read_through_offset": 627027175,
+  "read_through_offset": 630380344,
   "reserve_accessed": false,
   "rows": [
     {
@@ -163,6 +163,132 @@
       "cell_id": "Q9-sf2-m1769-n2-off",
       "cohort": null,
       "raw_record_sha256_excluding_newline": "f14fc35a4f856ff4e1b884fde2ce55a38cd4d324c7ef8d07467cf109f932e155",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "c8f17007-e0c6-45be-9776-9af3cc544f1c",
+      "benchmark_eligible": true,
+      "cell_id": "Q9-sf2-m1769-n2-off",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "579b945fa625d5e9d3451d4b82f8d0f945381c1760a76b9f35cf55f34312f23d",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "2f989fa7-bbde-4878-a9bf-c6803b4d2845",
+      "benchmark_eligible": null,
+      "cell_id": "Q9-sf2-m1769-n2-off",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "0dd92dd32675c4332359a34f95c2a565f2597fc8ccaecafceaf1a43d3a776aab",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "2f989fa7-bbde-4878-a9bf-c6803b4d2845",
+      "benchmark_eligible": true,
+      "cell_id": "Q9-sf2-m1769-n2-off",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "13cbed2a8361321bc063f2f68687d8a43a4b7ec40034c1f538bcfbfd4429b2f8",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "39135070-19bf-489d-896d-60139b5e5cf7",
+      "benchmark_eligible": null,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "ba5170af070f59030a837b81bebf81bc49b823b863d12ae524694347283c9f01",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "39135070-19bf-489d-896d-60139b5e5cf7",
+      "benchmark_eligible": true,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": "conditioning",
+      "raw_record_sha256_excluding_newline": "bf8fd14db8f284827149374bf91d23ad1067a2d4bc3f17dfba21de59b7e44551",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "cdd39a41-4418-4922-bb61-1119b0f4df95",
+      "benchmark_eligible": null,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "6b1eda29bf53dc73be0d39ecd755bf2f35b0ec6e9b0dd53702011567987c95ed",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "cdd39a41-4418-4922-bb61-1119b0f4df95",
+      "benchmark_eligible": true,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": "conditioning",
+      "raw_record_sha256_excluding_newline": "2fcdb47e34d8820f1f065810d0d1b33acbf86761304d4eeacf7f4d83799aff64",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "65e39464-4664-4b5a-b43f-61d18130594f",
+      "benchmark_eligible": null,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "abb49c56572eae04bfa3f7340293de71648dec35e4f19bc35373e57eecb4b1be",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "65e39464-4664-4b5a-b43f-61d18130594f",
+      "benchmark_eligible": true,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "d2988c5c290ee0def9726dcff2eb63a0286ea7889e1a4696f4e349c53f4947f7",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "29b8efc9-7962-49c1-8d19-81648d78e8e4",
+      "benchmark_eligible": null,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "6b798a18dae43d6c60c3ea070a8ef7b5cf1562bcba824d6d340fe43afabcef57",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "29b8efc9-7962-49c1-8d19-81648d78e8e4",
+      "benchmark_eligible": true,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "962c8a7f58c35d51296019ebd7dcd6e29a267f03f089e3f1a94872386628aab7",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "7f315926-57b8-4c5b-9807-811b0367003e",
+      "benchmark_eligible": null,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "b5655f9ec3f8f1e82953fe30b701a1c36caff72ca706d05129bf2d38e6f6e95c",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "7f315926-57b8-4c5b-9807-811b0367003e",
+      "benchmark_eligible": true,
+      "cell_id": "Q6-sf5-m6144-n1-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "16c7fcaa6c37389c281f00070658afed0ba0c76c575cc63653c6a494d4538af9",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "879f40cf-1b34-4a1c-8f4e-85cd5b7fbd52",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m3072-n1-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "c8730f50aa386be41781b07ca1b5239d96a29f8fbdc891868bf4b79e57f4e65e",
       "record_type": "DISPATCH",
       "trace_complete": null
     }

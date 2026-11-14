@@ -1,0 +1,15 @@
+{
+  "active_source_unchanged": true,
+  "before_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+  "candidate_sha256": "25c0030c92ee37949280db636234da577204abd2c098a0c7d223aada146895b5",
+  "existing_sdk_total_max_attempts": 3,
+  "forecast_update_required_before_release": true,
+  "full_read_cycles_max": 3,
+  "no_query_or_remote_write_retry": true,
+  "reserve_accessed": false,
+  "retry_start_window_seconds": 180,
+  "sdk_get_http_attempts_max_scenario": 9,
+  "sdk_head_http_attempts_max_scenario": 9,
+  "source_freeze_or_admission_change": false,
+  "status": "ISOLATED_CANDIDATE_NOT_INSTALLED_NOT_GATE"
+}

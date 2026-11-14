@@ -1,0 +1,102 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 905, in _error_catcher
+    yield
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 1022, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 1005, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+           ~~~~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 494, in read
+    s = self.fp.read(amt)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/response.py", line 98, in read
+    chunk = self._raw_stream.read(amt)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 1110, in read
+    data = self._raw_read(amt)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 1021, in _raw_read
+    with self._error_catcher():
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/urllib3/response.py", line 910, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='s3.us-west-1.amazonaws.com', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2329, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2310, in main
+    receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+        lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+        why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2311, in <lambda>
+    lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1948, in dispatch
+    return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2953, in run_block
+    outcome = execute_attempt(root, config, block, cell, state, client, s3,
+                              (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]),
+                              **attempt_kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2573, in execute_attempt
+    return settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, round_trip,
+                          auditor=auditor)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 88, in wrapped
+    return timed_call(name, function, *args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2029, in settle_response
+    helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
+        root, request, observation, base, s3, mirror,
+        remote_raw_handler=capture_remote_retained_chunk if remote_trace_mode else None)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/helper_capture.py", line 295, in ingest
+    saved = mirror(root, base, s3, request['artifact_bucket'], item)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 1981, in <lambda>
+    mirror = lambda r, d, client, bucket, item: mirror_artifact(r, d, client, bucket, item, mirror_session)
+                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 88, in wrapped
+    return timed_call(name, function, *args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 1757, in mirror_artifact
+    return session.mirror(root, directory, s3, default_bucket, item, reference, target)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 1823, in mirror
+    verified = timed_call('artifact_stream_hash_verify_persist', verify_remote_reference,
+                          s3, reference, target)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py", line 170, in verify_remote_reference
+    while data := body.read(CHUNK):
+                  ~~~~~~~~~^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/httpchecksum.py", line 293, in read
+    chunk = super().read(amt=amt)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/response.py", line 101, in read
+    raise ReadTimeoutError(endpoint_url=e.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "None"

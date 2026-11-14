@@ -1,0 +1,26 @@
+{
+  "caps_changed": false,
+  "files": {
+    "artifact_body_read_candidate.py": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+    "baseline_remote_archive_candidate_tests.py": "7fb5d4d716d523994d0961a4258ad882c1365d8669d17db27b5e80c3c889e96d",
+    "candidate-tests-v4.log": "bc879bf070aaeedea0036a36cd833f036212ebc5ac65d984f8405676ba0dde52",
+    "remote_archive_before.py": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+    "stream_read_retry_candidate_tests.py": "1b2b9c5c8832ee15aa473274e68d73aa45351cd31a4fe05ec56e2927a546977d"
+  },
+  "observed_utc": "2026-11-14T01:30:23.452684+00:00",
+  "query_retry_authorized": false,
+  "required_before_install": [
+    "independent exact-source review",
+    "forecast accounting for bounded full HEAD/GET rereads and transfer bytes",
+    "extend strict source-delta native-reuse proof without weakening native equality",
+    "normal full qualification freeze build and admission refresh",
+    "install only at safe campaign boundary"
+  ],
+  "reserve_accessed": false,
+  "status": "ISOLATED_TESTED_NOT_INSTALLED_NOT_ADMITTED",
+  "tests": {
+    "network": "DENIED_EXCEPT_LOCAL_FIXTURES",
+    "passed": 36,
+    "run": 36
+  }
+}

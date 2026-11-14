@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 517787,
+  "conditional_write": "IfNoneMatch=*",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/auditor-read-poll-transport-v1/ledger-suffix/707ea588068f7c49e81de23870a9eeefeffdf8fdcef9c306e53b4f5ff468a393/overhead-ledger-suffix.jsonl.gz",
+  "schema_version": 1,
+  "sha256": "707ea588068f7c49e81de23870a9eeefeffdf8fdcef9c306e53b4f5ff468a393",
+  "source_bytes": 7599072,
+  "source_sha256": "c0b4fce767b7416b1baa25c91133e03e451fcd7120ee2cea53d498d4d8c301b6",
+  "started_utc": "2026-11-14T01:19:46.771886+00:00"
+}
