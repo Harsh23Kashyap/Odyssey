@@ -1,0 +1,18 @@
+{
+  "candidate_sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59",
+  "created_utc": "2026-11-14T15:28:37.337927+00:00",
+  "existing_tests": 34,
+  "focused_checks": [
+    "Transient GET recovery preserves one invocation and one charge",
+    "Three transport failures fail closed with one invocation and one charge",
+    "Invalid START binding fails without retry"
+  ],
+  "focused_test_sha256": "aafc78a8d262eb0ec03bb7bb6e80b18884c2ac980b8a2016b06d9a7d0ba0fca0",
+  "focused_tests": 3,
+  "installed": false,
+  "limitation": "Not full controller qualification or admission",
+  "live_source_modified": false,
+  "network": "denied except localhost by verification sandbox",
+  "reserve_accessed": false,
+  "status": "OFFLINE_CANDIDATE_TESTS_PASSED"
+}

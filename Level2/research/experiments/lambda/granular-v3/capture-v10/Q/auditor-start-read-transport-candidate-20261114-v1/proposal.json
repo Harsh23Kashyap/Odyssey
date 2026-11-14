@@ -8,7 +8,7 @@
   ],
   "installed": false,
   "live_source_modified": false,
-  "qualification": "Python compilation only; integration tests and normal frozen-source admission still required.",
+  "qualification": "34 existing auditor tests and 3 focused START transport tests passed offline against candidate; normal frozen-source admission still required.",
   "reserve_accessed": false,
   "scope": "Read-only GET only; no Lambda invocation retry, no budget or scientific-coverage change.",
   "source_path": "python/archive_auditor_session.py",
