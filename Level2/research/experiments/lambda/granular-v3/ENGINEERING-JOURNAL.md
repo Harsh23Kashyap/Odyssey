@@ -634158,3 +634158,8 @@ Capture terminated during an S3 START.json GET with SESSION_OBJECT_GET_FAILED af
 ### 2026-11-14 14:44 UTC — closed overhead ledger preservation through Q6 recovery
 
 Archived exact overhead bytes 716306346..756152051 (39,845,705 bytes), bound to the preceding verified prefix. All 70 dispatches have qualified outcomes: 28 conditioning and 42 retained. Conditional S3 creation, full remote download SHA-256, and full local gzip decode succeeded in action `0aa640ce9f8c475d886e83d287125b66`. Source proof: `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-q6-audit-recovery-846d2a36-source-proof-v1.json`. Full prefix SHA-256 `613136e69782ac5e9857d9ebb2b949a4db0fb43ef4ae461b222a2fa460d62bac`. Partial preservation only; not whole-campaign archive closure or Object Lock. No query invocation or reserve access occurred in this archive action. Restarted normal overhead capture session 70559/PID 11457 remained live.
+
+
+### 2026-11-14 — Q3 archive-audit transport recovery
+
+Normal overhead continuation stopped on S3 START.json connection closure (SESSION_OBJECT_GET_FAILED) during Q3 SF2/3072 MB/N2 tracing-on attempt `37a4be88-1a8d-4d58-b647-5662e1b245e5`. Original log and response/metadata hashes preserved in `capture-v10/Q/settled-auditor-get-failure-37a4be88-v1/`. Normal reconciliation action `d0c47a505c3a4a4b8593b4610ac89c15` succeeded using FINAL_INVOKE_RESPONSE and recorded conditioning. No re-invocation, refund, cap amendment, or reserve access occurred. The repeated transport failure remains visible; successful reconciliation is not a claim that its underlying cause has been repaired.

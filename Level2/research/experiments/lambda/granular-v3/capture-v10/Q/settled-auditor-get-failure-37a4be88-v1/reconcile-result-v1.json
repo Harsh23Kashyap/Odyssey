@@ -1,0 +1,10 @@
+{
+  "action_id": "d0c47a505c3a4a4b8593b4610ac89c15",
+  "status": "SUCCEEDED",
+  "result": {
+    "resolved": "37a4be88-1a8d-4d58-b647-5662e1b245e5",
+    "recovery": "FINAL_INVOKE_RESPONSE",
+    "cohort": "conditioning",
+    "attempt_cap_refunded": false
+  }
+}
