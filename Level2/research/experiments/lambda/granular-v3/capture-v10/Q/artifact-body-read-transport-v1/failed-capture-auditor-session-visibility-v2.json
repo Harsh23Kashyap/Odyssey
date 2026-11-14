@@ -1,0 +1,51 @@
+{
+  "complete_metadata_prefix_sha256s": {
+    "job_status": "e95de3a70e4a87f6fca504f749f321eac32413d8d19df9d495cd60a5af81612b",
+    "jobs": "f2e619264396d8c3a43cd694cdb416d5522e0db4948e8c5fe1bd13a209714066",
+    "session": "8432c915534ebfd6d074d5f6e27a04da97d4e6bfee129be694b41fb1cc623bde"
+  },
+  "correction_to_v1": "The first three inspected attempts had tracing off and therefore no audit jobs. This session is directly bound by the last traced Q3-on receipt.",
+  "interpretation": "No terminal outcome inferred from absence. Preserve unresolved administrative session charge and failed controller close; accepted per-job byte proofs are separate. No invocation retry or success claim.",
+  "ledger_modified": false,
+  "observed_utc": "2026-11-14T02:46:37.281715+00:00",
+  "reserve_accessed": false,
+  "selected_metadata": {
+    "job_status": [],
+    "jobs": [
+      {
+        "attempt_id": "39f626fc-4619-4c2e-a941-96e9c7a16f9e",
+        "charge": "CONSUMED_NO_REFUND",
+        "job_number": 0,
+        "manifest_sha256": "91a60e4d0db556b8d400e3dab3a390fdba21946f67f829c946d4d3fe8e601412",
+        "ordinal": 1268,
+        "record_type": "AUDIT_JOB_ASSIGNMENT",
+        "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657"
+      },
+      {
+        "attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+        "charge": "CONSUMED_NO_REFUND",
+        "job_number": 1,
+        "manifest_sha256": "2941a2bdf95810fa7668135e59b127d5d0f8b4cd05661f7fac463fa19012d507",
+        "ordinal": 1269,
+        "record_type": "AUDIT_JOB_ASSIGNMENT",
+        "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657"
+      }
+    ],
+    "session": [
+      {
+        "attempt_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+        "charge": "CONSUMED_NO_REFUND",
+        "record_type": "DISPATCH"
+      }
+    ]
+  },
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "session_reinvoked": false,
+  "session_terminal_rows_at_snapshot": 0,
+  "source_attempt_block": "overhead",
+  "source_attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+  "source_attempt_treatment": "on",
+  "source_receipt_byte_verification_complete": true,
+  "source_receipt_sha256": "eda5186b734b7b68eed9b047ea6d6accfb4df31f6609d50d9c289fc3496727b6",
+  "status": "READ_ONLY_KNOWN_NONRESERVE_AUDITOR_SESSION_VISIBILITY"
+}

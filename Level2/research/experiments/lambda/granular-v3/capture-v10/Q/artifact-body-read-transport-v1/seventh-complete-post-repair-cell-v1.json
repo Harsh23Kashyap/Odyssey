@@ -1,0 +1,41 @@
+{
+  "status": "SEVENTH_POST_REPAIR_CELL_COMPLETE_WITH_NORMAL_CLASSIFIER",
+  "cell_id": "Q9-sf10-m3072-n1-off",
+  "observed_utc": "2026-11-14T02:53:29.912653+00:00",
+  "state": {
+    "reviewed_unavailable": null,
+    "terminal_status": "COMPLETE",
+    "feasibility_status": "FEASIBLE_COMPLETE",
+    "attempts": 7,
+    "retained": 3,
+    "failure_counts": {
+      "UNKNOWN": 7
+    },
+    "current_generation_attempts": 7,
+    "spec": {
+      "base_cell_id": "Q9-sf10-m3072-n1",
+      "cell_id": "Q9-sf10-m3072-n1-off",
+      "memory_mb": 3072,
+      "query": "Q9",
+      "scale_factor": 10,
+      "target_partitions": 1,
+      "treatment": "off"
+    },
+    "limitation": "Observed frozen settings only; missing data never implies infeasibility."
+  },
+  "eligible_attempt_ids": [
+    "1f35c97f-f50c-4b85-984a-52682391cdeb",
+    "5e988097-864c-4f0e-bb6a-6f61ebc28a2d",
+    "61d19ea3-35b5-42e4-9c49-5148b17decc6",
+    "8d46c7bb-e07f-445b-b22d-4b7d9c413809",
+    "afa40fcb-db95-41f7-acbd-6d58525a4b06",
+    "e53c69a6-9061-4545-b1a0-8a2eb98b7b70",
+    "e5fd0ed9-cade-4c17-8c58-94acf50d64c6"
+  ],
+  "eligibility_scope": "Current monitored post-repair suffix; no prior-generation outcome promoted.",
+  "explicit_failure_outcomes": [],
+  "classifier_default_unknown_counter_is_not_explicit_failure_count": true,
+  "reserve_accessed": false,
+  "cap_changed": false,
+  "full_campaign_complete": false
+}

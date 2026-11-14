@@ -1,0 +1,110 @@
+{
+  "conclusion": {
+    "lambda_invocation_recoverability": "The invocation itself is evidenced by START/END and result objects. The exact controller-side Invoke response/status/payload is not present in the reviewed local binding, and cannot be reconstructed from S3 HEAD metadata; END body was not read. Existing terminalization therefore cannot be proven safe from observed evidence.",
+    "next_step": "Keep this session DISPATCH unresolved with its charge preserved; do not retry CLOSE, invoke Lambda, append OUTCOME/RESOLUTION, or alter the ledger during the healthy capture. After capture settles, any terminal reconciliation requires a separately reviewed procedure that obtains and validates the exact END body and has a policy-approved basis for the missing Invoke response; absent such basis, retain the unresolved session row. Continue the current capture independently.",
+    "session_state": "DISPATCH charge remains consumed and unresolved; do not infer terminal outcome from END presence or the two job result objects. CLOSE is absent."
+  },
+  "local_bindings": [
+    {
+      "attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+      "bytes": 25939,
+      "job_number": 1,
+      "job_result_sha256": "057bf19ff1d775ca393d17e7dd75897c32b5664e96d81cb341f6844efe8d9fc6",
+      "path": "evidence/attempts/overhead/Q3-sf1-m3072-n1-on/ae99436d-abb7-48e8-9a1f-9a048e64ba98/trace-auditor-receipt.json",
+      "recorded_result_bytes": 22442,
+      "recorded_result_etag": "\"56207a89183ed26223a79da2f9379598\"",
+      "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+      "sha256": "eda5186b734b7b68eed9b047ea6d6accfb4df31f6609d50d9c289fc3496727b6"
+    },
+    {
+      "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/overhead/Q3-sf1-m3072-n1-on/ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+      "attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+      "bytes": 55374,
+      "cell_id": "Q3-sf1-m3072-n1-on",
+      "path": "evidence/attempts/overhead/Q3-sf1-m3072-n1-on/ae99436d-abb7-48e8-9a1f-9a048e64ba98/request.json",
+      "sha256": "cdcf6d2bca7f8cc49d84073a46f9027dadf7327b79b0a4c4163feb201ecea05e"
+    },
+    {
+      "bytes": 2276,
+      "path": "Q/artifact-body-read-transport-v1/failed-capture-auditor-session-visibility-v2.json",
+      "prior_snapshot": "DISPATCH only; no session OUTCOME/RESOLUTION; two assigned jobs; charge consumed; no reinvocation",
+      "sha256": "2fbe076631150475bf89fb756859385e0da6ee6acfef87df9ce1de94f55612b7"
+    },
+    {
+      "attempt_id": "e5fd0ed9-cade-4c17-8c58-94acf50d64c6",
+      "bytes": 1933,
+      "does_not_contain_admin_lambda_response": true,
+      "path": "Q/artifact-body-read-transport-v1/unsettled-e5fd0ed9-local-bindings-v1.json",
+      "query_reconciled_action": "dab07e0b499a45ff84e7894a383ac3da",
+      "query_status": "SUCCEEDED_RETAINED_NO_REINVOKE_NO_REFUND",
+      "sha256": "7e403a2ca9d1a1b3338fc8c1e2076a9da12235412f3df7bf6c7de7c6f637769f"
+    }
+  ],
+  "reviewed_utc": "2026-11-14T02:50:37.560787+00:00",
+  "s3_head_observations": [
+    {
+      "content_length": 441,
+      "etag": "\"5880bd760c86dae82f32ebb04fd03950\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/START.json",
+      "last_modified_utc": "2026-11-14T01:32:36+00:00",
+      "server_side_encryption": "AES256",
+      "status": "PRESENT"
+    },
+    {
+      "content_length": 410,
+      "etag": "\"548e90fda673e679a1c5b1d9decd6238\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/END.json",
+      "last_modified_utc": "2026-11-14T01:45:22+00:00",
+      "limitation": "HEAD only; body/schema/status/counts not inspected",
+      "server_side_encryption": "AES256",
+      "status": "PRESENT"
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/CLOSE.json",
+      "limitation": "HEAD only; no write/retry attempted",
+      "status": "NOT_FOUND_404"
+    },
+    {
+      "content_length": 21809,
+      "etag": "\"40de3b87d618a4151778bf30f30d525b\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/results/job-00000000.json",
+      "last_modified_utc": "2026-11-14T01:32:41+00:00",
+      "server_side_encryption": "AES256",
+      "status": "PRESENT"
+    },
+    {
+      "content_length": 22442,
+      "etag": "\"56207a89183ed26223a79da2f9379598\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/results/job-00000001.json",
+      "last_modified_utc": "2026-11-14T01:33:37+00:00",
+      "matches_local_trace_receipt_result_full_get_etag_and_length": true,
+      "server_side_encryption": "AES256",
+      "status": "PRESENT"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "aws_mutations": false,
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "caller_account": "356764711652",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "lambda_invocations": false,
+    "ledger_or_source_writes": false,
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1",
+    "reserve_accessed": false,
+    "s3_prefix": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657",
+    "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657"
+  },
+  "source_review": {
+    "archive_auditor_session_sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+    "controller_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+    "findings": [
+      "SessionClient._put_json_immutable reconciles a lost PUT acknowledgment only by an exact full GET matching the attempted canonical object; otherwise it raises SESSION_IMMUTABLE_PUT_NOT_RECONCILED.",
+      "close() only invokes _close_and_terminalize() when the same in-memory SessionClient has _session_id; the close flow writes CLOSE, waits for END, and terminalizes only with validated local Lambda response.",
+      "_terminalize_session consumes _invoke_result response and payload; source has no restore/reconcile API for reconstructing that in-memory response after controller process exit.",
+      "_ensure_session is not a standalone recovery API; it operates only on an already populated in-memory session id."
+    ]
+  },
+  "status": "READ_ONLY_EXACT_AUDITOR_SESSION_REVIEW"
+}

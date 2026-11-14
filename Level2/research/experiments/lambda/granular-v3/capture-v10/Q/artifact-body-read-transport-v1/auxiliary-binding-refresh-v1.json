@@ -1,0 +1,13 @@
+{
+  "kind": "READ_ONLY_AUXILIARY_BINDING_REFRESH_NOT_A_GATE",
+  "created_utc": "2026-11-14T02:52:10.186308+00:00",
+  "source": "Q/auxiliary-preflight-current-controller-20261113-v1.json",
+  "source_sha256": "e8a9bb041b989af943cc8e39908daa211f1db8cfb4c31642d01ccf956ff6ebad",
+  "artifact_count": 191,
+  "bytes_rehashed": 94152430,
+  "failures": [],
+  "status": "VERIFIED",
+  "lambda_dispatched": false,
+  "reserve_accessed": false,
+  "measured_auxiliary_cells_proven": false
+}

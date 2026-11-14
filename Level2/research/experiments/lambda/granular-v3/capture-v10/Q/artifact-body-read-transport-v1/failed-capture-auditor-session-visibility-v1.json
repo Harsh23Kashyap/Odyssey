@@ -1,0 +1,13 @@
+{
+  "assignments": [],
+  "global_or_job_ledger_modified": false,
+  "no_session_reinvoked": true,
+  "no_unknown_claimed_success": true,
+  "observed_utc": "2026-11-14T02:45:12.884640+00:00",
+  "registry_complete_prefix_sha256": "f2e619264396d8c3a43cd694cdb416d5522e0db4948e8c5fe1bd13a209714066",
+  "reserve_accessed": false,
+  "scope": "Only audit sessions assigned to three known overhead attempts immediately preceding e5fd0ed9; no reserve records or session evidence payloads opened.",
+  "session_ledger_complete_prefix_sha256": "8432c915534ebfd6d074d5f6e27a04da97d4e6bfee129be694b41fb1cc623bde",
+  "session_states": {},
+  "status": "READ_ONLY_AUDITOR_SESSION_VISIBILITY_SNAPSHOT_NOT_TERMINALIZATION"
+}

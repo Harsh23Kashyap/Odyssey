@@ -1,0 +1,12 @@
+{
+  "status": "ROOT_ACKNOWLEDGED_READ_ONLY_REVIEW",
+  "review_path": "Q/artifact-body-read-transport-v1/failed-capture-auditor-session-readonly-review-v1.json",
+  "review_sha256": "2efd3dab97d07d0ab9abd7a0575f18d9c83165dd8c88f1e8426a80af5d94c885",
+  "observed_utc": "2026-11-14T02:51:03.660232+00:00",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "disposition": "Keep administrative session charged and unresolved; no fabricated terminal row, no reinvocation or refund. Healthy capture continues under existing gates.",
+  "query_reconciliation_distinct": true,
+  "next_stage": "After overhead terminal success, require normal qualification and applicable platform gates before auxiliary/discovery.",
+  "source_changed": false,
+  "reserve_accessed": false
+}
