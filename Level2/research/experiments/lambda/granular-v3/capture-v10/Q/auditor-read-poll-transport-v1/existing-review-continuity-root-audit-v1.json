@@ -1,0 +1,52 @@
+{
+  "all_evidence_ref_bytes_independently_rehashed": true,
+  "allowed_actual_changes": [
+    "source_freeze_sha256",
+    "reviewed_utc"
+  ],
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "64997002-9107-4576-b0a8-19e7821f6c17",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_bytes_identical_to_successful_parent": true,
+  "controller_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+  "independent_audit_ref": {
+    "bytes": 28765,
+    "path": "Q/auditor-read-poll-transport-v1/review-binding-audit-v1/independent-review-binding-audit.json",
+    "sha256": "700ac71856241d7d5911edb8dbf9ddc24b84c6064943e38776e8d96ba4c043f8"
+  },
+  "ledger_bytes": 621518767,
+  "ledger_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+  "no_new_recovery_permission": true,
+  "original_reviewers_preserved": true,
+  "protected_flags_preserved": true,
+  "q18_off_on_charges": [
+    6,
+    3
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "review_sha256s": {
+    "2f495869-014d-4cc3-a224-35f142190820": "3814991b9962d994717f8f0160e67e9e186def557b078c1fa90f4a393a70287d",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f": "ff420b499bd2de528f7e1dc4e036105bb7fbb203e32f8e9471025091ef3caaa8",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27": "5b61d574a5563fbc063f32742878db1df373b8d4cb550a1cfd213c3ebe7a0641",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc": "40dea69d23e5d0ef8676986e295928c2ea2099e747fbde3db061c427f81e8ea1",
+    "64997002-9107-4576-b0a8-19e7821f6c17": "8f2877c17e469c1b412ae4506084bb2f3bd7c00e640940d568261daac551c99c",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a": "a23b7c8bc1057b86e9056d112dec294bcfa8cd0bab3b2f2129b6d57360990e73",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa": "56766f8f2acafb1b54c4f34446ec73ff1723bcf7bd9125ec4d9f9fa19338f6f2",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad": "1086f9a11ca77bee190e083a4f28318611f9cacb85f00d361f8d5f82e1d01b75",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5": "acc50b38fba34eb847feaa9c1c32362ed896e00da5e16bd741e8903633e9bc25"
+  },
+  "reviewed_utc": "2026-11-14T00:36:32.842256+00:00",
+  "reviewer": "root",
+  "source_freeze_sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+  "status": "ROOT_FACTUAL_CONTINUITY_REVIEW_PASS"
+}

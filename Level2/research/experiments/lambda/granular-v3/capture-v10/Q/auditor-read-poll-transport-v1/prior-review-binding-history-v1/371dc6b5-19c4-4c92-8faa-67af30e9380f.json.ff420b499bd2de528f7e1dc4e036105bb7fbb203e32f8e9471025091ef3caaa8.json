@@ -1,0 +1,59 @@
+{
+  "attempt_id": "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+  "automatic_future_recovery": false,
+  "block": "overhead",
+  "budget_refunded": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "caps_changed": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q3-sf10-m10240-n2-on",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+  "decision": "ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS",
+  "evidence_refs": {
+    "artifact_index": {
+      "bytes": 22641,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/artifact-index.json",
+      "sha256": "32ca02459d01506487f5797ef5e7e5c5d28b0dc9d0e864aa499b0474945811a8"
+    },
+    "auditor": {
+      "bytes": 3624,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/trace-auditor-receipt.json",
+      "sha256": "c5ee1679cd4b9d6c7fb3759206d37985fad7bb07f62afce335718d7990cd4da2"
+    },
+    "helper": {
+      "bytes": 1222,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/helper-capture-join.json",
+      "sha256": "d1abeee5482469db0922cfd618383f2700815b63104b73c47dbc23a7c1a458e4"
+    },
+    "preservation": {
+      "bytes": 38429,
+      "path": "Q/settled-recorder-loss-371dc6b5-v1/archive-check-result.json",
+      "sha256": "32f793952532f47350caf9cf48e5af95b481653ecc5d3c39e3069a5883f7b1be"
+    },
+    "request": {
+      "bytes": 88105,
+      "path": "evidence/attempts/overhead/Q3-sf10-m10240-n2-on/371dc6b5-19c4-4c92-8faa-67af30e9380f/request.json",
+      "sha256": "56206bc53ff0ee03aa901c9deac9d582ff4fde91a2598dcc21d44ead4d22ed7d"
+    }
+  },
+  "rationale": "Explicit bounded producer timeout under the unchanged100ms policy. Query succeeded; trace remains incomplete and excluded. All 93 declared partial objects were independently full-GET/SHA verified. Allow only separately charged ordinary attempts under unchanged caps; no campaign admission or automatic future recovery.",
+  "raw_evidence_sha256": {
+    "artifact_index": "32ca02459d01506487f5797ef5e7e5c5d28b0dc9d0e864aa499b0474945811a8",
+    "auditor": "c5ee1679cd4b9d6c7fb3759206d37985fad7bb07f62afce335718d7990cd4da2",
+    "dispatch": "69ee2b43ab2c670b6fb52168d2a97e4834ec2ff618f51d0153139ea165527119",
+    "helper": "d1abeee5482469db0922cfd618383f2700815b63104b73c47dbc23a7c1a458e4",
+    "outcome": "187bf2dc11d44dad994cdcc51f94ab9b755f04b195c8a998b4d8a004ace9aaed",
+    "preservation": "32f793952532f47350caf9cf48e5af95b481653ecc5d3c39e3069a5883f7b1be",
+    "request": "56206bc53ff0ee03aa901c9deac9d582ff4fde91a2598dcc21d44ead4d22ed7d"
+  },
+  "reviewed_by": [
+    "root",
+    "q18_review_luna"
+  ],
+  "reviewed_utc": "2026-11-13T20:26:48.065867+00:00",
+  "schema_version": 1,
+  "source_freeze_sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0",
+  "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
+  "trace_promoted": false
+}

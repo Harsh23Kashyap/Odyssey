@@ -1,0 +1,38 @@
+{
+  "action_id": "691025a7c9024180b2bed9ae0b9c8af2",
+  "argv": [
+    "Q/auditor-read-poll-transport-v1/rebind_existing_reviews.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/rebind_existing_reviews.py",
+      "sha256": "13ac944291b39f6f045522e6cb60d6a2ad683e6d027affc1ecf6f33f271cd7c0"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-read-poll-transport-v1/existing-review-continuity-root-audit-v1.json",
+      "sha256": "87c936a2db8e6d83380ff6e5caf4c18a1f311321188b75d2eeff8e6f1b50d349"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "cc6a5c99761462549587c5097fe4156f5102b9f2c5d5596ee29b3228f30caaf9"
+    }
+  ],
+  "operation": "rebind-existing-reviewed-losses",
+  "schema_version": 3,
+  "started_utc_ns": 1794616602786741000,
+  "status": "STARTED",
+  "why": "Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags."
+}

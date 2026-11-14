@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "deploy",
-  "receipt_path": "evidence/actions/cb8419337b654abaac031ba8e9792592/terminal.json",
-  "receipt_sha256": "5d3db50e7c79a1f6fc4fb368c8828039f782356ccc2eceb1461076ddc972c4f4"
+  "receipt_path": "evidence/actions/ac382c86e8bc4f49aebb1ac440544195/terminal.json",
+  "receipt_sha256": "da496e4ddb8c31bd850e660c5bca15951a0737d0a8a3b69eb61eb33291322889"
 }
