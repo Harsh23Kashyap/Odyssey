@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-11-14T01:51:31.673022+00:00",
+  "files": [
+    {
+      "bytes": 25604,
+      "path": "python/forecast.py",
+      "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+    },
+    {
+      "bytes": 60305,
+      "path": "python/remote_archive.py",
+      "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+    },
+    {
+      "bytes": 12780,
+      "path": "tests/test_artifact_read_retry.py",
+      "sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926"
+    },
+    {
+      "bytes": 6540,
+      "path": "tests/test_forecast_read_retry.py",
+      "sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b"
+    }
+  ],
+  "production_modified": false,
+  "reserve_accessed": false,
+  "standalone_helper_to_install": false,
+  "status": "ISOLATED_FUTURE_SOURCE_PACKET_NOT_INSTALLED_NOT_GATE",
+  "test_scope": "Twelve behavioral artifact-read cases and six forecast cases. Draft-only predecessor-AST comparison stays in original isolated suite, not installed test. Existing baseline test modules reused via normal imported fixture names."
+}

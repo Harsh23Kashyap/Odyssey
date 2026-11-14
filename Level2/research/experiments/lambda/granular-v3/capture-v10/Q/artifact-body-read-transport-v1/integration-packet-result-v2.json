@@ -1,0 +1,20 @@
+{
+  "active_source_modified": false,
+  "caps_changed": false,
+  "manifest_sha256": "0ae2bfb278c12a7b1c8fd8a0af4b1a1725782f203085914144701ecd46491904",
+  "module_preload_assertions": "Packet remote_archive.py and forecast.py paths asserted before test loading; existing baseline modules from active tests reused only as tests/fixtures.",
+  "network_denied": true,
+  "observed_utc": "2026-11-14T01:52:21.372984+00:00",
+  "passed_tests": 50,
+  "remaining": [
+    "exact strict source/native proof refresh",
+    "safe integration boundary",
+    "full normal qualification and admission"
+  ],
+  "reserve_access_denied": true,
+  "reviewed_module_bytes_identical": true,
+  "status": "ISOLATED_PRODUCTION_NAME_PACKET_TESTED_NOT_INSTALLED_NOT_GATE",
+  "v1_result": "FAILED_ONE_MISSING_COPY_IMPORT_IN_ADAPTED_TEST",
+  "v2_log_sha256": "efa194dab5469d1a56bda96b6ca91987c2a834ba64a2350727a7a776e3ec809f",
+  "v2_result": "PASS_AFTER_IMPORT_FIX"
+}
