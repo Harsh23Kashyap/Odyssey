@@ -1,0 +1,76 @@
+{
+  "all_queries_settled": true,
+  "aws_identity": {
+    "account": "356764711652",
+    "arn": "arn:aws:iam::356764711652:user/harsh",
+    "login_required": false,
+    "verified": true
+  },
+  "build_action": "8cf23adb38ed4d0a9d3dfdd1a26a9c35",
+  "build_manifest_sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b",
+  "build_status": "BUILT_NOT_DEPLOYED",
+  "campaign_admission": false,
+  "capture_running": false,
+  "combined_controller_review_sha256": "bf5910d156989ad7f9e3debbc2a4ceb8fcdce3db4adb29fec4fa9489d3c2662f",
+  "combined_patch_paths": 31,
+  "current_pair_gate_count": 7,
+  "current_source_rows_audited": 46029,
+  "forecast_session": 2183,
+  "freeze_action": "733535342709484d8844b77e89c4f46c",
+  "freeze_sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+  "fresh_python_tests": 971,
+  "gate_receipts": {
+    "calibration": {
+      "action_id": "e6bf8008d54f469f8d8d9eb493d0b589",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "ebd1e0adcfd30b4d6bde6cb31fdfc46b8813dfacc3d62e7c4fab2c53e40bfaf2"
+    },
+    "faults": {
+      "action_id": "e5a530ae95954b638c32b8a4f9a574de",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "3765c42d457f752e0f4e6fb53d17dcf277fa163165a38f4dff839343ade93ad6"
+    },
+    "platform-calibration": {
+      "action_id": "960a91dab41b42b0a67e55bcfa958327",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "634a9b724701dc81e8cf351c886b12b6f8f3b4532c51f2ffc061b3828db22fa4"
+    },
+    "platform-faults": {
+      "action_id": "92d6fa9a70074a9baf508c17bb228457",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "cf98d994bb516467b27d203dd90357e190b24748930ba6581d741b27f926bfab"
+    },
+    "platform-readiness": {
+      "action_id": "eb83edaae78c457db72c3fed68325cb9",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "46bfbf1383d724bd5d22f15fe477e8f379b2c0e7cf9d88cbdf06e7b7bcdfd81f"
+    },
+    "readiness": {
+      "action_id": "8bf72bf9f245439e801cde7846cb1e91",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "bd3612271ddcd9be50679cac620374513c6f34f0ecb7e00320848637061d926f"
+    },
+    "stress": {
+      "action_id": "cdec850151cf486fb7944a984b5c89d7",
+      "matches_current_freeze_and_build": true,
+      "receipt_sha256": "08ba4184303a47adcc330218fa12cd74c8040e53867b5ace6943546c6d38ac9f"
+    }
+  },
+  "native_tests_fresh": false,
+  "native_tests_reused_from_parent": 490,
+  "next_steps": [
+    "Complete normal forecast and input-heads",
+    "Normal gated deployment transition",
+    "Reaudit and rebind nine existing recorder-loss reviews without new exceptions",
+    "Resume normal gated overhead capture and complete the full approved plan"
+  ],
+  "parent_source_rows_audited": 46027,
+  "query_invoked": false,
+  "recent_patch_paths": 9,
+  "refresh_exit_code": 0,
+  "refresh_session": 32557,
+  "reserve_accessed": false,
+  "status": "OFFICIAL_VERIFY_FREEZE_BUILD_AND_SEVEN_GATE_REFRESHES_SUCCEEDED",
+  "updated_utc": "2026-11-14T00:30:33.618938+00:00",
+  "verify_local_action": "270d8d013cf34902a640e5cb700efaf4"
+}

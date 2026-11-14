@@ -1,0 +1,163 @@
+{
+  "artifact_paths": [
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/manifest.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/integration-drafts/draft-source-pins.json",
+    "Q/auditor-read-poll-transport-v1/source-pin-refresh-v1.json",
+    "Q/auditor-read-poll-transport-v1/historical-view-source-refresh-v1.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/local-checks.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/recorder-tests-exit.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/recorder-tests-started.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/recorder-tests.stderr.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/recorder-tests.stdout.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/rust-tests-exit.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/rust-tests-started.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/rust-tests.stderr.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/rust-tests.stdout.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-fixed-heap-tests-exit.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-fixed-heap-tests-started.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-fixed-heap-tests.stderr.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-fixed-heap-tests.stdout.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-shared-ring-tests-exit.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-shared-ring-tests-started.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-shared-ring-tests.stderr.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/telemetry-shared-ring-tests.stdout.log",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/terminal.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/parent-action/verified-source-identity.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/reference-snapshots/build-manifest.json",
+    "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2/bundle/reference-snapshots/freeze.json",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+    "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip"
+  ],
+  "campaign_admission": false,
+  "current_source_byte_audit": {
+    "row_count": 46029,
+    "rows_sha256": "93bf527a71af7a167d4b544b2477c1865cf9224f9ddf6f13a026a722b1d53ecd",
+    "total_bytes": 1598429136,
+    "verified_from": "CURRENT_CHECKOUT_SOURCE_FILES"
+  },
+  "current_source_delta": {
+    "artifact_count": 46029,
+    "changed_paths": [
+      "python/allocation_runtime_continuity.py",
+      "python/archive_auditor_session.py",
+      "python/campaign.py",
+      "python/current_generation_archive_auditor.py",
+      "python/current_generation_archive_auditor_policy.json",
+      "python/current_native_parent_reuse.py",
+      "python/native_test_evidence_reuse.py",
+      "tests/test_archive_auditor_session.py",
+      "tests/test_current_native_parent_reuse.py"
+    ],
+    "native_and_cargo_sources_unchanged": true,
+    "parent_artifact_count": 46027
+  },
+  "current_source_identity_sha256": "411e665201171c0e408adf8e9b15123927689d71f9ab879598ee4538da72dc00",
+  "deployment_or_readiness_claim": false,
+  "draft_source_pins_sha256": "269584b3a80ed814a4763628875cb065546c90e9003c04d4a4b085663452b365",
+  "fresh_native_tests_executed": false,
+  "native_hashes": {
+    "bootstrap": {
+      "bytes": 86187096,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/bootstrap/bootstrap",
+      "sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf"
+    },
+    "extension": {
+      "bytes": 14408488,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/lambda/telemetry-extension/bootstrap",
+      "sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430"
+    },
+    "launcher": {
+      "bytes": 23632,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-limit-launcher",
+      "sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+    },
+    "telemetry_layer": {
+      "bytes": 5855993,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
+      "sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+    },
+    "worker_package": {
+      "bytes": 29822158,
+      "path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip",
+      "sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+    }
+  },
+  "parent_action_id": "349fd275a3764179a0e30133a9b5712b",
+  "parent_build_manifest_sha256": "3ad413921124994af6bd093b10af533f9381ee65afbf62d3a1c88a8ea5a92d57",
+  "parent_proof_manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "parent_source_byte_audit": {
+    "row_count": 46027,
+    "rows_sha256": "04ae134008a0b9e3d19ae17553134f8038f022bbc69fefcd5fc0cddb353e1c48",
+    "total_bytes": 1598375322,
+    "verified_from": "CONTENT_ADDRESSED_PARENT_FREEZE_OBJECTS"
+  },
+  "parent_source_freeze_sha256": "0c8d59f8ff51bbe1f7bf0130a174719c783aa477b7ab325dc3457d1da67e0fd0",
+  "parent_source_identity_sha256": "193cb3ad0ce952e48007aeef9a6ba2ccf3a4424cd696a3fdb4e41844d08a2e2f",
+  "parent_terminal_sha256": "d20d0426d4394dc069d88cb2d23e8eb69a40f8310dfc0358d34e2a2e454f1509",
+  "schema": "native-test-reuse-v1",
+  "status": "RUST_TESTS_REUSED_FROM_VERIFIED_PARENT_NOT_FRESH",
+  "steps": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--workspace",
+        "--features",
+        "lambda",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "fresh_execution": true,
+      "passed_count_including_doc_tests": 374,
+      "step": "rust-tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "crates/telemetry-fixed-heap/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "fresh_execution": true,
+      "passed_count_including_doc_tests": 10,
+      "step": "telemetry-fixed-heap-tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "crates/telemetry-shared-ring/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "fresh_execution": true,
+      "passed_count_including_doc_tests": 19,
+      "step": "telemetry-shared-ring-tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "crates/granular-trace/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "fresh_execution": true,
+      "passed_count_including_doc_tests": 87,
+      "step": "recorder-tests"
+    }
+  ]
+}

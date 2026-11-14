@@ -1,0 +1,71 @@
+{
+  "activation": {
+    "path": "evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json",
+    "status": "ROOT_REVIEWED_CURRENT_GENERATION_AUDITOR_ACTIVATION"
+  },
+  "auditor_admission": {
+    "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py",
+    "sha256": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
+  },
+  "auditor_binding": {
+    "legacy_compatibility": "IGNORED_ONLY_AFTER_NEW_ACTIVATION_VALIDATION",
+    "live_version_pinning_required": true,
+    "path": "python/archive_auditor_binding.json",
+    "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+  },
+  "auditor_ledgers": {
+    "jobs": "evidence/qualification/in-region-archive-auditor/job-budget.jsonl",
+    "registry": "evidence/qualification/in-region-archive-auditor/job-registry.jsonl",
+    "session": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+    "status": "evidence/qualification/in-region-archive-auditor/job-status.jsonl"
+  },
+  "auditor_session_client": {
+    "path": "python/archive_auditor_session.py",
+    "sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
+  },
+  "bootstrap": {
+    "block": "readiness",
+    "local_get_verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "local_parser_contract": "parquet-reader-page-batch-v1",
+    "max_dispatches_for_first_cell": 2,
+    "max_eligible_current_seed_attempts": 1,
+    "other_cells_before_activation": "REFUSE",
+    "stop_after_first_eligible_seed": true,
+    "trace_enabled_required": true,
+    "trace_index_complete_required": true,
+    "trace_index_schema_version": 3,
+    "trace_schema_version": 1
+  },
+  "budget_caps": {
+    "combined_dispatch_ceiling": 15584,
+    "job_assignment_ceiling": 46752,
+    "jobs_per_session": 64,
+    "session_invocation_ceiling": 1536
+  },
+  "campaign_config": {
+    "path": "config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "parser": {
+    "identity_contract": "parquet-reader-page-batch-v1",
+    "path": "python/trace_reader.py",
+    "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+  },
+  "policy_id": "current-generation-auditor-bootstrap-v1",
+  "readiness_order": {
+    "first_cell_id": "Q3-sf2-m10240-n1",
+    "path": "evidence/orders/readiness.json",
+    "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+  },
+  "schema": "current-generation-auditor-bootstrap-policy-v1",
+  "scope": {
+    "campaign_admission": false,
+    "local_bootstrap_only_for_first_current_generation_readiness_cell": true,
+    "no_aws_calls_in_selector": true,
+    "no_legacy_deployment_cohort_reuse": true,
+    "no_sampling_or_trace_reduction": true,
+    "session_client_reuses_existing_admission_and_caps": true
+  },
+  "status": "ROOT_REVIEWED_STATIC_POLICY"
+}

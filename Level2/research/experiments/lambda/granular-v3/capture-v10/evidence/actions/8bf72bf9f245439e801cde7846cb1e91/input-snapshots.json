@@ -1,0 +1,37 @@
+[
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+    "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/75666cc407986fdf4a45011c08b28b0cf3f945551ea9dad0ee0a98928185da19",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/readiness-capture-revalidation-v1.json",
+    "sha256": "75666cc407986fdf4a45011c08b28b0cf3f945551ea9dad0ee0a98928185da19"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+    "sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+    "sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/readiness.json",
+    "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+  },
+  {
+    "archived_path": "evidence/actions/8bf72bf9f245439e801cde7846cb1e91/input-snapshots/face9a33fdce0b503fc6f2294bcbac14e57b2a12911a7f3ee484f13d251cb50a",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/0c3cc2c0103c448392351b89113a5416/terminal.json",
+    "sha256": "face9a33fdce0b503fc6f2294bcbac14e57b2a12911a7f3ee484f13d251cb50a"
+  }
+]
