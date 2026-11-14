@@ -1,0 +1,46 @@
+{
+  "action_id": "5a42984273f741c690247013df97e8df",
+  "argv": [
+    "Q/settled-recorder-loss-fe924b59-v1/restore_native_parent.py"
+  ],
+  "completed_utc_ns": 1794622834819678000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 9828125,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-recorder-loss-fe924b59-v1/restore_native_parent.py",
+      "sha256": "e558a74ed1372e24cb23ceed500edc973a9312ff3818e01e074e18314a8f19c1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/combined-telemetry-allocation-20261111-v1/parent/index.json",
+      "sha256": "0b00349ace41daa91b79650ce98a06071543981b0af9c672a2bb6b1188f3f62d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b"
+    }
+  ],
+  "operation": "select-preserved-native-parent",
+  "outputs": [
+    {
+      "bytes": 12278,
+      "path": "evidence/build/manifest.json",
+      "sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
+    },
+    {
+      "bytes": 12423,
+      "path": "evidence/actions/5a42984273f741c690247013df97e8df/previous-controller-manifest.json",
+      "sha256": "27a40c59b865752e1dd9a1f0866eda21774bfbde8633c266e622e736c6c3c80b"
+    }
+  ],
+  "result": {
+    "cloud_changed": false,
+    "query_invoked": false,
+    "status": "UNCHANGED_NATIVE_PARENT_SELECTED_FOR_REVIEWED_CONTROLLER_SUCCESSOR"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794622834806709000,
+  "status": "SUCCEEDED",
+  "why": "Preserve prior controller manifest and reuse only exact unchanged qualified native bytes."
+}

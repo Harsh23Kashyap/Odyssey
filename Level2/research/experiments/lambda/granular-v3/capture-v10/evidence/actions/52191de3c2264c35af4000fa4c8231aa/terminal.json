@@ -1,0 +1,1470 @@
+{
+  "action_id": "52191de3c2264c35af4000fa4c8231aa",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+    "deploy"
+  ],
+  "completed_utc_ns": 1794623586888726000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 94987751667,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/allocation_runtime_continuity.py",
+      "sha256": "94bdc8ee79221fb37f48a0ad7fd46f19905126e2f5d13f0c13105f099f7c0b8a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/application_timing.py",
+      "sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive.py",
+      "sha256": "06dfb251dc5f1724b740d158feed2364f39daa385ed3fc03f237ef12013001c1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py",
+      "sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_upload.py",
+      "sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/audit_native_query.py",
+      "sha256": "a89aa87e9f4b31acf05ec700767f52351171eed542f3c91c02939085448022a8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_roles.py",
+      "sha256": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auxiliary_schema.py",
+      "sha256": "9a4a961028100b8f9cb99214ccd33bf474ab326841a7a0fb5046e1aab873b280"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/budget_policy.py",
+      "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_admission.py",
+      "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_platform.py",
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "sha256": "040a386be782e477b737a7a22823f39ffafaf67377b2197508e8161c3c5db5bf"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/combined_allocation_qualification.py",
+      "sha256": "18009ed66f47801382d8166fd4bcd51ddea25e12e82533aa503d7d87afa5ce83"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_generation_archive_auditor.py",
+      "sha256": "0d034d04af2859661ee19c3b7707d6174e2954dfdde43638e42444d7b8993289"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_parent_reuse.py",
+      "sha256": "7d872a657facc308384e31172d021e87b648f1f21b0de137a0c1ce619acd97c7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/current_native_qualification_transition.py",
+      "sha256": "bd014f821236d514195f33cd74904bbc7ca03a2f8876b731549880700f41eb1f"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/dependency_closure.py",
+      "sha256": "62f671ecdcb5259ee39975fa5a3c74c1b7299c283efb140318422be66998052e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/deployment_generation.py",
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py",
+      "sha256": "bcc24a6222e620e8c94704931c8471da17c8675de86304b6eae5d37a2a411d56"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py",
+      "sha256": "5e9aec102467d0e7efeb994017fdb921c8ba6604abf3d0ef58aa3b9cab0f6798"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/fault_capture_binding_producer_v3.py",
+      "sha256": "dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/forecast.py",
+      "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/fresh_qualification_budget_policy.py",
+      "sha256": "a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/historical.py",
+      "sha256": "2469c3b0f16c0702c677a522e09c3e983cb156578fc50ee233a6e7a3d3fc00fa"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/import_approved_receipts.py",
+      "sha256": "10181c26fe58f16714de1456a99c7b9304cc418b1c14034b75b80519ecdfe002"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/input_archive.py",
+      "sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/local_native_qualification_compatibility.py",
+      "sha256": "ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/merge_vendor_closures.py",
+      "sha256": "b1a4b16b3d72a8106c8408b0849157beb3d10e3202bef5954864bd96e947bedc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/models.py",
+      "sha256": "d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/native_foundation_runner.py",
+      "sha256": "6996023c47c1f102bb051f88cf77adcbf7cb2b88773866147fdddb990f9223bb"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/native_remote_trace_runner.py",
+      "sha256": "cf5a78cd3e82f26559f70973caa0411a304d642f9af692328ba66599d3908e28"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/native_test_evidence_reuse.py",
+      "sha256": "08fe735f08a660721b44948f95adb216dc7ce703992e4164efa76ecb4d356ee6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/offline_replay.py",
+      "sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py",
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/platform_logs.py",
+      "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/presend_resolution.py",
+      "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/pricing.py",
+      "sha256": "3b02ed53068e073a128e6e8866a59845d9287b6cc1b19b7b5bf52da884467da9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/q18_crash_recovery.py",
+      "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/q18_on_crash_recovery.py",
+      "sha256": "ae3e9e11c60c9724cc6a057b8c70d1bef81ea4dae99780f7af47ce2f6409910f"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/q18_on_unavailable.py",
+      "sha256": "1b93d039cffedee31aabeedd2a623c6da9b161bf0ab450dc5b412168dce7cc43"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/q18_unavailable.py",
+      "sha256": "15425bd1e7ff9989e5296a8055523431e1beace20b1b82495ddd4b631745d8e0"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/qualification.py",
+      "sha256": "f675ede1963aff6c7f7ebe826fed3bda692a0b766fecfac9695ebdc244ae96ce"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/readiness_budget_epoch_admission.py",
+      "sha256": "f2c24fc324d385b9d222745a661fca60ef91cccd07167caa4db2d28777c70f82"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/readiness_budget_epoch_policy.py",
+      "sha256": "3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/readiness_cell_cap_extension.py",
+      "sha256": "9226d0141993285b6dd5181ea80ca0847911929a0e8c9755fcb864c5140fa41a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/record_command.py",
+      "sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/references.py",
+      "sha256": "a077ff3a47d38cfc5080d9394fcbba69a648a2d18583fc384230014b62a06df8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_archive.py",
+      "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/runtime99_controller_bridge.py",
+      "sha256": "83cad7d1853bd55bea67d3183d93106e7f6bc30b2a615cb839e20a8e79b09af6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/runtime99_readiness_continuity.py",
+      "sha256": "3f5bec9dce404f9c39b13009f05e08ff095c33b5c0b4a5bc8657b67fd7b6938a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/runtime_response_fixture.py",
+      "sha256": "396eca501e6e6172c73da841641e7351e942b3148e1cff723f8baf3be06c8462"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/scenario_evidence.py",
+      "sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/shared_ring_fixture.py",
+      "sha256": "e86d7dbb93950be56cb9da9ce5aa90c310a792385988cb2d8a9836dbf73c8bc3"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/t_witness.py",
+      "sha256": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/target_process_fixture.py",
+      "sha256": "db30f193585d1f8f54d43592c02ff46d9061656d5a23dcf9a6b073cb72403c6c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/trace_reader.py",
+      "sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/vendor_secondary_lock.py",
+      "sha256": "949ee1f8b532b060f21fa6be1659e833d2c1eeb2275eea7cea120a6ae1913213"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/verify_vendor.py",
+      "sha256": "4ab14d6fd4b6d894ff879e64edc94ae66e372d8de11eb7dc1f293f1f3a3464bc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    }
+  ],
+  "operation": "deploy",
+  "outputs": [
+    {
+      "bytes": 13755,
+      "path": "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json",
+      "sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee"
+    }
+  ],
+  "result": {
+    "controller_generation_bridge": {
+      "activation_ref": {
+        "bytes": 3732,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json",
+        "sha256": "6b53edd3dc16dc4dff665c490f9eb8d7fd92a42bde8de24e2ab2f667a723acfc"
+      },
+      "campaign_admission": false,
+      "candidate_ref": {
+        "bytes": 12344,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json",
+        "sha256": "58bee1345caf6f5596b3f5efdad18e9f8af379b8bfc8304b954938e5cc573614"
+      },
+      "combined_allocation_successor": true,
+      "continuity_result_sha256": "13cf3eb13e7bcd7596acaf95200edcadbf7ff5b3aa37db48359d94790e5293f2",
+      "controller_build_manifest_sha256": "add58ab26f28a7c197a7266397af74c4893da763bd7fa6de4cf777478c2f180a",
+      "controller_source_freeze_sha256": "f611a55a856e340d614e0357fdd02b4732787d779a4076eb133db2498eca8b22",
+      "locked_proof_stats": {
+        "Cargo.lock": {
+          "bytes": 119755,
+          "device": 16777232,
+          "inode": 112942626,
+          "mode": 420,
+          "mtime_ns": 1792946100972598316
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/full-get-proof.json": {
+          "bytes": 6449,
+          "device": 16777232,
+          "inode": 148016041,
+          "mode": 420,
+          "mtime_ns": 1794351714709991897
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/root-pressure-review.json": {
+          "bytes": 2919,
+          "device": 16777232,
+          "inode": 148016280,
+          "mode": 420,
+          "mtime_ns": 1794351804508357601
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/download-proof.json": {
+          "bytes": 2131,
+          "device": 16777232,
+          "inode": 148016002,
+          "mode": 420,
+          "mtime_ns": 1794351714700474627
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/extension.stderr.log": {
+          "bytes": 1864,
+          "device": 16777232,
+          "inode": 148016004,
+          "mode": 420,
+          "mtime_ns": 1794351714700812708
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/fixture-status.json": {
+          "bytes": 16847,
+          "device": 16777232,
+          "inode": 148016006,
+          "mode": 420,
+          "mtime_ns": 1794351714701171998
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/helper-capture-receipt.json": {
+          "bytes": 9621,
+          "device": 16777232,
+          "inode": 148016007,
+          "mode": 420,
+          "mtime_ns": 1794351714701342330
+        },
+        "Q/actual-bootstrap-pressure-20261111-v1/run-42919646733/verified-members/observation.json": {
+          "bytes": 209704,
+          "device": 16777232,
+          "inode": 148016010,
+          "mode": 420,
+          "mtime_ns": 1794351714701853201
+        },
+        "Q/allocation-gate-controller-candidate-v1/parent-runtime-baseline.json": {
+          "bytes": 3563,
+          "device": 16777232,
+          "inode": 148023616,
+          "mode": 420,
+          "mtime_ns": 1794353373395762389
+        },
+        "Q/allocation-gate-controller-candidate-v1/runtime-parent-read-closure.json": {
+          "bytes": 25766,
+          "device": 16777232,
+          "inode": 148032104,
+          "mode": 420,
+          "mtime_ns": 1794355103861573278
+        },
+        "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/build/manifest.json": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 146784790,
+          "mode": 384,
+          "mtime_ns": 1794144813425108463
+        },
+        "Q/application-timing-controlled-fault-quarantine-v2/runtime99-successor-stage-v2/pretransition-snapshots-v2/evidence/source/freeze.json": {
+          "bytes": 15148282,
+          "device": 16777232,
+          "inode": 146784788,
+          "mode": 384,
+          "mtime_ns": 1794144813423996706
+        },
+        "Q/artifact-body-read-transport-v1/combined-controller-review-v1.json": {
+          "bytes": 22968,
+          "device": 16777232,
+          "inode": 153140566,
+          "mode": 420,
+          "mtime_ns": 1794622834733689440
+        },
+        "Q/combined-telemetry-allocation-20261111-v1/evidence-pins.json": {
+          "bytes": 10900,
+          "device": 16777232,
+          "inode": 148017236,
+          "mode": 420,
+          "mtime_ns": 1794352237341402968
+        },
+        "Q/combined-telemetry-allocation-20261111-v1/parent/31016dbed7d5a8ae51f3a384861271a55f3be97cbf3d26b5b7946f8a51adc38b.json": {
+          "bytes": 15148869,
+          "device": 16777232,
+          "inode": 148018019,
+          "mode": 420,
+          "mtime_ns": 1794352573635412677
+        },
+        "Q/combined-telemetry-allocation-20261111-v1/parent/5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472.json": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 148018020,
+          "mode": 420,
+          "mtime_ns": 1794352573638325333
+        },
+        "Q/combined-telemetry-allocation-20261111-v1/parent/index.json": {
+          "bytes": 694,
+          "device": 16777232,
+          "inode": 148018021,
+          "mode": 420,
+          "mtime_ns": 1794352573638524749
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-activation-v12.json": {
+          "bytes": 3732,
+          "device": 16777232,
+          "inode": 147968916,
+          "mode": 420,
+          "mtime_ns": 1794332398268895492
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-candidate-v12.json": {
+          "bytes": 12344,
+          "device": 16777232,
+          "inode": 147968910,
+          "mode": 420,
+          "mtime_ns": 1794332398267945564
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json": {
+          "bytes": 3508,
+          "device": 16777232,
+          "inode": 147968913,
+          "mode": 420,
+          "mtime_ns": 1794332398268493237
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-contract-candidate-v12.json": {
+          "bytes": 30544,
+          "device": 16777232,
+          "inode": 147968353,
+          "mode": 420,
+          "mtime_ns": 1794332033512285832
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-candidate-v12.json": {
+          "bytes": 24018,
+          "device": 16777232,
+          "inode": 147968356,
+          "mode": 420,
+          "mtime_ns": 1794332033513015881
+        },
+        "Q/recorder-backpressure-review-20261109-v1/activation-v12/source-transition/source-transition-root-review-v12.json": {
+          "bytes": 20678,
+          "device": 16777232,
+          "inode": 147968359,
+          "mode": 420,
+          "mtime_ns": 1794332033513446176
+        },
+        "Q/source-seventeen-freeze-rekey-v1/proposed-build-v1.json": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 142953815,
+          "mode": 420,
+          "mtime_ns": 1793964664263296632
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/38551cf73f56fa5ca0079f0758e899ae5848d8bbfadd10ce49afccd0629677a0.json": {
+          "bytes": 13755,
+          "device": 16777232,
+          "inode": 142863094,
+          "mode": 292,
+          "mtime_ns": 1793959946737634213
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/551bea9dfff1b32bdbfe7fe1531cb9009a4797bcb40563885949c106c588a4b0.json": {
+          "bytes": 15144781,
+          "device": 16777232,
+          "inode": 142863059,
+          "mode": 384,
+          "mtime_ns": 1793959935149835544
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/6130423f649d79c34faeb071c686effa243c2a70e44f54bd508871b138198f26.py": {
+          "bytes": 40440,
+          "device": 16777232,
+          "inode": 142867184,
+          "mode": 292,
+          "mtime_ns": 1793961423496953165
+        },
+        "Q/source-seventeen-v1/immutable-predecessors/e2a178a23c76b881cfd607a17c5a8d742ef9e7222ff8b79c5bbd5b83d15e0cfb.json": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 142863093,
+          "mode": 292,
+          "mtime_ns": 1793959946737102751
+        },
+        "Q/telemetry-64m-native-qualification-addendum-20261111-v1/ownership-callgraph-audit-v1.json": {
+          "bytes": 4113,
+          "device": 16777232,
+          "inode": 148006384,
+          "mode": 420,
+          "mtime_ns": 1794348400342043710
+        },
+        "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/root-validated-evidence-v12.json": {
+          "bytes": 3265,
+          "device": 16777232,
+          "inode": 148013061,
+          "mode": 420,
+          "mtime_ns": 1794350611480894071
+        },
+        "Q/telemetry-linux-components-hosted-20261111-v1/run-42915447117/verified-members/result.json": {
+          "bytes": 3402,
+          "device": 16777232,
+          "inode": 148011753,
+          "mode": 420,
+          "mtime_ns": 1794350037614430100
+        },
+        "config/campaign.json": {
+          "bytes": 11084,
+          "device": 16777232,
+          "inode": 113530940,
+          "mode": 420,
+          "mtime_ns": 1792525944979540104
+        },
+        "config/telemetry-allocation-contract-v2.json": {
+          "bytes": 5098,
+          "device": 16777232,
+          "inode": 113981942,
+          "mode": 420,
+          "mtime_ns": 1792518835856938070
+        },
+        "crates/granular-trace/src/lib.rs": {
+          "bytes": 182263,
+          "device": 16777232,
+          "inode": 115693293,
+          "mode": 420,
+          "mtime_ns": 1793827005518005939
+        },
+        "crates/telemetry-fixed-heap/src/lib.rs": {
+          "bytes": 36732,
+          "device": 16777232,
+          "inode": 114816934,
+          "mode": 420,
+          "mtime_ns": 1792506942759159469
+        },
+        "crates/telemetry-shared-ring/src/lib.rs": {
+          "bytes": 35967,
+          "device": 16777232,
+          "inode": 114816833,
+          "mode": 420,
+          "mtime_ns": 1792509370890188517
+        },
+        "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip": {
+          "bytes": 5855993,
+          "device": 16777232,
+          "inode": 139484040,
+          "mode": 420,
+          "mtime_ns": 1793900537037518464
+        },
+        "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip": {
+          "bytes": 29822158,
+          "device": 16777232,
+          "inode": 139484046,
+          "mode": 420,
+          "mtime_ns": 1793900537103596873
+        },
+        "evidence/build/manifest.json": {
+          "bytes": 12424,
+          "device": 16777232,
+          "inode": 153187092,
+          "mode": 420,
+          "mtime_ns": 1794622894097074507
+        },
+        "evidence/deployment/generations/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d/f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f/index.json": {
+          "bytes": 13755,
+          "device": 16777232,
+          "inode": 139746609,
+          "mode": 420,
+          "mtime_ns": 1793923522343010082
+        },
+        "evidence/deployment/generations/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084/2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b/index.json": {
+          "bytes": 13755,
+          "device": 16777232,
+          "inode": 142961767,
+          "mode": 420,
+          "mtime_ns": 1793967557741942636
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/parent-native-authority.json": {
+          "bytes": 3525,
+          "device": 16777232,
+          "inode": 139547052,
+          "mode": 420,
+          "mtime_ns": 1793915938946324370
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/controller-native-transition-v1/root-review.json": {
+          "bytes": 3725,
+          "device": 16777232,
+          "inode": 139675458,
+          "mode": 420,
+          "mtime_ns": 1793916397593499304
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-admission-v3/actual-validation-result-v2.json": {
+          "bytes": 4813,
+          "device": 16777232,
+          "inode": 139545837,
+          "mode": 420,
+          "mtime_ns": 1793915714936949333
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-pressure-qualification-v1/raw-retention-v4/run-42109770509/complete-raw-closure-v4.json": {
+          "bytes": 5293,
+          "device": 16777232,
+          "inode": 139534546,
+          "mode": 420,
+          "mtime_ns": 1793913099651650585
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/current-native-root-qualification-v1/qualification-receipt-v1.json": {
+          "bytes": 13066,
+          "device": 16777232,
+          "inode": 139547051,
+          "mode": 420,
+          "mtime_ns": 1793915938945671579
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/bootstrap": {
+          "bytes": 86187096,
+          "device": 16777232,
+          "inode": 139263545,
+          "mode": 493,
+          "mtime_ns": 1793898703889086401
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/static-telemetry-launcher": {
+          "bytes": 23632,
+          "device": 16777232,
+          "inode": 139263546,
+          "mode": 493,
+          "mtime_ns": 1793898703896277096
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/hosted-packaging-run-42070439729/staged-native-elfs-v2/telemetry-extension": {
+          "bytes": 14408488,
+          "device": 16777232,
+          "inode": 139263547,
+          "mode": 493,
+          "mtime_ns": 1793898703930102860
+        },
+        "evidence/qualification/bounded-async-chunk-commit-v1/post-phase-b-admission-audit-v1/native-readiness-epoch-v1/prior-qualified-gate-v1.py": {
+          "bytes": 7508,
+          "device": 16777232,
+          "inode": 139749534,
+          "mode": 420,
+          "mtime_ns": 1793924597480713704
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/activation.json": {
+          "bytes": 1822,
+          "device": 16777232,
+          "inode": 142843657,
+          "mode": 420,
+          "mtime_ns": 1793952750633221130
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/candidate.json": {
+          "bytes": 6486,
+          "device": 16777232,
+          "inode": 140163203,
+          "mode": 420,
+          "mtime_ns": 1793936691072590270
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/owner-consent.json": {
+          "bytes": 1024,
+          "device": 16777232,
+          "inode": 141846866,
+          "mode": 420,
+          "mtime_ns": 1793942066117334747
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-q3-sf2-n1-v1/root-review.json": {
+          "bytes": 3115,
+          "device": 16777232,
+          "inode": 142843660,
+          "mode": 420,
+          "mtime_ns": 1793952750633687256
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v1/runtime99-parent-v1/build-manifest.json": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 143000256,
+          "mode": 420,
+          "mtime_ns": 1793974252442266128
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/candidate-v2/python/runtime99_readiness_continuity.py": {
+          "bytes": 30706,
+          "device": 16777232,
+          "inode": 143003395,
+          "mode": 420,
+          "mtime_ns": 1793976980291872452
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/controller-runtime99-bridge-candidate-v2/history/current_native_qualification_transition-parent99.py": {
+          "bytes": 51223,
+          "device": 16777232,
+          "inode": 145933706,
+          "mode": 420,
+          "mtime_ns": 1794055604735433398
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/owner-consent-v1.json": {
+          "bytes": 1383,
+          "device": 16777232,
+          "inode": 143001683,
+          "mode": 420,
+          "mtime_ns": 1793974401169531952
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/proposal-v2.json": {
+          "bytes": 3709,
+          "device": 16777232,
+          "inode": 142996516,
+          "mode": 420,
+          "mtime_ns": 1793973632542265202
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/contract.json": {
+          "bytes": 3642,
+          "device": 16777232,
+          "inode": 143000463,
+          "mode": 420,
+          "mtime_ns": 1793974282651738889
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/cell-cap-extension-three-cells-v1/runtime99-continuity-v1/validation-result-v2.json": {
+          "bytes": 59716,
+          "device": 16777232,
+          "inode": 143006187,
+          "mode": 420,
+          "mtime_ns": 1793977025398839265
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/manifest.json": {
+          "bytes": 7090,
+          "device": 16777232,
+          "inode": 142491185,
+          "mode": 420,
+          "mtime_ns": 1793950219416766622
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/current_native_qualification_transition.py": {
+          "bytes": 32756,
+          "device": 16777232,
+          "inode": 142491141,
+          "mode": 420,
+          "mtime_ns": 1793950219410990213
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/local_native_qualification_compatibility.py": {
+          "bytes": 32273,
+          "device": 16777232,
+          "inode": 142491148,
+          "mode": 420,
+          "mtime_ns": 1793950219411788926
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/readiness_budget_epoch_admission.py": {
+          "bytes": 55599,
+          "device": 16777232,
+          "inode": 142491169,
+          "mode": 420,
+          "mtime_ns": 1793950219414415567
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/readiness_budget_epoch_policy.py": {
+          "bytes": 39015,
+          "device": 16777232,
+          "inode": 142491172,
+          "mode": 420,
+          "mtime_ns": 1793950219414835653
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/controller-config-native-bridge-v1/issued-source-sixteen-v5/staged/python/readiness_cell_cap_extension.py": {
+          "bytes": 14008,
+          "device": 16777232,
+          "inode": 142491175,
+          "mode": 420,
+          "mtime_ns": 1793950219415229488
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v5.json": {
+          "bytes": 16742,
+          "device": 16777232,
+          "inode": 142491125,
+          "mode": 420,
+          "mtime_ns": 1793950219408933243
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/native-transition-authority-v6.json": {
+          "bytes": 17398,
+          "device": 16777232,
+          "inode": 142891646,
+          "mode": 420,
+          "mtime_ns": 1793964132220968308
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v5.json": {
+          "bytes": 3693,
+          "device": 16777232,
+          "inode": 142553539,
+          "mode": 420,
+          "mtime_ns": 1793950568777254000
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-candidate-v6.json": {
+          "bytes": 3777,
+          "device": 16777232,
+          "inode": 142953821,
+          "mode": 420,
+          "mtime_ns": 1793964664291489102
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v5.json": {
+          "bytes": 961,
+          "device": 16777232,
+          "inode": 142553542,
+          "mode": 420,
+          "mtime_ns": 1793950568777829088
+        },
+        "evidence/qualification/readiness-budget-epoch-v1/native-epoch-successor-v1/model-cap-batched-transition-v1/source-transition-root-review-v6.json": {
+          "bytes": 1317,
+          "device": 16777232,
+          "inode": 142954001,
+          "mode": 420,
+          "mtime_ns": 1793964814111254343
+        },
+        "evidence/source/freeze.json": {
+          "bytes": 15153414,
+          "device": 16777232,
+          "inode": 153140518,
+          "mode": 420,
+          "mtime_ns": 1794622774143325116
+        },
+        "evidence/source/objects/02e766e2deb5d1146b5ebd9cc7bbfd1c8605a0e4f685e5da33f9d749aa1a920a": {
+          "bytes": 218631,
+          "device": 16777232,
+          "inode": 147219741,
+          "mode": 420,
+          "mtime_ns": 1794242900320024887
+        },
+        "evidence/source/objects/05d5e62d60a973b7b383ed399b3a7472d994fbc3cd2e456115d9ec6e86497514": {
+          "bytes": 54699,
+          "device": 16777232,
+          "inode": 142929081,
+          "mode": 420,
+          "mtime_ns": 1793964405953296120
+        },
+        "evidence/source/objects/0cf3f5d7f8354a5758f3e63f79b51d3c39161e200ff962ba8839023039acaaad": {
+          "bytes": 94982,
+          "device": 16777232,
+          "inode": 142928886,
+          "mode": 420,
+          "mtime_ns": 1793964405863550367
+        },
+        "evidence/source/objects/18261468283cc256349d412c229d333f05a3d7449fc9ef9cd899e8ea86c39958": {
+          "bytes": 143524,
+          "device": 16777232,
+          "inode": 147890417,
+          "mode": 420,
+          "mtime_ns": 1794327377724143849
+        },
+        "evidence/source/objects/2d3b1022db35406dfc68e00fd06e6a9721660c4f39cb1344db956dc40b22cc13": {
+          "bytes": 34621,
+          "device": 16777232,
+          "inode": 147219744,
+          "mode": 420,
+          "mtime_ns": 1794242900322429776
+        },
+        "evidence/source/objects/33b434846500460182577be2c740bc4fa62c88240a8b7c966da27eddb2ce567c": {
+          "bytes": 199518,
+          "device": 16777232,
+          "inode": 142528446,
+          "mode": 420,
+          "mtime_ns": 1793950366416753152
+        },
+        "evidence/source/objects/34dd29747ac0b9a93fa31ea5a7075d32fb61881d6bfde5a4bbdf8a89d3deab4d": {
+          "bytes": 15144491,
+          "device": 16777232,
+          "inode": 146667341,
+          "mode": 420,
+          "mtime_ns": 1793924640726851620
+        },
+        "evidence/source/objects/3e4fe2902238ca86c03e428dce3ed710381c7e76d96a6bea98b9895e96c8d255": {
+          "bytes": 39015,
+          "device": 16777232,
+          "inode": 142136313,
+          "mode": 420,
+          "mtime_ns": 1793946758114768761
+        },
+        "evidence/source/objects/4dcfc75e032868568a72e37f04247dacb9c52db8e90602a9c08f9483e6725f17": {
+          "bytes": 11954,
+          "device": 16777232,
+          "inode": 139545700,
+          "mode": 420,
+          "mtime_ns": 1793915666905335018
+        },
+        "evidence/source/objects/4fd3ea6ca9594630be6773f9d62681de0de6aecb80e37fd873927825421bb272": {
+          "bytes": 6037,
+          "device": 16777232,
+          "inode": 142119608,
+          "mode": 420,
+          "mtime_ns": 1793946167499125389
+        },
+        "evidence/source/objects/53c29320c6fd8f1f5e687bdc06f2b2cd7a81d7cdd88f886940f4a5e597f11a52": {
+          "bytes": 41801,
+          "device": 16777232,
+          "inode": 144269080,
+          "mode": 420,
+          "mtime_ns": 1793993231946781357
+        },
+        "evidence/source/objects/5d7caf52e9cb5577e50646aadee2ca780b031483eba4bfa6eb72492e0b3151ac": {
+          "bytes": 30840,
+          "device": 16777232,
+          "inode": 142119617,
+          "mode": 420,
+          "mtime_ns": 1793946167500392140
+        },
+        "evidence/source/objects/62cb3b052abfde5e9ad4b75ecd4e8c42fbef751e284fbb518c2b6b83ebd0888f": {
+          "bytes": 16953,
+          "device": 16777232,
+          "inode": 142928908,
+          "mode": 420,
+          "mtime_ns": 1793964405875473598
+        },
+        "evidence/source/objects/6657458472b5287f1369ecd292ad2a24e279b8864c6a5c5d53d6308c34c923de": {
+          "bytes": 14008,
+          "device": 16777232,
+          "inode": 142928970,
+          "mode": 420,
+          "mtime_ns": 1793964405904662195
+        },
+        "evidence/source/objects/77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45": {
+          "bytes": 43754,
+          "device": 16777232,
+          "inode": 142928875,
+          "mode": 420,
+          "mtime_ns": 1793964405855016768
+        },
+        "evidence/source/objects/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d": {
+          "bytes": 15144192,
+          "device": 16777232,
+          "inode": 139545685,
+          "mode": 420,
+          "mtime_ns": 1793915666899968008
+        },
+        "evidence/source/objects/7f9920b5709d04877278bbb93724cb0a6bdb5dde52d5c45c2f0023c8711de0c7": {
+          "bytes": 54384,
+          "device": 16777232,
+          "inode": 146997411,
+          "mode": 420,
+          "mtime_ns": 1794152949348247080
+        },
+        "evidence/source/objects/8fbef40299b85f8183a7e65aa79015417482e46437e6860461da2193cdf021d1": {
+          "bytes": 11467,
+          "device": 16777232,
+          "inode": 142119599,
+          "mode": 420,
+          "mtime_ns": 1793946167497547555
+        },
+        "evidence/source/objects/99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084": {
+          "bytes": 15144781,
+          "device": 16777232,
+          "inode": 142953818,
+          "mode": 420,
+          "mtime_ns": 1793964664280815790
+        },
+        "evidence/source/objects/99ea745eaafaac9ed2bc9ea1a2f6e6355676886d1babeac9a3b773009b8cdbf7": {
+          "bytes": 4727,
+          "device": 16777232,
+          "inode": 142928932,
+          "mode": 420,
+          "mtime_ns": 1793964405887424370
+        },
+        "evidence/source/objects/9e479da2642d032b0b718ed3bed20d6f16dd076a1f2c2ab583c44d2a78aeab4c": {
+          "bytes": 41260,
+          "device": 16777232,
+          "inode": 142929084,
+          "mode": 420,
+          "mtime_ns": 1793964405953687954
+        },
+        "evidence/source/objects/a5e5c9468a8938b59dca9619b690a770c23bce7d0fe6f33d43b39b2af3bdc0fe": {
+          "bytes": 55599,
+          "device": 16777232,
+          "inode": 142119623,
+          "mode": 420,
+          "mtime_ns": 1793946167501318682
+        },
+        "evidence/source/objects/bee5c9a1cf9f63094cfac7f50845dcabe493094b991ca4ab177d4bb0e3abf917": {
+          "bytes": 23213,
+          "device": 16777232,
+          "inode": 142119614,
+          "mode": 420,
+          "mtime_ns": 1793946167499972973
+        },
+        "evidence/source/objects/bff352f3e65d578ebd3b8d9e3ea759a97627422dfec9a4eeb7d7cdc4b31031d9": {
+          "bytes": 37364,
+          "device": 16777232,
+          "inode": 147219743,
+          "mode": 420,
+          "mtime_ns": 1794242900322089608
+        },
+        "evidence/source/objects/c9b0d4d1a4f748baa2f5c7eda9dfbd9276c839a6b526f14856796ba008dc9a13": {
+          "bytes": 18431,
+          "device": 16777232,
+          "inode": 131930123,
+          "mode": 420,
+          "mtime_ns": 1793811794170864248
+        },
+        "evidence/source/objects/cc12df2658a51d9064c5ef3312dcf6a8b2e488025233153295e713c94f9eabef": {
+          "bytes": 65655,
+          "device": 16777232,
+          "inode": 144727803,
+          "mode": 420,
+          "mtime_ns": 1794011120134487170
+        },
+        "evidence/source/objects/d05e51c8ff08755f54815fc30ba165ce963e72740f84ecd7b49af0342747ea86": {
+          "bytes": 32773,
+          "device": 16777232,
+          "inode": 147890509,
+          "mode": 420,
+          "mtime_ns": 1794327377782377146
+        },
+        "evidence/source/objects/d2777eddfb96e094ee5441a37bf7364c1c905fcbdcc155c173698d3f1f9f416d": {
+          "bytes": 51223,
+          "device": 16777232,
+          "inode": 142928892,
+          "mode": 420,
+          "mtime_ns": 1793964405867034332
+        },
+        "evidence/source/objects/d508d6a7e2ec25533f2f9b3588b97d830879908a170242d4c0972f05cca23d14": {
+          "bytes": 74824,
+          "device": 16777232,
+          "inode": 142119620,
+          "mode": 420,
+          "mtime_ns": 1793946167500843056
+        },
+        "evidence/source/objects/ecad728446c03646ae8e8ac59fe29cbe5f05824534a732990d6f1f900db48f26": {
+          "bytes": 32273,
+          "device": 16777232,
+          "inode": 142136310,
+          "mode": 420,
+          "mtime_ns": 1793946758113347297
+        },
+        "evidence/source/objects/f834bf5bb8bafb006312251e60f827c6ed0d1289769b7c584b80cef862de125f": {
+          "bytes": 12278,
+          "device": 16777232,
+          "inode": 139749663,
+          "mode": 420,
+          "mtime_ns": 1793924640728841954
+        },
+        "python/application_timing.py": {
+          "bytes": 21259,
+          "device": 16777232,
+          "inode": 146857863,
+          "mode": 420,
+          "mtime_ns": 1794148487935242180
+        },
+        "python/auxiliary_roles.py": {
+          "bytes": 12993,
+          "device": 16777232,
+          "inode": 147769366,
+          "mode": 420,
+          "mtime_ns": 1794321290655526967
+        },
+        "python/current-stress-policy-v2.json": {
+          "bytes": 8454,
+          "device": 16777232,
+          "inode": 145953858,
+          "mode": 420,
+          "mtime_ns": 1794056070749413021
+        },
+        "python/current_native_qualification_transition.py": {
+          "bytes": 81611,
+          "device": 16777232,
+          "inode": 147769368,
+          "mode": 420,
+          "mtime_ns": 1794321290656552305
+        },
+        "python/fault_capture_binding_producer_v3.py": {
+          "bytes": 17876,
+          "device": 16777232,
+          "inode": 145953862,
+          "mode": 420,
+          "mtime_ns": 1794056070750548483
+        },
+        "python/fresh_qualification_budget_approval.json": {
+          "bytes": 1521,
+          "device": 16777232,
+          "inode": 131797707,
+          "mode": 420,
+          "mtime_ns": 1793807316715674375
+        },
+        "python/fresh_qualification_budget_contract.json": {
+          "bytes": 7363,
+          "device": 16777232,
+          "inode": 131797709,
+          "mode": 420,
+          "mtime_ns": 1793807477487886623
+        },
+        "python/hosted_native_adoption/hosted_native_adoption_candidate.py": {
+          "bytes": 24400,
+          "device": 16777232,
+          "inode": 146917044,
+          "mode": 420,
+          "mtime_ns": 1794152428563760831
+        },
+        "python/platform_logs.py": {
+          "bytes": 35607,
+          "device": 16777232,
+          "inode": 146498520,
+          "mode": 420,
+          "mtime_ns": 1794117640719320876
+        },
+        "python/readiness_budget_epoch_admission.py": {
+          "bytes": 68149,
+          "device": 16777232,
+          "inode": 144664757,
+          "mode": 420,
+          "mtime_ns": 1794010458031422806
+        },
+        "python/readiness_budget_epoch_approval.json": {
+          "bytes": 694,
+          "device": 16777232,
+          "inode": 131692582,
+          "mode": 420,
+          "mtime_ns": 1793799619854480895
+        },
+        "python/readiness_budget_epoch_contract.json": {
+          "bytes": 8889,
+          "device": 16777232,
+          "inode": 131692581,
+          "mode": 420,
+          "mtime_ns": 1793799619854135110
+        },
+        "python/readiness_cell_cap_amendment.json": {
+          "bytes": 1107,
+          "device": 16777232,
+          "inode": 123338308,
+          "mode": 420,
+          "mtime_ns": 1793030408000975672
+        },
+        "python/readiness_cell_cap_extension.py": {
+          "bytes": 40114,
+          "device": 16777232,
+          "inode": 147769369,
+          "mode": 384,
+          "mtime_ns": 1794321290656817556
+        },
+        "python/runtime99_readiness_continuity.py": {
+          "bytes": 30706,
+          "device": 16777232,
+          "inode": 144170968,
+          "mode": 420,
+          "mtime_ns": 1793992109742380924
+        },
+        "python/t_witness.py": {
+          "bytes": 31805,
+          "device": 16777232,
+          "inode": 146538580,
+          "mode": 420,
+          "mtime_ns": 1794118655587213649
+        },
+        "src/application_timing.rs": {
+          "bytes": 12598,
+          "device": 16777232,
+          "inode": 112943976,
+          "mode": 420,
+          "mtime_ns": 1792514695128202714
+        },
+        "src/auxiliary_output.rs": {
+          "bytes": 19528,
+          "device": 16777232,
+          "inode": 112943979,
+          "mode": 420,
+          "mtime_ns": 1792515013498948864
+        },
+        "src/bin/bootstrap.rs": {
+          "bytes": 76366,
+          "device": 16777232,
+          "inode": 115360562,
+          "mode": 420,
+          "mtime_ns": 1792531093906430502
+        },
+        "src/bin/remote_trace_session.rs": {
+          "bytes": 93515,
+          "device": 16777232,
+          "inode": 118615935,
+          "mode": 420,
+          "mtime_ns": 1793826083903556198
+        },
+        "src/bin/telemetry_extension.rs": {
+          "bytes": 68783,
+          "device": 16777232,
+          "inode": 112943975,
+          "mode": 420,
+          "mtime_ns": 1792930534576784367
+        },
+        "src/bin/telemetry_extension_allocator.rs": {
+          "bytes": 18297,
+          "device": 16777232,
+          "inode": 113902637,
+          "mode": 420,
+          "mtime_ns": 1792875832565737961
+        },
+        "src/bin/telemetry_extension_main.rs": {
+          "bytes": 1343,
+          "device": 16777232,
+          "inode": 113981941,
+          "mode": 420,
+          "mtime_ns": 1792502090034479659
+        },
+        "src/bin/telemetry_limit_launcher.c": {
+          "bytes": 10341,
+          "device": 16777232,
+          "inode": 114593542,
+          "mode": 420,
+          "mtime_ns": 1793646861979992836
+        },
+        "src/bin/telemetry_process_limit.rs": {
+          "bytes": 6780,
+          "device": 16777232,
+          "inode": 114524013,
+          "mode": 420,
+          "mtime_ns": 1792513237028987102
+        },
+        "src/bin/worker_remote_trace.rs": {
+          "bytes": 41773,
+          "device": 16777232,
+          "inode": 114979795,
+          "mode": 420,
+          "mtime_ns": 1792523727842852838
+        },
+        "src/collector_s3.rs": {
+          "bytes": 33507,
+          "device": 16777232,
+          "inode": 112943981,
+          "mode": 420,
+          "mtime_ns": 1792946424131066595
+        },
+        "src/input_verification.rs": {
+          "bytes": 17502,
+          "device": 16777232,
+          "inode": 112943971,
+          "mode": 420,
+          "mtime_ns": 1792529907705379290
+        },
+        "src/lib.rs": {
+          "bytes": 55719,
+          "device": 16777232,
+          "inode": 112943977,
+          "mode": 420,
+          "mtime_ns": 1792531476406779593
+        },
+        "src/resources.rs": {
+          "bytes": 39849,
+          "device": 16777232,
+          "inode": 112943983,
+          "mode": 420,
+          "mtime_ns": 1792514695127259914
+        },
+        "src/s3.rs": {
+          "bytes": 74431,
+          "device": 16777232,
+          "inode": 112943982,
+          "mode": 420,
+          "mtime_ns": 1792946765495751804
+        },
+        "src/telemetry_allocations.rs": {
+          "bytes": 1176,
+          "device": 16777232,
+          "inode": 114979816,
+          "mode": 420,
+          "mtime_ns": 1792510635575909539
+        },
+        "src/worker_chunk_ipc.rs": {
+          "bytes": 61388,
+          "device": 16777232,
+          "inode": 118410883,
+          "mode": 420,
+          "mtime_ns": 1793646861979521666
+        },
+        "tests/fixtures/recorder-capacity-loss-v1.json": {
+          "bytes": 555323,
+          "device": 16777232,
+          "inode": 147219820,
+          "mode": 420,
+          "mtime_ns": 1794242953647893207
+        },
+        "tests/test_accounting_source_pins.py": {
+          "bytes": 4190,
+          "device": 16777232,
+          "inode": 145953866,
+          "mode": 420,
+          "mtime_ns": 1794056070751557694
+        },
+        "tests/test_auxiliary_schema.py": {
+          "bytes": 29554,
+          "device": 16777232,
+          "inode": 147796339,
+          "mode": 420,
+          "mtime_ns": 1794326620372221514
+        },
+        "tests/test_campaign.py": {
+          "bytes": 114631,
+          "device": 16777232,
+          "inode": 147769372,
+          "mode": 420,
+          "mtime_ns": 1794321290658211395
+        },
+        "tests/test_controller_current_generation_auditor.py": {
+          "bytes": 28953,
+          "device": 16777232,
+          "inode": 146857877,
+          "mode": 420,
+          "mtime_ns": 1794148487942690238
+        },
+        "tests/test_expected_failure_qualification_integration.py": {
+          "bytes": 7916,
+          "device": 16777232,
+          "inode": 146857879,
+          "mode": 420,
+          "mtime_ns": 1794148487945239258
+        },
+        "tests/test_fault_capture_binding_producer_v3.py": {
+          "bytes": 22784,
+          "device": 16777232,
+          "inode": 146897194,
+          "mode": 420,
+          "mtime_ns": 1794150804103705872
+        },
+        "tests/test_model_source_pin.py": {
+          "bytes": 10394,
+          "device": 16777232,
+          "inode": 145953871,
+          "mode": 420,
+          "mtime_ns": 1794056070753297283
+        },
+        "tests/test_operations.py": {
+          "bytes": 24272,
+          "device": 16777232,
+          "inode": 145953872,
+          "mode": 420,
+          "mtime_ns": 1794056375920172807
+        },
+        "tests/test_platform_scope.py": {
+          "bytes": 9731,
+          "device": 16777232,
+          "inode": 146498525,
+          "mode": 420,
+          "mtime_ns": 1794117640720660869
+        },
+        "tests/test_qualification_stress_alias.py": {
+          "bytes": 10459,
+          "device": 16777232,
+          "inode": 146498526,
+          "mode": 420,
+          "mtime_ns": 1794117640720884034
+        },
+        "tests/test_readiness_budget_epoch_policy.py": {
+          "bytes": 42511,
+          "device": 16777232,
+          "inode": 144170970,
+          "mode": 420,
+          "mtime_ns": 1793992109743540098
+        },
+        "tests/test_recorder_capacity_review.py": {
+          "bytes": 20323,
+          "device": 16777232,
+          "inode": 147219821,
+          "mode": 420,
+          "mtime_ns": 1794242953648137458
+        },
+        "tests/test_supplemental_archive_index.py": {
+          "bytes": 11277,
+          "device": 16777232,
+          "inode": 146498528,
+          "mode": 420,
+          "mtime_ns": 1794117640721404406
+        },
+        "vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs": {
+          "bytes": 5519,
+          "device": 16777232,
+          "inode": 112944628,
+          "mode": 420,
+          "mtime_ns": 1792515399238033810
+        },
+        "vendor/lambda_runtime-0.14.4/src/layers/panic.rs": {
+          "bytes": 4557,
+          "device": 16777232,
+          "inode": 115160635,
+          "mode": 420,
+          "mtime_ns": 1792517118746456006
+        },
+        "vendor/lambda_runtime-0.14.4/src/requests.rs": {
+          "bytes": 7991,
+          "device": 16777232,
+          "inode": 115160644,
+          "mode": 420,
+          "mtime_ns": 1792517118744461826
+        },
+        "vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs": {
+          "bytes": 28675,
+          "device": 16777232,
+          "inode": 112944273,
+          "mode": 420,
+          "mtime_ns": 1792515399235628550
+        },
+        "vendor/parquet-56.2.1/src/column/reader.rs": {
+          "bytes": 49272,
+          "device": 16777232,
+          "inode": 112944337,
+          "mode": 420,
+          "mtime_ns": 1792515399235337174
+        },
+        "vendor/parquet-56.2.1/src/file/serialized_reader.rs": {
+          "bytes": 106321,
+          "device": 16777232,
+          "inode": 112944258,
+          "mode": 420,
+          "mtime_ns": 1792515399235112256
+        }
+      },
+      "purpose": null,
+      "root_review_ref": {
+        "bytes": 3508,
+        "path": "Q/recorder-backpressure-review-20261109-v1/activation-v12/bridge/bridge-root-review-v12.json",
+        "sha256": "33cc7fc88a2d039ba0950d432a7d9aba6abd450a71b91c8a097954c3d559f0b8"
+      },
+      "runtime_build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+      "runtime_deployment_index_sha256": "ee0745761bfaf68125cf4051736e0e11ea2b5455d81b5fc21cee3af650ef7fee",
+      "runtime_source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+      "scientific_qualification_reuse": false,
+      "status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED"
+    },
+    "functions": 4,
+    "telemetry_extension_status": "DEPLOYED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1794623491868405000,
+  "status": "SUCCEEDED",
+  "why": "Execute the approved granular capture plan with durable, independently checkable evidence."
+}

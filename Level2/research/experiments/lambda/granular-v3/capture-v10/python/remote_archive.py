@@ -129,7 +129,57 @@ def _identity(item):
         raise ValueError('REMOTE_OBJECT_LOCATOR_INVALID')
 
 
+# Recovery is limited to idempotent reads of the same hash-pinned object.
+# This bounds full read cycles, in addition to the caller's existing SDK retry
+# limit. The deadline bounds retry starts; it does not preempt an in-flight SDK call.
+_OBJECT_READ_MAX_CYCLES = 3
+_OBJECT_READ_RETRY_START_WINDOW_SECONDS = 180
+_OBJECT_READ_BACKOFF_SECONDS = 0.2
+
+
+def _object_read_transient_kind(error):
+    try:
+        from botocore.exceptions import (ConnectionClosedError, ConnectTimeoutError,
+            EndpointConnectionError, ReadTimeoutError, ResponseStreamingError)
+    except ImportError:
+        return None
+    for kind in (ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError,
+                 ReadTimeoutError, ResponseStreamingError):
+        if isinstance(error, kind):
+            return kind.__name__
+    return None
+
+
 def verify_remote_reference(s3, reference, destination=None):
+    """Verify the exact object, with bounded retries only for transport failures.
+
+    Each retry discards the failed temporary copy and repeats all HEAD/GET,
+    version, ETag, byte-length and SHA-256 checks. Integrity and authorization
+    errors fail immediately. This never retries an invocation or a remote write.
+    """
+    from operations import timed_call
+    deadline = time.monotonic() + _OBJECT_READ_RETRY_START_WINDOW_SECONDS
+    last_error = None
+    for cycle in range(_OBJECT_READ_MAX_CYCLES):
+        if last_error is not None and time.monotonic() >= deadline:
+            raise last_error
+        try:
+            return _verify_remote_reference_once(s3, reference, destination)
+        except Exception as error:
+            kind = _object_read_transient_kind(error)
+            if kind is None or cycle + 1 == _OBJECT_READ_MAX_CYCLES:
+                raise
+            last_error = error
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise
+            # Static, whitelisted type names only; no locator, body, or arbitrary
+            # exception/subclass text is added to retry diagnostics.
+            timed_call('remote_object_read_retry_' + kind, time.sleep,
+                       min(_OBJECT_READ_BACKOFF_SECONDS, remaining))
+
+
+def _verify_remote_reference_once(s3, reference, destination=None):
     """Hash the complete exact S3 version; HEAD metadata alone never proves bytes.
 
     Unversioned/null-version buckets are explicit. Future key mutation is detected
@@ -153,6 +203,7 @@ def verify_remote_reference(s3, reference, destination=None):
         args['IfMatch'] = head['ETag']
     response = s3.get_object(**args)
     body = response['Body']; temporary = None; target = Path(destination) if destination is not None else None
+    primary_error = None
     try:
         if response.get('VersionId') != version:
             raise ValueError('REMOTE_GET_VERSION_MISMATCH')
@@ -190,11 +241,21 @@ def verify_remote_reference(s3, reference, destination=None):
             'version_state': 'NULL_VERSION' if version == 'null' else 'VERSIONED' if version is not None else 'UNVERSIONED',
             'verification': 'DOWNLOADED_FULL_OBJECT_SHA256',
             'mutation_limit': 'Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.'}
+    except BaseException as error:
+        primary_error = error
+        raise
     finally:
-        if hasattr(body, 'close'):
-            body.close()
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+        try:
+            if hasattr(body, 'close'):
+                try:
+                    body.close()
+                except BaseException:
+                    if primary_error is None:
+                        raise
+                    primary_error.add_note('REMOTE_BODY_CLOSE_FAILED_WHILE_PRESERVING_PRIMARY_ERROR')
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
 
 def _upload_representation(s3, config, path, sha, size, sealed=False):

@@ -1,0 +1,25 @@
+{
+  "action_id": "f32d23f2b10644579cf6b208961bf305",
+  "all_outcomes_qualified": true,
+  "bytes": 12742203,
+  "closed_full_prefix_sha256": "22d4778ed15cfeeaf67331d43bc3205072a28e402128aaec53547106b6fa3b5f",
+  "created_utc": "2026-11-14T02:28:44.251370+00:00",
+  "dispatches": 24,
+  "end_offset": 641860042,
+  "live_ledger_mutated": false,
+  "outcomes": 24,
+  "payload_path": "Q/artifact-body-read-transport-v1/settled-overhead-suffix-twenty-four-pairs-v1.jsonl",
+  "preceding_prefix_chain": {
+    "baseline_bytes": 621518767,
+    "baseline_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+    "ten_pair_archive_action": "e10cecbb4bfe42f2b936d34c365f5d35",
+    "ten_pair_bytes": 7599072,
+    "ten_pair_sha256": "c0b4fce767b7416b1baa25c91133e03e451fcd7120ee2cea53d498d4d8c301b6"
+  },
+  "preceding_prefix_sha256": "6f78da8d73a5bbf3f383f23eac36d321204f7de83f7df8629a9215c9e1a9b22b",
+  "reserve_accessed": false,
+  "sha256": "2acb94689809b864f0944669409e9ecfcae886d8dc3e74305a5d6d1f5068bb16",
+  "source_ledger": "evidence/raw/overhead.jsonl",
+  "start_offset": 629117839,
+  "status": "EXACT_CLOSED_OVERHEAD_SUFFIX_BOUND_TO_VERIFIED_PREFIX"
+}

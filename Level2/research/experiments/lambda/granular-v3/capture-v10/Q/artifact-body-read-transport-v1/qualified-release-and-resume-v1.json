@@ -1,0 +1,103 @@
+{
+  "archive_scope": "24 additional settled pairs; not full campaign closure. Content addressed conditional PUT/full GET SHA verified; unversioned remote storage remains mutable.",
+  "build_manifest_sha256": "add58ab26f28a7c197a7266397af74c4893da763bd7fa6de4cf777478c2f180a",
+  "closed_suffix_archive_id": "f32d23f2b10644579cf6b208961bf305",
+  "freeze_sha256": "f611a55a856e340d614e0357fdd02b4732787d779a4076eb133db2498eca8b22",
+  "fresh_python_tests_passed": 995,
+  "full_plan_complete": false,
+  "ledger_prefix_before_resume_bytes": 641860042,
+  "ledger_prefix_before_resume_sha256": "22d4778ed15cfeeaf67331d43bc3205072a28e402128aaec53547106b6fa3b5f",
+  "limits_changed": false,
+  "native_artifacts_changed": false,
+  "native_parent_action": "349fd275a3764179a0e30133a9b5712b",
+  "native_tests_fresh_here": false,
+  "native_tests_reused_from_parent": 490,
+  "new_capture_action": "c1c522d6245c48d7b84e5877372e65c1",
+  "new_capture_pid": 18181,
+  "new_capture_session": 1406,
+  "new_capture_status": "LIVE_STARTUP_NO_NEW_OUTCOME_CLAIM",
+  "new_recovery_permissions": false,
+  "normal_successful_receipts": {
+    "build": {
+      "action_id": "f105336d4d164414b55813794fa7572e",
+      "sha256": "0d5c66b8c9465b662092950371c58b96f9d0c41e19740867e56db9d11b4b4c04"
+    },
+    "calibration": {
+      "action_id": "83612b54f71e4de98a74b4f0e9f38481",
+      "sha256": "4db5224a976db1856d4f58aad89e6b86d9209c3bc8bfcee1b984d5db6a68a13b"
+    },
+    "deploy": {
+      "action_id": "52191de3c2264c35af4000fa4c8231aa",
+      "sha256": "297547897ecc51fba1c496dc2f2a76857c905dd63295a23088487d72f41338d0"
+    },
+    "faults": {
+      "action_id": "a37084ee416743f08eccd66e4b222340",
+      "sha256": "f515ac975d2ca247060ef17f772978952df453deb484f3956b6c77fc3dc1954e"
+    },
+    "forecast": {
+      "action_id": "4607c22ec3f846d0acd82ac3bdd71ecb",
+      "sha256": "0597c441714cfbbc6f0ff61ea2c0182e5922edeead954254f3406d426e3aed24"
+    },
+    "freeze-source": {
+      "action_id": "53ac9901840348e5ac2ba87f05bb1861",
+      "sha256": "9492b34ba28ae89e24a07af3ea0df72e6b52e4bb7cd2145937e7e465952c3449"
+    },
+    "input-heads": {
+      "action_id": "379b09f458914edf94299161d15f9263",
+      "sha256": "f18275459cebbcb22f0521af4798db154ae6b9ea82ebba36fe301ecd9183f1fc"
+    },
+    "platform-calibration": {
+      "action_id": "e480f4fed71f40cdbaa9a63a0e3dccc8",
+      "sha256": "4e33f601f6156362d513e85700acadf33caca509b2f1588794536aa994936c69"
+    },
+    "platform-faults": {
+      "action_id": "733633d31a4742bda6a80683fde36644",
+      "sha256": "04446474aa54ec1b61d84666b5dd6372cb28d0a2a3c9dab331bae6ce43476c29"
+    },
+    "platform-readiness": {
+      "action_id": "0f7aadcb3c7c4cbeabf50fad54076a17",
+      "sha256": "05afecc5ada7e776bd8f1bb82cecb9f407e447c8c8f7c2fb4756773dc133e9fb"
+    },
+    "prepare": {
+      "action_id": "76e9ee654a48456f8d2e277a961b9496",
+      "sha256": "df2a24f530e3ffc188c7abdbddbb767e2bc1aa25e8abbbbdf8231ac56bcc953a"
+    },
+    "readiness": {
+      "action_id": "3fc2e2ec64c64690ac878d203db852f2",
+      "sha256": "394749901af9d68d6aba8eb93d62a067752e20fe29b38d6cecc3e00971030722"
+    },
+    "rebind-existing-reviewed-losses": {
+      "action_id": "e019acba961446c8aa154b3373b389c8",
+      "sha256": "f742859ab483d9b986e9595e841545eb0850b2f3b0227564f8c20508fba0b791"
+    },
+    "reconcile": {
+      "action_id": "dab07e0b499a45ff84e7894a383ac3da",
+      "sha256": "9a8d937e259d4d79a379cb4a23f1a506a918e6d5b88d707e522e18124d2d4ae4"
+    },
+    "references": {
+      "action_id": "9e105c67326247c4be1a6bf3c26b20a4",
+      "sha256": "0f469816e6fac2290c1f91343aca2508d744746eb25736d9dc9cd5bb63992e84"
+    },
+    "select-preserved-native-parent": {
+      "action_id": "5a42984273f741c690247013df97e8df",
+      "sha256": "dbe2b5ca0787f607525f0f19beae6fe11fed0dd32fcc8beba0f0bc79fa8ea31f"
+    },
+    "stress": {
+      "action_id": "e934f319e44543178f49a4f9fd7a9ccc",
+      "sha256": "0c6991fa8131be4baf8047bf266111199cb49b466a2ba8693f087bdd9a705a97"
+    },
+    "verify-local": {
+      "action_id": "dc15697fc4084cb2bda931d8fdf721f0",
+      "sha256": "36fef9267de30d40eb26c3106c6e3e3389ae23a4302f348398c92e6bf8405f9c"
+    }
+  },
+  "observed_utc": "2026-11-14T02:39:12.829223+00:00",
+  "old_capture_action": "6f3be67de0c04c318ed629780b3d84b6",
+  "old_capture_status": "TERMINAL_FAILED_ARTIFACT_READ_TIMEOUT_WITH_SECONDARY_CLOSE_ERROR",
+  "recovered_attempt": "e5fd0ed9-cade-4c17-8c58-94acf50d64c6",
+  "recovery": "FINAL_INVOKE_RESPONSE_RETAINED_NO_REINVOKE_NO_REFUND",
+  "reserve_accessed": false,
+  "source_patch_paths": 35,
+  "source_review_bindings_renewed": 9,
+  "status": "QUALIFIED_DEPLOYED_REBOUND_CAPTURE_STARTUP_RUNNING"
+}

@@ -1,0 +1,23 @@
+{
+  "all_post_repair_queries_settled": true,
+  "caps_changed": false,
+  "full_plan_complete": false,
+  "installed_source_paths": 6,
+  "observed_utc": "2026-11-14T02:15:14.746857+00:00",
+  "old_capture_action": "6f3be67de0c04c318ed629780b3d84b6",
+  "old_capture_pid": 7834,
+  "old_capture_status": "TERMINAL_FAILED",
+  "prepare_action": "76e9ee654a48456f8d2e277a961b9496",
+  "prepare_status": "SUCCEEDED",
+  "primary_error": "ARTIFACT_BODY_READ_TIMEOUT",
+  "reconciliation_action": "dab07e0b499a45ff84e7894a383ac3da",
+  "reconciliation_status": "SUCCEEDED_RETAINED_NO_REINVOKE_NO_REFUND",
+  "references_action": "9e105c67326247c4be1a6bf3c26b20a4",
+  "references_status": "SUCCEEDED",
+  "reserve_accessed": false,
+  "secondary_error": "SESSION_IMMUTABLE_PUT_NOT_RECONCILED",
+  "source_installation": "source-installation-v1.json",
+  "status": "INSTALLED_FULL_QUALIFICATION_RUNNING_NO_CAPTURE_DISPATCH",
+  "verify_local_session": 27100,
+  "verify_local_status": "RUNNING"
+}

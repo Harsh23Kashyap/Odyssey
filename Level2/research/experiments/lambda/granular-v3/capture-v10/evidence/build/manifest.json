@@ -113,9 +113,9 @@
   ],
   "controller_transition": {
     "combined_allocation_review_ref": {
-      "bytes": 18237,
-      "path": "Q/auditor-read-poll-transport-v1/combined-controller-review-v1.json",
-      "sha256": "bf5910d156989ad7f9e3debbc2a4ceb8fcdce3db4adb29fec4fa9489d3c2662f"
+      "bytes": 22968,
+      "path": "Q/artifact-body-read-transport-v1/combined-controller-review-v1.json",
+      "sha256": "6a317e0565add30ba1e5665187d122f760c395774e13380d52483ddb4a0634fa"
     },
     "parent_build_sha256": "5b5f180df38ce2dc1b493bedf9462dcdb608a8dac088b13dfe4d822096f81472"
   },
@@ -268,9 +268,9 @@
   "reuse_identical_worker_requested": false,
   "reuse_reason": null,
   "schema_version": 5,
-  "source_freeze_sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+  "source_freeze_sha256": "f611a55a856e340d614e0357fdd02b4732787d779a4076eb133db2498eca8b22",
   "telemetry_layer_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/telemetry-layer.zip",
   "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
-  "verified_source_identity_sha256": "411e665201171c0e408adf8e9b15123927689d71f9ab879598ee4538da72dc00",
+  "verified_source_identity_sha256": "032f2b485ed29cb9dee495945e97ad9d9b30be83e51ae9b01b8134a4bbf399f4",
   "worker_package_path": "evidence/build/artifacts/7b316c7d04ca2a7cc6ae1fe656ec9a4176aff6c481116c3e14ab06d883482e5d/worker.zip"
 }

@@ -1,0 +1,48 @@
+{
+  "all_queries_settled_before_install": true,
+  "campaign_admission": false,
+  "caps_changed": false,
+  "completed_utc": "2026-11-14T02:12:39.507435+00:00",
+  "files": [
+    {
+      "after_bytes": 60305,
+      "after_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+      "before_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "path": "python/remote_archive.py"
+    },
+    {
+      "after_bytes": 25604,
+      "after_sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec",
+      "before_sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016",
+      "path": "python/forecast.py"
+    },
+    {
+      "after_bytes": 35393,
+      "after_sha256": "7d872a657facc308384e31172d021e87b648f1f21b0de137a0c1ce619acd97c7",
+      "before_sha256": "720c4f000e5bf3ccbd44a4fe0ba7b38c9d1484db61b8504f74bfe4d24f2a10c1",
+      "path": "python/current_native_parent_reuse.py"
+    },
+    {
+      "after_bytes": 12387,
+      "after_sha256": "06cac2d9774ee8219be99bab89756edb3f1b938bf05796024c3f144475351d11",
+      "before_sha256": "cb9eed6471ae3c6441914741e8c53ad83664c447149c729769fd64ef31935dd1",
+      "path": "tests/test_current_native_parent_reuse.py"
+    },
+    {
+      "after_bytes": 12780,
+      "after_sha256": "c9ff8744e5cab0ac42bc5414bf23ca0ae578ddeba764e474fa9fd9499511c926",
+      "before_sha256": null,
+      "path": "tests/test_artifact_read_retry.py"
+    },
+    {
+      "after_bytes": 6540,
+      "after_sha256": "bda5e126f2569fc3fac9a4116f96444086e6fcf92f9f22782ac5269a329f4c3b",
+      "before_sha256": null,
+      "path": "tests/test_forecast_read_retry.py"
+    }
+  ],
+  "native_artifacts_changed": false,
+  "reserve_accessed": false,
+  "started_utc": "2026-11-14T02:12:39.505456+00:00",
+  "status": "INSTALLED_NOT_QUALIFIED_NOT_DEPLOYED"
+}

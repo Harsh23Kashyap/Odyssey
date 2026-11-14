@@ -24,7 +24,10 @@ PARENT_BUILD_BYTES = 12433
 PROOF_MANIFEST_SHA256 = "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0"
 PROOF_MANIFEST_BYTES = 9220
 PROOF_RELATIVE = "Q/auditor-read-poll-transport-v1/native-parent-refresh-v2"
-SOURCE_PINS_RELATIVE = PROOF_RELATIVE + "/integration-drafts/draft-source-pins.json"
+SOURCE_PINS_RELATIVE = "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/source-pins.json"
+SOURCE_EXTENSION_RELATIVE = "Q/artifact-body-read-transport-v1/native-reuse-extension-v1/source-extension.json"
+SOURCE_EXTENSION_BYTES = 1451
+SOURCE_EXTENSION_SHA256 = "f40385ddef6434608a12957e63cb725994a495f5e24860d3e28beeb4650046c7"
 SOURCE_PIN_REFRESH_RELATIVE = "Q/auditor-read-poll-transport-v1/source-pin-refresh-v1.json"
 SOURCE_PIN_REFRESH_SHA256 = "260416a64020fabd8fc6a4833135446c6c701ce7a0817bf118915711ee4c2836"
 SOURCE_PIN_REFRESH_BYTES = 1164
@@ -54,7 +57,15 @@ ADDITIONAL_SOURCE_PATHS = {
     "python/current_native_parent_reuse.py",
     "python/native_test_evidence_reuse.py",
     "tests/test_current_native_parent_reuse.py",
+    "python/remote_archive.py",
+    "python/forecast.py",
+    "tests/test_artifact_read_retry.py",
+    "tests/test_forecast_read_retry.py",
 }
+EXPECTED_ADDED_PATHS = {"python/current_native_parent_reuse.py", "tests/test_current_native_parent_reuse.py",
+                        "tests/test_artifact_read_retry.py", "tests/test_forecast_read_retry.py"}
+EXTENSION_PATHS = {"python/remote_archive.py", "python/forecast.py",
+                   "tests/test_artifact_read_retry.py", "tests/test_forecast_read_retry.py"}
 EXTRACTION_STEPS = {
     "rust-tests": ["cargo", "test", "--offline", "--locked", "--workspace", "--features", "lambda", "-j", "4"],
     "telemetry-fixed-heap-tests": ["cargo", "test", "--offline", "--locked", "--manifest-path", "crates/telemetry-fixed-heap/Cargo.toml"],
@@ -192,7 +203,7 @@ def validate_source_delta(parent_identity: dict, current_identity: dict,
     old, new = _identity_rows(parent_identity), _identity_rows(current_identity)
     _need(set(additional_pins) == ADDITIONAL_SOURCE_PATHS, "ADDITIONAL_PIN_SET")
     _need(old.keys() <= new.keys(), "SOURCE_PATH_REMOVED")
-    _need(new.keys() - old.keys() == {"python/current_native_parent_reuse.py", "tests/test_current_native_parent_reuse.py"},
+    _need(new.keys() - old.keys() == EXPECTED_ADDED_PATHS,
           "SOURCE_PATH_ADDITION_SET")
     expected_changed = set(BASE_SOURCE_ROWS) | ADDITIONAL_SOURCE_PATHS
     changed = {path for path in old.keys() & new.keys() if old[path] != new[path]}
@@ -204,6 +215,31 @@ def validate_source_delta(parent_identity: dict, current_identity: dict,
         _need(new.get(path) == expected, "ADDITIONAL_SOURCE_PIN:" + path)
     return {"changed_paths": sorted(changed), "artifact_count": len(new),
             "parent_artifact_count": len(old), "native_and_cargo_sources_unchanged": True}
+
+
+def validate_source_extension(data, parent_identity, current_identity):
+    """Validate the four exact reviewed extension rows against both identities."""
+    _need(isinstance(data, dict) and set(data) == {"schema_version", "status", "reviewed_by", "reviewed_utc", "parent_identity_sha256", "base_proof_manifest_sha256", "source_rows"}, "EXTENSION_SCHEMA")
+    _need(type(data["schema_version"]) is int and data["schema_version"] == 1 and data["status"] == "ROOT_REVIEWED_OBJECT_READ_SOURCE_EXTENSION" and data["parent_identity_sha256"] == PARENT_IDENTITY_SHA256 and data["base_proof_manifest_sha256"] == PROOF_MANIFEST_SHA256, "EXTENSION_PARENT_BINDING")
+    try:
+        reviewed_dt = datetime.fromisoformat(data["reviewed_utc"]) if isinstance(data["reviewed_utc"], str) else None
+    except ValueError:
+        reviewed_dt = None
+    _need(isinstance(data["reviewed_by"], str) and data["reviewed_by"].strip()
+          and reviewed_dt is not None and reviewed_dt.utcoffset() == timezone.utc.utcoffset(None), "EXTENSION_REVIEW")
+    rows = data["source_rows"]
+    _need(isinstance(rows, list) and len(rows) == 4, "EXTENSION_ROWS")
+    old, new = _identity_rows(parent_identity), _identity_rows(current_identity)
+    observed = set()
+    for row in rows:
+        _need(isinstance(row, dict) and set(row) == {"path", "parent_bytes", "parent_sha256", "current_bytes", "current_sha256"}, "EXTENSION_ROW_SHAPE")
+        path = row["path"]
+        _need(isinstance(path, str) and path in EXTENSION_PATHS and path not in observed, "EXTENSION_PATH")
+        observed.add(path)
+        before = None if row["parent_bytes"] is None and row["parent_sha256"] is None else (row["parent_bytes"], row["parent_sha256"])
+        _need(old.get(path) == before, "EXTENSION_OLD_PIN:" + path)
+        _need(new.get(path) == (row["current_bytes"], row["current_sha256"]), "EXTENSION_NEW_PIN:" + path)
+    _need(observed == EXTENSION_PATHS, "EXTENSION_PATH_SET")
 
 
 def _source_pins(root: Path) -> tuple[dict[str, tuple[int, str]], str]:
@@ -344,7 +380,7 @@ def _audit_added_source_bytes(root: Path, current_rows: dict[str, tuple[int, str
                               additional_pins: dict[str, tuple[int, str]]) -> list[dict]:
     """Hash new-only source paths too; identity metadata alone is not byte proof."""
     added = set(current_rows) - parent_paths
-    expected_added = {"python/current_native_parent_reuse.py", "tests/test_current_native_parent_reuse.py"}
+    expected_added = EXPECTED_ADDED_PATHS
     _need(added == expected_added, "CURRENT_ADDED_SOURCE_SET")
     observed = []
     for path in sorted(added):
@@ -504,6 +540,8 @@ def verify(root: Path, current_identity: dict, output_path: Path | None = None) 
           "PARENT_IDENTITY_PIN")
     pins, source_pins_sha256 = _source_pins(root)
     source_refresh_refs = _verify_source_refresh_receipts(root)
+    extension_raw = _read(root, SOURCE_EXTENSION_RELATIVE, (SOURCE_EXTENSION_BYTES, SOURCE_EXTENSION_SHA256), cap=64 * 1024)
+    validate_source_extension(_json(extension_raw, "source extension"), parent_identity, current_identity)
     source_delta = validate_source_delta(parent_identity, current_identity, pins)
     freeze_raw = _read(root, PROOF_RELATIVE + "/bundle/reference-snapshots/freeze.json",
                        (PARENT_FREEZE_BYTES, PARENT_FREEZE_SHA256), cap=MAX_FILE_BYTES)
@@ -552,7 +590,7 @@ def verify(root: Path, current_identity: dict, output_path: Path | None = None) 
         "parent_source_freeze_sha256": PARENT_FREEZE_SHA256,
         "parent_build_manifest_sha256": PARENT_BUILD_SHA256,
         "parent_proof_manifest_sha256": PROOF_MANIFEST_SHA256,
-        "draft_source_pins_sha256": source_pins_sha256,
+        "source_pins_sha256": source_pins_sha256,
         "native_hashes": native_hashes,
         "steps": steps,
         "fresh_native_tests_executed": False,
@@ -562,6 +600,7 @@ def verify(root: Path, current_identity: dict, output_path: Path | None = None) 
         "artifact_paths": [
             PROOF_RELATIVE + "/manifest.json",
             SOURCE_PINS_RELATIVE,
+            SOURCE_EXTENSION_RELATIVE,
             *source_refresh_refs,
             *[PROOF_RELATIVE + "/bundle/" + rel for rel in sorted(member_hashes)],
             *[row["path"] for row in native_hashes.values()],

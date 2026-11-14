@@ -28,20 +28,33 @@ def _identity(rows):
 
 
 def _valid_pair():
-    parent = {
-        **{path: (1, "a" * 64) for path in current_reuse.BASE_SOURCE_ROWS},
-        "python/native_test_evidence_reuse.py": (10, "b" * 64),
-        "Cargo.toml": (40, "c" * 64),
-    }
-    extra = {
-        "python/current_native_parent_reuse.py": (10, "d" * 64),
-        "python/native_test_evidence_reuse.py": (20, "e" * 64),
-        "tests/test_current_native_parent_reuse.py": (10, "f" * 64),
-    }
+    parent = {**{path: (1, "a" * 64) for path in current_reuse.BASE_SOURCE_ROWS},
+              "python/native_test_evidence_reuse.py": (10, "b" * 64),
+              "Cargo.toml": (40, "c" * 64)}
+    for path in current_reuse.EXTENSION_PATHS:
+        if path.startswith("python/"):
+            parent[path] = (1, "a" * 64)
+    extra = {path: (20 + index, format(17 + index, "064x"))
+             for index, path in enumerate(sorted(current_reuse.ADDITIONAL_SOURCE_PATHS))}
     current = dict(parent)
     current.update(current_reuse.BASE_SOURCE_ROWS)
     current.update(extra)
     return _identity(parent), _identity(current), extra
+
+
+def _extension_fixture(parent, current):
+    old = {r["path"]: (r["bytes"], r["sha256"]) for r in parent["artifacts"]}
+    new = {r["path"]: (r["bytes"], r["sha256"]) for r in current["artifacts"]}
+    return {"schema_version": 1, "status": "ROOT_REVIEWED_OBJECT_READ_SOURCE_EXTENSION",
+            "reviewed_by": "synthetic-test", "reviewed_utc": "2026-11-14T00:00:00+00:00",
+            "parent_identity_sha256": current_reuse.PARENT_IDENTITY_SHA256,
+            "base_proof_manifest_sha256": current_reuse.PROOF_MANIFEST_SHA256,
+            "source_rows": [{"path": path,
+                "parent_bytes": old[path][0] if path in old else None,
+                "parent_sha256": old[path][1] if path in old else None,
+                "current_bytes": new[path][0], "current_sha256": new[path][1]}
+                for path in sorted(current_reuse.EXTENSION_PATHS)]}
+
 
 
 def _draft_dispatcher():
@@ -54,7 +67,7 @@ def _draft_dispatcher():
 
 
 class ExactSourceDeltaTests(unittest.TestCase):
-    def test_exact_six_repair_and_three_reviewed_integration_rows_pass(self):
+    def test_exact_thirteen_reviewed_source_changes_pass(self):
         parent, current, extra = _valid_pair()
         result = current_reuse.validate_source_delta(parent, current, extra)
         self.assertEqual(set(result["changed_paths"]),
@@ -92,6 +105,48 @@ class ExactSourceDeltaTests(unittest.TestCase):
             current_reuse.validate_source_delta(parent, current, extra)
 
 
+class ExactExtensionTests(unittest.TestCase):
+    def test_four_exact_extension_rows_match_both_identities(self):
+        parent, current, _ = _valid_pair()
+        current_reuse.validate_source_extension(_extension_fixture(parent, current), parent, current)
+
+    def test_unrelated_extension_path_is_rejected(self):
+        parent, current, _ = _valid_pair(); data = _extension_fixture(parent, current)
+        data["source_rows"][0]["path"] = "Cargo.toml"
+        with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_PATH"):
+            current_reuse.validate_source_extension(data, parent, current)
+
+    def test_wrong_parent_source_binding_is_rejected(self):
+        parent, current, _ = _valid_pair(); data = _extension_fixture(parent, current)
+        row = next(r for r in data["source_rows"] if r["path"] == "python/remote_archive.py")
+        row["parent_sha256"] = "9" * 64
+        with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_OLD_PIN"):
+            current_reuse.validate_source_extension(data, parent, current)
+
+    def test_wrong_candidate_binding_is_rejected(self):
+        parent, current, _ = _valid_pair(); data = _extension_fixture(parent, current)
+        data["source_rows"][0]["current_sha256"] = "9" * 64
+        with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_NEW_PIN"):
+            current_reuse.validate_source_extension(data, parent, current)
+
+
+    def test_boolean_float_or_string_schema_is_rejected(self):
+        parent, current, _ = _valid_pair()
+        for value in (True, 1.0, "1"):
+            with self.subTest(value=value):
+                data = _extension_fixture(parent, current); data["schema_version"] = value
+                with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_PARENT_BINDING"):
+                    current_reuse.validate_source_extension(data, parent, current)
+
+    def test_review_timestamp_must_be_valid_timezone_aware_utc(self):
+        parent, current, _ = _valid_pair()
+        for value in (None, 42, "not-a-date", "2026-11-14T12:00:00", "2026-11-14T12:00:00+05:30"):
+            with self.subTest(value=value):
+                data = _extension_fixture(parent, current); data["reviewed_utc"] = value
+                with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "EXTENSION_REVIEW"):
+                    current_reuse.validate_source_extension(data, parent, current)
+
+
 class BoundedFilesystemEvidenceTests(unittest.TestCase):
     def test_parent_directory_symlink_is_rejected(self):
         with tempfile.TemporaryDirectory(prefix="parent-link-", dir=DRAFT_DIR) as tmp:
@@ -126,10 +181,7 @@ class BoundedFilesystemEvidenceTests(unittest.TestCase):
     def test_new_source_files_are_byte_hashed_after_identity_rows(self):
         with tempfile.TemporaryDirectory(prefix="added-source-", dir=DRAFT_DIR) as tmp:
             root = Path(tmp)
-            data = {
-                "python/current_native_parent_reuse.py": b"verifier bytes",
-                "tests/test_current_native_parent_reuse.py": b"test bytes",
-            }
+            data = {path: path.encode() for path in current_reuse.EXPECTED_ADDED_PATHS}
             rows, pins = {}, {}
             for path, raw in data.items():
                 target = root / path
@@ -138,7 +190,7 @@ class BoundedFilesystemEvidenceTests(unittest.TestCase):
                 pins[path] = (len(raw), hashlib.sha256(raw).hexdigest())
                 rows[path] = pins[path]
             measured = current_reuse._audit_added_source_bytes(root, rows, set(), pins)
-            self.assertEqual(len(measured), 2)
+            self.assertEqual(len(measured), 4)
             self.assertEqual(sum(row["bytes"] for row in measured), sum(len(b) for b in data.values()))
             (root / "python/current_native_parent_reuse.py").write_bytes(b"tampered verifier")
             with self.assertRaisesRegex(current_reuse.ReuseEvidenceError, "FILE_TYPE_OR_SIZE|FILE_HASH"):
