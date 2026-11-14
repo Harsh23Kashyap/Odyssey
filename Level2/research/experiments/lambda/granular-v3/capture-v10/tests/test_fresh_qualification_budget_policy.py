@@ -344,5 +344,60 @@ class FreshQualificationBudgetPolicyTests(unittest.TestCase):
             policy.approved_cell_caps(self.root, self.config)
 
 
+class Q6ExactCapApprovalTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.source = Path(__file__).resolve().parents[1]
+
+    def install(self):
+        for relative in (policy.Q6_CAP_APPROVAL_PATH, policy.Q6_CAP_PROPOSAL_PATH):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((self.source / relative).read_bytes())
+
+    def test_absent_approval_preserves_existing_caps(self):
+        with patch("q18_crash_recovery.approved_caps", return_value={"existing": 9}):
+            self.assertEqual(policy._approved_overhead_caps(self.root), {"existing": 9})
+
+    def test_exact_approval_changes_only_target_cap(self):
+        self.install()
+        with patch("q18_crash_recovery.approved_caps", return_value={"existing": 9}):
+            self.assertEqual(policy._approved_overhead_caps(self.root),
+                             {"existing": 9, policy.Q6_CAP_CELL: 12})
+
+    def test_approval_tampering_fails_closed(self):
+        self.install()
+        path = self.root / policy.Q6_CAP_APPROVAL_PATH
+        path.write_bytes(path.read_bytes().replace(b'"approved_cap": 12', b'"approved_cap": 13'))
+        with self.assertRaisesRegex(policy.BudgetPolicyError, "Q6_CAP_APPROVAL_HASH_MISMATCH"):
+            policy._approved_overhead_caps(self.root)
+
+    def test_proposal_tampering_fails_closed(self):
+        self.install()
+        path = self.root / policy.Q6_CAP_PROPOSAL_PATH
+        path.write_bytes(path.read_bytes() + b" ")
+        with self.assertRaisesRegex(policy.BudgetPolicyError, "Q6_CAP_PROPOSAL_HASH_MISMATCH"):
+            policy._approved_overhead_caps(self.root)
+
+    def test_missing_bound_proposal_fails_closed(self):
+        self.install()
+        (self.root / policy.Q6_CAP_PROPOSAL_PATH).unlink()
+        with self.assertRaisesRegex(policy.BudgetPolicyError, "BUDGET_INPUT_MISSING"):
+            policy._approved_overhead_caps(self.root)
+
+    def test_symlink_approval_fails_closed(self):
+        self.install()
+        path = self.root / policy.Q6_CAP_APPROVAL_PATH
+        raw = path.read_bytes()
+        path.unlink()
+        target = self.root / "copied-approval.json"
+        target.write_bytes(raw)
+        path.symlink_to(target)
+        with self.assertRaisesRegex(policy.BudgetPolicyError, "BUDGET_INPUT_SYMLINK"):
+            policy._approved_overhead_caps(self.root)
+
+
 if __name__ == "__main__":
     unittest.main()

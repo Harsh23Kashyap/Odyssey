@@ -1,0 +1,41 @@
+{
+  "status": "LOCAL_IMPLEMENTATION_PYTHON_TESTED_OFFICIAL_VERIFICATION_RUNNING",
+  "recorded_utc": "2026-11-14T11:22:25.918975+00:00",
+  "owner_approval_sha256": "e4db0a8062b7e9a1103f53292a72570b52154c3c734382ac31f15aa2c7cbe8db",
+  "changes": [
+    {
+      "path": "python/fresh_qualification_budget_policy.py",
+      "before_sha256": "a95d2fe9bc5aeddec11b2205b8d0dac9c37f527ecf8a14274664b28f6284cbfe",
+      "after_sha256": "8d838947ed8aa01aaa4ee8a2c43118a87c7301719d738a47b27f7579285bdab7",
+      "before_bytes": 18859,
+      "after_bytes": 20817
+    },
+    {
+      "path": "tests/test_fresh_qualification_budget_policy.py",
+      "before_sha256": "f7e32971dba0f140c88302e7982c0be338e34784b3fb1a3f57d84bd3a5f1862c",
+      "after_sha256": "764b1a196f7c3d5f90bcac7be5492a07fc6d6c68d48fe7b8bddf6a3695c3ba09",
+      "before_bytes": 17670,
+      "after_bytes": 20185
+    }
+  ],
+  "python_tests": 1001,
+  "python_tests_passed": true,
+  "python_test_log_sha256": "312cb35acddf6be824ea91d896408c6376db4a1f046f1c9db9442e889f72ab2b",
+  "real_ledger_caps": {
+    "Q3-sf2-m1769-n1-off": 12,
+    "Q3-sf5-m1769-n2-off": 14,
+    "Q18-sf10-m1769-n2-off": 9,
+    "Q6-sf10-m3072-n2-off": 12
+  },
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "dispatch_authorized": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "prepare_action": "a99499e8491c4606b3356a8a8894686d",
+  "references_action": "90aa93127aad4acfadf14d0d562c5829",
+  "official_verification_process_pid": 73909,
+  "official_verification_session": 20827,
+  "initial_official_verify_result": "STALE_REFERENCE_PREREQUISITE_FAILED_CLOSED_PRESERVED",
+  "official_verification_log": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/official-verify-local-v2.log"
+}

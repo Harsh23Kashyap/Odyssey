@@ -37,6 +37,12 @@ EXPECTED_BLOCK_SPECS = {
     "reserve": {"cells": 160, "cap": 24},
     "faults": {"cells": 16, "cap": 1},
 }
+Q6_CAP_APPROVAL_PATH = "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/owner-approval-v1.json"
+Q6_CAP_APPROVAL_SHA256 = "e4db0a8062b7e9a1103f53292a72570b52154c3c734382ac31f15aa2c7cbe8db"
+Q6_CAP_PROPOSAL_PATH = "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/proposal-v1.json"
+Q6_CAP_PROPOSAL_SHA256 = "7e96de73c5249aa46d093eccea71770b708e6a87cbc0aca4298ffa99407618ab"
+Q6_CAP_CELL = "Q6-sf10-m3072-n2-off"
+
 OVERHEAD_APPROVED_CELLS = ("Q3-sf2-m1769-n1-off", "Q3-sf5-m1769-n2-off")
 
 
@@ -105,6 +111,37 @@ def _decode_json(raw, code):
         return json.loads(raw, object_pairs_hook=_unique_pairs)
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise BudgetPolicyError(code) from None
+
+
+def _approved_overhead_caps(root):
+    """Combine exact owner-approved absolute caps without refunding any dispatch."""
+    from q18_crash_recovery import approved_caps as q18_caps
+    caps = q18_caps(root)
+    approval_path = Path(root) / Q6_CAP_APPROVAL_PATH
+    if not approval_path.exists() and not approval_path.is_symlink():
+        return caps
+    raw = _regular_bytes(root, Q6_CAP_APPROVAL_PATH)
+    _need(hashlib.sha256(raw).hexdigest() == Q6_CAP_APPROVAL_SHA256,
+          "BUDGET_Q6_CAP_APPROVAL_HASH_MISMATCH")
+    approval = _decode_json(raw, "BUDGET_Q6_CAP_APPROVAL_INVALID")
+    proposal_raw = _regular_bytes(root, Q6_CAP_PROPOSAL_PATH)
+    _need(hashlib.sha256(proposal_raw).hexdigest() == Q6_CAP_PROPOSAL_SHA256,
+          "BUDGET_Q6_CAP_PROPOSAL_HASH_MISMATCH")
+    expected = {
+        "status": "OWNER_APPROVED_PENDING_NATURAL_STOPPED_BOUNDARY_IMPLEMENTATION",
+        "campaign_id": CAMPAIGN_ID, "block": "overhead", "cell_id": Q6_CAP_CELL,
+        "previous_cap": 8, "approved_cap": 12, "additional_attempts_maximum": 4,
+        "proposal_path": Q6_CAP_PROPOSAL_PATH, "proposal_sha256": Q6_CAP_PROPOSAL_SHA256,
+        "all_previous_attempts_remain_charged": True,
+        "excluded_d76844c5_not_promoted_or_reinvoked": True,
+        "shared_overhead_ceiling": 2291, "global_ceiling": GLOBAL_ATTEMPT_CEILING,
+        "other_cell_limits_unchanged": True, "no_automatic_future_exceptions": True,
+        "admission_gates_bypassed": False, "reserve_accessed": False,
+    }
+    _need(all(type(approval.get(key)) is type(value) and approval[key] == value
+              for key, value in expected.items()), "BUDGET_Q6_CAP_APPROVAL_SCOPE_CHANGED")
+    caps[Q6_CAP_CELL] = 12
+    return caps
 
 
 def _load_documents(root):
@@ -257,8 +294,7 @@ def _scan_ledger(root, block, descriptor, order_ids):
             for cell in order_ids
         }
         if block == "overhead":
-            from q18_crash_recovery import approved_caps as q18_caps
-            cell_caps.update(q18_caps(root))
+            cell_caps.update(_approved_overhead_caps(root))
         total = rows = 0
         with os.fdopen(fd, "rb", closefd=False) as stream:
             while True:
@@ -344,8 +380,7 @@ def _validate_ledgers(root, contract):
             base_count = descriptor["baseline_dispatches_by_cell"].get(cell, 0)
             cap = base_count + descriptor["additional_per_cell"] if cell in approved else descriptor["block_local_cap"]
             if block == "overhead":
-                from q18_crash_recovery import approved_caps as q18_caps
-                cap = q18_caps(root).get(cell, cap)
+                cap = _approved_overhead_caps(root).get(cell, cap)
             _need(scanned["counts"].get(cell, 0) <= cap,
                   "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
         state[block] = scanned
@@ -401,8 +436,7 @@ def approved_cell_caps(root, config):
         }
         for block in ("stress", "calibration", "overhead")
     }
-    from q18_crash_recovery import approved_caps as q18_caps
-    caps["overhead"].update(q18_caps(root))
+    caps["overhead"].update(_approved_overhead_caps(root))
     return caps
 
 

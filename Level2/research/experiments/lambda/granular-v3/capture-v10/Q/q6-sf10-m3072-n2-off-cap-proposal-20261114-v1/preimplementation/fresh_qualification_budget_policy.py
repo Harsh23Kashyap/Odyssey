@@ -1,0 +1,411 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import stat
+from pathlib import Path, PurePosixPath
+
+CONTRACT_PATH = "python/fresh_qualification_budget_contract.json"
+CONTRACT_SHA256 = "4eea9339539988c3d8686013033f0a9cb2828c9f233324bff1deb1e6cfb8b19f"
+APPROVAL_PATH = "python/fresh_qualification_budget_approval.json"
+APPROVAL_SHA256 = "35ce8a644352cf922980b3e88b00e25d0ff3427817563af80ccebb32842c5261"
+CAMPAIGN_ID = "lambda-granular-v3-capture-r10"
+GLOBAL_ATTEMPT_CEILING = 15584
+MAX_DOCUMENT_BYTES = 4 * 1024 * 1024
+MAX_LEDGER_BYTES = 4 * 1024 * 1024 * 1024
+MAX_LEDGER_LINE_BYTES = 16 * 1024 * 1024
+MAX_ATTEMPT_ID_CHARS = 128
+CHUNK_BYTES = 1024 * 1024
+
+EXPECTED_BASE = {
+    "readiness": 231, "stress": 51, "calibration": 634, "overhead": 2291,
+    "auxiliary": 992, "discovery": 3840, "confirmation": 3840, "reserve": 3840, "faults": 16,
+}
+EXPECTED_NEW = {
+    "readiness": 231, "stress": 69, "calibration": 899, "overhead": 2291,
+    "auxiliary": 992, "discovery": 3840, "confirmation": 3840, "reserve": 3840, "faults": 16,
+}
+EXPECTED_BLOCK_SPECS = {
+    "readiness": {"cells": 40, "cap": 2},
+    "stress": {"cells": 16, "cap": 2},
+    "calibration": {"cells": 48, "cap": 8},
+    "overhead": {"cells": 320, "cap": 8},
+    "auxiliary": {"cells": 124, "cap": 8},
+    "discovery": {"cells": 160, "cap": 24},
+    "confirmation": {"cells": 160, "cap": 24},
+    "reserve": {"cells": 160, "cap": 24},
+    "faults": {"cells": 16, "cap": 1},
+}
+OVERHEAD_APPROVED_CELLS = ("Q3-sf2-m1769-n1-off", "Q3-sf5-m1769-n2-off")
+
+
+class BudgetPolicyError(ValueError):
+    pass
+
+
+def _need(condition, code):
+    if not condition:
+        raise BudgetPolicyError(code)
+
+
+def _canonical_parts(value):
+    _need(isinstance(value, str) and value and "\\" not in value, "BUDGET_PATH_INVALID")
+    path = PurePosixPath(value)
+    _need(not path.is_absolute() and path.as_posix() == value
+          and all(part not in ("", ".", "..") for part in path.parts),
+          "BUDGET_PATH_NOT_CANONICAL_RELATIVE")
+    _need(not any(part.casefold() in {"reserve", "sealed-reserve"} for part in path.parts),
+          "BUDGET_PATH_RESERVED_COMPONENT")
+    return path.parts
+
+
+def _regular_bytes(root, relative, limit=MAX_DOCUMENT_BYTES):
+    root = Path(root).resolve(strict=True)
+    path = root
+    for part in _canonical_parts(relative):
+        path = path / part
+        _need(not path.is_symlink(), "BUDGET_INPUT_SYMLINK:" + relative)
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError:
+        raise BudgetPolicyError("BUDGET_INPUT_MISSING:" + relative) from None
+    try:
+        before = os.fstat(fd)
+        _need(stat.S_ISREG(before.st_mode) and before.st_size <= limit,
+              "BUDGET_INPUT_TYPE_OR_SIZE:" + relative)
+        raw = bytearray()
+        while True:
+            chunk = os.read(fd, min(CHUNK_BYTES, limit + 1 - len(raw)))
+            if not chunk:
+                break
+            raw.extend(chunk)
+            _need(len(raw) <= limit, "BUDGET_INPUT_SIZE_LIMIT:" + relative)
+        after = os.fstat(fd)
+        _need((before.st_dev, before.st_ino, before.st_mode, before.st_size,
+               before.st_mtime_ns, before.st_ctime_ns)
+              == (after.st_dev, after.st_ino, after.st_mode, after.st_size,
+                  after.st_mtime_ns, after.st_ctime_ns)
+              and len(raw) == before.st_size, "BUDGET_INPUT_CHANGED_DURING_READ:" + relative)
+        return bytes(raw)
+    finally:
+        os.close(fd)
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        _need(key not in result, "BUDGET_JSON_DUPLICATE_KEY")
+        result[key] = value
+    return result
+
+
+def _decode_json(raw, code):
+    try:
+        return json.loads(raw, object_pairs_hook=_unique_pairs)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise BudgetPolicyError(code) from None
+
+
+def _load_documents(root):
+    contract_raw = _regular_bytes(root, CONTRACT_PATH)
+    _need(hashlib.sha256(contract_raw).hexdigest() == CONTRACT_SHA256,
+          "BUDGET_CONTRACT_HASH_MISMATCH")
+    contract = _decode_json(contract_raw, "BUDGET_CONTRACT_JSON_INVALID")
+    _need(isinstance(contract, dict)
+          and contract.get("schema") == "fresh-qualification-budget-contract-v1"
+          and contract.get("status") == "USER_APPROVED_BUDGET_OVERLAY_NOT_CAMPAIGN_ADMISSION"
+          and contract.get("campaign_id") == CAMPAIGN_ID
+          and type(contract.get("global_attempt_ceiling")) is int
+          and contract["global_attempt_ceiling"] == GLOBAL_ATTEMPT_CEILING
+          and contract.get("base_allocations") == EXPECTED_BASE
+          and contract.get("new_allocations") == EXPECTED_NEW
+          and contract.get("block_specs") == EXPECTED_BLOCK_SPECS
+          and contract.get("shared_deltas") == {"stress": 18, "calibration": 265, "overhead": 0}
+          and contract.get("preservation") == {
+              "historical_dispatches_refunded": False,
+              "other_allocations_changed": False,
+              "readiness_changed": False,
+              "campaign_admission": False,
+          }, "BUDGET_CONTRACT_SCOPE_INVALID")
+    _need(contract.get("approval") == {"path": APPROVAL_PATH, "sha256": APPROVAL_SHA256},
+          "BUDGET_APPROVAL_REFERENCE_INVALID")
+    approval_raw = _regular_bytes(root, APPROVAL_PATH)
+    _need(hashlib.sha256(approval_raw).hexdigest() == APPROVAL_SHA256,
+          "BUDGET_APPROVAL_HASH_MISMATCH")
+    approval = _decode_json(approval_raw, "BUDGET_APPROVAL_JSON_INVALID")
+    expected = {
+        "schema": "fresh-qualification-budget-approval-v1",
+        "status": "USER_APPROVED",
+        "campaign_id": CAMPAIGN_ID,
+        "global_attempt_ceiling": GLOBAL_ATTEMPT_CEILING,
+        "approvals": [
+            {
+                "call_id": "call_f6abbb577dcd4185a93ff7f4a5a6c625",
+                "response": "Approve both; keep global ceiling unchanged",
+                "scope": {
+                    "shared_allocations": {
+                        "stress": {"before": 51, "after": 69},
+                        "calibration": {"before": 634, "after": 899},
+                        "overhead": {"before": 2291, "after": 2291},
+                    },
+                    "per_cell_new_attempts": {
+                        "stress": {"cells": 16, "additional_per_cell": 2},
+                        "calibration": {"cells": 48, "additional_per_cell": 8},
+                    },
+                    "readiness_allocation_unchanged": 231,
+                    "global_attempt_ceiling_unchanged": True,
+                    "historical_dispatches_refunded": False,
+                },
+            },
+            {
+                "call_id": "call_3abc2a768d774f5f9b1243688277fe86",
+                "response": "Approve these two per-cell extensions",
+                "scope": {
+                    "block": "overhead",
+                    "cells": list(OVERHEAD_APPROVED_CELLS),
+                    "additional_per_cell": 8,
+                    "shared_overhead_allocation_unchanged": 2291,
+                },
+            },
+        ],
+        "claims": {"main_campaign_admission": False, "campaign_dispatch_authorization": False},
+    }
+    _need(approval == expected, "BUDGET_APPROVAL_SCOPE_INVALID")
+    return contract
+
+
+def _validate_config(config):
+    _need(isinstance(config, dict) and config.get("campaign_id") == CAMPAIGN_ID,
+          "BUDGET_CAMPAIGN_ID_MISMATCH")
+    _need(type(config.get("attempt_ceiling")) is int
+          and config["attempt_ceiling"] == GLOBAL_ATTEMPT_CEILING,
+          "BUDGET_GLOBAL_CEILING_CHANGED")
+    blocks = config.get("blocks")
+    _need(isinstance(blocks, dict) and set(blocks) == set(EXPECTED_BLOCK_SPECS),
+          "BUDGET_BLOCK_SET_CHANGED")
+    for name, expected in EXPECTED_BLOCK_SPECS.items():
+        row = blocks.get(name)
+        _need(isinstance(row, dict) and type(row.get("cells")) is int
+              and type(row.get("cap")) is int
+              and row["cells"] == expected["cells"] and row["cap"] == expected["cap"],
+              "BUDGET_BLOCK_CONFIGURATION_CHANGED:" + name)
+
+
+def _parse_line(line, block, order_ids, dispatches, terminals, counts, cell_caps):
+    _need(line.endswith(b"\n"), "BUDGET_LEDGER_TORN_LINE:" + block)
+    try:
+        row = json.loads(line)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise BudgetPolicyError("BUDGET_LEDGER_JSON_INVALID:" + block) from None
+    _need(isinstance(row, dict), "BUDGET_LEDGER_ROW_NOT_OBJECT:" + block)
+    kind = row.get("record_type")
+    aid = row.get("attempt_id")
+    cell = row.get("cell_id")
+    _need(row.get("block") == block and isinstance(aid, str) and aid
+          and len(aid) <= MAX_ATTEMPT_ID_CHARS
+          and isinstance(cell, str) and cell in order_ids,
+          "BUDGET_LEDGER_ROW_IDENTITY_INVALID:" + block)
+    if kind == "DISPATCH":
+        _need(aid not in dispatches and aid not in terminals,
+              "BUDGET_LEDGER_DUPLICATE_DISPATCH:" + block)
+        _need(counts.get(cell, 0) < cell_caps[cell],
+              "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
+        _need(isinstance(row.get("request_path"), str)
+              and isinstance(row.get("request_sha256"), str)
+              and len(row["request_sha256"]) == 64
+              and all(ch in "0123456789abcdef" for ch in row["request_sha256"]),
+              "BUDGET_LEDGER_DISPATCH_SHAPE_INVALID:" + block)
+        dispatches[aid] = cell
+        counts[cell] = counts.get(cell, 0) + 1
+        return kind, cell
+    _need(kind in ("OUTCOME", "RESOLUTION"), "BUDGET_LEDGER_RECORD_TYPE_INVALID:" + block)
+    _need(aid in dispatches and dispatches[aid] == cell and aid not in terminals,
+          "BUDGET_LEDGER_TERMINAL_IDENTITY_INVALID:" + block)
+    terminals.add(aid)
+    return kind, cell
+
+
+def _scan_ledger(root, block, descriptor, order_ids):
+    relative = descriptor["ledger_path"]
+    path = Path(root).resolve(strict=True)
+    for part in _canonical_parts(relative):
+        path = path / part
+        _need(not path.is_symlink(), "BUDGET_LEDGER_SYMLINK:" + block)
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError:
+        raise BudgetPolicyError("BUDGET_LEDGER_MISSING:" + block) from None
+    try:
+        before = os.fstat(fd)
+        prefix_limit = descriptor["baseline_prefix_bytes"]
+        _need(stat.S_ISREG(before.st_mode) and before.st_size <= MAX_LEDGER_BYTES
+              and before.st_size >= prefix_limit,
+              "BUDGET_LEDGER_SIZE_INVALID:" + block)
+        prefix_hash = hashlib.sha256()
+        prefix_dispatches = {}
+        prefix_counts = {}
+        prefix_terminals = set()
+        dispatches = {}
+        terminals = set()
+        counts = {}
+        approved = set(descriptor["approved_cells"])
+        baseline = descriptor["baseline_dispatches_by_cell"]
+        cell_caps = {
+            cell: (baseline.get(cell, 0) + descriptor["additional_per_cell"]
+                   if cell in approved else descriptor["block_local_cap"])
+            for cell in order_ids
+        }
+        if block == "overhead":
+            from q18_crash_recovery import approved_caps as q18_caps
+            cell_caps.update(q18_caps(root))
+        total = rows = 0
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            while True:
+                line = stream.readline(MAX_LEDGER_LINE_BYTES + 1)
+                if not line:
+                    break
+                _need(len(line) <= MAX_LEDGER_LINE_BYTES and line.endswith(b"\n"),
+                      "BUDGET_LEDGER_LINE_INVALID:" + block)
+                old_total = total
+                total += len(line)
+                _need(total <= MAX_LEDGER_BYTES, "BUDGET_LEDGER_SIZE_LIMIT:" + block)
+                kind, cell = _parse_line(
+                    line, block, order_ids, dispatches, terminals, counts, cell_caps)
+                row = json.loads(line)
+                aid = row["attempt_id"]
+                rows += 1
+                if old_total < prefix_limit:
+                    _need(total <= prefix_limit, "BUDGET_BASELINE_PREFIX_NOT_LINE_BOUNDARY:" + block)
+                    prefix_hash.update(line)
+                    if kind == "DISPATCH":
+                        prefix_dispatches[aid] = cell
+                        prefix_counts[cell] = prefix_counts.get(cell, 0) + 1
+                    else:
+                        prefix_terminals.add(aid)
+        after = os.fstat(fd)
+        _need((before.st_dev, before.st_ino, before.st_mode, before.st_size,
+               before.st_mtime_ns, before.st_ctime_ns)
+              == (after.st_dev, after.st_ino, after.st_mode, after.st_size,
+                  after.st_mtime_ns, after.st_ctime_ns)
+              and total == before.st_size,
+              "BUDGET_LEDGER_CHANGED_DURING_READ:" + block)
+    finally:
+        os.close(fd)
+    _need(total >= prefix_limit and prefix_hash.hexdigest() == descriptor["baseline_prefix_sha256"],
+          "BUDGET_LEDGER_BASELINE_PREFIX_MISMATCH:" + block)
+    _need(rows >= descriptor["baseline_row_count"]
+          and sum(prefix_counts.values()) == descriptor["baseline_dispatch_count"]
+          and prefix_counts == descriptor["baseline_dispatches_by_cell"],
+          "BUDGET_LEDGER_BASELINE_COUNTS_MISMATCH:" + block)
+    _need(set(prefix_dispatches) == prefix_terminals, "BUDGET_BASELINE_LEDGER_PENDING:" + block)
+    return {"identity": (before.st_dev, before.st_ino), "size": total,
+            "dispatches": dispatches, "terminals": terminals, "counts": counts}
+
+
+def _validate_ledgers(root, contract):
+    root = Path(root).resolve(strict=True)
+    descriptors = contract.get("ledger_baselines")
+    _need(isinstance(descriptors, dict)
+          and set(descriptors) == {"stress", "calibration", "overhead"},
+          "BUDGET_LEDGER_CONTRACT_SET_INVALID")
+    state = {}
+    for block, descriptor in descriptors.items():
+        _need(isinstance(descriptor, dict)
+              and descriptor.get("ledger_path") == f"evidence/raw/{block}.jsonl"
+              and descriptor.get("order_path") == f"evidence/orders/{block}.json",
+              "BUDGET_LEDGER_PATH_INVALID:" + block)
+        order_raw = _regular_bytes(root, descriptor["order_path"])
+        _need(hashlib.sha256(order_raw).hexdigest() == descriptor.get("order_sha256"),
+              "BUDGET_ORDER_HASH_MISMATCH:" + block)
+        order = _decode_json(order_raw, "BUDGET_ORDER_JSON_INVALID:" + block)
+        _need(isinstance(order, list) and len(order) == descriptor.get("order_cell_count")
+              and all(isinstance(row, dict) and isinstance(row.get("cell_id"), str) for row in order),
+              "BUDGET_ORDER_SHAPE_INVALID:" + block)
+        order_ids = [row["cell_id"] for row in order]
+        _need(len(order_ids) == len(set(order_ids)), "BUDGET_ORDER_DUPLICATE_CELL:" + block)
+        approved = descriptor.get("approved_cells")
+        _need(isinstance(approved, list) and approved
+              and len(approved) == len(set(approved))
+              and set(approved).issubset(set(order_ids)),
+              "BUDGET_APPROVED_CELL_SET_INVALID:" + block)
+        if block in ("stress", "calibration"):
+            _need(set(approved) == set(order_ids), "BUDGET_ALL_CELLS_MUST_BE_INCLUDED:" + block)
+        else:
+            _need(tuple(approved) == OVERHEAD_APPROVED_CELLS,
+                  "BUDGET_OVERHEAD_APPROVED_CELL_SCOPE_INVALID")
+        scanned = _scan_ledger(root, block, descriptor, set(order_ids))
+        _need(scanned["counts"] == descriptor["baseline_dispatches_by_cell"]
+              or all(scanned["counts"].get(cell, 0)
+                     >= descriptor["baseline_dispatches_by_cell"].get(cell, 0)
+                     for cell in order_ids),
+              "BUDGET_LEDGER_DISPATCH_COUNT_ROLLBACK:" + block)
+        for cell in order_ids:
+            base_count = descriptor["baseline_dispatches_by_cell"].get(cell, 0)
+            cap = base_count + descriptor["additional_per_cell"] if cell in approved else descriptor["block_local_cap"]
+            if block == "overhead":
+                from q18_crash_recovery import approved_caps as q18_caps
+                cap = q18_caps(root).get(cell, cap)
+            _need(scanned["counts"].get(cell, 0) <= cap,
+                  "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
+        state[block] = scanned
+    return state
+
+def _validate(root, config):
+    _validate_config(config)
+    contract = _load_documents(root)
+    ledgers = _validate_ledgers(root, contract)
+    return contract, ledgers
+
+
+def overlay_allocations(root, config, allocations, policy):
+    """Apply only the approved shared stress/calibration deltas; never admit the campaign."""
+    contract, _ledgers = _validate(root, config)
+    _need(isinstance(allocations, dict) and all(type(value) is int for value in allocations.values())
+          and allocations == contract["base_allocations"], "BUDGET_BASE_ALLOCATIONS_MISMATCH")
+    _need(isinstance(policy, dict), "BUDGET_POLICY_METADATA_NOT_OBJECT")
+    updated = dict(allocations)
+    updated["stress"] = 69
+    updated["calibration"] = 899
+    metadata = dict(policy)
+    metadata["allocation_sum"] = sum(updated.values())
+    metadata["local_cell_caps_unchanged"] = False
+    metadata["preserveglobal_ceiling_dominates"] = True
+    metadata["fresh_qualification_budget_overlay"] = {
+        "status": "USER_APPROVED_BUDGET_OVERLAY_NOT_CAMPAIGN_ADMISSION",
+        "contract_sha256": CONTRACT_SHA256,
+        "approval_sha256": APPROVAL_SHA256,
+        "shared_allocations_before": {
+            "readiness": 231, "stress": 51, "calibration": 634, "overhead": 2291,
+        },
+        "shared_allocations_after": {
+            "readiness": 231, "stress": 69, "calibration": 899, "overhead": 2291,
+        },
+        "shared_deltas": {"stress": 18, "calibration": 265, "overhead": 0},
+        "global_attempt_ceiling": GLOBAL_ATTEMPT_CEILING,
+        "historical_dispatches_refunded": False,
+        "other_allocations_changed": False,
+        "campaign_admission": False,
+    }
+    return updated, metadata
+
+
+def approved_cell_caps(root, config):
+    """Return only approved absolute cell caps; non-target cells retain their existing limits."""
+    contract, _ledgers = _validate(root, config)
+    caps = {
+        block: {
+            cell: contract["ledger_baselines"][block]["baseline_dispatches_by_cell"].get(cell, 0)
+                 + contract["ledger_baselines"][block]["additional_per_cell"]
+            for cell in contract["ledger_baselines"][block]["approved_cells"]
+        }
+        for block in ("stress", "calibration", "overhead")
+    }
+    from q18_crash_recovery import approved_caps as q18_caps
+    caps["overhead"].update(q18_caps(root))
+    return caps
+
+
+def clear_process_cache_for_tests():
+    """Compatibility no-op: every validation re-hashes the exact baseline prefixes."""
+    return None
