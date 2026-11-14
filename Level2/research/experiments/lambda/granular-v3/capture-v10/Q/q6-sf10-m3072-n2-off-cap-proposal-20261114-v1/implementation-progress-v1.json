@@ -1,5 +1,5 @@
 {
-  "status": "LOCAL_IMPLEMENTATION_PYTHON_TESTED_OFFICIAL_VERIFICATION_RUNNING",
+  "status": "OFFICIAL_VERIFICATION_FREEZE_AND_COMBINED_BUILD_PASSED_ADMISSION_PENDING",
   "recorded_utc": "2026-11-14T11:22:25.918975+00:00",
   "owner_approval_sha256": "e4db0a8062b7e9a1103f53292a72570b52154c3c734382ac31f15aa2c7cbe8db",
   "changes": [
@@ -37,5 +37,14 @@
   "official_verification_process_pid": 73909,
   "official_verification_session": 20827,
   "initial_official_verify_result": "STALE_REFERENCE_PREREQUISITE_FAILED_CLOSED_PRESERVED",
-  "official_verification_log": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/official-verify-local-v2.log"
+  "official_verification_log": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/official-verify-local-v2.log",
+  "official_verify_action": "54d5d2f43caf4c5c9a74c08af439c67c",
+  "official_python_tests": 1001,
+  "fresh_native_tests": 490,
+  "native_test_reuse": false,
+  "freeze_source_action": "42adfac534a34527b9e873655b386cf9",
+  "build_session": 84226,
+  "build_action": "d88f025abd9e409c901c68361b485e1e",
+  "ordinary_reuse_attempt": "REJECTED_PRIOR_BUILD_COMMAND_MISMATCH_NO_DEPLOY",
+  "forecast_session": 49797
 }
