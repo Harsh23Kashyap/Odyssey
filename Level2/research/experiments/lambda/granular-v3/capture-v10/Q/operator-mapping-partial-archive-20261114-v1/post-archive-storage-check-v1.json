@@ -1,0 +1,9 @@
+{
+  "status": "CAPTURE_HEADROOM_STILL_BELOW_APPROVED_MINIMUM",
+  "observed_utc": "2026-11-14T03:41:31.500811+00:00",
+  "free_bytes": 49344262144,
+  "minimum_free_bytes": 51539607552,
+  "shortfall_bytes": 2195345408,
+  "capture_restarted": false,
+  "reserve_accessed": false
+}

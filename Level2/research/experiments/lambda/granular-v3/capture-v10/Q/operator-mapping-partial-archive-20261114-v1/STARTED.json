@@ -1,0 +1,38 @@
+{
+  "operation": "EXACT_NONRESERVE_OPERATOR_MAPPING_ACTION_OUTPUTS_PARTIAL_ARCHIVE",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "rows": [
+    {
+      "bytes": 45824065,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.jsonl",
+      "sha256": "9f3d06238e113cdf540bc30f5494b637254bfd7e4d0b387ffba7af3c9ac4591a"
+    },
+    {
+      "bytes": 22756,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.cells.json",
+      "sha256": "8c6641ecad560626893384c7dd52e164f155d68ca7b4a143d118a1a5edb74b61"
+    },
+    {
+      "bytes": 3140,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.provenance.json",
+      "sha256": "3011e196ba65b9e0b723f0828da2c988e2e427621a82e62fbefb8ce781374347"
+    },
+    {
+      "bytes": 16176575,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/operator-mapping-input.jsonl",
+      "sha256": "1a017a0fbc2cc35be11bcccca429f1ceb14957fca97cea757b1fd9f282532a4b"
+    },
+    {
+      "bytes": 135047,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/operator-mapping.json",
+      "sha256": "f55a0f9e14ce726b2c4a87706086f2b5fcf2460489d8c15b7bc69c3eca08f8c9"
+    },
+    {
+      "bytes": 21970,
+      "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/terminal.json",
+      "sha256": "c08f2ee7f209ef9c358142160967a3684e6a5f8446ae5a66edb4881a1f1324de"
+    }
+  ],
+  "status": "STARTED"
+}

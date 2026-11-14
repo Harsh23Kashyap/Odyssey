@@ -1,0 +1,122 @@
+{
+  "action_id": "47bc60a70d894f1c82602d238ea67541",
+  "finished_utc": "2026-11-14T03:39:56.883742+00:00",
+  "full_campaign_archive_closure": false,
+  "local_evidence_deleted": false,
+  "object_count": 6,
+  "objects": [
+    {
+      "local": {
+        "bytes": 45824065,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.jsonl",
+        "sha256": "9f3d06238e113cdf540bc30f5494b637254bfd7e4d0b387ffba7af3c9ac4591a"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 45824065,
+        "etag": "\"0f01192a4ed042d26c717ab2e58631c5\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/9f3d06238e113cdf540bc30f5494b637254bfd7e4d0b387ffba7af3c9ac4591a",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "9f3d06238e113cdf540bc30f5494b637254bfd7e4d0b387ffba7af3c9ac4591a",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "local": {
+        "bytes": 22756,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.cells.json",
+        "sha256": "8c6641ecad560626893384c7dd52e164f155d68ca7b4a143d118a1a5edb74b61"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 22756,
+        "etag": "\"07d11c76aaffad7b2023c8d552abd1d5\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/8c6641ecad560626893384c7dd52e164f155d68ca7b4a143d118a1a5edb74b61",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "8c6641ecad560626893384c7dd52e164f155d68ca7b4a143d118a1a5edb74b61",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "local": {
+        "bytes": 3140,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/readiness.provenance.json",
+        "sha256": "3011e196ba65b9e0b723f0828da2c988e2e427621a82e62fbefb8ce781374347"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 3140,
+        "etag": "\"16126b508e65772ab6b21788e6be18b4\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/3011e196ba65b9e0b723f0828da2c988e2e427621a82e62fbefb8ce781374347",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "3011e196ba65b9e0b723f0828da2c988e2e427621a82e62fbefb8ce781374347",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "local": {
+        "bytes": 16176575,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/operator-mapping-input.jsonl",
+        "sha256": "1a017a0fbc2cc35be11bcccca429f1ceb14957fca97cea757b1fd9f282532a4b"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 16176575,
+        "etag": "\"4e2f11d1cc5b0ecc46223033772c7024\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/1a017a0fbc2cc35be11bcccca429f1ceb14957fca97cea757b1fd9f282532a4b",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "1a017a0fbc2cc35be11bcccca429f1ceb14957fca97cea757b1fd9f282532a4b",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "local": {
+        "bytes": 135047,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/operator-mapping.json",
+        "sha256": "f55a0f9e14ce726b2c4a87706086f2b5fcf2460489d8c15b7bc69c3eca08f8c9"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 135047,
+        "etag": "\"b470647635d0bc005d7e6ac59d2b7bb3\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/f55a0f9e14ce726b2c4a87706086f2b5fcf2460489d8c15b7bc69c3eca08f8c9",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "f55a0f9e14ce726b2c4a87706086f2b5fcf2460489d8c15b7bc69c3eca08f8c9",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    },
+    {
+      "local": {
+        "bytes": 21970,
+        "path": "evidence/actions/47bc60a70d894f1c82602d238ea67541/terminal.json",
+        "sha256": "c08f2ee7f209ef9c358142160967a3684e6a5f8446ae5a66edb4881a1f1324de"
+      },
+      "remote": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 21970,
+        "etag": "\"c77d6e277de3dd45bac815ec96c68859\"",
+        "key": "campaigns/lambda-granular-v3-capture-r10/engineering/operator-mapping-outputs-v1/objects/c08f2ee7f209ef9c358142160967a3684e6a5f8446ae5a66edb4881a1f1324de",
+        "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+        "sha256": "c08f2ee7f209ef9c358142160967a3684e6a5f8446ae5a66edb4881a1f1324de",
+        "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+        "version_id": null,
+        "version_state": "UNVERSIONED"
+      }
+    }
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "scope": "Only six exact nonreserve operator-mapping action outputs and terminal; source/input closure is separate.",
+  "status": "EXACT_OPERATOR_MAPPING_ACTION_OUTPUTS_FULL_GET_SHA_VERIFIED",
+  "total_source_bytes": 62183553
+}
