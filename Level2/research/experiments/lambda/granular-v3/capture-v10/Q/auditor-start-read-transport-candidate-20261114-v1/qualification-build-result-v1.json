@@ -1,0 +1,13 @@
+{
+  "status": "OFFICIALLY_VERIFIED_FROZEN_BUILT_NOT_DEPLOYED",
+  "verify_action": "a65b3096885a4bc99ca6783779d9f701",
+  "freeze_action": "5c3621804a824ab6b74386a0dc885f2f",
+  "build_action": "743e01cf288745fda31c391dd5af656a",
+  "python_tests": 1005,
+  "fresh_native_tests": 490,
+  "source_freeze_sha256": "ba45e0019d0b2880585a734a6e8f6cf4d7e0af656d81b517a2697609e5006ac4",
+  "build_manifest_sha256": "3270120a9e0b4b2491ebffe907a5433439d62c2d9e292c3b72fc0bad18d0eb58",
+  "campaign_admission": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

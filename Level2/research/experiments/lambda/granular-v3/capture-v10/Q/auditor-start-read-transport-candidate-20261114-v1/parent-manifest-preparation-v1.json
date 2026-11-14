@@ -1,0 +1,9 @@
+{
+  "action_id": "706b86aaea324af1aa474abf1f4e8b6a",
+  "status": "SUCCEEDED",
+  "result": {
+    "status": "PRESERVED_ALLOCATION_PARENT_MANIFEST_RESTORED_FOR_EXACT_SUCCESSOR_BUILD",
+    "query_invoked": false,
+    "campaign_admission": false
+  }
+}
