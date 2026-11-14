@@ -1,0 +1,61 @@
+{
+  "status": "ROOT_REVIEWED_START_READ_TRANSPORT_DELTA",
+  "changed_paths": [
+    {
+      "path": "python/archive_auditor_session.py",
+      "old": {
+        "archived_path": "evidence/source/objects/65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc",
+        "bytes": 95029,
+        "path": "python/archive_auditor_session.py",
+        "sha256": "65f31783bb203b5453b29fc58e6a0e7d159fb0425244ed1db37eb74a1827c8fc"
+      },
+      "new_sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59",
+      "new_bytes": 95053
+    },
+    {
+      "path": "python/current_generation_archive_auditor.py",
+      "old": {
+        "archived_path": "evidence/source/objects/0d034d04af2859661ee19c3b7707d6174e2954dfdde43638e42444d7b8993289",
+        "bytes": 41801,
+        "path": "python/current_generation_archive_auditor.py",
+        "sha256": "0d034d04af2859661ee19c3b7707d6174e2954dfdde43638e42444d7b8993289"
+      },
+      "new_sha256": "457bea2fd3305af78fb4eacf931005ecaa86f8718011424e85a62d32bcbe35c8",
+      "new_bytes": 41801
+    },
+    {
+      "path": "python/current_generation_archive_auditor_policy.json",
+      "old": {
+        "archived_path": "evidence/source/objects/e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f",
+        "bytes": 2967,
+        "path": "python/current_generation_archive_auditor_policy.json",
+        "sha256": "e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f"
+      },
+      "new_sha256": "16604ad42ef9dd472b0d4fe2a60d491b9f1dee67650317e8d67b83a811603adb",
+      "new_bytes": 2967
+    },
+    {
+      "path": "python/campaign.py",
+      "old": {
+        "archived_path": "evidence/source/objects/040a386be782e477b737a7a22823f39ffafaf67377b2197508e8161c3c5db5bf",
+        "bytes": 148792,
+        "path": "python/campaign.py",
+        "sha256": "040a386be782e477b737a7a22823f39ffafaf67377b2197508e8161c3c5db5bf"
+      },
+      "new_sha256": "9703c52672b987d9d748feac2a39bd4c69359c970a665c5ca28c52f25a7d69ec",
+      "new_bytes": 148792
+    },
+    {
+      "path": "tests/test_archive_auditor_start_transport.py",
+      "old": null,
+      "new_sha256": "b35ec996ec483fb8bf12646224fe72b789d7f3c916322134750ee54dcd739656",
+      "new_bytes": 2425
+    }
+  ],
+  "scope": "START full-object read transport wrapper plus exact validator pins and focused tests",
+  "query_retry": false,
+  "budget_change": false,
+  "scientific_coverage_change": false,
+  "native_source_changed": false,
+  "admission": false
+}

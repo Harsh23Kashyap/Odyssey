@@ -10,7 +10,7 @@ import sys
 from pathlib import Path, PurePosixPath
 
 POLICY_REL = "python/current_generation_archive_auditor_policy.json"
-POLICY_SHA256 = "e5a4b0c0d7a0b65a19523a61ea988c16bb67f996fcb3f1e9184b02c0373ad65f"
+POLICY_SHA256 = "16604ad42ef9dd472b0d4fe2a60d491b9f1dee67650317e8d67b83a811603adb"
 AUDITOR_BINDING_SHA256 = "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
 PARSER_SHA256 = "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501"
 ACTIVATION_REL = "evidence/qualification/current-generation-auditor-bootstrap-v1/activation-review-v1.json"

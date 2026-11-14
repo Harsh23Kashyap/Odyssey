@@ -1,0 +1,19 @@
+{
+  "status": "POLICY_HASH_CHAIN_UPDATED_PENDING_FULL_OFFICIAL_VERIFICATION",
+  "failed_official_action": "6fb06a0bcc634ae0a93cfcdad4643c21",
+  "tests": 1005,
+  "errors": 1,
+  "failures": 2,
+  "root_cause": "Policy document hash was not yet propagated to selector and campaign exact-policy pins",
+  "fixed_paths": [
+    "python/current_generation_archive_auditor.py",
+    "python/campaign.py"
+  ],
+  "focused_tests": {
+    "controller_current_generation_auditor": 22,
+    "worker_build_inputs": 5
+  },
+  "focused_result": "PASSED",
+  "query_invoked": false,
+  "reserve_accessed": false
+}
