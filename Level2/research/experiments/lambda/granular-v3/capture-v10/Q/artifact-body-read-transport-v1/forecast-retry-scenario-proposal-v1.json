@@ -1,0 +1,247 @@
+{
+  "callsite_inventory": {
+    "bytes": 3103,
+    "path": "Q/artifact-body-read-transport-v1/verifier-callsite-inventory-v2.json",
+    "sha256": "24bf0b412ae2601ec3670eb7d7f5acde5c56ab7a96e1e77020e9d00bf6841968"
+  },
+  "callsite_multiplicity_summary": [
+    {
+      "aggregate": "entry count and repeated audits not globally bounded",
+      "path": "python/archive_upload.py",
+      "per_operation": "one wrapper call per _locations entry",
+      "site": "audit_remote loop"
+    },
+    {
+      "aggregate": "artifact count/dedup varies",
+      "path": "python/controller.py",
+      "per_operation": "one wrapper call for each unique identity owner; duplicate identities use separate head-only revalidation",
+      "site": "mirror_artifact direct/wrapped by ArtifactMirrorSession"
+    },
+    {
+      "aggregate": "known 32 manifest rows/6,932,308,562 expected bytes, conditional on missing receipts",
+      "path": "python/input_archive.py",
+      "per_operation": "up to one wrapper call per manifest row missing a valid full-read receipt; plus explicit outer HEAD",
+      "site": "verify_remote_inputs_full"
+    },
+    {
+      "aggregate": "selection and aliases supplied per explicit restore",
+      "path": "python/input_archive.py",
+      "per_operation": "one wrapper call per missing selected alias attempted",
+      "site": "rehydrate_external_inputs"
+    },
+    {
+      "aggregate": "number of archived objects varies",
+      "path": "python/remote_archive.py",
+      "per_operation": "one wrapper call per uploaded/existing representation after preliminary HEAD/PUT flow",
+      "site": "_upload_representation"
+    },
+    {
+      "aggregate": "explicit scope and object count vary",
+      "path": "python/remote_archive.py",
+      "per_operation": "one call per missing representation, or original then rebuilt representation on gzip path",
+      "site": "rehydrate"
+    }
+  ],
+  "controls": {
+    "application_read_cycles": 3,
+    "config_s3_max_attempts": 3,
+    "invocation_caps_changed": false,
+    "retry_start_window_seconds": 180,
+    "sdk_attempt_semantics": "total_max_attempts, inclusive of initial request",
+    "window_is_hard_inflight_deadline": false
+  },
+  "created_utc": "2026-11-14T01:45:13.771848+00:00",
+  "existing_forecast_formula": {
+    "gets": "maximum * (object_count + 8) * 3 (SDK-attempt scenario; no explicit HEAD count)",
+    "location": "python/forecast.py:257-260, 297-302",
+    "maximum_attempts": 15584,
+    "object_count": "ceil(trace_bytes / 8 MiB) + 1802 + 32",
+    "puts": "maximum * object_count * 3 (unchanged by read retries)",
+    "transfer_field": "internet_full_mirror_first_tier_usd uses one archive_bytes pass; separate read-validation egress is acknowledged as extra but not quantified."
+  },
+  "not_claimed": [
+    "aggregate request or cost hard ceiling",
+    "one-time or exact closure audit count",
+    "exact rehydration selection count",
+    "fresh remote reads for inputs with valid archived receipts",
+    "no overlap between initial-mirror egress and verification-read egress"
+  ],
+  "per_verify_remote_reference_call": {
+    "candidate_http_attempts_max": {
+      "GET": 9,
+      "HEAD": 9
+    },
+    "evidence_basis": {
+      "bytes": 1929,
+      "path": "Q/artifact-body-read-transport-v1/retry-request-accounting-review-v1.json",
+      "sha256": "b18dd9cf25106dcff1c6fd0a8cf9bbfea57bf81c84e438b0754ecee982a932c4"
+    },
+    "existing_one_cycle_sdk_attempt_model": {
+      "GET": 3,
+      "HEAD": 3
+    },
+    "incremental_attempts_vs_one_cycle_model": {
+      "GET": 6,
+      "HEAD": 6
+    },
+    "request_cost_formula_usd": "9 * s3_get_rate for HEAD + 9 * s3_get_rate for GET; incremental over existing three-attempt model is 6 * rate per method. Current source uses one Tier-2 s3_get rate.",
+    "transfer_scenario": "Up to 9 full-object equivalents per verifier call when every one of 3 application cycles and each SDK attempt transfers the full expected body. Use as a conservative scenario, not a byte or aggregate billing ceiling."
+  },
+  "pinned_sources": [
+    {
+      "bytes": 21325,
+      "path": "python/forecast.py",
+      "sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 225144,
+      "path": "python/controller.py",
+      "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "bytes": 20314,
+      "path": "python/input_archive.py",
+      "sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+    },
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 10630,
+      "path": "python/archive_upload.py",
+      "sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+    },
+    {
+      "bytes": 9251,
+      "path": "tests/test_forecast_storage.py",
+      "sha256": "1c12b80c476e2dbf8a966568dc428364d9381e0588f0cf22ebe70c3c2ad1e06a"
+    },
+    {
+      "bytes": 46264,
+      "path": "evidence/budget/launch-forecast.json",
+      "sha256": "ecac2787e0f3ec0b14525e08d0d92dfa8cc4cc0b86e23b6989fdd39fcd799e5d"
+    },
+    {
+      "bytes": 60305,
+      "path": "Q/artifact-body-read-transport-v1/artifact_body_read_candidate.py",
+      "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+    },
+    {
+      "bytes": 3103,
+      "path": "Q/artifact-body-read-transport-v1/verifier-callsite-inventory-v2.json",
+      "sha256": "24bf0b412ae2601ec3670eb7d7f5acde5c56ab7a96e1e77020e9d00bf6841968"
+    }
+  ],
+  "production_forecast_modified": false,
+  "recommended_minimal_forecast_change": {
+    "approach": "Keep fixed invocation/global caps and existing assumptions. Add a clearly labeled retry sensitivity block rather than claiming an aggregate hard upper bound.",
+    "full_closure_audits_and_explicit_rehydration": {
+      "audit_loop": "archive_upload.audit_remote calls the verifier once for each _locations row; an audit may be rerun.",
+      "formula": "For each complete audit or restore invocation with N verified object references and byte sum S: at most 9*N HEAD and 9*N GET attempts for wrapper calls; 9*S full-object-equivalent transfer scenario. Repeated invocations multiply by their count.",
+      "multiplicity": "Not bounded by the retry wrapper or the fixed Lambda attempt caps; keep separate symbolic rows until run counts and manifest object totals are pinned.",
+      "rehydration_loop": "remote_archive.rehydrate and input_archive.rehydrate_external_inputs may invoke it per selected missing object/alias; each failure can proceed to another alias. Explicit operation count and selected objects are separate inputs."
+    },
+    "initial_mirroring_sensitivity": {
+      "conditional_scenario_rows": [
+        {
+          "assumed_remote_objects_per_attempt": 1836,
+          "candidate_get_attempt_scenario_if_all_object_count_reads_use_wrapper": 257884032,
+          "candidate_head_attempts_for_wrapped_object_reads": 257510016,
+          "conditional_candidate_verification_transfer_bytes_full_object_equivalent": 3888231812352,
+          "existing_archive_bytes_for_reference": 432025756928,
+          "existing_get_attempt_scenario": 86210688,
+          "incremental_get_attempts_vs_existing": 171673344,
+          "modeled_verifier_calls_campaign_wide_if_one_per_object": 28612224,
+          "name": "REPEATED_LOCAL_Q6_SIZE_ILLUSTRATION",
+          "transfer_note": "Conditional object_count-to-wrapper mapping; excludes unexplained +8 GET allowance and separate closure/input/rehydration reads. Not an aggregate guarantee."
+        },
+        {
+          "assumed_remote_objects_per_attempt": 1962,
+          "candidate_get_attempt_scenario_if_all_object_count_reads_use_wrapper": 275556288,
+          "candidate_head_attempts_for_wrapped_object_reads": 275182272,
+          "conditional_candidate_verification_transfer_bytes_full_object_equivalent": 152951838474240,
+          "existing_archive_bytes_for_reference": 16994648719360,
+          "existing_get_attempt_scenario": 92101440,
+          "incremental_get_attempts_vs_existing": 183454848,
+          "modeled_verifier_calls_campaign_wide_if_one_per_object": 30575808,
+          "name": "ONE_GIB_PER_ATTEMPT",
+          "transfer_note": "Conditional object_count-to-wrapper mapping; excludes unexplained +8 GET allowance and separate closure/input/rehydration reads. Not an aggregate guarantee."
+        },
+        {
+          "assumed_remote_objects_per_attempt": 3882,
+          "candidate_get_attempt_scenario_if_all_object_count_reads_use_wrapper": 544847808,
+          "candidate_head_attempts_for_wrapped_object_reads": 544473792,
+          "conditional_candidate_verification_transfer_bytes_full_object_equivalent": 2411932837478400,
+          "existing_archive_bytes_for_reference": 267992537497600,
+          "existing_get_attempt_scenario": 181865280,
+          "incremental_get_attempts_vs_existing": 362982528,
+          "modeled_verifier_calls_campaign_wide_if_one_per_object": 60497088,
+          "name": "SIXTEEN_GIB_TRACE_CAP_PER_ATTEMPT",
+          "transfer_note": "Conditional object_count-to-wrapper mapping; excludes unexplained +8 GET allowance and separate closure/input/rehydration reads. Not an aggregate guarantee."
+        }
+      ],
+      "use_caveat": "The current object_count is a scenario assumption; do not call it a proved wrapper-call count. Preserve the unexplained +8 GET allowance at existing x3 until each path is mapped. Add HEADs for the wrapper subset. Reconcile whether the current one-pass egress field overlaps the verification stream before summing; avoid double counting."
+    },
+    "input_full_verification_separate_scenario": {
+      "campaign_or_job_total_scenario": {
+        "all_HEAD_attempts": 384,
+        "candidate_verification_body_bytes_full_object_equivalent": 62390777058,
+        "candidate_verification_body_gib_full_object_equivalent": 58.10593912191689,
+        "outer_explicit_HEAD_attempts": 96,
+        "wrapped_GET_attempts": 288,
+        "wrapped_HEAD_attempts": 288
+      },
+      "condition": "Only if all full-read progress receipts are absent and all inputs are freshly verified.",
+      "manifest": {
+        "bytes": 22282,
+        "path": "config/dataset-manifest.json",
+        "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+      },
+      "not_included_in_campaign_per_attempt_object_count": true,
+      "per_file_calls": "verify_remote_inputs_full does an explicit HEAD (up to 3 SDK attempts), then verify_remote_reference (up to 9 HEAD + 9 GET).",
+      "registered_inputs": 32,
+      "total_expected_bytes": 6932308562
+    },
+    "invariants": "Do not change Lambda invocation attempts, global/per-block caps, dispatch admission, rehydration authorization or scientific gates.",
+    "symbolic_counts": {
+      "N": "number of verify_remote_reference calls in a declared scenario; not established globally across repeated audits/restores.",
+      "S": "sum of expected bytes across those N calls.",
+      "candidate_GET_attempts": "9*N",
+      "candidate_HEAD_attempts": "9*N",
+      "candidate_verification_transfer_scenario_bytes": "9*S full-object equivalents",
+      "incremental_GET_attempts_vs_existing_sdk_only": "6*N",
+      "incremental_HEAD_attempts_vs_existing_sdk_only": "6*N",
+      "incremental_transfer_scenario_vs_existing_3_attempt_model": "6*S full-object equivalents",
+      "request_cost_delta_usd": "12*N*s3_get_rate (six extra Tier-2 HEAD plus six extra Tier-2 GET attempts per call)."
+    },
+    "unwrapped_heads_and_other_operations": "Count separately at SDK total_max_attempts=3: input full verification explicit HEAD; _upload_representation preliminary HEAD; mirror_artifact size-discovery HEAD; ArtifactMirrorSession reuse HEAD. PUT and Lambda invoke paths are not retried by candidate."
+  },
+  "reserve_accessed": false,
+  "schema_version": 1,
+  "scope": "Forecast-only request/transfer scenario for isolated artifact-body read retry candidate; no production source, config, tests, ledger, gate, or reserve content changed/accessed.",
+  "status": "ISOLATED_FORECAST_UPDATE_PROPOSAL_NOT_ACTIVE",
+  "test_coverage": {
+    "current_coverage": "Tests storage labels, live price index checking, and path validation; does not assert retry request arithmetic or HEAD-vs-GET accounting.",
+    "existing_test_file": {
+      "bytes": 9251,
+      "path": "tests/test_forecast_storage.py",
+      "sha256": "1c12b80c476e2dbf8a966568dc428364d9381e0588f0cf22ebe70c3c2ad1e06a"
+    },
+    "focused_candidate_tests_recommended": [
+      "cycle count 1/2/3 \u00d7 SDK attempts 3",
+      "HEAD and GET counted separately, including separate outer HEAD paths",
+      "input scenario 32 files only when fresh-read condition is explicit",
+      "unknown audit/rehydration multiplicities stay symbolic",
+      "retry scenario does not alter PUT/Lambda/cap fields",
+      "transfer scenario is labeled full-object-equivalent, not a hard ceiling"
+    ]
+  },
+  "tests_run_for_this_proposal": false
+}

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "baseline_forecast_candidate_tests.py": "0e94a610efdd7b54bd512ee43d906805fbe41ff39eb59882f1afecf43025eee0",
+    "forecast-candidate-tests-v1.log": "1b2fa829d2350147b66471676708c6e5d4eee8b3e58c5193186ca4380d30dfc0",
+    "forecast-candidate-tests-v2.log": "a7b159f8e963a145dd4733ef05ffb11880edaaf37852a50a9a6d11160cbae086",
+    "forecast-retry-scenario-proposal-v1.json": "63f4005d7d93b04e46f56ad47699c96f278da83841cba920a2e9e7be8adb4cd1",
+    "forecast_candidate.py": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec",
+    "forecast_retry_candidate_tests.py": "7beef14e313685966ad4131bd4bf593a9ef342de64d384ef6221aea740828bf8",
+    "forecast_retry_helper.py": "e16baefc8eecc4d7fcb4eb7bcda1438b4bdd9bac655598556cb28a8d47e3450b"
+  },
+  "first_run_status": "FAILED_ONE_MACOS_TEMP_PATH_FIXTURE_ERROR",
+  "helper_matches_embedded_candidate_ast": true,
+  "independent_candidate_review": "RUNNING",
+  "invocation_caps_changed": false,
+  "network_denied": true,
+  "observed_utc": "2026-11-14T01:48:05.319592+00:00",
+  "production_forecast_modified": false,
+  "proposal_pinned_sources_root_rehashed": true,
+  "reserve_accessed": false,
+  "second_run_status": "PASS_AFTER_FIXTURE_ROOT_RESOLUTION",
+  "status": "ISOLATED_FORECAST_CANDIDATE_TESTED_NOT_INSTALLED_NOT_GATE",
+  "tests_passed": 15
+}

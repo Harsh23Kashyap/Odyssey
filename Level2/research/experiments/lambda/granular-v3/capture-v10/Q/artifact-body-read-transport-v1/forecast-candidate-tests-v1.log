@@ -1,0 +1,37 @@
+test_approved_cache_scope_not_entire_disk_cap (baseline_forecast_candidate_tests.ForecastStorageTests.test_approved_cache_scope_not_entire_disk_cap) ... ok
+test_forecast_output_override_must_remain_inside_campaign (baseline_forecast_candidate_tests.ForecastStorageTests.test_forecast_output_override_must_remain_inside_campaign) ... ok
+test_invalid_policy_does_not_silently_fall_back (baseline_forecast_candidate_tests.ForecastStorageTests.test_invalid_policy_does_not_silently_fall_back) ... ok
+test_legacy_contract_preserved (baseline_forecast_candidate_tests.ForecastStorageTests.test_legacy_contract_preserved) ... ok
+test_live_price_get_rejects_same_length_changed_body (baseline_forecast_candidate_tests.ForecastStorageTests.test_live_price_get_rejects_same_length_changed_body) ... ok
+test_live_price_head_check_binds_saved_bytes_and_version_headers (baseline_forecast_candidate_tests.ForecastStorageTests.test_live_price_head_check_binds_saved_bytes_and_version_headers) ... ok
+test_live_price_head_check_rejects_source_length_mismatch (baseline_forecast_candidate_tests.ForecastStorageTests.test_live_price_head_check_rejects_source_length_mismatch) ... ok
+test_missing_r10_trace_uses_r9_index_only_as_labeled_predecessor_illustration (baseline_forecast_candidate_tests.ForecastStorageTests.test_missing_r10_trace_uses_r9_index_only_as_labeled_predecessor_illustration) ... ok
+test_predecessor_trace_fallback_requires_exact_prior_campaign_identity (baseline_forecast_candidate_tests.ForecastStorageTests.test_predecessor_trace_fallback_requires_exact_prior_campaign_identity) ... ok
+test_full_forecast_emits_separate_sensitivity_without_changing_invocation_allocation (forecast_retry_candidate_tests.RetryForecastTests.test_full_forecast_emits_separate_sensitivity_without_changing_invocation_allocation) ... /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/artifact-body-read-transport-v1/forecast_candidate.py:279: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/tmpi6q7c580/evidence/historical/v2/raw/confirmation.jsonl' mode='r' encoding='UTF-8'>
+  for line in history_path.open():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_invalid_limits_fail_instead_of_publishing_underestimate (forecast_retry_candidate_tests.RetryForecastTests.test_invalid_limits_fail_instead_of_publishing_underestimate) ... ok
+test_one_two_three_cycles_preserve_one_cycle_delta_semantics (forecast_retry_candidate_tests.RetryForecastTests.test_one_two_three_cycles_preserve_one_cycle_delta_semantics) ... ok
+test_three_cycles_counts_both_methods_without_multiplying_unmapped_allowance (forecast_retry_candidate_tests.RetryForecastTests.test_three_cycles_counts_both_methods_without_multiplying_unmapped_allowance) ... ok
+test_unknown_audit_restore_multiplicity_stays_unknown (forecast_retry_candidate_tests.RetryForecastTests.test_unknown_audit_restore_multiplicity_stays_unknown) ... ok
+test_zero_objects_does_not_invent_wrapper_calls (forecast_retry_candidate_tests.RetryForecastTests.test_zero_objects_does_not_invent_wrapper_calls) ... ok
+
+======================================================================
+ERROR: test_full_forecast_emits_separate_sensitivity_without_changing_invocation_allocation (forecast_retry_candidate_tests.RetryForecastTests.test_full_forecast_emits_separate_sensitivity_without_changing_invocation_allocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/artifact-body-read-transport-v1/forecast_retry_candidate_tests.py", line 93, in test_full_forecast_emits_separate_sensitivity_without_changing_invocation_allocation
+    forecast.forecast(root, config, 'forecast.json')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/artifact-body-read-transport-v1/forecast_candidate.py", line 336, in forecast
+    'price_currentness_check': {'path': str(price_head_check.relative_to(root)),
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/tmpi6q7c580/price-check.json' is not in the subpath of '/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/tmpi6q7c580'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.011s
+
+FAILED (errors=1)

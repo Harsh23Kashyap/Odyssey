@@ -1,0 +1,54 @@
+{
+  "archive_action": "e10cecbb4bfe42f2b936d34c365f5d35",
+  "archive_status": "FULL_GET_SHA_VERIFIED",
+  "candidate_independent_review": "NO_BLOCKING_SOURCE_FINDINGS_ROOT_REHASHED",
+  "candidate_root_source_review": "COMPLETE_NOT_INDEPENDENT",
+  "candidate_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+  "candidate_status": "ISOLATED_NOT_INSTALLED_NOT_GATE",
+  "candidate_tests": {
+    "log_sha256": "bc879bf070aaeedea0036a36cd833f036212ebc5ac65d984f8405676ba0dde52",
+    "network_denied": true,
+    "passed": 36
+  },
+  "caps_changed": false,
+  "capture_action": "6f3be67de0c04c318ed629780b3d84b6",
+  "capture_pid": 7834,
+  "capture_pid_live": true,
+  "capture_session": 25692,
+  "completed_post_repair_cohorts": [
+    "Q18-sf1-m1769-n1-on",
+    "Q9-sf2-m1769-n2-off",
+    "Q6-sf5-m6144-n1-on",
+    "Q3-sf1-m3072-n1-on",
+    "Q18-sf5-m1769-n2-off"
+  ],
+  "forecast_candidate": {
+    "independent_review": "RUNNING",
+    "status": "ISOLATED_NOT_INSTALLED_NOT_GATE",
+    "tests_passed": 15
+  },
+  "full_plan_complete": false,
+  "goal_status": "active",
+  "observed_utc": "2026-11-14T01:48:46.906732+00:00",
+  "previous_capture_action": "5050077e43db428abfad534a53dc3424",
+  "previous_capture_status": "TERMINAL_ARTIFACT_READ_TIMEOUT",
+  "reconciliation_action": "5bf7ff0a409f49f9a83d9a0dd69147e4",
+  "reconciliation_status": "SUCCESS_RETAINED_NO_REINVOKE_NO_REFUND",
+  "reserve_accessed": false,
+  "suffix_observation": {
+    "baseline_bytes": 621518767,
+    "baseline_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+    "baseline_verified_by_action": "691025a7c9024180b2bed9ae0b9c8af2",
+    "new_dispatches": 27,
+    "new_outcomes": 26,
+    "observed_utc": "2026-11-14T01:48:05.398351+00:00",
+    "partial_tail_bytes": 0,
+    "pending_attempt_ids": [
+      "2bc9cb0c-9fb7-4adb-82e7-f07620298b51"
+    ],
+    "query_invoked_by_observer": false,
+    "read_through_offset": 637057028,
+    "reserve_accessed": false,
+    "status": "READ_ONLY_OVERHEAD_SUFFIX_OBSERVATION"
+  }
+}
