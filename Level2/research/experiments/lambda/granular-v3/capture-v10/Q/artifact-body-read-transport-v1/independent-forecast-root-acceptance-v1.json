@@ -1,0 +1,15 @@
+{
+  "all_ten_reviewed_files_root_rehashed": true,
+  "integration_intent": "Install only the tested inline function and sensitivity section from forecast_candidate.py. forecast_retry_helper.py is a preserved extraction draft, not intended for installation. Focused tests already target the intended exact inline implementation.",
+  "nonblocking_warning_disposition": "Inherited history-file ResourceWarning is not changed or represented as a new regression.",
+  "observed_utc": "2026-11-14T01:49:55.715084+00:00",
+  "production_source_modified": false,
+  "remaining": [
+    "strict source/native proof refresh",
+    "safe integration boundary",
+    "normal full qualification freeze build and admission refresh"
+  ],
+  "reserve_accessed": false,
+  "review_sha256": "73fe4f3ecd25c9b72c0a2b237d6c92a9da28bba46953be74e3b4b2cee866e45d",
+  "status": "INDEPENDENT_FORECAST_REVIEW_ACCEPTED_NOT_INSTALLED_NOT_GATE"
+}

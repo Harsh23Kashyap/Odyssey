@@ -1,0 +1,91 @@
+{
+  "admission_status": "Review covers only isolated forecast logic and test fixtures. Does not approve integration, active forecast publication, deployment, or campaign admission; strict source binding and normal qualification remain separate.",
+  "blocking_findings": [],
+  "exact_source_files": [
+    {
+      "bytes": 21325,
+      "path": "python/forecast.py",
+      "sha256": "0bf2f9b67d1f059f9c908f4be3e5fbf7cb0f67e649dae901d0aae32d4de04016"
+    },
+    {
+      "bytes": 25604,
+      "path": "Q/artifact-body-read-transport-v1/forecast_candidate.py",
+      "sha256": "a07daaec415b105664a17334ab37ba1be7054cbea472a5f602b287a836af7aec"
+    },
+    {
+      "bytes": 4035,
+      "path": "Q/artifact-body-read-transport-v1/forecast_retry_helper.py",
+      "sha256": "e16baefc8eecc4d7fcb4eb7bcda1438b4bdd9bac655598556cb28a8d47e3450b"
+    },
+    {
+      "bytes": 6562,
+      "path": "Q/artifact-body-read-transport-v1/forecast_retry_candidate_tests.py",
+      "sha256": "7beef14e313685966ad4131bd4bf593a9ef342de64d384ef6221aea740828bf8"
+    },
+    {
+      "bytes": 3308,
+      "path": "Q/artifact-body-read-transport-v1/forecast-candidate-tests-v2.log",
+      "sha256": "a7b159f8e963a145dd4733ef05ffb11880edaaf37852a50a9a6d11160cbae086"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 9251,
+      "path": "tests/test_forecast_storage.py",
+      "sha256": "1c12b80c476e2dbf8a966568dc428364d9381e0588f0cf22ebe70c3c2ad1e06a"
+    },
+    {
+      "bytes": 1929,
+      "path": "Q/artifact-body-read-transport-v1/retry-request-accounting-review-v1.json",
+      "sha256": "b18dd9cf25106dcff1c6fd0a8cf9bbfea57bf81c84e438b0754ecee982a932c4"
+    },
+    {
+      "bytes": 3103,
+      "path": "Q/artifact-body-read-transport-v1/verifier-callsite-inventory-v2.json",
+      "sha256": "24bf0b412ae2601ec3670eb7d7f5acde5c56ab7a96e1e77020e9d00bf6841968"
+    }
+  ],
+  "existing_test_evidence": {
+    "independently_rerun": false,
+    "log_sha256": "a7b159f8e963a145dd4733ef05ffb11880edaaf37852a50a9a6d11160cbae086",
+    "passed": 15,
+    "run": 15
+  },
+  "gates_published": false,
+  "non_blocking_notes": [
+    {
+      "finding": "forecast_candidate.py defines object_read_retry_sensitivity inline; forecast_retry_helper.py contains a duplicate function body and is not imported by the candidate or focused tests. Current candidate behavior is covered, but helper-file coverage/integration intent is ambiguous. Resolve by dropping the unused duplicate or making tests target the exact module intended for integration.",
+      "topic": "Duplicate helper source"
+    },
+    {
+      "finding": "The synthetic full-forecast test emits a ResourceWarning from the unchanged history_path.open() iteration in copied forecast code. It passes; this is pre-existing code, not a regression from the sensitivity section.",
+      "topic": "Inherited warning"
+    }
+  ],
+  "production_forecast_modified": false,
+  "reserve_accessed": false,
+  "review_checks": {
+    "aggregate_audit_restore_calls_and_cost_are_null_unbounded": true,
+    "candidate_changes_only_forecast_sensitivity_and_object_count_metadata": true,
+    "full_object_equivalent_transfer_is_labeled_scenario_not_bound": true,
+    "head_and_get_counted_separately": true,
+    "input_full_verification_counts_separate_outer_head": true,
+    "legacy_top_level_request_cost_is_explicitly_not_total_bill": true,
+    "put_lambda_caps_and_campaign_configuration_unchanged": true,
+    "sdk_total_max_attempts_three_times_three_app_cycles": true,
+    "synthetic_forecast_fixture_is_local_temporary_directory": true,
+    "unmapped_plus_eight_get_allowance_remains_sdk_only": true
+  },
+  "reviewed_utc": "2026-11-14T01:48:51.657345+00:00",
+  "reviewer": "q18_review_luna",
+  "schema_version": 1,
+  "status": "INDEPENDENT_FORECAST_SOURCE_REVIEW_NO_BLOCKING_FINDINGS"
+}
