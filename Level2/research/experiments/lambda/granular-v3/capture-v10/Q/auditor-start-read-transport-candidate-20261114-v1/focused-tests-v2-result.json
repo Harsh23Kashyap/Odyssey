@@ -1,0 +1,9 @@
+{
+  "status": "FOCUSED_START_TRANSPORT_TESTS_PASSED",
+  "tests": 4,
+  "added_case": "ReadTimeoutError from preserved 99d34c09 START TLS timeout",
+  "test_sha256": "db53a4828a460793997f0ee116fe49ab573ed332261b6c85a47779845258b0b3",
+  "candidate_sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59",
+  "query_invoked": false,
+  "reserve_accessed": false
+}

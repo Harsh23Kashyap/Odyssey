@@ -6,7 +6,7 @@ sys.path.insert(0,str(BASE/'python'));sys.path.insert(0,str(BASE/'tests'))
 spec=importlib.util.spec_from_file_location('archive_auditor_session',Path(__file__).with_name('archive_auditor_session.py'))
 client=importlib.util.module_from_spec(spec);sys.modules[spec.name]=client;spec.loader.exec_module(client)
 import test_archive_auditor_session as helpers
-from botocore.exceptions import ConnectionClosedError
+from botocore.exceptions import ConnectionClosedError, ReadTimeoutError
 class StartTests(unittest.TestCase):
  def fixture(self,items):
   obj=helpers.poll_fixture(items);obj.timeout=10
@@ -24,6 +24,9 @@ class StartTests(unittest.TestCase):
   obj=self.fixture([ConnectionClosedError(endpoint_url='https://fixture.invalid'),self.start()]);self.run_start(obj)
   self.assertEqual(obj.s3.calls,2);self.assertEqual(obj.charges,['fixed-id']);self.assertEqual(obj.invokes,['fixed-id'])
   self.assertEqual(obj._session_max_seconds,1)
+ def test_tls_read_timeout_then_valid_start_preserves_single_charge(self):
+  obj=self.fixture([ReadTimeoutError(endpoint_url='https://fixture.invalid'),self.start()]);self.run_start(obj)
+  self.assertEqual(obj.s3.calls,2);self.assertEqual(obj.charges,['fixed-id']);self.assertEqual(obj.invokes,['fixed-id'])
  def test_exhaustion_fails_closed_with_single_invoke_and_charge(self):
   obj=self.fixture([ConnectionClosedError(endpoint_url='https://fixture.invalid') for _ in range(3)])
   with self.assertRaisesRegex(client.SessionAuditError,'SESSION_OBJECT_GET_FAILED'):self.run_start(obj)
