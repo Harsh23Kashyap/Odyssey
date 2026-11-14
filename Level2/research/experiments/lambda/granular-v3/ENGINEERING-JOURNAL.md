@@ -634153,3 +634153,8 @@ Conditional S3 archive action `d3f6efcf4b4e47e19d43eae21c7ea287` preserved exact
 ### 2026-11-14 — Q6 archive-audit transport recovery
 
 Capture terminated during an S3 START.json GET with SESSION_OBJECT_GET_FAILED after Q6 SF5/6144 MB/N2 tracing-on attempt `846d2a36-2c4d-4d33-846e-bae214593b4e`. Preserved original failure log and hash-bound response/metadata inventory in `capture-v10/Q/settled-auditor-get-failure-846d2a36-v1/`. Normal reconciliation action `2d5be707923c4d2f80ba9ff08d88eeb5` succeeded using the original FINAL_INVOKE_RESPONSE: qualified conditioning, no query re-invocation and no cap refund. No reserve access. Normal gated continuation remains required; no new exception or budget amendment was applied.
+
+
+### 2026-11-14 14:44 UTC — closed overhead ledger preservation through Q6 recovery
+
+Archived exact overhead bytes 716306346..756152051 (39,845,705 bytes), bound to the preceding verified prefix. All 70 dispatches have qualified outcomes: 28 conditioning and 42 retained. Conditional S3 creation, full remote download SHA-256, and full local gzip decode succeeded in action `0aa640ce9f8c475d886e83d287125b66`. Source proof: `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-q6-audit-recovery-846d2a36-source-proof-v1.json`. Full prefix SHA-256 `613136e69782ac5e9857d9ebb2b949a4db0fb43ef4ae461b222a2fa460d62bac`. Partial preservation only; not whole-campaign archive closure or Object Lock. No query invocation or reserve access occurred in this archive action. Restarted normal overhead capture session 70559/PID 11457 remained live.
