@@ -633972,3 +633972,10 @@ Capture PID 47276 was confirmed live at this checkpoint. Its latest read-only ob
 The normal `cell_terminal_states` classifier confirms Q1/SF10/1,769 MB/N2/tracing-on COMPLETE and FEASIBLE_COMPLETE, with three retained measurements and five lifetime charged attempts. All five new outcomes are benchmark eligible; explicit failure outcomes are absent. The diagnostic UNKNOWN counter represents absent failure categories and is not an explicit failure count. Exact row hashes, offsets, eligible attempt IDs and classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/nineteenth-complete-post-repair-cell-v1.json`. This is the nineteenth post-repair completed cohort, not an overall project percentage or complete overhead matrix.
 
 The same live controller advanced to Q18/SF2/6,144 MB/N2/tracing-on, attempt `e7f41924-c260-44bd-96d0-fe1935bc6930`. No source, cap, budget or reserve change occurred. Whole-project completion remains unclaimed.
+
+
+### 2026-11-14 09:48 UTC — Q18 SF2 6144 MB tracing cohort complete
+
+Normal classifier verification confirms Q18/SF2/6,144 MB/N2/tracing-on COMPLETE and FEASIBLE_COMPLETE: five charged attempts, three retained measurements, all five new outcomes benchmark eligible, and no explicit failure outcomes. The default UNKNOWN diagnostic category does not represent explicit failures. Exact ledger bindings and normal classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/twentieth-complete-post-repair-cell-v1.json`. This twentieth post-repair completed cohort does not imply full overhead-grid or full-project completion.
+
+The same live controller advanced to Q9/SF2/3,072 MB/N1/tracing-on, attempt `d219033c-c6c7-4616-a067-480a814c23fb`. Caps, source, all prior charges, and reserve restrictions remain unchanged.
