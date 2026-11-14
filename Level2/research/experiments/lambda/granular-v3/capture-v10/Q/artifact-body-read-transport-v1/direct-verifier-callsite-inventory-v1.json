@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-11-14T01:32:56.648143+00:00",
+  "forecast_categories": {
+    "_upload_representation": "Per uploaded or existing compressed representation verification; caller multiplicity must be counted.",
+    "audit_remote": "Per closure location during complete audit, separately from initial mirror.",
+    "rehydrate": "Per selected missing unique representation or original needed for lossless reconstruction; separate recovery traffic.",
+    "verify_remote_inputs_full": "Per manifest alias requiring a full input read; previous receipt reuse may skip work."
+  },
+  "limitations": [
+    "This finds direct named/import-aliased calls only; dynamic imports and reflective/attribute calls are not proved absent.",
+    "One syntactic site may execute many times; this inventory does not provide a campaign cost ceiling.",
+    "Source paths containing reserve-related branches are source inspection only; reserve data was not accessed."
+  ],
+  "scope": "Immediate production python/*.py source modules only; no evidence payload, reserve bytes, network request or query read/executed.",
+  "sites": [
+    {
+      "call": "verify_remote_reference(s3, item['remote'])",
+      "function": "audit_remote",
+      "line": 93,
+      "module_sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80",
+      "path": "python/archive_upload.py"
+    },
+    {
+      "call": "verify_remote_reference(s3, reference)",
+      "function": "verify_remote_inputs_full",
+      "line": 138,
+      "module_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383",
+      "path": "python/input_archive.py"
+    },
+    {
+      "call": "verify_remote_reference(s3, alias['remote'], target)",
+      "function": "rehydrate_external_inputs",
+      "line": 283,
+      "module_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383",
+      "path": "python/input_archive.py"
+    },
+    {
+      "call": "verify_remote_reference(s3, reference)",
+      "function": "_upload_representation",
+      "line": 217,
+      "module_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "path": "python/remote_archive.py"
+    },
+    {
+      "call": "verify_remote_reference(s3, row['original_remote'], raw_path)",
+      "function": "rehydrate",
+      "line": 962,
+      "module_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "path": "python/remote_archive.py"
+    },
+    {
+      "call": "verify_remote_reference(s3, row['remote'], path)",
+      "function": "rehydrate",
+      "line": 975,
+      "module_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+      "path": "python/remote_archive.py"
+    }
+  ],
+  "status": "STATIC_DIRECT_CALLSITE_REVIEW_INPUT_NOT_RUNTIME_COUNT"
+}

@@ -16,4 +16,4 @@ The current overhead process remains live. This checklist preserves the full app
 
 The approved plan text was reread to EOF (1,179 lines). Its linked documents were not all reread in this pass. The connected Gmail account and three targeted searches did not expose the original mentor mail chain, so that chain remains unverified in this pass. The local distilled correspondence remains a separate source.
 
-Current qualified source/build and live process details are in `qualification-progress-v4.json`; the observer reads only the overhead ledger suffix after the preserved 621,518,767-byte prefix. Do not restart the controller while its live handle remains valid. No reserve data is needed for this checklist.
+Current qualified source/build and live process details are in `qualification-progress-v8.json`; the observer reads only the overhead ledger suffix after the preserved 621,518,767-byte prefix. Do not restart the controller while its live handle remains valid. No reserve data is needed for this checklist.
