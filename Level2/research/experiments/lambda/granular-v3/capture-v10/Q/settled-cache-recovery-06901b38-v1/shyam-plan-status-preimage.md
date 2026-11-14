@@ -1,0 +1,56 @@
+# Next phase: finer-grained DataFusion measurements on AWS Lambda
+
+## Purpose
+
+I’m preparing the next measurement phase around the Lambda setup we discussed: DataFusion runs in a Lambda worker, the Parquet inputs are read from S3, scale factor stays at or below 10, and Lambda memory is the resource setting we vary.
+
+The previous measurements provide broad timings. This next pass adds detail inside those timings, especially inside query processing, so we can investigate where time is spent and compare model equations later using the same saved runs.
+
+## Proposed benchmark
+
+- Run Q1, Q3, Q6, Q9 and Q18 at scale factors 1, 2, 5 and 10.
+- Vary Lambda memory across 1,769, 3,072, 6,144 and 10,240 MB as the resource proxy.
+- Compare target partition settings of 1 and 2.
+- This is 160 query/scale/memory/partition configurations in each measurement block.
+- Keep separate discovery and confirmation data. Freeze a model using discovery data before evaluating it on confirmation data. Preserve a sealed reserve for one later model evaluation.
+
+## What we will time
+
+We will keep the end-to-end and broad stage timings, while adding finer measurements where the runtime exposes a defensible boundary:
+
+1. **Invocation and setup:** handler boundary, runtime setup, request parsing, workspace setup, and available AWS initialization and duration records.
+2. **S3 input:** each object transfer, retries, response-body reads, local writes, checksum verification, and total fetch wall time.
+3. **DataFusion setup:** table registration, SQL planning, physical-plan creation, and the plan and estimates available before execution.
+4. **Parquet scan:** metadata and row-group selection, page reads, direct codec decompression, value decoding, and Arrow batch construction.
+5. **Query processing:** operator and partition events for scans, filters, projections, joins, aggregations, sorts, repartitioning, and spills, including available row, byte and memory counters.
+6. **Results and finalization:** result validation, serialization, trace writing, cleanup, and the application handler total.
+
+Operator and partition work can overlap. We will retain those timings for diagnosis and modeling, but only add disjoint outer wall-time stages when calculating a total.
+
+## How the evidence will be used
+
+Each attempt will retain its configuration, SQL, input, plan and build identities, pre-execution features, prediction where applicable, detailed trace, final outcome, and any failure. This should let us test different features and equations offline without rerunning the same workload each time. A later model may use more coefficients if discovery evidence supports the added complexity; the confirmation data will remain untouched until the candidate is frozen.
+
+We will also run a small set of controlled operator and output-writing probes. These help separate effects such as filter selectivity, join work, sorting, spilling and result writing that the five benchmark queries may combine.
+
+## Rough runtime planning
+
+A versioned offline forecast currently estimates about **220 hours of serial Lambda invocation time** for the no-failure attempt plan. It uses historical v2 medians for the 160 matching main cells and assigns the 900-second Lambda maximum to 140 auxiliary/fault cells without a historical timing match. This is a planning scenario, not a promised calendar duration; it excludes engineering time, pauses, AWS delays and new R10 timing effects. The full-trace archive-size scenarios are also estimates, not measured R10 trace sizes.
+
+## Checks before the full campaign
+
+Before dispatching the new benchmark, I will finish the local instrumentation work and verify that the timing boundaries, trace completeness, result correctness, and memory limits behave as intended. I will compare instrumented and uninstrumented runs to measure tracing overhead. If a timing boundary or memory limit cannot be validated, I will label it as unavailable and keep the campaign gated until the design is corrected.
+
+## Current status
+
+The parent instrument has local pinned-x86 telemetry-allocation qualification. Its preserved source closure has passed full content-hash verification. The controller successor is still being integrated; source freeze, build reuse, deployed readiness, overhead qualification, and main campaign admission remain pending. A 698-test Python run passed before the latest integration and approved-budget edits; the combined local qualification must run on the final source.
+
+The approved shared attempt ceilings are readiness 231, stress 69, calibration 899, and overhead 2,291. All earlier charges remain counted and the global ceiling stays 15,584. Separate per-cell approvals permit a fresh readiness/stress/calibration sweep and restore the two previously used overhead cells. These limits do not represent completed measurements.
+
+Discovery, new fitting, confirmation, and reserve capture have not started. The reserve remains unopened. No overall completion percentage or refreshed remaining-time estimate is claimed.
+
+### Previous status, retained verbatim
+
+The new R10 campaign has not run on Lambda. Its instrumentation and local qualification are still in progress. The strict 64 MiB total telemetry-memory requirement is not yet demonstrated, so deployment and benchmark dispatch remain gated. This note describes the planned work; it does not report new campaign results.
+
+The full engineering record, including implementation details, commands, checks, decisions and limitations, is in [ENGINEERING-JOURNAL.md](ENGINEERING-JOURNAL.md).

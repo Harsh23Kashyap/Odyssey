@@ -43,7 +43,24 @@ Before dispatching the new benchmark, I will finish the local instrumentation wo
 
 ## Current status
 
-Local pinned-x86 telemetry-allocation qualification is issued: canonical receipt SHA-256 6cc1de6a7284ba9e64c437f29b2536fb9f2b955520f0d95674281381d4b14348, bound to source freeze 0f600b9cf95860030e78cbe7e6185b48375ae82c8960982322393a0e19f6c039 and build manifest 0e6407e2ea1166faad0e02eae50fda4177fc3460cc875f6a9ec7d57e12c01715. This local receipt does not admit the main Lambda campaign. No new deployment or campaign query is authorized by it; the old deployment must not be reused until the final source is fixed and the required deployment/readiness gates are current. The next approved budget is 231 attempts for isolated policy/integration work plus the source epoch. No overall completion percentage is claimed. The reserve remains unopened.
+Updated 14 November 2026 against the engineering journal. The current controller source is frozen, built and deployed through the normal admission gates. The latest local qualification passed 995 Python tests; 490 native test results were reused from their successful parent only after exact source and artifact verification. The native worker and telemetry artifacts are unchanged. These checks establish their documented allocation/address-space and measurement contracts; they do not establish an isolated physical-RSS bound for every runtime path.
+
+Readiness, stress, calibration and controlled-fault evidence are preserved. Instrumentation-overhead capture is still in progress. Eight post-repair overhead cohorts have completed; this is a recent continuation count, not the total campaign coverage or a project completion percentage. A local-storage guard stopped the last capture after its query outcomes settled. Lossless filesystem compression preserved the exact metadata bytes and restored the unchanged headroom check. The normal overhead controller has restarted and is validating startup.
+
+The owner-reviewed Q18/SF10/1,769 MB/N2 tracing-off and tracing-on cells remain unavailable. Report the one missing matched comparison and absence of a valid tracing-on cohort; infer neither OOM nor physical infeasibility. An earlier administrative auditor-session terminal record also remains unresolved and charged; do not present it as terminal success. Its independently verified per-job evidence and recovered query outcome have distinct scopes.
+
+The approved shared attempt ceilings remain readiness 231, stress 69, calibration 899 and overhead 2,291, with global ceiling 15,584. All earlier charges remain counted. These ceilings and the test counts do not measure research completion.
+
+The 124-cell measured auxiliary suite, 160-configuration discovery campaign, new model fitting and freezing, confirmation, reserve capture/integrity, full archive closure, network-disabled analysis replay, report and exact-resource cleanup remain incomplete. Auxiliary preparation bindings have been verified; that is not measured auxiliary coverage. No reserve inspection or unsealing is authorized or performed by this continuation. No refreshed overall percentage or defensible completion date is claimed here. The engineering journal retains the historical reserve search-scope uncertainty.
+
+### Earlier status, preserved from the previous version
+
+
+The parent instrument has local pinned-x86 telemetry-allocation qualification. Its preserved source closure has passed full content-hash verification. The controller successor is still being integrated; source freeze, build reuse, deployed readiness, overhead qualification, and main campaign admission remain pending. A 698-test Python run passed before the latest integration and approved-budget edits; the combined local qualification must run on the final source.
+
+The approved shared attempt ceilings are readiness 231, stress 69, calibration 899, and overhead 2,291. All earlier charges remain counted and the global ceiling stays 15,584. Separate per-cell approvals permit a fresh readiness/stress/calibration sweep and restore the two previously used overhead cells. These limits do not represent completed measurements.
+
+Discovery, new fitting, confirmation, and reserve capture have not started. The reserve remains unopened. No overall completion percentage or refreshed remaining-time estimate is claimed.
 
 ### Previous status, retained verbatim
 

@@ -1,0 +1,13 @@
+{
+  "status": "CONCISE_PLAN_STATUS_REFRESHED_SCOPE_UNCHANGED",
+  "updated_utc": "2026-11-14T03:07:31.603146+00:00",
+  "path": "../SHYAM-NEXT-PHASE-PLAN.md",
+  "before_sha256": "7f7430a634c2cb0f11b4ad3399d16b6b1ad0f11e36473eb648a4d2e9db87fc94",
+  "after_sha256": "22ab78c3e6eacc6ae34db09dd9d15f62d7d1fa52c8737908af93ec239476c5ea",
+  "preimage_path": "Q/settled-cache-recovery-06901b38-v1/shyam-plan-status-preimage.md",
+  "evidence": "../ENGINEERING-JOURNAL.md and exact qualification/capture/archive receipts",
+  "mail_search_limit": "Two bounded connected-mail searches returned no matching messages; no fresh original-mail-chain read claimed.",
+  "mail_sent": false,
+  "capture_source_changed": false,
+  "reserve_accessed": false
+}
