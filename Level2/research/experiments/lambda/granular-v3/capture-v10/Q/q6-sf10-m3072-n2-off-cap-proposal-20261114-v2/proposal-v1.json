@@ -1,0 +1,32 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_INSTALLED",
+  "recorded_utc": "2026-11-14T12:14:55.334482+00:00",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block": "overhead",
+  "cell_id": "Q6-sf10-m3072-n2-off",
+  "current_cap": 12,
+  "proposed_cap": 16,
+  "maximum_additional_attempts": 4,
+  "retained_target": 3,
+  "retained_current": 2,
+  "charged_current": 12,
+  "cohorts_current": {
+    "conditioning": 9,
+    "excluded": 1,
+    "retained": 2
+  },
+  "basis": "Previous four additional attempts produced three qualified conditioning outcomes and one qualified retained outcome. Allow up to three conditioning attempts plus the single missing retained measurement; unused allowance stays unused; completion is not guaranteed.",
+  "all_prior_charges_preserved": true,
+  "excluded_recovery_remains_excluded": true,
+  "shared_overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "other_limits_unchanged": true,
+  "no_automatic_future_exceptions": true,
+  "implementation_at_stopped_boundary_with_normal_qualification_admission": true,
+  "current_state_ref": {
+    "path": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/post-extension-cell-state-v1.json",
+    "sha256": "18d1d04806673a449e1ea8c6665167c3cb7d3f1a826e5c05fc5670214f1f1a07"
+  },
+  "query_invoked": false,
+  "reserve_accessed": false
+}

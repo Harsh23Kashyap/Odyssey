@@ -634131,3 +634131,10 @@ The production reviewed_recorder_capacity_loss validator then passed all nine re
 ### 2026-11-14 12:09 UTC — First Q6 attempt admitted under approved cap extension
 
 After completing startup validation, normal overhead controller PID 83068/session 59190 durably dispatched Q6/SF10/3,072 MB/N2/tracing-off attempt `0ddc955b-f844-4b88-b512-2f9b4923f737`. This is the first additional attempt under the exact owner-approved cap 12, with all eight earlier charges preserved and the earlier excluded transport recovery unchanged. The outcome is pending; no success or retained measurement is claimed. Dispatch row binding and limits are preserved in `capture-v10/Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/first-approved-additional-dispatch-v1.json`. Global/shared ceilings and reserve restrictions remain unchanged.
+
+
+### 2026-11-14 12:16 UTC — Q6 cap 12 exhausted; one retained measurement still missing
+
+The four owner-approved additional Q6/SF10/3,072 MB/N2/off attempts settled as three qualified conditioning outcomes and one qualified retained outcome. The cell has twelve lifetime charges: nine conditioning, two retained and one excluded recovery. Normal classifier returns CAP_EXHAUSTED and feasibility UNKNOWN, not physical infeasibility. Earlier exclusions/charges remain unchanged. Exact assessment is preserved in `capture-v10/Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/post-extension-cell-state-v1.json`.
+
+An uninstalled exact proposal for cap 12 to 16 (at most four more attempts, allowing observed conditioning plus the one missing retained measurement) is preserved in `capture-v10/Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v2/proposal-v1.json`. Owner approval was requested asynchronously because the plan fixes this cap; it is not inferred from continuation. Shared overhead 2,291/global 15,584 and other limits remain unchanged, no automatic future exceptions. The live controller continues other eligible cells; Q1/SF5/1,769 MB/N1/on has just settled qualified conditioning. Full-goal completion remains unclaimed.
