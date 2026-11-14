@@ -1,0 +1,85 @@
+{
+  "status": "ROOT_REVIEWED_SOURCE_BINDING_ONLY_REFRESH",
+  "reviewer": "root",
+  "recorded_utc": "2026-11-14T11:53:18.820424+00:00",
+  "basis": "Officially verified exact Q6 cap policy and test delta; recorder/controller/config and native identities unchanged. Historical two-reviewer failure dispositions preserved unchanged.",
+  "scope": "Only source_freeze_sha256 metadata; no new recovery or cap authority",
+  "rows": [
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "before_sha256": "e034b962257e3e9ba7199300e8ed5116d9d1063fc0055584228b7954175e150b",
+      "after_sha256": "eeb3fdfe05023964c16a409cbf1d8512d63d3247528d2e51582104c2f7b4691d",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/371dc6b5-19c4-4c92-8faa-67af30e9380f.json",
+      "before_sha256": "c709e56e22218f8f91c1a4769a9fd244e5752994abcdf71bc1d173a4fa0a2dff",
+      "after_sha256": "790aa38b4ee1cb5b3c69467e6a05f5303c534de34e1a0538d633c1c665e08474",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "before_sha256": "cd57c84d3e9554e3652629ad3ccff310b48982e0f89dba1bd276fb04e9c7e5e8",
+      "after_sha256": "a134f1d6f92865f022c32e1ffd7405dc98c002d0ca31d0716251824e263a3ec3",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "before_sha256": "bc94638e4d53a3b145f519b7792cdd62a9dc7c95b4b24372d0e9ec4f3df7d518",
+      "after_sha256": "64a09babf327945b69343a9f89be869babb89926497e410c5730a6ce0749cba0",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/64997002-9107-4576-b0a8-19e7821f6c17.json",
+      "before_sha256": "b275b0c53ecf446e4ab03397d7be5a57d258550fbcb9b4fcf562c474877ca543",
+      "after_sha256": "dcb82c16e8e4067576b0c5e8a7c2d11c5d00e7ecfb0b0e6dd3a6f21ee7c59429",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "before_sha256": "a29d7425487e6a213eff8b8d1e5cb654d577b8856e254e47b295879a50612b58",
+      "after_sha256": "b31c55dc325fdcd3279fd767b0ce2eebc52532049eb4cae090661eb0851cff26",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "before_sha256": "17bb2465d7182b4373b1847b8442fdb156298c71f255e696429160b55cebe8f1",
+      "after_sha256": "74cd0d0fc8e893cd4e1c3dbab11d5abb85f3e765837870f76335d36ab235b8ce",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "before_sha256": "11ccfdbbb51f122bf2d037ac7f9a5d8a65528ceb37dd8f379d00bab714248f25",
+      "after_sha256": "287c6614688570173dc3df05b25bd04797ddec7f2810809c7c2fc25941a7e7d5",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    },
+    {
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "before_sha256": "b0b6ce06d13bc8d831b811f3f8193ded1e53a98c3c4e0e2b9375344cc5c51969",
+      "after_sha256": "5aabc6d248b9710c84186e31b097266fec50b61bf791e048f5db78b07085cb3f",
+      "changed_fields": [
+        "source_freeze_sha256"
+      ]
+    }
+  ],
+  "historical_reviewers_not_claimed_to_have_reviewed_new_source": true,
+  "new_failure_exceptions": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

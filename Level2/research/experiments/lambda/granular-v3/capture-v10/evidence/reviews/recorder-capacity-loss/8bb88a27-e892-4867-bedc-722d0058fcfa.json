@@ -51,9 +51,9 @@
     "root",
     "q18_review_luna"
   ],
-  "reviewed_utc": "2026-11-14T00:37:24.754825+00:00",
+  "reviewed_utc": "2026-11-14T02:34:44.258612+00:00",
   "schema_version": 1,
-  "source_freeze_sha256": "8bbae924e362fdbe58ace7b62bbb5cd4d1a78820897cbd24dca236e1a514ea4a",
+  "source_freeze_sha256": "ce7e0a196550a2c6f811888db9477b8ee4c020c37417d4e3b2b24583c7aa974c",
   "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
   "trace_promoted": false
 }
