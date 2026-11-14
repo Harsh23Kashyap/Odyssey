@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 1192970,
+  "conditional_write": "IfNoneMatch=*",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/artifact-body-read-transport-v1/ledger-suffix/45a58af824da7ebe669bfb28d7963e0e264d3a75f9536aac0b07b43f56eeeaa5/overhead-ledger-suffix.jsonl.gz",
+  "schema_version": 1,
+  "sha256": "45a58af824da7ebe669bfb28d7963e0e264d3a75f9536aac0b07b43f56eeeaa5",
+  "source_bytes": 14387657,
+  "source_sha256": "473ebcd8f87447d36021a69767bdbc71547c1d8418c3a3e31a5a04f7b16867ba",
+  "started_utc": "2026-11-14T10:33:03.156769+00:00"
+}
