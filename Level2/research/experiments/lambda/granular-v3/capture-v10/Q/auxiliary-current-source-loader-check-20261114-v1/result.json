@@ -1,0 +1,55 @@
+{
+  "status": "CURRENT_FROZEN_LOADERS_ACCEPT_EXISTING_CORRECTED_W_T_CANDIDATES",
+  "observed_utc": "2026-11-14T07:48:56.675726+00:00",
+  "authority": {
+    "canonical_role_write": false,
+    "gate_write": false,
+    "source_change": false,
+    "AWS": false,
+    "query_invoked": false,
+    "reserve_accessed": false
+  },
+  "T_cells": 112,
+  "W_cells": 12,
+  "runtime_bridge_status": "RUNTIME99_CONTROLLER_SUCCESSOR_BRIDGE_VERIFIED",
+  "main_identity": {
+    "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+    "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+    "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-telemetry:1"
+  },
+  "source_freeze_sha256": "f611a55a856e340d614e0357fdd02b4732787d779a4076eb133db2498eca8b22",
+  "modules": {
+    "campaign": "040a386be782e477b737a7a22823f39ffafaf67377b2197508e8161c3c5db5bf",
+    "controller": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+    "deployment_generation": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+    "worker_roles": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5",
+    "auxiliary_roles": "2c99f4f0aca8b322bdda1fc0bca20484feccef5ff5a9c191eb4e8266a687d540",
+    "t_witness": "a38ed0f39bf26e3a8249108279584cef7a5b87158bff0057a43fe8827d6c2d61"
+  },
+  "W_manifest_path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+  "T_manifest_path": "Q/current-t-role-evidence-ref-refresh-v1/prepared-r1/auxiliary-t-role.json",
+  "qualification_gate_or_role_installation_proven": false,
+  "finished_utc": "2026-11-14T07:49:04.923235+00:00",
+  "canonical_role_aliases": [
+    {
+      "canonical_path": "evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json",
+      "checked_candidate_path": "Q/current-t-role-evidence-ref-refresh-v1/prepared-r1/auxiliary-t-role.json",
+      "sha256": "cb685465bce5f3c217f284ae10f60312c508d5a199be938d9615f08baedb63e9",
+      "bytes": 133087,
+      "byte_identical": true
+    },
+    {
+      "canonical_path": "evidence/qualification/output-only-deployment-v2/output-role.json",
+      "checked_candidate_path": "Q/current-output-role-portable-manifest-v2/output-role.json",
+      "sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35",
+      "bytes": 3458,
+      "byte_identical": true
+    }
+  ],
+  "next_action": "Do not regenerate or reinstall identical roles. After overhead completes and campaign lock releases, run ordinary qualification binding canonical T manifest; obtain any required current configuration readbacks through normal protocol.",
+  "historical_preflight_refusal_is_current_blocker": false,
+  "W_catalog_path": "Q/current-auxiliary-role-materializer-v1/finalized/current-output-role-v1/isolated-root/output-cell-catalog.json",
+  "W_catalog_sha256": "06b707fa1ff6fb1d17ac362b3e8af43da419966828ada6012fb5ed28430c16e1"
+}

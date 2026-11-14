@@ -1,0 +1,12 @@
+{
+  "status": "STARTED",
+  "observed_utc": "2026-11-14T07:48:56.675726+00:00",
+  "authority": {
+    "canonical_role_write": false,
+    "gate_write": false,
+    "source_change": false,
+    "AWS": false,
+    "query_invoked": false,
+    "reserve_accessed": false
+  }
+}
