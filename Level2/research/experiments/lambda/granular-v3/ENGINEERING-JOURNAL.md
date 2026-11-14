@@ -634148,3 +634148,8 @@ Archived the exact overhead ledger suffix 707755807..712574419 (4,818,612 bytes)
 ### 2026-11-14 12:39 UTC — Q1 completion ledger preservation
 
 Conditional S3 archive action `d3f6efcf4b4e47e19d43eae21c7ea287` preserved exact overhead bytes 712574419..716306346, with seven settled pairs (four retained, three conditioning), all benchmark eligible. Full S3 download SHA-256 and full local gzip decode matched. Source proof: `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-q1-n2-completion-source-proof-v1.json`; full prefix SHA-256 `7308b566ee57170c8d0d730bd223bc19ef66abf0fb8cf66d7fd2f6acb9d8cda0`. Exact Q1 SF5/1769 MB tracing-on N1 and N2 cohort receipts are committed separately. This is partial archive preservation, not whole-campaign closure or Object Lock. No query invocation, cap change, or reserve access occurred in the archive action. Live capture continued on Q9 SF10/1769 MB/N1 tracing off.
+
+
+### 2026-11-14 — Q6 archive-audit transport recovery
+
+Capture terminated during an S3 START.json GET with SESSION_OBJECT_GET_FAILED after Q6 SF5/6144 MB/N2 tracing-on attempt `846d2a36-2c4d-4d33-846e-bae214593b4e`. Preserved original failure log and hash-bound response/metadata inventory in `capture-v10/Q/settled-auditor-get-failure-846d2a36-v1/`. Normal reconciliation action `2d5be707923c4d2f80ba9ff08d88eeb5` succeeded using the original FINAL_INVOKE_RESPONSE: qualified conditioning, no query re-invocation and no cap refund. No reserve access. Normal gated continuation remains required; no new exception or budget amendment was applied.
