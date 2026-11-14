@@ -1,0 +1,34 @@
+{
+  "active_forecast_sha256": "ecac2787e0f3ec0b14525e08d0d92dfa8cc4cc0b86e23b6989fdd39fcd799e5d",
+  "candidate_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+  "comparison": {
+    "extra_get_http_attempts_per_verification": 6,
+    "extra_head_http_attempts_per_verification": 6,
+    "previous_one_cycle_get_http_attempts": 3,
+    "previous_one_cycle_head_http_attempts": 3
+  },
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "created_utc": "2026-11-14T01:31:22.507661+00:00",
+  "limits": [
+    "This bounds this wrapper only, not the count of callers, audits, restorations or separate verifications.",
+    "Nine full object equivalents is a conservative body-transfer scenario; SDK retries and partial failures need not each transfer the entire object.",
+    "180 seconds bounds retry start, not total in-flight SDK duration.",
+    "The existing forecast is illustrative and excludes additional integrity/rehydration work; it must be revised before this candidate can be admitted.",
+    "No query reinvocation, cap amendment, scientific disposition or reserve access is authorized by this record."
+  ],
+  "per_pinned_verification_scenario": {
+    "application_cycles": 3,
+    "conservative_download_bytes_multiplier": 9,
+    "maximum_get_http_attempts": 9,
+    "maximum_head_http_attempts": 9,
+    "put_or_lambda_attempts_added": 0,
+    "sdk_total_max_attempts_per_logical_call": 3
+  },
+  "required_forecast_revision": [
+    "Enumerate all full-object verification sites and their multiplicities.",
+    "Count HEAD as separately billed read requests alongside GET.",
+    "Apply configured SDK total attempts and application read cycles exactly once.",
+    "Distinguish initial mirror, repeated integrity reads and recovery traffic; show transfer scenarios without claiming a hard billing ceiling."
+  ],
+  "status": "REVIEW_INPUT_ONLY_NOT_ACTIVE_FORECAST"
+}
