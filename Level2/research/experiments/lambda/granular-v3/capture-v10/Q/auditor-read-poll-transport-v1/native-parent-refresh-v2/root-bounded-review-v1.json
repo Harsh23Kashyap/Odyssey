@@ -1,0 +1,43 @@
+{
+  "campaign_admission": false,
+  "findings": [
+    "Production draft must close directory descriptor on invalid relative path and enforce native size cap during read loop. Existing fixed-path proof remains valid."
+  ],
+  "full_source_audit_reexecuted": false,
+  "manifest_sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0",
+  "member_bytes_verified": 25170581,
+  "members_verified": 21,
+  "native_tests_executed": false,
+  "negative_checks": [
+    {
+      "case": "../regular",
+      "rejected": true
+    },
+    {
+      "case": "/regular",
+      "rejected": true
+    },
+    {
+      "case": "linkdir/leaf",
+      "rejected": true
+    },
+    {
+      "case": "linkleaf",
+      "rejected": true
+    },
+    {
+      "case": "size",
+      "rejected": true
+    },
+    {
+      "case": "digest",
+      "rejected": true
+    },
+    {
+      "case": "changed-idempotent-output",
+      "rejected": true
+    }
+  ],
+  "script_sha256": "585ff9b04fec5afafc5d05dc9d46f6a3158e7a93837fb2a799501ec5f25ae638",
+  "status": "ROOT_INDEPENDENT_BOUNDED_REVIEW_PASS_NOT_GATE"
+}

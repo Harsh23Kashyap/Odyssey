@@ -1,0 +1,36 @@
+{
+  "active_source_changes_vs_parent": 6,
+  "build_refreshed": false,
+  "campaign_admission": false,
+  "complete_verify_local_passed": false,
+  "member_bytes": 25170581,
+  "member_count": 21,
+  "native_tests_fresh_this_turn": false,
+  "native_tests_reused_from_parent": 490,
+  "next_action": "Review and integrate normal source verifier and exact dispatcher; fresh full Python plus strict current-parent native evidence reuse via verify-local.",
+  "parent_action_id": "349fd275a3764179a0e30133a9b5712b",
+  "proof_refs": {
+    "candidate-verification.json": {
+      "bytes": 3136,
+      "sha256": "d5fef1684d75d203d2e6836900f77d183de8b2d28742887d529dafacd52ceffd"
+    },
+    "integration-route-draft.md": {
+      "bytes": 3666,
+      "sha256": "0bc218ccf3a776df522799f603756f3305a2315d180738f3e96eb9be979cf9e4"
+    },
+    "manifest.json": {
+      "bytes": 9220,
+      "sha256": "7cb3862bcef1bff6023ca0d45b4597b2b277e5bc5a315c33fc33694eafc2eee0"
+    },
+    "root-bounded-review-v1.json": {
+      "bytes": 1075,
+      "sha256": "625073dfec36cced79eb78822cbcfbd891719ba7f92db9fdb9caecebfba923ea"
+    }
+  },
+  "query_dispatched": false,
+  "reserve_accessed": false,
+  "root_negative_checks_passed": 7,
+  "source_freeze_refreshed": false,
+  "status": "NATIVE_PARENT_PROOF_VERIFIED_PRODUCTION_INTEGRATION_IN_PROGRESS",
+  "updated_utc": "2026-11-14T00:03:35.767251+00:00"
+}
