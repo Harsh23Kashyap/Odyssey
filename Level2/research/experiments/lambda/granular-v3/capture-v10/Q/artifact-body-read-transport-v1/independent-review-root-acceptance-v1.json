@@ -1,0 +1,15 @@
+{
+  "active_source_modified": false,
+  "candidate_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+  "headless_timeouts_remain_unsuccessful": true,
+  "observed_utc": "2026-11-14T01:41:16.427740+00:00",
+  "remaining": [
+    "request/transfer forecast accounting",
+    "strict source/native proof refresh",
+    "normal full qualification/freeze/build/admission gates"
+  ],
+  "reserve_accessed": false,
+  "review_sha256": "6f95fafaae17c4c529f678cb97910a871e6f0c10bcb9ff66f64af7c696729359",
+  "root_rehashed_all_five_reviewed_artifacts": true,
+  "status": "INDEPENDENT_REVIEW_ACCEPTED_SOURCE_ONLY_NOT_ADMITTED"
+}

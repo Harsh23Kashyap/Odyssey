@@ -1,0 +1,80 @@
+{
+  "direct_sites": 6,
+  "finding": "Two additional controller sites pass the verifier to timed_call; direct-only inventory is insufficient for initial-mirror accounting.",
+  "limitations": [
+    "Reflective/attribute/dynamic references not proved absent.",
+    "Static site count is not operation count; each loop/caller multiplicity must be included."
+  ],
+  "observed_utc": "2026-11-14T01:35:56.091450+00:00",
+  "production_modified": false,
+  "reserve_accessed": false,
+  "sites": [
+    {
+      "call": "verify_remote_reference(s3, item['remote'])",
+      "kind": "DIRECT",
+      "line": 93,
+      "path": "python/archive_upload.py",
+      "scope": "audit_remote",
+      "source_sha256": "972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80"
+    },
+    {
+      "call": "timed_call('artifact_stream_hash_verify_persist', verify_remote_reference, s3, reference, target)",
+      "kind": "CALLABLE_PASSED_TO_WRAPPER",
+      "line": 1758,
+      "path": "python/controller.py",
+      "scope": "mirror_artifact",
+      "source_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "call": "timed_call('artifact_stream_hash_verify_persist', verify_remote_reference, s3, reference, target)",
+      "kind": "CALLABLE_PASSED_TO_WRAPPER",
+      "line": 1823,
+      "path": "python/controller.py",
+      "scope": "mirror",
+      "source_sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+    },
+    {
+      "call": "verify_remote_reference(s3, reference)",
+      "kind": "DIRECT",
+      "line": 138,
+      "path": "python/input_archive.py",
+      "scope": "verify_remote_inputs_full",
+      "source_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+    },
+    {
+      "call": "verify_remote_reference(s3, alias['remote'], target)",
+      "kind": "DIRECT",
+      "line": 283,
+      "path": "python/input_archive.py",
+      "scope": "rehydrate_external_inputs",
+      "source_sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+    },
+    {
+      "call": "verify_remote_reference(s3, reference)",
+      "kind": "DIRECT",
+      "line": 217,
+      "path": "python/remote_archive.py",
+      "scope": "_upload_representation",
+      "source_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "call": "verify_remote_reference(s3, row['original_remote'], raw_path)",
+      "kind": "DIRECT",
+      "line": 962,
+      "path": "python/remote_archive.py",
+      "scope": "rehydrate",
+      "source_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "call": "verify_remote_reference(s3, row['remote'], path)",
+      "kind": "DIRECT",
+      "line": 975,
+      "path": "python/remote_archive.py",
+      "scope": "rehydrate",
+      "source_sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    }
+  ],
+  "status": "STATIC_DIRECT_AND_CALLABLE_ARGUMENT_INVENTORY_NOT_RUNTIME_COUNT",
+  "supersedes_for_forecast_review": "direct-verifier-callsite-inventory-v1.json",
+  "wrapped_sites": 2
+}

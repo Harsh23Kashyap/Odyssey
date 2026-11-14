@@ -1,0 +1,59 @@
+{
+  "baseline": {
+    "bytes": 57700,
+    "path": "remote_archive_before.py",
+    "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+  },
+  "campaign_gate_published": false,
+  "candidate": {
+    "bytes": 60305,
+    "path": "artifact_body_read_candidate.py",
+    "sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112"
+  },
+  "existing_test_evidence": {
+    "independently_rerun_by_reviewer": false,
+    "log": {
+      "bytes": 6871,
+      "path": "candidate-tests-v4.log",
+      "sha256": "bc879bf070aaeedea0036a36cd833f036212ebc5ac65d984f8405676ba0dde52"
+    },
+    "passed": 36,
+    "result": {
+      "bytes": 1208,
+      "path": "isolated-result-v4.json",
+      "sha256": "ac2acfe0e6fc27614b50c5c47e06c7c484e32889885c744942169c937c7c2f33"
+    },
+    "run": 36
+  },
+  "findings": [],
+  "focused_tests": {
+    "bytes": 14769,
+    "path": "stream_read_retry_candidate_tests.py",
+    "sha256": "1b2b9c5c8832ee15aa473274e68d73aa45351cd31a4fe05ec56e2927a546977d"
+  },
+  "limitations_and_admission_dependencies": [
+    "This is a source review only and does not approve installation, deployment, or campaign admission.",
+    "The retry-start window does not bound an in-flight SDK call.",
+    "The per-call three-cycle limit does not bound total calls across all eight verified call sites or their loop multiplicities; the request/transfer forecast must account for them before admission.",
+    "Cleanup remains best effort if filesystem unlink itself fails; the candidate fails without retry and may leave a temporary file in that filesystem-error case.",
+    "Full qualification, strict source/native proof refresh, and gates remain separate requirements."
+  ],
+  "production_source_changed": false,
+  "reserve_accessed": false,
+  "reviewed_properties": {
+    "body_close_failure_does_not_mask_primary_verification_error": true,
+    "each_cycle_repeats_head_get_and_full_identity_checks": true,
+    "integrity_and_authorization_errors_fail_without_retry": true,
+    "maximum_application_cycles_per_call": 3,
+    "no_write_or_invocation_retry_added": true,
+    "partial_temporary_copy_is_removed_on_failure_when_filesystem_unlink_succeeds": true,
+    "retry_start_window_seconds": 180,
+    "retry_whitelist_is_only_explicit_botocore_transport_types": true,
+    "target_is_published_only_after_complete_size_and_sha_validation": true,
+    "window_is_not_a_hard_in_flight_timeout": true
+  },
+  "reviewed_utc": "2026-11-14T01:40:32.509319+00:00",
+  "reviewer": "q18_review_luna",
+  "schema_version": 1,
+  "status": "INDEPENDENT_SOURCE_REVIEW_NO_BLOCKING_FINDINGS"
+}

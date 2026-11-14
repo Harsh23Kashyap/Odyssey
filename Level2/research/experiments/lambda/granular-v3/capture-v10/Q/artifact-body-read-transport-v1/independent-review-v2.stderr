@@ -1,0 +1,2 @@
+opencode-panel: launching 2 models in parallel · codex=1 · variant=high · timeout=120s · idle=45s · min_success=2
+opencode-panel WARNING: ok_count=0 < min_success=2 - partial coverage, reconcile with care

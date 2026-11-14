@@ -1,0 +1,9 @@
+{
+  "status": "ABORTED_PRE_REVIEW_LAUNCH",
+  "observed_utc": "2026-11-14T01:36:42.027897+00:00",
+  "owned_pids": [
+    10737
+  ],
+  "reason": "Panel shell remained CPU-active over70seconds with no child reviewer and zero stdout/stderr. No independent result obtained.",
+  "counts_as_review": false
+}

@@ -1,0 +1,22 @@
+{
+  "candidate_installed": false,
+  "candidate_sha256": "d5f24e2de564a66f1948d192f8145426f23e9a1721901c2679430ac7a27c7112",
+  "gate_satisfied": false,
+  "known_launcher_and_child_pids_verified_gone": [
+    10737,
+    11001,
+    11027,
+    11028,
+    11033,
+    11034,
+    11052
+  ],
+  "launch_issue": "First launcher aborted before child models; isolated copies replace Bash whitespace-removal guard with streaming whitespace check. Original skill and campaign source unchanged.",
+  "next_review": "Existing q18_review_luna reviewer running read-only exact-source review.",
+  "observed_utc": "2026-11-14T01:39:41.033005+00:00",
+  "panel_result_sha256": "d1f2a4aecdd41bc8223ad20f755857baa7b7aab3c960005559d97c1a3997c631",
+  "reason": "Both model calls reached hard timeout with empty answers. They are not passes or approvals.",
+  "reserve_accessed": false,
+  "status": "NO_INDEPENDENT_VERDICT_OBTAINED",
+  "successful_reviewers": 0
+}
