@@ -634091,3 +634091,10 @@ Normal classifier verification confirms Q1/SF2/10,240 MB/N1/tracing-off COMPLETE
 Owner response received: "Approve up to 4 additional attempts for this cell" to the exact Q6/SF10/3,072 MB/N2/tracing-off cap 8 to 12 proposal. The immutable proposal binding and approval are preserved in `capture-v10/Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/owner-approval-v1.json`. All eight earlier charges remain, the excluded transport recovery remains excluded and must not be reinvoked or promoted, overhead ceiling remains 2,291, global ceiling remains 15,584, all other limits remain unchanged, and no automatic future exceptions are authorized.
 
 This records approval, not installed policy or dispatch authorization. The current healthy capture continues under its existing frozen source. The amendment will be implemented at a natural stopped/settled boundary with ordinary qualification and admission checks; no live source or configuration was changed.
+
+
+### 2026-11-14 11:16 UTC — Auditor read failure settled from original Invoke response
+
+Capture action `1288a65a0c1440c0bd688606ced0b828` terminated FAILED with SessionAuditError SESSION_OBJECT_GET_FAILED on Q1/SF5/1,769 MB/N1/tracing-on attempt `703a95f3-bc8e-4887-85fc-45e480a8c51f`; process exit was confirmed. Original response, metadata, request, timing and error hashes plus the exact original terminal were preserved under `capture-v10/Q/settled-auditor-get-failure-703a95f3-v1/`. The existing FINAL_INVOKE_RESPONSE reconciliation action `438d588bb99a41719fd10773490f78df` succeeded without query reinvocation. The outcome is qualified conditioning, all qualification flags true, errors empty, and no cap refund. The original failure remains preserved.
+
+The campaign is now stopped and settled, permitting preparation of the already owner-approved Q6/SF10/3,072 MB/N2/off cap amendment. No new dispatch is authorized until ordinary source qualification and admission pass. The full goal remains active and incomplete.

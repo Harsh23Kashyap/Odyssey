@@ -1,0 +1,20 @@
+{
+  "status": "FINAL_RESPONSE_RECONCILIATION_SUCCEEDED_NO_REINVOKE",
+  "attempt_id": "703a95f3-bc8e-4887-85fc-45e480a8c51f",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "outcome_row_sha256_excluding_newline": "e4dccafcd705f872413e74cefbed56be13b5b81d56d6920583050dead486fe69",
+  "attempt_cap_refunded": false,
+  "query_reinvoked": false,
+  "reserve_accessed": false
+}

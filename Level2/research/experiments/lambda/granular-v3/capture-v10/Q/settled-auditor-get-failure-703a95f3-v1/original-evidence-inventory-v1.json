@@ -1,0 +1,38 @@
+{
+  "status": "TERMINAL_FAILED_ORIGINAL_RESPONSE_PRESERVED",
+  "recorded_utc": "2026-11-14T11:14:12.891703+00:00",
+  "original_action": "1288a65a0c1440c0bd688606ced0b828",
+  "error": {
+    "message": "SESSION_OBJECT_GET_FAILED",
+    "type": "SessionAuditError"
+  },
+  "original_files": [
+    {
+      "path": "evidence/attempts/overhead/Q1-sf5-m1769-n1-on/703a95f3-bc8e-4887-85fc-45e480a8c51f/request.json",
+      "bytes": 45016,
+      "sha256": "ecd9902f29fdcfe6666dd6f1f10f5c1704fee8f18d3a332cdbce96c0c55d1341"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q1-sf5-m1769-n1-on/703a95f3-bc8e-4887-85fc-45e480a8c51f/invoke-response.bin",
+      "bytes": 21522,
+      "sha256": "a7a83a03740935de569a5e78fca2892b34a6bd3c126c7fad2a1da6e289f6df60"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q1-sf5-m1769-n1-on/703a95f3-bc8e-4887-85fc-45e480a8c51f/invoke-metadata.json",
+      "bytes": 3138,
+      "sha256": "7e904bb75ea1b43a48119137535f0d7a70a8ed728a8b28c75fa9e673b2beadce"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q1-sf5-m1769-n1-on/703a95f3-bc8e-4887-85fc-45e480a8c51f/invoke-controller-timing.json",
+      "bytes": 337,
+      "sha256": "9a9d977e8e69877a02fa60c8e9ea71cb494e443b32591f2aab282a2806e11593"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q1-sf5-m1769-n1-on/703a95f3-bc8e-4887-85fc-45e480a8c51f/controller-error.json",
+      "bytes": 254,
+      "sha256": "3352c07c6eca623e618c744e85dfdf366ce76b69be132c5a67e0cc5fb9810439"
+    }
+  ],
+  "query_reinvoked": false,
+  "reserve_accessed": false
+}
