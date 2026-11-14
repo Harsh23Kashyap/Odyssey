@@ -1,0 +1,23 @@
+{
+  "status": "OWNER_APPROVED_PENDING_NATURAL_STOPPED_BOUNDARY_IMPLEMENTATION",
+  "recorded_utc": "2026-11-14T11:11:58.063956+00:00",
+  "approval_text": "Approve up to 4 additional attempts for this cell",
+  "proposal_path": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/proposal-v1.json",
+  "proposal_sha256": "7e96de73c5249aa46d093eccea71770b708e6a87cbc0aca4298ffa99407618ab",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "block": "overhead",
+  "cell_id": "Q6-sf10-m3072-n2-off",
+  "previous_cap": 8,
+  "approved_cap": 12,
+  "additional_attempts_maximum": 4,
+  "all_previous_attempts_remain_charged": true,
+  "excluded_d76844c5_not_promoted_or_reinvoked": true,
+  "shared_overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "other_cell_limits_unchanged": true,
+  "no_automatic_future_exceptions": true,
+  "source_or_configuration_installed": false,
+  "admission_gates_bypassed": false,
+  "implementation_requires": "Natural stopped/settled boundary, scoped implementation, normal qualification and admission",
+  "reserve_accessed": false
+}

@@ -634084,3 +634084,10 @@ The same live controller advanced to Q1/SF2/10,240 MB/N1/tracing-off, attempt `1
 ### 2026-11-14 11:10 UTC — Q1 SF2 10240 MB control cohort complete
 
 Normal classifier verification confirms Q1/SF2/10,240 MB/N1/tracing-off COMPLETE and FEASIBLE_COMPLETE, three retained measurements from five lifetime charged attempts. All five new outcomes are benchmark eligible and explicit failures are absent. The default UNKNOWN diagnostic counter is not an explicit failure count. Exact ledger bindings and normal classifier output are preserved in `capture-v10/Q/transport-ambiguity-d76844c5-v1/thirty-fourth-complete-post-repair-cell-v1.json`. At this checkpoint all 183 new dispatches since the fixed observation baseline have outcomes; capture PID 47276 remains live. Whole-grid and whole-project completion remain unclaimed. Source, caps, prior charges and reserve restrictions remain unchanged.
+
+
+### 2026-11-14 — Owner approved exact Q6 SF10 per-cell cap amendment
+
+Owner response received: "Approve up to 4 additional attempts for this cell" to the exact Q6/SF10/3,072 MB/N2/tracing-off cap 8 to 12 proposal. The immutable proposal binding and approval are preserved in `capture-v10/Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v1/owner-approval-v1.json`. All eight earlier charges remain, the excluded transport recovery remains excluded and must not be reinvoked or promoted, overhead ceiling remains 2,291, global ceiling remains 15,584, all other limits remain unchanged, and no automatic future exceptions are authorized.
+
+This records approval, not installed policy or dispatch authorization. The current healthy capture continues under its existing frozen source. The amendment will be implemented at a natural stopped/settled boundary with ordinary qualification and admission checks; no live source or configuration was changed.
