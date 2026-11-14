@@ -1,0 +1,75 @@
+{
+  "status": "REFRESHED_GATE_RECEIPTS_PRESERVED",
+  "recorded_utc": "2026-11-14T11:50:03.833024+00:00",
+  "refs": [
+    {
+      "gate": "readiness",
+      "gate_sha256": "70c4dfdbb880a7b74e1da024115877a68e19e78856957f3cd0206039c4db75b9",
+      "receipt_path": "evidence/actions/b40b9779767a4102ab35cc1ff5410b05/terminal.json",
+      "receipt_sha256": "8efd7e4ff73bdbdd3c71cea510a5781e34ef115415d141bdd2fdf15960753386"
+    },
+    {
+      "gate": "stress",
+      "gate_sha256": "fdd29431bed190297db52d343723d6af1648560e684984caa915b3614482a401",
+      "receipt_path": "evidence/actions/1a71a5011bc846d796c207430afca7d4/terminal.json",
+      "receipt_sha256": "c8a2fec7f38739f58464aff297e678dd510384f557641d8c03f8a776120a367d"
+    },
+    {
+      "gate": "calibration",
+      "gate_sha256": "d9f7b62e4d94f60f20e144fea931bccbf7f60974032a4d7bbeb2d57deabdec6c",
+      "receipt_path": "evidence/actions/8a2f74aaec81413bbf7f93b64d8ca0e4/terminal.json",
+      "receipt_sha256": "ef9e3ffe6c5a094d8fb6533d45281bc935566b37f9e24154ee43feab94fb73f5"
+    },
+    {
+      "gate": "faults",
+      "gate_sha256": "67e15e04bc3cc92400fd364337bbbfc0274b34233736dce1d2b9ad4710d9fd28",
+      "receipt_path": "evidence/actions/4d08c320cabd45f1b993dd4446a8b33c/terminal.json",
+      "receipt_sha256": "d82e76f0c6fa1a4591cae655fd568d73d5f83be1c975dcefeef1593e666910b6"
+    },
+    {
+      "gate": "platform-readiness",
+      "gate_sha256": "d56c4679ad408510445a94b020180c432fbb3be011d782ec89c28c45b8f69d62",
+      "receipt_path": "evidence/actions/2a7ab294d45c469fb69d84eb5967f2e3/terminal.json",
+      "receipt_sha256": "7f5c1ef12f242c8c25ffd3765f90a7fecd9ead0a96a2e25c1832c281750c0507"
+    },
+    {
+      "gate": "platform-calibration",
+      "gate_sha256": "138cf0c59bc071e3cf84fe502eaaf050996da048941f76ac59723bce3d2bd8ba",
+      "receipt_path": "evidence/actions/d2b702c5ee3c4594b1ae5f238cda8327/terminal.json",
+      "receipt_sha256": "377294ba3c7baead14d65c43d74ca39f21bae27409c8ccc960ece53341bb53d0"
+    },
+    {
+      "gate": "platform-faults",
+      "gate_sha256": "aa0faf854618fa8d86973e9367be7dc01ac5b82eea97eb9592db227de01aa8ef",
+      "receipt_path": "evidence/actions/0d87c2b9626146869956e1e3b3c18250/terminal.json",
+      "receipt_sha256": "18607a9837d392386809483731c91b3b7b993bf57c4664d56da593dae6991a90"
+    },
+    {
+      "gate": "operator-mapping",
+      "gate_sha256": "c39984f45048c709a05dd361a8f779c558bcb4ae57e57453c0691bc9269777b9",
+      "receipt_path": "evidence/actions/3cb108a143214fca96f8a82c7a03ff7c/terminal.json",
+      "receipt_sha256": "077704e5e8b3570fbbb321f719d71c621e99a9fdb22d4831f2813f75c1cc8607"
+    },
+    {
+      "gate": "deploy",
+      "gate_sha256": "7f1d250c671003251d1fd4ee25d4bdf15ab309a293d7e33a19ed9b4d6016ceb0",
+      "receipt_path": "evidence/actions/3a33b0a4ea16488381ea3af17aed0bc2/terminal.json",
+      "receipt_sha256": "c0a766c80fd8dc7fa616657e06dd83110c28d7f74dbb58e9eb61e5b84a2febc3"
+    },
+    {
+      "gate": "forecast",
+      "gate_sha256": "d734ed50d931cbe35583c7e8afec1b50a36f0aa23d7d66050d367c651a97717a",
+      "receipt_path": "evidence/actions/d2b555116eab4f48940e2a9345bb946c/terminal.json",
+      "receipt_sha256": "c84a4667caa96e0329615bc652712b863767161a9b8daefaf0512e516244831f"
+    },
+    {
+      "gate": "input-heads",
+      "gate_sha256": "255a079e79cc0dee74c6f940735cc033adba9735b2915fbfc015442f055a9d63",
+      "receipt_path": "evidence/actions/31143d8646bb4a2d8b962bd125622f23/terminal.json",
+      "receipt_sha256": "e880f5c0c6596a997fae12fbcc183740b9670f154af812976ba131ecd11c3795"
+    }
+  ],
+  "capture_start_session": 76310,
+  "full_campaign_complete": false,
+  "reserve_accessed": false
+}

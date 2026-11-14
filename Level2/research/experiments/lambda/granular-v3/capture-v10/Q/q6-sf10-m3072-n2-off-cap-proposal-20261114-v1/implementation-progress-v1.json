@@ -1,5 +1,5 @@
 {
-  "status": "OFFICIAL_VERIFICATION_FREEZE_AND_COMBINED_BUILD_PASSED_ADMISSION_PENDING",
+  "status": "VERIFIED_BUILT_GATE_REFRESHED_NORMAL_OVERHEAD_STARTING",
   "recorded_utc": "2026-11-14T11:22:25.918975+00:00",
   "owner_approval_sha256": "e4db0a8062b7e9a1103f53292a72570b52154c3c734382ac31f15aa2c7cbe8db",
   "changes": [
@@ -46,5 +46,10 @@
   "build_session": 84226,
   "build_action": "d88f025abd9e409c901c68361b485e1e",
   "ordinary_reuse_attempt": "REJECTED_PRIOR_BUILD_COMMAND_MISMATCH_NO_DEPLOY",
-  "forecast_session": 49797
+  "forecast_session": 49797,
+  "deploy_readback_action": "3a33b0a4ea16488381ea3af17aed0bc2",
+  "operator_mapping_action": "3cb108a143214fca96f8a82c7a03ff7c",
+  "capture_session": 76310,
+  "source_freeze_sha256": "ce7e0a196550a2c6f811888db9477b8ee4c020c37417d4e3b2b24583c7aa974c",
+  "build_manifest_sha256": "6a460634cc03254bd9e5439c697c05186ad35f1dbaf413b6552c199590fce50d"
 }
