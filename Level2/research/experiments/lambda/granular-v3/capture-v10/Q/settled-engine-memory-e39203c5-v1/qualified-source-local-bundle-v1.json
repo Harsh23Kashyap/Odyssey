@@ -1,0 +1,7 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-engine-memory-e39203c5-v1/qualified-controller/301d0aef808f646e26b495e11d026d47fd393a22e2acad00427b3ced345651ac/approved-source-v1.tar.gz",
+  "bytes": 2657700,
+  "sha256": "301d0aef808f646e26b495e11d026d47fd393a22e2acad00427b3ced345651ac",
+  "status": "LOCAL_BUNDLE_IDENTITY_NOT_REMOTE_VERIFICATION"
+}
