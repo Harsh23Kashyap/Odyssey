@@ -1,0 +1,11 @@
+test_activation_rejects_failed_gate_before_ledger_or_write (__main__.ActivationGateTests.test_activation_rejects_failed_gate_before_ledger_or_write) ... ok
+test_exact_receipt_accepts_then_changed_source_rejects (__main__.ActivationGateTests.test_exact_receipt_accepts_then_changed_source_rejects) ... ok
+test_gate_names_match_actual_fifteen_admission_receipts (__main__.ActivationGateTests.test_gate_names_match_actual_fifteen_admission_receipts) ... ok
+test_missing_activation_blocks (__main__.ActivationGateTests.test_missing_activation_blocks) ... ok
+test_no_owner_decision_keeps_original_path (__main__.ActivationGateTests.test_no_owner_decision_keeps_original_path) ... ok
+test_other_block_skips_owner_and_receipt (__main__.ActivationGateTests.test_other_block_skips_owner_and_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

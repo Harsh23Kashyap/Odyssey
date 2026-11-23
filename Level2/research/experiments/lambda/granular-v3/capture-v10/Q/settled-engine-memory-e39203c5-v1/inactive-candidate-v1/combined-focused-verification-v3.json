@@ -1,0 +1,41 @@
+{
+  "status": "INACTIVE_FOCUSED_VERIFICATION_NOT_FULL_QUALIFICATION",
+  "results": [
+    {
+      "test": "test_candidate_unavailable.py",
+      "exit_code": 0,
+      "log_sha256": "e388d36a55dcb61550708cbcb94b41935e6167f3be4eecd3150f7b85a7b5bd1f"
+    },
+    {
+      "test": "test_candidate_q6_cap16.py",
+      "exit_code": 0,
+      "log_sha256": "ffc2040a3bd479f36bd99a0c086075bd3b4b0fdb7f596a2a4527197a4a36cac6"
+    },
+    {
+      "test": "test_query_client_keepalive.py",
+      "exit_code": 0,
+      "log_sha256": "6fd261634e54feb733431e25c0b78f19e5a8a09528496e866af2d32c4b4fa778"
+    },
+    {
+      "test": "test_integration_state.py",
+      "exit_code": 0,
+      "log_sha256": "9f7bafa13b8eabbbeb92753b30e3c17ee51159d5fa6399b8939523f9124a40fa"
+    },
+    {
+      "test": "test_integration_dataflow.py",
+      "exit_code": 0,
+      "log_sha256": "24ed7048fd9fe7845b4794228d1aed9564bf21fd6945c7efb85a09ec8bf7b536"
+    },
+    {
+      "test": "test_integration_scanner.py",
+      "exit_code": 0,
+      "log_sha256": "8b2c47ac53645a5bfc281dfd99a54f573f9b6c2143078e3267c9fcda3aa2f036"
+    },
+    {
+      "test": "test_activation_gate.py",
+      "exit_code": 0,
+      "log_sha256": "eeb96879b9fa48debaa10ae6179f44366c5de8d7247b652fefef6b8a9395a55f"
+    }
+  ],
+  "scope": "36 focused offline tests across candidate, state, dataflow, scanner and activation gates; synthetic authority where explicitly stated; not full qualification"
+}

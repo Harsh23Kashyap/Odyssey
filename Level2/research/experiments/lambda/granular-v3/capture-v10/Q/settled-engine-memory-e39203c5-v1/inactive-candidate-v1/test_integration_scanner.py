@@ -20,6 +20,7 @@ class ScannerTests(unittest.TestCase):
    descriptor={'ledger_path':'evidence/raw/overhead.jsonl','baseline_prefix_bytes':0,'baseline_prefix_sha256':hashlib.sha256(b'').hexdigest(),'baseline_row_count':0,'baseline_dispatch_count':0,'baseline_dispatches_by_cell':{},'approved_cells':[],'additional_per_cell':0,'block_local_cap':8}
    with patch.dict(sys.modules,{'q6_cap16_extension':types.SimpleNamespace(apply_q6_cap16=apply,BASE=BASE)}):return ns['_scan_ledger'](root,'overhead',descriptor,{CELL},config={})
  def test_scanner_accepts13_under_exact_cap16_path(self):self.assertEqual(self.run_scan(13)['counts'][CELL],13)
+ def test_scanner_accepts_absolute_boundary16(self):self.assertEqual(self.run_scan(16)['counts'][CELL],16)
  def test_scanner_rejects17_even_with_amendment(self):
   with self.assertRaisesRegex(ValueError,'CELL_CAP_EXCEEDED'):self.run_scan(17)
 if __name__=='__main__':unittest.main(verbosity=2)

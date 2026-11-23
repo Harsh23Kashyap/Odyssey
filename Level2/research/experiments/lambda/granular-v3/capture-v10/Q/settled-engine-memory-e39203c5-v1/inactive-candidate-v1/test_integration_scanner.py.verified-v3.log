@@ -1,0 +1,8 @@
+test_scanner_accepts13_under_exact_cap16_path (__main__.ScannerTests.test_scanner_accepts13_under_exact_cap16_path) ... ok
+test_scanner_accepts_absolute_boundary16 (__main__.ScannerTests.test_scanner_accepts_absolute_boundary16) ... ok
+test_scanner_rejects17_even_with_amendment (__main__.ScannerTests.test_scanner_rejects17_even_with_amendment) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.011s
+
+OK

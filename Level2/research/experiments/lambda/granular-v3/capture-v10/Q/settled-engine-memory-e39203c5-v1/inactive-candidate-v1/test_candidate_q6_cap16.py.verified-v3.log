@@ -1,0 +1,13 @@
+test_automatic_extension_or_refund_scope_rejected (__main__.CapTests.test_automatic_extension_or_refund_scope_rejected) ... ok
+test_changed_effective_allocation_rejected (__main__.CapTests.test_changed_effective_allocation_rejected) ... ok
+test_changed_target_rejected (__main__.CapTests.test_changed_target_rejected) ... ok
+test_hypothetical_exact_approval_changes_only_target_to16 (__main__.CapTests.test_hypothetical_exact_approval_changes_only_target_to16) ... ok
+test_missing_predecessor_rejected (__main__.CapTests.test_missing_predecessor_rejected) ... ok
+test_no_owner_decision_keeps_cap12 (__main__.CapTests.test_no_owner_decision_keeps_cap12) ... ok
+test_wrong_global_ceiling_rejected (__main__.CapTests.test_wrong_global_ceiling_rejected) ... ok
+test_wrong_predecessor_cannot_add_four_again (__main__.CapTests.test_wrong_predecessor_cannot_add_four_again) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.315s
+
+OK

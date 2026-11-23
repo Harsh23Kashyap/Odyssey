@@ -1,0 +1,49 @@
+{
+  "status": "INACTIVE_ACTIVATION_INTEGRATION_DRAFT_NOT_INSTALLED",
+  "files": [
+    {
+      "path": "integration-python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "path": "integration-python/fresh_qualification_budget_policy.py",
+      "sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894"
+    },
+    {
+      "path": "integration-python/q18_n1_unavailable.py",
+      "sha256": "26dad4b4077a5ee3be35887533db4521681c14d2152bbdc2ae10af9db573956d"
+    },
+    {
+      "path": "integration-python/q18_unavailable.py",
+      "sha256": "9838476c1b67d710596e37a24e8cf5a87b8b4f3ddca181a6e9e3d44c03ce0a32"
+    },
+    {
+      "path": "integration-python/q6_activation_state.py",
+      "sha256": "aad231e7b020c0a697da3f14d0ed4524e35b1933b6dc2a9ab20186844063a95c"
+    },
+    {
+      "path": "integration-python/q6_cap16_extension.py",
+      "sha256": "bd51a7ee5bdb81b00c7c6a5cd89e110e84f027751ce93da3acc7d06ca0640859"
+    },
+    {
+      "path": "integration-python/qualification.py",
+      "sha256": "1c0f9bc93ca3a33b2257bd942029f4e5cff824565e1260fa5ab5d758f0fec1a8"
+    },
+    {
+      "path": "integration-python/recovery_activation.py",
+      "sha256": "b268ff5940fff38b20400c8ec83fb5d39dcd3de3452f1628d5f1992b7c5cd469"
+    }
+  ],
+  "owner_decisions_present": false,
+  "activation_receipts_issued": false,
+  "active_source_changed": false,
+  "limits_changed": false,
+  "reserve_accessed": false,
+  "verification": "34 focused offline checks passed; actual stopped Q6 accounting verified separately",
+  "remaining": [
+    "Exact owner decisions",
+    "Independent final-source review",
+    "Full qualification and source/build/deployment gate renewal",
+    "Activation only under existing lock and action; ordinary dispatch gates still apply"
+  ]
+}

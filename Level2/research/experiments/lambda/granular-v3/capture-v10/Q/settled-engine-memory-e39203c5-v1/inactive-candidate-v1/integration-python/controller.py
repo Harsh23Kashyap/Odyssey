@@ -2764,6 +2764,8 @@ def require_no_unresolved_query_dispatches(root, config):
 
 def run_block(root, config, block, limit=None):
     root = Path(root)
+    from recovery_activation import require_activation
+    require_activation(root, config, block)
     require_no_unresolved_query_dispatches(root, config)
     verify_sources(root)
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())

@@ -641,7 +641,7 @@ def write_admission_supplement(root,config):
             'proposed-unavailable-disposition-v1.json','assessment-and-preservation-v1.json'))
     provenance=output.with_suffix('.provenance.json')
     atomic_create_json(provenance,derivation_provenance(root,[output],inputs,
-        ['qualification.py','controller.py','q18_unavailable.py','q18_on_unavailable.py','q18_n1_unavailable.py','q6_cap16_extension.py','fresh_qualification_budget_policy.py','budget_policy.py','operations.py'],'instrumentation_admission_supplement'))
+        ['qualification.py','controller.py','q18_unavailable.py','q18_on_unavailable.py','q18_n1_unavailable.py','q6_cap16_extension.py','fresh_qualification_budget_policy.py','budget_policy.py','recovery_activation.py','q6_activation_state.py','operations.py'],'instrumentation_admission_supplement'))
     if not coverage['complete']:raise ValueError('INSTRUMENTATION_SCENARIO_COVERAGE_INCOMPLETE:'+','.join(coverage.get('missing',[])))
     if diagnostics['same_physical_plan_violations']:raise ValueError('ON_OFF_PHYSICAL_PLAN_MISMATCH')
     return {'status':'ADMISSION_SUPPLEMENT_VERIFIED','artifact_paths':[output,provenance]}

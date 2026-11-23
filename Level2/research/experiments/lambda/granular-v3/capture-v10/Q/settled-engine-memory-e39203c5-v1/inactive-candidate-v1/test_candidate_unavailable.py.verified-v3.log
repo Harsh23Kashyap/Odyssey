@@ -1,0 +1,14 @@
+test_changed_cap_rejected (__main__.CandidateTests.test_changed_cap_rejected) ... ok
+test_changed_effective_budget_rejected (__main__.CandidateTests.test_changed_effective_budget_rejected) ... ok
+test_changed_global_ceiling_rejected (__main__.CandidateTests.test_changed_global_ceiling_rejected) ... ok
+test_changed_owner_flags_rejected (__main__.CandidateTests.test_changed_owner_flags_rejected) ... ok
+test_changed_preservation_document_rejected (__main__.CandidateTests.test_changed_preservation_document_rejected) ... ok
+test_exact_hypothetical_approval_preserves_charges_and_no_promotion (__main__.CandidateTests.test_exact_hypothetical_approval_preserves_charges_and_no_promotion) ... ok
+test_new_caller_attempt_cannot_inherit_disposition (__main__.CandidateTests.test_new_caller_attempt_cannot_inherit_disposition) ... ok
+test_no_owner_record_cannot_grant_disposition (__main__.CandidateTests.test_no_owner_record_cannot_grant_disposition) ... ok
+test_other_block_does_not_inspect_evidence (__main__.CandidateTests.test_other_block_does_not_inspect_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.859s
+
+OK

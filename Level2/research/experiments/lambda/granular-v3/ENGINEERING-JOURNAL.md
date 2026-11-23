@@ -634347,3 +634347,10 @@ Found and fixed an inactive integration defect: fresh-policy ledger scanning sti
 
 
 Independent integration review returned one valid provenance finding: the draft supplement must explicitly bind the newly relevant recovery/policy modules. Added these modules to the inactive executable provenance list. One reviewer incorrectly called the post-prefix portion of `evidence/raw/overhead.jsonl` the reserve. Rejected that classification: the checker reads only the overhead ledger, and examining intervening overhead attempts is necessary to prevent stale activation. No reserve file was opened. The review predates the scanner correction and cannot qualify that later change. Final source-bound activation and qualification remain required.
+
+
+### Inactive activation integration reviewed — 2026-11-23
+
+Both independent reviewers passed the inactive scanner/activation integration, while explicitly withholding any full qualification or activation claim. The activation draft reuses the existing campaign lock/actions and15 admission gates; separate exact decisions can activate independently, but every present decision needs its own source/build/deployment/owner-bound receipt before normal overhead continuation. Missing or stale receipts stop before controller work. No receipt was issued and both owner documents remain absent.
+
+The local review runner had another quadratic macOS Bash whitespace expansion while formatting completed model outputs; replaced it with printf/tr in the case-local runner only. Fixed the activation draft forecast gate name by checking the actual admission receipt names. Added scanner boundary16 acceptance and exact15-gate name verification. All36 focused offline tests pass; these use synthetic authority where stated and do not replace full source/native qualification. Production and limits unchanged; reserve not accessed.
