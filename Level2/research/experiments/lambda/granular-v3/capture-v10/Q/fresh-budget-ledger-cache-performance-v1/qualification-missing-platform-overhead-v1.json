@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-11-23T22:23:24.354949+00:00",
+  "qualification_gate_written": false,
+  "failure": "REQUIRED_GATE_MISSING:platform-overhead",
+  "log_path": "Q/fresh-budget-ledger-cache-performance-v1/full-instrumentation-qualification-v1.log",
+  "log_sha256": "b92717d10fe7cd9712159f42f7b49f84c02d1adb268a5fb6185c09b6a27e97b5",
+  "resolution": "Run normal platform --block overhead, then reattempt qualification only after platform gate passes",
+  "runtime_changed": false,
+  "attempts_refunded": false,
+  "reserve_accessed": false,
+  "action_id": "8f7eecb057d247cfa7ba7b2f37e53f36",
+  "terminal_receipt_path": "evidence/actions/8f7eecb057d247cfa7ba7b2f37e53f36/terminal.json",
+  "terminal_receipt_sha256": "baab06a78e47954e0e91a2be7cf555e09dfa25e86cff2c7f74db798d3a8e295e"
+}
