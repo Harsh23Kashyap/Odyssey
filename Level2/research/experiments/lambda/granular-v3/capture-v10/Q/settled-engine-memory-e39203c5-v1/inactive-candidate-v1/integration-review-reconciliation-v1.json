@@ -1,0 +1,18 @@
+{
+  "status": "REVIEW_RECONCILED_INACTIVE_NOT_QUALIFIED",
+  "review_file_sha256": "060a8950c327ec6c5a3fee606000816eef2631ab2ed9673dfe11ad3f9ce66673",
+  "accepted_finding": "Executable derivation provenance omitted new recovery/policy modules; inactive qualification source list now explicitly includes them. Final activation module provenance remains to implement.",
+  "rejected_finding": {
+    "claim": "Reading post-prefix rows of evidence/raw/overhead.jsonl inspects the reserve",
+    "reason": "Incorrect file classification. This is the overhead ledger, not reserve.jsonl or a sealed reserve artifact. The exact checked path is evidence/raw/overhead.jsonl; every selected record is the named overhead Q6 cell. Its suffix is overhead accounting and must be checked for intervening attempts before activation. No reserve path was opened.",
+    "code_changed_to_bypass_accounting_check": false
+  },
+  "review_scope_limit": "Review prompt preceded later scanner cap16 correction. No reviewer approval is attributed to the corrected scanner.",
+  "remaining": [
+    "Owner decisions",
+    "Source-bound activation transaction and admission enforcement",
+    "Independent review of latest integration including scanner",
+    "Full qualification and affected gate renewal"
+  ],
+  "reserve_accessed": false
+}

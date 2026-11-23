@@ -1,0 +1,9 @@
+test_all_failures_still_charge_absolute16 (__main__.IntegrationStateTests.test_all_failures_still_charge_absolute16) ... ok
+test_cap16_allows_missing_third_then_stops (__main__.IntegrationStateTests.test_cap16_allows_missing_third_then_stops) ... ok
+test_future_named_cell_attempt_invalidates_disposition (__main__.IntegrationStateTests.test_future_named_cell_attempt_invalidates_disposition) ... ok
+test_unavailable_preserves_three_excluded (__main__.IntegrationStateTests.test_unavailable_preserves_three_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

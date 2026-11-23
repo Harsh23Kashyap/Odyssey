@@ -1,0 +1,21 @@
+{
+  "status": "INACTIVE_INTEGRATION_FOCUSED_CHECKS",
+  "results": [
+    {
+      "test": "test_integration_state.py",
+      "exit_code": 0,
+      "log_sha256": "9f7bafa13b8eabbbeb92753b30e3c17ee51159d5fa6399b8939523f9124a40fa"
+    },
+    {
+      "test": "test_integration_dataflow.py",
+      "exit_code": 0,
+      "log_sha256": "24ed7048fd9fe7845b4794228d1aed9564bf21fd6945c7efb85a09ec8bf7b536"
+    },
+    {
+      "test": "test_integration_scanner.py",
+      "exit_code": 0,
+      "log_sha256": "4e14cd7dc3651ecb171e7d210949b6575869024aa3a9e63b444a89d2ef1881c1"
+    }
+  ],
+  "scope": "9 offline state/dataflow/scanner checks with synthetic accounting and mocked policy authority; not full qualification"
+}

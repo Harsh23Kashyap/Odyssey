@@ -1,0 +1,50 @@
+{
+  "status": "INACTIVE_EXECUTABLE_INTEGRATION_DRAFT_NOT_QUALIFIED",
+  "owner_approval_placeholders_unfilled": true,
+  "active_source_changed": false,
+  "files": [
+    {
+      "name": "controller.py",
+      "sha256": "d52342227f7e0cf5e2b0ceeae272435b2799beca6b9a0ceea832ce30921e3c69"
+    },
+    {
+      "name": "fresh_qualification_budget_policy.py",
+      "sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894"
+    },
+    {
+      "name": "q18_n1_unavailable.py",
+      "sha256": "26dad4b4077a5ee3be35887533db4521681c14d2152bbdc2ae10af9db573956d"
+    },
+    {
+      "name": "q18_unavailable.py",
+      "sha256": "9838476c1b67d710596e37a24e8cf5a87b8b4f3ddca181a6e9e3d44c03ce0a32"
+    },
+    {
+      "name": "q6_cap16_extension.py",
+      "sha256": "bd51a7ee5bdb81b00c7c6a5cd89e110e84f027751ce93da3acc7d06ca0640859"
+    },
+    {
+      "name": "qualification.py",
+      "sha256": "53d9d48a038b83b04a2b821ee7b34fece27fd733cea712f6a73945e8e8f74cdf"
+    }
+  ],
+  "remaining": [
+    "Exact owner decisions and source-bound activation receipt enforced by normal admission",
+    "Independent review of latest scanner change",
+    "Admission provenance/source pin completion and full qualification",
+    "Affected gate renewal before any deployment or dispatch"
+  ],
+  "reserve_accessed": false,
+  "checked_at": "2026-11-23T15:16:14.975834+00:00",
+  "state_verification": {
+    "status": "FOUR_OFFLINE_STATE_CHECKS_PASSED",
+    "scope": "AST-extracted actual copied CellState and cell_terminal_states; not full controller integration",
+    "checks": [
+      "Stop immediately at3 retained with13 charges",
+      "Stop at absolute16 when retained remains2",
+      "Named unavailable control retains3 charges and0retained",
+      "Any fourth named control attempt invalidates disposition"
+    ],
+    "additional": "3 dataflow and2 scanner checks passed; actual stopped Q6 state12 charged/2 retained verified; synthetic extra caller row rejected"
+  }
+}
