@@ -1,0 +1,53 @@
+{
+  "status": "PROPOSED_SEPARATE_ENGINEERING_RECONCILIATION_NOT_AUTHORIZED_NOT_APPLIED",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "authority_proposed": "Delegated routine engineering; exact administrative session only, no scientific coverage or numerical budget change",
+  "proposed_record_type": "RESOLUTION",
+  "proposed_terminal_status": "AMBIGUOUS_RESOLVED",
+  "meaning": "Resolve administrative accounting after exact bound remote END; retain missing Invoke response and payload as unknown, never infer200/version/payload or CLOSED/COMPLETED",
+  "constraints": {
+    "session_charge_retained": true,
+    "job_charges_retained": true,
+    "new_lambda_invocations": false,
+    "close_retry": false,
+    "data_eligibility_changed": false,
+    "underlying_worker_objects_freshly_reverified": false,
+    "automatic_future_exceptions": false,
+    "reserve_accessed": false
+  },
+  "required_preconditions": [
+    "Independent exact-session procedure review",
+    "Hash-bound assessment and four full-GET session/job objects",
+    "Validate exact dispatch/source/package/runtime/job assignments and END counts",
+    "Verify still one original DISPATCH and no terminal rows under existing shared lock",
+    "Existing admission._record_terminal enforces fsync, unique terminal and unchanged original dispatch charge",
+    "Preserve missing Invoke response as null and residual uncertainty true in terminal evidence",
+    "No campaign archive closure or scientific eligibility promotion inferred"
+  ],
+  "evidence": [
+    {
+      "path": "assessment-v1.json",
+      "sha256": "436c27594e906df4c0d656a51cd9199ba340885fdde12d05a7342b7f7326c226"
+    },
+    {
+      "path": "readback-result-v1.json",
+      "sha256": "823846b63c76978efbc8ae1eaf7b2a5ff794ba1f29f20c33f1aeab5c33ab364e"
+    },
+    {
+      "path": "START.json",
+      "sha256": "50065eee4fa8a90c5bcd1b66c2b0cdd105095f7d97d804f8d37f440b6b3bc801"
+    },
+    {
+      "path": "END.json",
+      "sha256": "8a575b41235ad2d061b217208645577732853a3068af45d868c1e4804ea5dc07"
+    },
+    {
+      "path": "results/job-00000000.json",
+      "sha256": "682293cf772177f57712fe506a2c639d4f35002128e3c81e072a652a883c7241"
+    },
+    {
+      "path": "results/job-00000001.json",
+      "sha256": "057bf19ff1d775ca393d17e7dd75897c32b5664e96d81cb341f6844efe8d9fc6"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "BOUND_REMOTE_END_AND_TWO_JOB_PROOFS_VALIDATED_NOT_TERMINALIZED",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "dispatch_raw_sha256": "73a3d21dda9ef1cf431e3f71c9d18a5e30c546ed5a7f7eaaaa4a707b4aade423",
+  "remote_end_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+  "jobs": [
+    {
+      "job_number": 0,
+      "attempt_id": "39f626fc-4619-4c2e-a941-96e9c7a16f9e",
+      "block": "overhead",
+      "manifest_sha256": "91a60e4d0db556b8d400e3dab3a390fdba21946f67f829c946d4d3fe8e601412",
+      "reported_verified_objects": 15,
+      "reported_full_get_bytes": 36076522
+    },
+    {
+      "job_number": 1,
+      "attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+      "block": "overhead",
+      "manifest_sha256": "2941a2bdf95810fa7668135e59b127d5d0f8b4cd05661f7fac463fa19012d507",
+      "reported_verified_objects": 16,
+      "reported_full_get_bytes": 36756319
+    }
+  ],
+  "reported_verified_objects": 31,
+  "reported_verified_bytes": 72832841,
+  "lambda_invoke_response_available": false,
+  "lambda_status_code": null,
+  "lambda_payload_sha256": null,
+  "session_closed_claim": false,
+  "session_charge_preserved": true,
+  "ledger_modified": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "limitation": "Fresh GET verifies four historical session/proof objects, not a new GET of all underlying worker objects. Missing Invoke response remains explicit; no COMPLETED or CLOSED claim."
+}

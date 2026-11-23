@@ -1,0 +1,16 @@
+{
+  "status": "REMOTE_END_BOUND_ADMINISTRATIVE_RESOLUTION_NOT_APPLIED",
+  "checked_at": "2026-11-23T15:29:15.173945+00:00",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "remote_end_known": true,
+  "remote_end_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+  "historical_job_proofs_validated": 2,
+  "underlying_objects_fresh_get_performed": false,
+  "lambda_invoke_response_available": false,
+  "session_ledger_unchanged": true,
+  "session_charge_preserved": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "review_result": "Both reviewers accept evidence honesty and consumed charges but require explicit policy/adjudication basis for missing Invoke metadata before terminal recording. Existing parser acceptance alone is insufficient.",
+  "analysis_ledger_modified": false
+}

@@ -1,0 +1,86 @@
+{
+  "status": "EXACT_NONRESERVE_SESSION_OBJECTS_FULL_GET_VERIFIED",
+  "checked_at": "2026-11-23T15:26:55.401127+00:00",
+  "objects": [
+    {
+      "name": "START.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/START.json",
+      "etag": "\"5880bd760c86dae82f32ebb04fd03950\"",
+      "bytes": 441,
+      "sha256": "50065eee4fa8a90c5bcd1b66c2b0cdd105095f7d97d804f8d37f440b6b3bc801",
+      "top_level_keys": [
+        "audit_request_id",
+        "auditor_code_sha256",
+        "auditor_source_sha256",
+        "max_jobs",
+        "max_session_seconds",
+        "schema_version",
+        "session_id",
+        "session_source_sha256"
+      ]
+    },
+    {
+      "name": "END.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/END.json",
+      "etag": "\"548e90fda673e679a1c5b1d9decd6238\"",
+      "bytes": 410,
+      "sha256": "8a575b41235ad2d061b217208645577732853a3068af45d868c1e4804ea5dc07",
+      "top_level_keys": [
+        "audit_request_id",
+        "auditor_code_sha256",
+        "jobs_failed",
+        "jobs_succeeded",
+        "next_job_number",
+        "schema_version",
+        "session_id",
+        "session_source_sha256",
+        "status"
+      ]
+    },
+    {
+      "name": "results/job-00000000.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/results/job-00000000.json",
+      "etag": "\"40de3b87d618a4151778bf30f30d525b\"",
+      "bytes": 21809,
+      "sha256": "682293cf772177f57712fe506a2c639d4f35002128e3c81e072a652a883c7241",
+      "top_level_keys": [
+        "audit",
+        "audit_request_id",
+        "error_code",
+        "job_number",
+        "mode",
+        "original_query_request_id",
+        "schema_version",
+        "session_id",
+        "status"
+      ]
+    },
+    {
+      "name": "results/job-00000001.json",
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93bf9536-5889-47b7-bd5b-1a990588c657/results/job-00000001.json",
+      "etag": "\"56207a89183ed26223a79da2f9379598\"",
+      "bytes": 22442,
+      "sha256": "057bf19ff1d775ca393d17e7dd75897c32b5664e96d81cb341f6844efe8d9fc6",
+      "top_level_keys": [
+        "audit",
+        "audit_request_id",
+        "error_code",
+        "job_number",
+        "mode",
+        "original_query_request_id",
+        "schema_version",
+        "session_id",
+        "status"
+      ]
+    }
+  ],
+  "lambda_invoked": false,
+  "close_written": false,
+  "ledger_modified": false,
+  "terminal_outcome_inferred": false,
+  "reserve_accessed": false
+}

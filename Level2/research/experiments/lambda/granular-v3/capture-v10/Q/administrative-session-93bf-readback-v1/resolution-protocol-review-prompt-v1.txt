@@ -1,0 +1,181 @@
+Read-only independent review; no tools. Give PASS/BLOCK for proposed exact administrative reconciliation and specific missing preconditions, <=600words. No ledger changes applied. Is this scientifically honest and compatible with strict consumed-no-refund accounting? Missing Invoke HTTP response cannot be reconstructed or invented. Remote exact END is now full-GET recovered and identity-bound; status EXPIRED_INSUFFICIENT_JOB_HEADROOM, next2,succeeded2,failed0. Two historical job proofs match exact registry/manifest/source/package, reported31objects/72832841bytes. Fresh read verified proof documents only, not underlying objects. Proposal uses existing administrative RESOLUTION/AMBIGUOUS_RESOLVED with null Invoke response fields and explicit residual uncertainty. Never changes measurements/eligibility/limits or calls Lambda/CLOSE, never claims CLOSED/COMPLETED or fullarchiveclosure. Earlier read-only procedure required separately reviewed procedure obtaining exact END body plus policy-approved basis for missing Invoke response; END read now done, this proposal seeks that exact administrative basis under delegated engineering scope. Evaluate whether uncertainty may honestly remain disclosed in a resolution; distinguish code/parser accepts from policy justification. If not enough, specify minimum safe alternative that makes actual progress without fabricating evidence.
+
+resolution-proposal-v1.json
+{
+  "status": "PROPOSED_SEPARATE_ENGINEERING_RECONCILIATION_NOT_AUTHORIZED_NOT_APPLIED",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "authority_proposed": "Delegated routine engineering; exact administrative session only, no scientific coverage or numerical budget change",
+  "proposed_record_type": "RESOLUTION",
+  "proposed_terminal_status": "AMBIGUOUS_RESOLVED",
+  "meaning": "Resolve administrative accounting after exact bound remote END; retain missing Invoke response and payload as unknown, never infer200/version/payload or CLOSED/COMPLETED",
+  "constraints": {
+    "session_charge_retained": true,
+    "job_charges_retained": true,
+    "new_lambda_invocations": false,
+    "close_retry": false,
+    "data_eligibility_changed": false,
+    "underlying_worker_objects_freshly_reverified": false,
+    "automatic_future_exceptions": false,
+    "reserve_accessed": false
+  },
+  "required_preconditions": [
+    "Independent exact-session procedure review",
+    "Hash-bound assessment and four full-GET session/job objects",
+    "Validate exact dispatch/source/package/runtime/job assignments and END counts",
+    "Verify still one original DISPATCH and no terminal rows under existing shared lock",
+    "Existing admission._record_terminal enforces fsync, unique terminal and unchanged original dispatch charge",
+    "Preserve missing Invoke response as null and residual uncertainty true in terminal evidence",
+    "No campaign archive closure or scientific eligibility promotion inferred"
+  ],
+  "evidence": [
+    {
+      "path": "assessment-v1.json",
+      "sha256": "436c27594e906df4c0d656a51cd9199ba340885fdde12d05a7342b7f7326c226"
+    },
+    {
+      "path": "readback-result-v1.json",
+      "sha256": "823846b63c76978efbc8ae1eaf7b2a5ff794ba1f29f20c33f1aeab5c33ab364e"
+    },
+    {
+      "path": "START.json",
+      "sha256": "50065eee4fa8a90c5bcd1b66c2b0cdd105095f7d97d804f8d37f440b6b3bc801"
+    },
+    {
+      "path": "END.json",
+      "sha256": "8a575b41235ad2d061b217208645577732853a3068af45d868c1e4804ea5dc07"
+    },
+    {
+      "path": "results/job-00000000.json",
+      "sha256": "682293cf772177f57712fe506a2c639d4f35002128e3c81e072a652a883c7241"
+    },
+    {
+      "path": "results/job-00000001.json",
+      "sha256": "057bf19ff1d775ca393d17e7dd75897c32b5664e96d81cb341f6844efe8d9fc6"
+    }
+  ]
+}
+
+assessment-v1.json
+{
+  "status": "BOUND_REMOTE_END_AND_TWO_JOB_PROOFS_VALIDATED_NOT_TERMINALIZED",
+  "session_id": "93bf9536-5889-47b7-bd5b-1a990588c657",
+  "dispatch_raw_sha256": "73a3d21dda9ef1cf431e3f71c9d18a5e30c546ed5a7f7eaaaa4a707b4aade423",
+  "remote_end_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+  "jobs": [
+    {
+      "job_number": 0,
+      "attempt_id": "39f626fc-4619-4c2e-a941-96e9c7a16f9e",
+      "block": "overhead",
+      "manifest_sha256": "91a60e4d0db556b8d400e3dab3a390fdba21946f67f829c946d4d3fe8e601412",
+      "reported_verified_objects": 15,
+      "reported_full_get_bytes": 36076522
+    },
+    {
+      "job_number": 1,
+      "attempt_id": "ae99436d-abb7-48e8-9a1f-9a048e64ba98",
+      "block": "overhead",
+      "manifest_sha256": "2941a2bdf95810fa7668135e59b127d5d0f8b4cd05661f7fac463fa19012d507",
+      "reported_verified_objects": 16,
+      "reported_full_get_bytes": 36756319
+    }
+  ],
+  "reported_verified_objects": 31,
+  "reported_verified_bytes": 72832841,
+  "lambda_invoke_response_available": false,
+  "lambda_status_code": null,
+  "lambda_payload_sha256": null,
+  "session_closed_claim": false,
+  "session_charge_preserved": true,
+  "ledger_modified": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "limitation": "Fresh GET verifies four historical session/proof objects, not a new GET of all underlying worker objects. Missing Invoke response remains explicit; no COMPLETED or CLOSED claim."
+}
+
+START.json
+{"audit_request_id":"c80ee3e8-3a47-479f-b026-3d362dfec13a","auditor_code_sha256":"d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639","auditor_source_sha256":"c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228","max_jobs":64,"max_session_seconds":840,"schema_version":1,"session_id":"93bf9536-5889-47b7-bd5b-1a990588c657","session_source_sha256":"dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06"}
+END.json
+{"audit_request_id":"c80ee3e8-3a47-479f-b026-3d362dfec13a","auditor_code_sha256":"d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639","jobs_failed":0,"jobs_succeeded":2,"next_job_number":2,"schema_version":1,"session_id":"93bf9536-5889-47b7-bd5b-1a990588c657","session_source_sha256":"dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06","status":"EXPIRED_INSUFFICIENT_JOB_HEADROOM"}
+EXISTING recorder implementation
+def _record_terminal(session_id: str, terminal_type: str, status: str,
+                     evidence_path: Path) -> dict:
+    try:
+        if str(uuid.UUID(session_id)) != session_id:
+            raise ValueError
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("TERMINAL_SESSION_ID_INVALID") from error
+    if terminal_type not in {"OUTCOME", "RESOLUTION"}:
+        raise ValueError("TERMINAL_RECORD_TYPE")
+    if terminal_type == "OUTCOME" and status not in {"COMPLETED", "PARTIAL", "FAILED_DEFINITE"}:
+        raise ValueError("OUTCOME_STATUS")
+    if terminal_type == "RESOLUTION" and status != "AMBIGUOUS_RESOLVED":
+        raise ValueError("RESOLUTION_STATUS")
+    if evidence_path.is_symlink() or not evidence_path.is_file():
+        raise ValueError("TERMINAL_EVIDENCE_MISSING_OR_SYMLINK")
+    resolved = evidence_path.resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise ValueError("TERMINAL_EVIDENCE_OUTSIDE_CAPTURE_ROOT")
+    raw = resolved.read_bytes()
+    if len(raw) > 1_048_576:
+        raise ValueError("TERMINAL_EVIDENCE_SIZE_CAP")
+    evidence = json.loads(raw)
+    if (not isinstance(evidence, dict) or evidence.get("schema_version") != 1
+            or evidence.get("session_id") != session_id or evidence.get("terminal_status") != status):
+        raise ValueError("TERMINAL_EVIDENCE_IDENTITY_MISMATCH")
+    lock_path = _shared_lock_path()
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a+b") as lock:
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError("ANOTHER_SHARED_DISPATCH_ADMISSION_IS_ACTIVE") from error
+        try:
+            dispatch = None
+            terminal_exists = False
+            if LEDGER.exists():
+                with LEDGER.open("rb") as stream:
+                    for line_number, line in enumerate(stream, 1):
+                        if not line.endswith(b"\n"):
+                            raise ValueError(f"TORN_ANALYSIS_LEDGER:{line_number}")
+                        row = json.loads(line)
+                        if row.get("attempt_id") == session_id:
+                            if row.get("record_type") == "DISPATCH":
+                                if dispatch is not None:
+                                    raise ValueError("DUPLICATE_ANALYSIS_DISPATCH")
+                                dispatch = row
+                            elif row.get("record_type") in {"OUTCOME", "RESOLUTION"}:
+                                terminal_exists = True
+            if dispatch is None:
+                raise ValueError("TERMINAL_WITHOUT_DISPATCH")
+            if terminal_exists:
+                raise ValueError("ANALYSIS_SESSION_ALREADY_TERMINAL")
+            if dispatch.get("reserve_integrity_only") and (
+                    evidence.get("reserve_human_readable") is not False
+                    or evidence.get("sealed_integrity_only") is not True):
+                raise ValueError("RESERVE_TERMINAL_EVIDENCE_NOT_SEALED")
+            row = {
+                "record_type": terminal_type, "schema_version": 1, "block": "analysis",
+                "campaign_id": "lambda-granular-v3-capture-r10",
+                "attempt_id": session_id, "session_id": session_id,
+                "terminal_status": status, "terminal_utc_ns": time.time_ns(),
+                "evidence_path": str(resolved.relative_to(ROOT)),
+                "evidence_sha256": sha(raw),
+                "dispatch_sha256": sha(canonical(dispatch) + b"\n"),
+                "package_sha256": dispatch["package_sha256"],
+                "published_function_version": dispatch["published_function_version"],
+            }
+            line = canonical(row) + b"\n"
+            fd = os.open(LEDGER, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+            try:
+                with os.fdopen(fd, "ab", closefd=False) as stream:
+                    stream.write(line)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+            finally:
+                os.close(fd)
+            return {"status": "TERMINAL_RECORDED", "record": row,
+                    "record_sha256": sha(line), "invoke_performed": False}
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
