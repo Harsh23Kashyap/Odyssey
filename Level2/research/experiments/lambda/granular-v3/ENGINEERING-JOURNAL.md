@@ -634330,3 +634330,10 @@ The stopped e39203c5 incident metadata bundle contains19 members and624640bytes;
 
 
 Independent v2 review completed: both reviewers passed both inactive candidate functions. Sol approved the integration contract as a contract only; Terra correctly blocked any integration/admission claim because executable wiring, current accounting activation, full qualification and gate renewal are absent. No unresolved candidate-function defect was identified in this round. Conclusion: candidates reviewed, production integration not implemented or qualified. Owner decisions remain pending.
+
+
+### Executable inactive integration draft — 2026-11-23
+
+Prepared6 inactive Python integration modules without editing production. The wrapper derives effective allocations from the existing validated overlay and forwards its return value; it does not substitute a numeric constant. The draft adds only the exact N1 disposition to preflight, terminal-state accounting and missing-comparison reporting, and wires the separate Q6 absolute-cap candidate after the original approved cap12 predecessor. All owner SHA placeholders remain unfilled.
+
+Four offline checks exercised AST-extracted actual copied controller state logic: Q6 stops at3 retained (13 charged attempts in the synthetic case), all failures still stop at absolute16 with2 retained, the named N1 disposition preserves3 charged excluded outcomes, and a fourth N1 attempt invalidates that disposition. These are state-logic checks, not full integration qualification. Exact stopped-state activation, allocation-dataflow tests, source provenance/pins, independent integration review and gate renewal remain required. No Lambda query or reserve access occurred.
