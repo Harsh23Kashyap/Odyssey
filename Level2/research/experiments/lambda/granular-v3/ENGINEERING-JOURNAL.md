@@ -634202,3 +634202,8 @@ Capture session 25286 is terminal, superseding the earlier live checkpoint. It s
 ### 2026-11-23 — authentication restored and original Q18 result reconciled
 
 Fresh STS verified account 356764711652. Normal reconciliation action `c0cc52e519234ae68665fbc601481822` recovered original attempt `ebbbc54b-20e7-4701-bea1-8feb74b4bbe3` as retained using FINAL_INVOKE_RESPONSE. No query retry, charge refund, cap change or new exception occurred. Normal overhead continuation started as session 69711/PID 4287 and is live in startup validation. Original failure and expired-auth reconciliation logs remain preserved in `capture-v10/Q/settled-auditor-close-get-failure-ebbbc54b-v1/`. Full objective remains incomplete; reserve untouched.
+
+
+### 2026-11-23 — settled overhead suffix archived through recovered Q18 result
+
+Conditional S3 archive action `cb5688fb312946cc96ddbebb2d139179` preserved exact overhead bytes 771748859..824683832 (52,934,973 bytes). Full remote download SHA-256 and full local gzip decode matched. Source proof `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-q18-recovery-ebbbc54b-20261123-source-proof-v1.json` binds 102 settled pairs to the preceding verified prefix. Full prefix SHA-256 `42a3ee3ab50abfaa431192ed452ce4f0739fcab14b0371c2bc85616185223a3b`. This is partial campaign preservation, not full archive closure or Object Lock. No query was invoked or reserve accessed by this action. Controller session 69711/PID 4287 remains live in startup validation.
