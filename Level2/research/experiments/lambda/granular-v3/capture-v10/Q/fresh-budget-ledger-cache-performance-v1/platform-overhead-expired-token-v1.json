@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-11-23T22:41:06.517341+00:00",
+  "action_id": "31236ccee7ba480bb50fa1f5c453ecf5",
+  "status": "FAILED",
+  "failure": "ExpiredToken during S3 ListObjectsV2",
+  "terminal_receipt_path": "evidence/actions/31236ccee7ba480bb50fa1f5c453ecf5/terminal.json",
+  "terminal_receipt_sha256": "b9f7ec300bfb243b25883c2d8d8a1e3bf3d365d3be9b02cb2542c18e9ad29558",
+  "log_path": "Q/fresh-budget-ledger-cache-performance-v1/platform-overhead-complete-v1.log",
+  "log_sha256": "f1401d17bdfcf333cb1241947691c9f7ba9d6df6928061447174a7abb359da54",
+  "capture_directory": "evidence/platform/overhead/03f1579ccdd0434b8003a408fbac1cc8",
+  "distinct_listed_attempt_prefixes": 849,
+  "verified_total_overhead_dispatches": 1714,
+  "telemetry_object_files": 2543,
+  "partial_capture_not_qualified": true,
+  "platform_gate_written": false,
+  "new_query_invocations": 0,
+  "attempt_charges_changed": false,
+  "reserve_accessed": false,
+  "next_step": "Renew AWS authentication, verify identity, then normal platform collection; preserve failed capture without promoting it"
+}
