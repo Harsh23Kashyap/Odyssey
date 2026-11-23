@@ -1,0 +1,16 @@
+{
+  "baseline_bytes": 621518767,
+  "baseline_sha256": "febda2ed246740bae4f8ccf6885fa5e4db507427421df215620948230b141440",
+  "baseline_verified_by_action": "691025a7c9024180b2bed9ae0b9c8af2",
+  "new_dispatches": 363,
+  "new_outcomes": 363,
+  "observed_utc": "2026-11-14T19:09:17.917308+00:00",
+  "partial_tail_bytes": 0,
+  "pending_attempt_ids": [],
+  "query_invoked_by_observer": false,
+  "read_through_offset": 816038560,
+  "reserve_accessed": false,
+  "status": "READ_ONLY_OVERHEAD_SUFFIX_OBSERVATION",
+  "live_session_polled": 25286,
+  "overall_progress_basis": "Existing full-plan milestone estimate; no increment from ledger counts"
+}

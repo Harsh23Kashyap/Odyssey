@@ -634187,3 +634187,18 @@ Official verification `a65b3096885a4bc99ca6783779d9f701` passed 1005 Python test
 ### 2026-11-14 — repaired controller admission refresh and normal continuation
 
 Seven historical platform/capture gates revalidated successfully. Normal forecast, input-heads, inputs, operator mapping and existing-native deployment readback completed successfully. Nine reviewed recorder-loss source bindings renewed through action `726a03bb5ee940cca8cfcf0f24ae9ec7` after a fresh root audit of original evidence; ledger SHA-256 remained `5cbcf5e295ff956ec383687ec3f9f0c4a67999869c46e3b1cfe62b1eb9328d55`. No new recovery permission, refund, exclusion change or coverage change occurred. Gate receipts preserved in `capture-v10/Q/auditor-start-read-transport-candidate-20261114-v1/refreshed-admission-receipts-v1.json`. Normal overhead controller session 25286 started under the reserve-deny sandbox; startup checks are pending and no new outcome is yet claimed.
+
+
+### 2026-11-14 19:09 UTC — repaired controller continues normal capture
+
+Live session 25286 remains running with no terminal failure reported. Read-only overhead suffix observation found 363 dispatches and 363 outcomes after the previously reviewed 621518767-byte baseline, no pending attempt, and no partial ledger line at offset 816038560. These are ledger observation counts, not total campaign completion or retained measurement counts. The updated controller has continued capturing since admission refresh; startup is no longer pending. Checkpoint: `capture-v10/Q/auditor-start-read-transport-candidate-20261114-v1/live-capture-checkpoint-20261114-1909.json`. Full-plan estimate remains unchanged; reserve not accessed.
+
+
+### 2026-11-14 21:09 UTC — auditor CLOSE read failure preserved; authentication required
+
+Capture session 25286 is terminal, superseding the earlier live checkpoint. It stopped on SESSION_OBJECT_GET_FAILED during immutable CLOSE.json readback with overhead attempt `ebbbc54b-20e7-4701-bea1-8feb74b4bbe3` (Q18/SF1/10240 MB/N1/on) pending. Original worker response and failure log are preserved in `capture-v10/Q/settled-auditor-close-get-failure-ebbbc54b-v1/`. Reconciliation session 7989 terminated with LoginRefreshRequired; a fresh STS check also reports expired authentication. No query was retried, no charge refunded, no new exception issued. Owner sign-in requested; reconciliation must use the preserved response after authentication. Reserve remains untouched.
+
+
+### 2026-11-23 — authentication restored and original Q18 result reconciled
+
+Fresh STS verified account 356764711652. Normal reconciliation action `c0cc52e519234ae68665fbc601481822` recovered original attempt `ebbbc54b-20e7-4701-bea1-8feb74b4bbe3` as retained using FINAL_INVOKE_RESPONSE. No query retry, charge refund, cap change or new exception occurred. Normal overhead continuation started as session 69711/PID 4287 and is live in startup validation. Original failure and expired-auth reconciliation logs remain preserved in `capture-v10/Q/settled-auditor-close-get-failure-ebbbc54b-v1/`. Full objective remains incomplete; reserve untouched.

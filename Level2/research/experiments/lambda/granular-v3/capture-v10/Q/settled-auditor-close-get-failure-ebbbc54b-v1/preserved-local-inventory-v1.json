@@ -1,0 +1,53 @@
+{
+  "status": "PRESERVED_LOCAL_ORIGINAL_RESPONSE_AWAITING_AUTHENTICATED_RECONCILIATION",
+  "files": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/application-completion.original.json",
+      "bytes": 9203,
+      "sha256": "27c0c3a6c7a1090985567fad238ddfabd109923173b0d0d49fefcd581905daa0"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/application-timing-join.json",
+      "bytes": 13989,
+      "sha256": "9fa2339f54746c7414e10f65b386fe7af8e230ddc32087c0b4ffe47f722a14be"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/controller-error.json",
+      "bytes": 254,
+      "sha256": "888ae8565031cbd2b381b03b9351d418c113ad6b48900e2fb698902e17998206"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/helper-capture-join.json",
+      "bytes": 1217,
+      "sha256": "584284a78d1a05f9d14701390f29197d5b68574caf564e433c2135e14da22013"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/invoke-controller-timing.json",
+      "bytes": 336,
+      "sha256": "d09dba2fd25d2b5864ec0da37be02765b7087263a074709861c937a5eba401de"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/invoke-metadata.json",
+      "bytes": 1402,
+      "sha256": "ab7ae5ebba16f6141aa1f1f2328b605c7c89a19c307d8afdbb869f6af89024b3"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/invoke-response.bin",
+      "bytes": 21607,
+      "sha256": "9d1e0cfb0af64cd76887bc02e435b0bd5e710eee973646dd2c713c433060171e"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/platform-tail.log",
+      "bytes": 265,
+      "sha256": "030b5e6fcf2e885ae47574f266bd0e238e97a8a20dbf05d3be35fbd694261cc0"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf1-m10240-n1-on/ebbbc54b-20e7-4701-bea1-8feb74b4bbe3/request.json",
+      "bytes": 62520,
+      "sha256": "ac99b9423452a2db68fddb174cc03ef6d0907b044038faa36fec1572b681b83a"
+    }
+  ],
+  "attempt_charged": true,
+  "query_retried": false,
+  "reserve_accessed": false
+}

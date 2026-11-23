@@ -1,0 +1,111 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 905, in _get_json
+    response = self.s3.get_object(Bucket=self.binding["bucket"], Key=key)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredToken) when calling the GetObject operation (reached max retries: 0): The provided token has expired.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2953, in run_block
+    outcome = execute_attempt(root, config, block, cell, state, client, s3,
+                              (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]),
+                              **attempt_kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2573, in execute_attempt
+    return settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, round_trip,
+                          auditor=auditor)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 88, in wrapped
+    return timed_call(name, function, *args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2042, in settle_response
+    auditor_proof = timed_call('in_region_full_trace_audit_session', auditor.audit_trace,
+        request, observation, receipt_observation, mode=remote_audit_mode,
+        helper_retention=retention)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1349, in audit_trace
+    proof = self._proof_for_assignment(assignment, manifest, job_deadline)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 808, in _proof_for_assignment
+    end = self._get_poll_json(end_key, deadline=deadline, allow_missing=True, max_bytes=64 * 1024)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 885, in _get_poll_json
+    return timed_call("auditor_poll_readonly_get", self._get_json, key,
+                      allow_missing=allow_missing, max_bytes=max_bytes)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 916, in _get_json
+    raise SessionAuditError("SESSION_OBJECT_GET_FAILED") from error
+archive_auditor_session.SessionAuditError: SESSION_OBJECT_GET_FAILED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 944, in _put_json_immutable
+    self.s3.put_object(Bucket=self.binding["bucket"], Key=key, Body=data,
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       ContentType="application/json", IfNoneMatch="*")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredToken) when calling the PutObject operation (reached max retries: 0): The provided token has expired.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 905, in _get_json
+    response = self.s3.get_object(Bucket=self.binding["bucket"], Key=key)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/harshkashyap/Library/Python/3.14/lib/python/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredToken) when calling the GetObject operation (reached max retries: 0): The provided token has expired.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2329, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2310, in main
+    receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+        lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+        why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2311, in <lambda>
+    lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1948, in dispatch
+    return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2983, in run_block
+    auditor.close()
+    ~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1374, in close
+    return self._close_and_terminalize()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1162, in _close_and_terminalize
+    close_full_get = self._put_json_immutable(base + "/CLOSE.json", {
+        "schema_version": 1, "session_id": sid,
+        "next_job_number": self._next_job})
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 948, in _put_json_immutable
+    stored = self._get_json(key, allow_missing=True)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 916, in _get_json
+    raise SessionAuditError("SESSION_OBJECT_GET_FAILED") from error
+archive_auditor_session.SessionAuditError: SESSION_OBJECT_GET_FAILED
