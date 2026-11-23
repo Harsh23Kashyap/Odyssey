@@ -1,0 +1,31 @@
+{
+  "dispatch_ledger_line_sha256_including_newline": "b0183cb5477087277260105f794b275d80f8030a356dd4405e33075797778620",
+  "end_document_ref": {
+    "bytes": 383,
+    "path": "Q/auditor-terminal-transport-review-20261123-v1/first-post-repair-session-end-document-v1.json",
+    "sha256": "9ff4f3044db3b698eed31f230ab95b8f75436b6fdc7964bb1ebb8bf4aa68e7c3"
+  },
+  "end_remote": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "etag": "\"fc4b489a1bbdd09b0eca8de43439f658\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93c108bc-ae3d-4ec0-8dd2-e4c5893c807d/END.json",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "lambda_executed_version": "1",
+  "lambda_status_code": 200,
+  "observed_utc": "2026-11-23T12:53:01.770010+00:00",
+  "outcome_ledger_line_sha256_including_newline": "2a10aa93f0aaaa169cdad49b8024b09e6106975efcd95afe91a93a140c7f11e7",
+  "partial_jobs": 0,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "scope": "One completed post-repair auditor session; no universal reliability or prior-failure root-cause claim.",
+  "session_id": "93c108bc-ae3d-4ec0-8dd2-e4c5893c807d",
+  "status": "FIRST_POST_REPAIR_AUDITOR_SESSION_COMPLETED_AND_END_FULL_GET_REVERIFIED",
+  "terminal_receipt_ref": {
+    "bytes": 1249,
+    "path": "evidence/qualification/in-region-archive-auditor-v1/session-terminals/93c108bc-ae3d-4ec0-8dd2-e4c5893c807d.json",
+    "sha256": "01df79b89561377102e695b44df19783b42211f52a72facc750b83030f9546a4"
+  },
+  "verified_jobs": 4
+}

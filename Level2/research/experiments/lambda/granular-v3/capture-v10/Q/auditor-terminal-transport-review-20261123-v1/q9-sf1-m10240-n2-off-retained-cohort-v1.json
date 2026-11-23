@@ -1,0 +1,247 @@
+{
+  "auditor_session_required": false,
+  "build_manifest_sha256": "cb6ade53fe7c11670e1f3a71f4b6b36eb73940bce11d18bda309edc1bc3390b7",
+  "campaign_gate_written": false,
+  "cell_id": "Q9-sf1-m10240-n2-off",
+  "conditioning_count": 2,
+  "full_campaign_complete": false,
+  "identities": {
+    "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "reference": "6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a",
+    "sql": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+    "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+  },
+  "last_target_outcome_offset": 851827836,
+  "observations": [
+    {
+      "attempt_id": "f9c3315a-0cf6-48dd-aee0-7da2767f7e64",
+      "cohort": "conditioning",
+      "evidence_refs": [
+        {
+          "bytes": 214724,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/request.json",
+          "sha256": "bc086fd25464fb43aae9481dcb36f49891cbbcd7cf840edc8d41493f5a23a91e"
+        },
+        {
+          "bytes": 21482,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/invoke-response.bin",
+          "sha256": "1eefc41d2c397386dbad8a382e01cabbf92e832bfb793a8c5dfde3d06dd91c20"
+        },
+        {
+          "bytes": 3130,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/invoke-metadata.json",
+          "sha256": "3636c7b2e7c9be3d073b60945ad32d261e1c0957ae0bd8a06437aafd1c44a122"
+        },
+        {
+          "bytes": 22362,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/artifact-index.json",
+          "sha256": "4bbc7a4290b8fa81c53cc57e5ae9d3d3ff9498f1c40908bff43339d6bb3b7c09"
+        },
+        {
+          "bytes": 716,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/trace-audit.json",
+          "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+        },
+        {
+          "bytes": 618,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/collector-s3-audit.json",
+          "sha256": "ad6c32b0117dac2d6fdee0291e0f5874cae5fa0ac83e8e2295aa9f95f49d797d"
+        },
+        {
+          "bytes": 196254,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/f9c3315a-0cf6-48dd-aee0-7da2767f7e64/plan-comparison.json",
+          "sha256": "cee7d80ac2940d4a02187bc34f0dccf459e2464e0522755dd1b6736390a2c0db"
+        }
+      ],
+      "ledger_begin_offset": 846698114,
+      "ledger_end_offset": 847723239,
+      "raw_record_sha256_excluding_newline": "39182ea334016db7e62c64bf79c15a8e5a442f0cc558506bfabbe34450bb1412"
+    },
+    {
+      "attempt_id": "ab533624-4b70-4ae0-ae16-0f048a12de69",
+      "cohort": "conditioning",
+      "evidence_refs": [
+        {
+          "bytes": 214724,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/request.json",
+          "sha256": "018c0f149bd6bb5d182ff08c34a39ac88e30eafeba633a2f7b54f3642cceccf8"
+        },
+        {
+          "bytes": 21551,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/invoke-response.bin",
+          "sha256": "31efc2c7406fe61202b26f4666cf288b46cca43324cedaaa56699a3282a2672e"
+        },
+        {
+          "bytes": 1402,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/invoke-metadata.json",
+          "sha256": "cc3dcd1f158c6a7bea03d21a1f2e70893c4f98bfbd03b63bf3f661babf00be66"
+        },
+        {
+          "bytes": 22362,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/artifact-index.json",
+          "sha256": "78b368a36c7ba02d39f9f5b4890d04bd90d1a58f564aed0110fd25e574caf8fd"
+        },
+        {
+          "bytes": 716,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/trace-audit.json",
+          "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+        },
+        {
+          "bytes": 618,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/collector-s3-audit.json",
+          "sha256": "afc8714d1d8522cfa46575c74f7a4208ff0203e1528829dd527368614aeb993f"
+        },
+        {
+          "bytes": 196254,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/ab533624-4b70-4ae0-ae16-0f048a12de69/plan-comparison.json",
+          "sha256": "f1cdc4d67830bb6502614365145271e30050670d50220c24fc0eb7c5bdc10f1d"
+        }
+      ],
+      "ledger_begin_offset": 847724035,
+      "ledger_end_offset": 848749235,
+      "raw_record_sha256_excluding_newline": "9ed87d3957a4e42210e31544a6e12466bf50e6c8b7f8d238554031f33f330a96"
+    },
+    {
+      "attempt_id": "52bd7062-9e69-4933-806d-2800550952f0",
+      "cohort": "retained",
+      "evidence_refs": [
+        {
+          "bytes": 214724,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/request.json",
+          "sha256": "8b05f6cecaf7ff44c90416d4420a8bf56c9a5a6db0fc298e32aa57cc71cecebf"
+        },
+        {
+          "bytes": 21569,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/invoke-response.bin",
+          "sha256": "7f03a9645f736df6487fca2febcde5fb55df66c6f77d73d1d9d7b467721888fc"
+        },
+        {
+          "bytes": 1402,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/invoke-metadata.json",
+          "sha256": "c1e97631524a19e919943b36c8e3df9011e52978d2154315b38e6a967880ea07"
+        },
+        {
+          "bytes": 22362,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/artifact-index.json",
+          "sha256": "4f3cca69afa619a8aec0ede8c56699d9c031c483423d10441a0f87d9d5275d85"
+        },
+        {
+          "bytes": 716,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/trace-audit.json",
+          "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+        },
+        {
+          "bytes": 618,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/collector-s3-audit.json",
+          "sha256": "e167be0e2f24710d9496087f2318158c47c6f78801d698e1f28fbbeb11955170"
+        },
+        {
+          "bytes": 196254,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/52bd7062-9e69-4933-806d-2800550952f0/plan-comparison.json",
+          "sha256": "f383dee9dd43b8231cec841d9541fca09da245a27226a552314e196f973eb55b"
+        }
+      ],
+      "ledger_begin_offset": 848750031,
+      "ledger_end_offset": 849775305,
+      "raw_record_sha256_excluding_newline": "5eccd440efc2855e085d516fc523be5bd51afbe8cfd25bbe494f05103d7d2c86"
+    },
+    {
+      "attempt_id": "4ae5b41b-f14a-4772-9341-385f2fe7e82b",
+      "cohort": "retained",
+      "evidence_refs": [
+        {
+          "bytes": 214724,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/request.json",
+          "sha256": "131ad0251f7fb5d4d00ef659ca22f170da183769d2b86f4c739a9fb933d2ec75"
+        },
+        {
+          "bytes": 21593,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/invoke-response.bin",
+          "sha256": "3411ce30528c0928c7ac95258b49a39c571efa4ef08a602f290aeff0c0253e18"
+        },
+        {
+          "bytes": 1402,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/invoke-metadata.json",
+          "sha256": "ad8d1a5f74b784ca9dd49f885b93426cc378b74c34781cf575996cf52cb92929"
+        },
+        {
+          "bytes": 22362,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/artifact-index.json",
+          "sha256": "a886d03efb12d5d08b7965548d380e1d42a0d3f51812648fe78fded32b2259ba"
+        },
+        {
+          "bytes": 716,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/trace-audit.json",
+          "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+        },
+        {
+          "bytes": 618,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/collector-s3-audit.json",
+          "sha256": "3342216289cce1a1b2639b400a11287a9c4e1c6f2023ea61a2752a3127f29d76"
+        },
+        {
+          "bytes": 196254,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/4ae5b41b-f14a-4772-9341-385f2fe7e82b/plan-comparison.json",
+          "sha256": "6a0b95981d22eb7700ceb81d9fcb0821c057bbf0f78879e0c29499fefe19ceec"
+        }
+      ],
+      "ledger_begin_offset": 849776101,
+      "ledger_end_offset": 850801544,
+      "raw_record_sha256_excluding_newline": "57af61216c4c25a844436d013d83a5bebfde9728a643f40638a35492813d97cf"
+    },
+    {
+      "attempt_id": "bfe469ad-e78b-4cfc-ad1d-a64551a3029f",
+      "cohort": "retained",
+      "evidence_refs": [
+        {
+          "bytes": 214724,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/request.json",
+          "sha256": "f20face13a17d9dac1d2d7d28c41273a756495517dd8a7ce9f23a00136da67c3"
+        },
+        {
+          "bytes": 21603,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/invoke-response.bin",
+          "sha256": "6baff086307a90badfae672218fabee96d84aba88c99542e23c7e42b75202c82"
+        },
+        {
+          "bytes": 1402,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/invoke-metadata.json",
+          "sha256": "b21ebae51d514024339dc83c451530205b46c47133b6902e44131a2603f678c6"
+        },
+        {
+          "bytes": 22362,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/artifact-index.json",
+          "sha256": "e50d342508e3d24edf8d61c3a9d40abb8b63e144ee2244f983d85ca59e83e88a"
+        },
+        {
+          "bytes": 716,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/trace-audit.json",
+          "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+        },
+        {
+          "bytes": 618,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/collector-s3-audit.json",
+          "sha256": "63b1f9dc5aa6c20d350d90c5c80193cabff4d72e7a60ee6077920ebf6c3ef821"
+        },
+        {
+          "bytes": 196254,
+          "path": "evidence/attempts/overhead/Q9-sf1-m10240-n2-off/bfe469ad-e78b-4cfc-ad1d-a64551a3029f/plan-comparison.json",
+          "sha256": "4a7f5bd02fb0d267f0d102b69b34fda610ec6dc7ce1a57c305d3f50d3afec03a"
+        }
+      ],
+      "ledger_begin_offset": 850802340,
+      "ledger_end_offset": 851827836,
+      "raw_record_sha256_excluding_newline": "a3f1d38558edf7100ca66d15e040f2be517c41c2c79690f74690ea370e846413"
+    }
+  ],
+  "observed_utc": "2026-11-23T12:58:45.497056+00:00",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "retained_count": 3,
+  "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "status": "THREE_ACCEPTED_Q9_CONTROL_RETAINED_OBSERVATIONS_VERIFIED",
+  "trace_enabled": false,
+  "trace_events": 0
+}

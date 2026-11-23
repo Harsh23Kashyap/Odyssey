@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-terminal-transport-review-20261123-v1/verify_first_session_terminal.py", line 40, in <module>
+    end=json.loads(end_raw);assert end['session_id']==sid and end['status']=='CLOSED' and end['error_code'] is None
+                                                                                          ~~~^^^^^^^^^^^^^^
+KeyError: 'error_code'

@@ -1,0 +1,35 @@
+{
+  "close_full_get": {
+    "bytes": 92,
+    "etag": "\"894093f76460ee7fa1f860b1508131b1\"",
+    "sha256": "b1fa6076b182f12344f125a5c7407bdc05776375bad93d0b701057b6dad2d7ab",
+    "version_id": null
+  },
+  "end_document_sha256": "9ff4f3044db3b698eed31f230ab95b8f75436b6fdc7964bb1ebb8bf4aa68e7c3",
+  "end_full_get": {
+    "bytes": 383,
+    "etag": "\"fc4b489a1bbdd09b0eca8de43439f658\"",
+    "sha256": "9ff4f3044db3b698eed31f230ab95b8f75436b6fdc7964bb1ebb8bf4aa68e7c3",
+    "version_id": null
+  },
+  "lambda_executed_version": "1",
+  "lambda_payload_sha256": "9c7c07e88b5d16303f530c866889997ab0628b30a58090a2750f426118c07ddc",
+  "lambda_status_code": 200,
+  "reserve_human_readable": false,
+  "schema_version": 1,
+  "sealed_integrity_only": false,
+  "session_end_closed": true,
+  "session_end_counts_consistent": true,
+  "session_end_next_job_number": 4,
+  "session_end_status": "CLOSED",
+  "session_id": "93c108bc-ae3d-4ec0-8dd2-e4c5893c807d",
+  "session_partial_job_count": 0,
+  "session_verified_job_count": 4,
+  "start_full_get": {
+    "bytes": 441,
+    "etag": "\"ad4113ab297d8ef8ab90cde0774baa32\"",
+    "sha256": "4788da42ad67f57d3d170ff7081c764a5e5c237a85595455ed483319c8cd02a9",
+    "version_id": null
+  },
+  "terminal_status": "COMPLETED"
+}
