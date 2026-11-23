@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-11-23T20:57:11.548680+00:00",
+  "cell_id": "Q9-sf10-m1769-n1-on",
+  "attempt_id": "4a36a307-f293-4dc8-ba05-d70b490c57a4",
+  "cohort": "retained",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "outcome_record_sha256": "179ce58fdceaddc61ff2d79c7fc2012779e6ca9f2907e1a94ba42290237d18c2",
+  "outcome_ledger_offset": 906955976,
+  "original_controller_timing_path": "evidence/attempts/overhead/Q9-sf10-m1769-n1-on/4a36a307-f293-4dc8-ba05-d70b490c57a4/invoke-controller-timing.json",
+  "original_controller_timing_sha256": "8b5eb9f8289380a1573aafd24f042325e7926b86d282b73725db7b077645379b",
+  "controller_round_trip_ns": 119030304000,
+  "gate_written": false,
+  "reserve_accessed": false,
+  "query_reinvoked": false
+}

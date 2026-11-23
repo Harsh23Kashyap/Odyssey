@@ -1,0 +1,84 @@
+{
+  "observed_utc": "2026-11-23T20:53:27.765336+00:00",
+  "cell_id": "Q9-sf10-m1769-n1-on",
+  "scope": "Full matching cell accounting replay; not scientific qualification gate",
+  "ledger_bytes": 906955976,
+  "ledger_sha256": "8885dea3cea9747cc3a772fbe5d057075abe5b1e0fae9b36f953e79729f57c6c",
+  "charged_attempts": 5,
+  "cap": 8,
+  "conditioned": 2,
+  "retained": 0,
+  "pending": [
+    "4a36a307-f293-4dc8-ba05-d70b490c57a4"
+  ],
+  "process_id": "a8d756ae-09e5-4be0-b511-32c5b689a8fe",
+  "outcomes": [
+    {
+      "attempt_id": "f2ea1f2c-9f85-478c-b69c-27138ad891f9",
+      "cohort": "conditioning",
+      "process_uuid": "75829078-d021-4c4c-952b-745a19c4e994",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "24f24a5d-27a1-49ff-99c6-eedcdaf0a498",
+      "cohort": "excluded",
+      "process_uuid": "75829078-d021-4c4c-952b-745a19c4e994",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": false,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "0a5e3388-d435-40c6-bcfe-2c0d2b514352",
+      "cohort": "conditioning",
+      "process_uuid": "a8d756ae-09e5-4be0-b511-32c5b689a8fe",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "c998fa01-8dbb-460c-a814-bf6b4a8d655a",
+      "cohort": "conditioning",
+      "process_uuid": "a8d756ae-09e5-4be0-b511-32c5b689a8fe",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    }
+  ],
+  "gate_written": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}
