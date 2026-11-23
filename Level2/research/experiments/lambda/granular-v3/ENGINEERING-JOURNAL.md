@@ -634212,3 +634212,13 @@ Conditional S3 archive action `cb5688fb312946cc96ddbebb2d139179` preserved exact
 ### 2026-11-23 — Q3 SF5 auditor terminal-response recovery
 
 Capture session 69711 terminated with SESSION_END_WITHOUT_LAMBDA_RESPONSE during both audit session rotation and final closure after attempt `832ff907-6bd3-4d41-ac90-560b3865ff93`. Original worker response and failure log preserved in `capture-v10/Q/settled-auditor-terminal-failure-832ff907-v1/`. Normal reconciliation `c5c27815dea24a3f926b1a380f5bddc2` succeeded as retained with no worker retry or cap refund. Normal overhead continuation session 13517 is live. This recovers evidence but does not establish a fix for lost auditor terminal responses; no admission rule relaxed. Reserve untouched.
+
+
+### 2026-11-23 — Q1 recovery and recurring terminal transport investigation
+
+Normal reconciliation `7b619c7f381c41cf9f7f63894d68928a` settled Q1 attempt `b9cb1727-81a8-451e-b930-9d02154bd308` as conditioning, with no invocation retry or charge refund. Capture session 13517 has terminated; normal capture is stopped pending targeted transport qualification after repeated SESSION_END_WITHOUT_LAMBDA_RESPONSE. Inspection found no explicit TCP keepalive on either auditor Lambda client; macOS keepidle is 7,200,000 ms, longer than the 840-second auditor session. Installed botocore enables only SO_KEEPALIVE when requested, so its boolean alone does not shorten the idle period. This is a configuration risk, not proven failure causality. Diagnosis is preserved in `capture-v10/Q/auditor-terminal-transport-review-20261123-v1/diagnosis-v1.json`. Mandatory terminal proof, budgets and reserve restrictions remain unchanged.
+
+
+### 2026-11-23 — closed suffix preserved through Q1 reconciliation
+
+Archive `718af116b402426aa8e318c886720eb1` conditionally preserved overhead bytes 824683832..838035430 (13,351,598 bytes): 18 settled pairs, nine conditioning and nine retained. Full S3 GET SHA and complete local gzip decode matched. This extends the verified prefix to SHA `64d41944610766460de389857c6313839d670de600bdd1d6bbe53892b435dbf5`; it is partial campaign preservation, not full closure or Object Lock. No query invocation or reserve access occurred.

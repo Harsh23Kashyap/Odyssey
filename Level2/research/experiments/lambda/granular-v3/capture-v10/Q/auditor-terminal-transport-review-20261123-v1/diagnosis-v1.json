@@ -1,0 +1,30 @@
+{
+  "status": "DIAGNOSED_CONFIGURATION_RISK_NOT_PROVEN_ROOT_CAUSE",
+  "created_utc": "2026-11-23T11:49:57.684524+00:00",
+  "reconciliation": {
+    "action_id": "7b619c7f381c41cf9f7f63894d68928a",
+    "attempt_id": "b9cb1727-81a8-451e-b930-9d02154bd308",
+    "cohort": "conditioning",
+    "attempt_cap_refunded": false
+  },
+  "controller_lambda_read_timeout_seconds": 900,
+  "auditor_max_session_seconds": 840,
+  "explicit_tcp_keepalive_enabled": false,
+  "mac_tcp_keepalive_sysctl": "net.inet.tcp.keepidle: 7200000\nnet.inet.tcp.keepintvl: 75000\nnet.inet.tcp.keepcnt: 8\n",
+  "socket_constants": {
+    "TCP_KEEPALIVE": 16,
+    "TCP_KEEPIDLE": null,
+    "TCP_KEEPINTVL": 257,
+    "TCP_KEEPCNT": 258
+  },
+  "installed_botocore_finding": "tcp_keepalive enables SO_KEEPALIVE only; it does not shorten OS idle time",
+  "official_references": [
+    "https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html",
+    "https://docs.aws.amazon.com/botocore/latest/reference/config.html"
+  ],
+  "next_qualification": "Test client-scoped TCP keepalive idle and probe intervals before creating a source transition; preserve single invocation and mandatory terminal response validation. Do not change system-wide sysctl.",
+  "capture_running": false,
+  "new_invocations": 0,
+  "reserve_accessed": false,
+  "campaign_complete": false
+}
