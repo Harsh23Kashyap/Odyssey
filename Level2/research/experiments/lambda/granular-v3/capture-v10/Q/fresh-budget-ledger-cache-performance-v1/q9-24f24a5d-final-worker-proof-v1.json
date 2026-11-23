@@ -1,0 +1,51 @@
+{
+  "kind": "FINAL_WORKER_ARTIFACT",
+  "attempt_id": "24f24a5d-27a1-49ff-99c6-eedcdaf0a498",
+  "recorded_utc": "2026-11-23T20:28:13.843925+00:00",
+  "original_overhead_action": "36aa55dccdd5430a9b04eeeaba2416e7",
+  "original_invoke_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "controller_round_trip_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "refs": [
+    {
+      "path": "evidence/attempts/overhead/Q9-sf10-m1769-n1-on/24f24a5d-27a1-49ff-99c6-eedcdaf0a498/request.json",
+      "bytes": 160950,
+      "sha256": "69298074f82650a40f46578123091c25362364cfeb9dfe183a7cd2e322d8433c"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q9-sf10-m1769-n1-on/24f24a5d-27a1-49ff-99c6-eedcdaf0a498/controller-error.json",
+      "bytes": 403,
+      "sha256": "71a65459a043bdbccfd7365ebe8df6113d90714615556c5978b2e3cf97cfe256"
+    },
+    {
+      "path": "evidence/actions/36aa55dccdd5430a9b04eeeaba2416e7/terminal.json",
+      "bytes": 22700,
+      "sha256": "d31e9ba1d229fffd70fa8a7f3575ea461784733a599e614156f5c9e636c739c7"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-observation-preserved-v1.json",
+      "bytes": 897721,
+      "sha256": "e0b953039b8302b45e5e2faafdad20da93cea10f549e16a6f2a21068feca8de9"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-observation-readback-v1.json",
+      "bytes": 732,
+      "sha256": "4004d9c1a6897e0bd6e66b4921fd7f50feff0f358ec71c34e47d67d9e8023293"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-platform-readonly-v1.json",
+      "bytes": 1075,
+      "sha256": "36144bb7e55ea6bf5e4ce875a8893c9dc29ed9672e0975c28ccce5b636dbbc98"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-readonly-admission-check-v1.json",
+      "bytes": 2060,
+      "sha256": "ecea6538d6ad63d27913b7a37aa8c1ca1cc4a78eebaaa91c4d9133f0b07bdaf8"
+    }
+  ],
+  "original_attempt_reinvoked": false,
+  "attempt_refunded": false,
+  "budget_changed": false,
+  "scientific_coverage_changed": false,
+  "new_exception_granted": false,
+  "reserve_accessed": false
+}

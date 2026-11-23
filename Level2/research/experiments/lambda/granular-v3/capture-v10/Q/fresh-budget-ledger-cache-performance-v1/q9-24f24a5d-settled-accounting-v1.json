@@ -1,0 +1,20 @@
+{
+  "status": "RECONCILED_EXCLUDED_CHARGED_CELLSTATE_REPLAY",
+  "observed_utc": "2026-11-23T20:31:17.792481+00:00",
+  "cell_id": "Q9-sf10-m1769-n1-on",
+  "charged_attempts": 2,
+  "cap": 8,
+  "retained": 0,
+  "conditioned": 0,
+  "pending": [],
+  "remaining_slots": 6,
+  "ledger_bytes": 905130345,
+  "ledger_sha256": "6b18eb2930b1645a813062dac106c8e8a9bc81a0cc45859715d799332c2d5d37",
+  "reconciliation_action": "469426b1d7c74229b4c9ff71153fd309",
+  "original_invoke_response": "UNKNOWN_NOT_RECONSTRUCTED",
+  "controller_round_trip_ns": null,
+  "attempt_refunded": false,
+  "query_reinvoked": false,
+  "reserve_accessed": false,
+  "continuation_session": 89301
+}

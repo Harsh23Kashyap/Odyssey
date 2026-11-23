@@ -1,0 +1,41 @@
+{
+  "status": "INERT_RECOVERY_EVIDENCE_INVENTORY_NOT_RECONCILIATION",
+  "observed_utc": "2026-11-23T20:20:27.981725+00:00",
+  "attempt_id": "24f24a5d-27a1-49ff-99c6-eedcdaf0a498",
+  "refs": [
+    {
+      "path": "evidence/attempts/overhead/Q9-sf10-m1769-n1-on/24f24a5d-27a1-49ff-99c6-eedcdaf0a498/request.json",
+      "bytes": 160950,
+      "sha256": "69298074f82650a40f46578123091c25362364cfeb9dfe183a7cd2e322d8433c"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-observation-preserved-v1.json",
+      "bytes": 897721,
+      "sha256": "e0b953039b8302b45e5e2faafdad20da93cea10f549e16a6f2a21068feca8de9"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-observation-readback-v1.json",
+      "bytes": 732,
+      "sha256": "4004d9c1a6897e0bd6e66b4921fd7f50feff0f358ec71c34e47d67d9e8023293"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-platform-readonly-v1.json",
+      "bytes": 1075,
+      "sha256": "36144bb7e55ea6bf5e4ce875a8893c9dc29ed9672e0975c28ccce5b636dbbc98"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q9-24f24a5d-readonly-admission-check-v1.json",
+      "bytes": 2060,
+      "sha256": "ecea6538d6ad63d27913b7a37aa8c1ca1cc4a78eebaaa91c4d9133f0b07bdaf8"
+    }
+  ],
+  "required_before_recovery": [
+    "Original controller terminal state verified",
+    "Current source and gate identities unchanged from passing admission check",
+    "Original response/timing absent and exact attempt still unresolved",
+    "Existing FINAL_WORKER_ARTIFACT reconciliation; no reinvoke, refund or timing promotion"
+  ],
+  "campaign_state_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

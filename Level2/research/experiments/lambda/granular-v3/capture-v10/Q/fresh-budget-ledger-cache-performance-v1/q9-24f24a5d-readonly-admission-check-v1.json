@@ -1,0 +1,31 @@
+{
+  "status": "READONLY_CURRENT_ADMISSION_CHECKS_PASSED_NOT_RECOVERY_DISPATCH",
+  "observed_utc": "2026-11-23T20:20:07.479631+00:00",
+  "attempt_id": "24f24a5d-27a1-49ff-99c6-eedcdaf0a498",
+  "gates": {
+    "verify-local": "b31c1b820db7173230ddb4c05db4b61ce393108c47db67b1a9feff9b2eb9689d",
+    "freeze-source": "6395ea502f561c9b70c3bd18923b50dafe716cea54735c9fc6e45652003dda12",
+    "build": "b4c667a6f6a4ceb01e0ce8dde1903ff7d3515a627fcb2081455feaeaf9630e7e",
+    "platform-readiness": "73bee200adb8ad843535826197493c9a73f550c2c218fdade7040933d10dc17c",
+    "platform-calibration": "73d0e2bdcff23a065ba0985b396bedf48567a01d4bacd1962ccce5d466114887",
+    "platform-faults": "cb973745fb1a84a752972ca76ff2cfe90c7db79e149d509f10d42d7811234778",
+    "readiness": "87d58f4b7d22bed98311fcad9040225ae81faf64a8a243068c806a7105622115",
+    "faults": "8ac7edd9cba47d4120cb363785145cd067026e59b68d9cfaa8e48afbfa7f7f84",
+    "stress": "167525f815369df2d497e4238da1ac75dc235e4537cd7685cccaf89c8ab1111d",
+    "calibration": "d3fab2d969dbba83fcb590d4ee78e2bf757e8315c3133ab2acb00e1f70f098b7",
+    "forecast": "944d957894c5f436cb234da2eab2c085c0cad287035c09d632f31d1bfcfc27f4",
+    "input-heads": "67a87f1ad0c65d59b0104c590601947ce1415949f9e8641f4d96b1c6ca99ba1f",
+    "inputs": "e05e7712d28188fac9c9495ead85d162f87cf3f1df11c335ca6e1dd895a863f3",
+    "operator-mapping": "b5cefeaae36dea6cb189aeec8ea28ccb27b0da00dc9c93098536a8182aaf9b8a",
+    "deploy": "e7257ec84565b6d9efa47daa88bb82387a90e1ec12718eb91b97f6116893dec7"
+  },
+  "active_identities": {
+    "freeze": "542f6b2fda0b519d33a5e92a260d6dbc319b1236c6a51fd9e20d23caf8b3cb73",
+    "build": "b2562f775e66099026bbe204f63b1882682d3a423b8bea059b6886b316fdc50c",
+    "deployment": "e7257ec84565b6d9efa47daa88bb82387a90e1ec12718eb91b97f6116893dec7"
+  },
+  "required_before_recovery": "Verify original action is terminal, request still unresolved, and all source/gate identities remain unchanged; execute ordinary supported reconciliation only.",
+  "query_invoked": false,
+  "gate_written": false,
+  "reserve_accessed": false
+}
