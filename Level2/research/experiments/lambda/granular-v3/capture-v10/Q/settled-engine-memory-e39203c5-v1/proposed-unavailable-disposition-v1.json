@@ -1,0 +1,56 @@
+{
+  "status": "PROPOSED_NOT_OWNER_APPROVED_NOT_INSTALLED",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "recorded_utc": "2026-11-23T14:36:30.291964+00:00",
+  "block": "overhead",
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "proposed_disposition": "REVIEWED_CAPTURE_UNAVAILABLE",
+  "charged_attempts_preserved": 3,
+  "cell_cap_unchanged": 8,
+  "unused_slots_left_unused": 5,
+  "retained_measurements": 0,
+  "expected_failure_ids": [
+    "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+    "ae34f567-4887-49f7-acce-64c2c620dce4",
+    "e39203c5-7d05-4b77-94f1-0f22e2b35446"
+  ],
+  "observed_failures": "Two identical explicit DataFusion engine-memory-pool reservation failures with complete capture, plus one separately preserved extension crash whose cause remains unresolved.",
+  "scientific_limitation": "One additional missing matched on/off comparison, for Q18/SF10/1769MB/N1; existing N2 missing comparison remains disclosed. No overhead ratio claimed for this configuration.",
+  "companion_on_cell": "Q18-sf10-m1769-n1-on",
+  "companion_on_charges_and_cap_unchanged": 8,
+  "companion_on_disposition_changed": false,
+  "shared_overhead_ceiling_unchanged": 2291,
+  "global_ceiling_unchanged": 15584,
+  "other_cells_and_limits_unchanged": true,
+  "all_prior_charges_preserved": true,
+  "excluded_attempts_promoted": false,
+  "lambda_oom_inferred_from_pool_failure": false,
+  "physical_infeasibility_inferred": false,
+  "original_extension_crash_reclassified": false,
+  "automatic_future_exceptions": false,
+  "implementation_and_normal_qualification_required": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "evidence_refs": [
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/local-preservation-v1.json",
+      "sha256": "1f8c0bfd82ed4046ecf92766c3d321463ddc6d3f566acd6debe25b5e09e5f36f"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/related-cell-accounting-v1.json",
+      "sha256": "e70993fd8b6bdcf2d2a72a6bbc988186f8fa818c09fc2bf3451d2bd450172be7"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/two-pool-failures-comparison-v1.json",
+      "sha256": "75312082579b29e16e2dc89e0a3a15147edfa6e3ccf9cb8ce7ce6589bd1ed14f"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/remote-artifact-verification-v1.json",
+      "sha256": "00af0c0c79535da0aea0bfa0c05fe4fdc13741073fa7d925d1cc71aeb506a819"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/controller-terminal-v1.log",
+      "sha256": "144b348043530584a2ee02071affb942a255737a7bb62268b824b50614bc9ddf"
+    }
+  ]
+}

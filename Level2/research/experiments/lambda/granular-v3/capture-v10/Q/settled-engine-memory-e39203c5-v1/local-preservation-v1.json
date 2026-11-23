@@ -1,0 +1,95 @@
+{
+  "status": "EXPLICIT_ENGINE_POOL_EXHAUSTION_PRESERVED_REVIEW_PENDING",
+  "observed_utc": "2026-11-23T14:32:17.646999+00:00",
+  "attempt_id": "e39203c5-7d05-4b77-94f1-0f22e2b35446",
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "cohort": "excluded",
+  "ledger_bytes": 862721955,
+  "ledger_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "failure": {
+    "category": "ENGINE_MEMORY_EXHAUSTED",
+    "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+  },
+  "qualification": {
+    "query_correct": false,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": []
+  },
+  "evidence_refs": [
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/dispatch-original.json",
+      "sha256": "80cc77d9ad5bf5ff898de8c606b42f1091721bf18c78da589c86715750f57769",
+      "bytes": 798,
+      "ledger_begin_offset": 862353032,
+      "ledger_end_offset": 862353830
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/outcome-original.json",
+      "sha256": "4fd0f96d4846fe32ceb5b3ea44fb0aa60db5fe76abe9257c0863670914cc5781",
+      "bytes": 368125,
+      "ledger_begin_offset": 862353830,
+      "ledger_end_offset": 862721955
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-request.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/request.json",
+      "bytes": 131962,
+      "sha256": "ecf5505d993660d03ad2964aaf72e0cc330435a9bdc1aeda73b329b47bf9743a"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-invoke-response.bin",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/invoke-response.bin",
+      "bytes": 21531,
+      "sha256": "078b3f597d78b5bb4bacaafa4d8c3569abfc04e2c785cebc5560cf6c65d06595"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-invoke-metadata.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/invoke-metadata.json",
+      "bytes": 3138,
+      "sha256": "df09ecd72c438e14199ab233fd366c87a3c72dd059931443212f85fb2eb7f240"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-invoke-controller-timing.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/invoke-controller-timing.json",
+      "bytes": 337,
+      "sha256": "31b17dabde5920dbf58aaf45fc3a82338dec50abed25e56141832bf5871f00f5"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-artifact-index.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/artifact-index.json",
+      "bytes": 22407,
+      "sha256": "12955b93c389d6ae8db665ce5f944f97e5ea75af84f51c8ab61d2a4fc86648f1"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-platform-tail.log",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/platform-tail.log",
+      "bytes": 916,
+      "sha256": "8b57056a90739bc4efc2813206d27eaff4b90cacb338350a0c966d871112e682"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-trace-audit.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/trace-audit.json",
+      "bytes": 716,
+      "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/preserved-collector-s3-audit.json",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/collector-s3-audit.json",
+      "bytes": 619,
+      "sha256": "10f5b72136bfcb9a82917151484b2efe3bfe37a9e66b666afa94ca493ed7905c"
+    }
+  ],
+  "charges_refunded": false,
+  "trace_or_timing_promoted": false,
+  "lambda_oom_inferred": false,
+  "physical_infeasibility_inferred": false,
+  "automatic_future_exception": false,
+  "query_invoked_by_preservation": false,
+  "reserve_accessed": false
+}

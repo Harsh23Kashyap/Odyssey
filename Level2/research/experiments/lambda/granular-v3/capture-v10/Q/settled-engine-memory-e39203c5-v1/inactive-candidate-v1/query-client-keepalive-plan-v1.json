@@ -1,0 +1,18 @@
+{
+  "status": "INACTIVE_TRANSPORT_CANDIDATE_NOT_INSTALLED",
+  "basis": "Known long-idle auditor transport weakness also applies to the existing main synchronous Lambda client, which currently has no custom keepalive. No claim that it caused the new engine-pool failure.",
+  "change": "Reuse existing guarded client-scoped TCP keepalive on the unused main Lambda client before any Lambda request; idle30s/interval10s/count5.",
+  "unchanged": [
+    "Lambda total_max_attempts1",
+    "controller connect/read timeout values",
+    "worker binary and telemetry layer",
+    "S3 client policy",
+    "account/principal checks",
+    "scientific settings and attempt ceilings"
+  ],
+  "active_controller_sha256": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4",
+  "planned_controller_sha256_before_other_pending_changes": "f6067f9a88a811e68159ec7f1d4a293cce8bd4be9120997735fe697108014d79",
+  "qualification_required_before_activation": true,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

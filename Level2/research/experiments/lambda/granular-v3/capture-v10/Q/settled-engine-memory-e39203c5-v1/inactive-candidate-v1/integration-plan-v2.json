@@ -1,0 +1,18 @@
+{
+  "status": "INACTIVE_CANDIDATE_NOT_INSTALLED_NOT_OWNER_APPROVED",
+  "candidate_module_sha256": "26dad4b4077a5ee3be35887533db4521681c14d2152bbdc2ae10af9db573956d",
+  "owner_approval_placeholder_unfilled": true,
+  "planned_integration": [
+    "Add exact new N1 off disposition to existing approved_unavailable wrapper only after owner approval",
+    "Skip the N1 subsequent-failure policy only when this exact validated unavailable disposition is active",
+    "Extend exact state-count and overhead missing-comparison approval maps for this named cell only",
+    "Retain all three raw charged excluded outcomes and preserve original extension-crash uncertainty",
+    "Implement separate Q6 cap12to16 amendment only after its owner approval",
+    "Qualify final source and renew affected gates before any deploy/dispatch"
+  ],
+  "active_source_changed": false,
+  "limits_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "required_integration_budget_binding": "Pass effective allocations produced by the existing validated allocation policy; never caller-invented constants. Check retained target3, predecessor approval/proposal hashes and immutable 12-charge prefix. Exact activation must verify current accounting before any new attempt. No integration installed."
+}

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-23T15:12:30.309241+00:00",
+  "scope": "inactive candidates only, not production integration or campaign admission",
+  "results": [
+    {
+      "test": "test_candidate_unavailable.py",
+      "exit_code": 0,
+      "log": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-engine-memory-e39203c5-v1/inactive-candidate-v1/test_candidate_unavailable.py.verified-v2.log",
+      "sha256": "6a62de0135cf7537883748c443948c2d3d8f06472d5c01f4507bb3aa7fa4fb3c"
+    },
+    {
+      "test": "test_candidate_q6_cap16.py",
+      "exit_code": 0,
+      "log": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-engine-memory-e39203c5-v1/inactive-candidate-v1/test_candidate_q6_cap16.py.verified-v2.log",
+      "sha256": "1665844a67b6962a9597fccbac94d614ccca016705fd237209820b241f626580"
+    },
+    {
+      "test": "test_query_client_keepalive.py",
+      "exit_code": 0,
+      "log": "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-engine-memory-e39203c5-v1/inactive-candidate-v1/test_query_client_keepalive.py.verified-v2.log",
+      "sha256": "1bc30c3ac7d581516692715a9d5edc3c3c35d158ed2234f8643826b6fd862f26"
+    }
+  ]
+}

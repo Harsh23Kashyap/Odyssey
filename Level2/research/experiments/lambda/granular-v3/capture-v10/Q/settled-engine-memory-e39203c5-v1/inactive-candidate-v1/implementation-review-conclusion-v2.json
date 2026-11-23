@@ -1,0 +1,42 @@
+{
+  "status": "INACTIVE_CANDIDATE_FUNCTIONS_REVIEWED_NOT_INTEGRATED",
+  "reviewed_at": "2026-11-23T15:14:18.832256+00:00",
+  "candidate_verdict": "Both reviewers PASS both candidate functions",
+  "integration_verdict": "NOT_IMPLEMENTED_NOT_QUALIFIED; Terra BLOCK for missing executable integration, Sol PASS contract only. Neither establishes production admission.",
+  "remaining_requirements": [
+    "Actual exact owner decisions; no inferred approval",
+    "Executable allocation-policy dataflow and exact stopped-state activation",
+    "Normal accounting cap16 and retained3 enforcement demonstrated in integration",
+    "Named N1 unavailable integration and missing-comparison disclosure",
+    "Full source qualification and affected gate renewal before deployment or dispatch"
+  ],
+  "files": [
+    {
+      "path": "q18_n1_unavailable.py",
+      "sha256": "26dad4b4077a5ee3be35887533db4521681c14d2152bbdc2ae10af9db573956d"
+    },
+    {
+      "path": "q6_cap16_extension.py",
+      "sha256": "bd51a7ee5bdb81b00c7c6a5cd89e110e84f027751ce93da3acc7d06ca0640859"
+    },
+    {
+      "path": "test_candidate_unavailable.py",
+      "sha256": "3378fe7661c312e49896b43a7f4782907a353091bc7c0a96c674a20f76243fb2"
+    },
+    {
+      "path": "test_candidate_q6_cap16.py",
+      "sha256": "25bc310d19e8cbb1d88f05ba5addb625661b2638ce09d1521eccec1381bdeaac"
+    },
+    {
+      "path": "implementation-review-v2.json",
+      "sha256": "73b0a35e21c4035a58f4ff4b5be7ca50aa39108d49189982ff6622ea865d5efa"
+    },
+    {
+      "path": "focused-verification-v2.json",
+      "sha256": "7b6ba3aaabc7422cc157ccb8b6c1110a39799274ac958491465792ad53344412"
+    }
+  ],
+  "active_source_changed": false,
+  "limits_changed": false,
+  "reserve_accessed": false
+}

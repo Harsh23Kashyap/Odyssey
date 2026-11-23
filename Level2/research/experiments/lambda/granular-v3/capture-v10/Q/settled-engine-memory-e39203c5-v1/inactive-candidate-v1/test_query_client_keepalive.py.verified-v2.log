@@ -1,0 +1,8 @@
+test_unused_real_sdk_client_gets_keepalive_and_single_attempt (__main__.QueryClientTests.test_unused_real_sdk_client_gets_keepalive_and_single_attempt) ... ok
+test_used_sdk_client_cannot_be_reconfigured (__main__.QueryClientTests.test_used_sdk_client_cannot_be_reconfigured) ... ok
+test_wrong_account_stops_before_lambda_client (__main__.QueryClientTests.test_wrong_account_stops_before_lambda_client) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.099s
+
+OK

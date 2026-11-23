@@ -1,0 +1,15 @@
+--- python/controller.py
++++ python/controller.py
+@@ -532,8 +532,10 @@
+     identity = session.client('sts').get_caller_identity()
+     if identity['Account'] != aws['account']:
+         raise ValueError('AWS_ACCOUNT_MISMATCH')
+-    invoke = session.client('lambda', config=Config(connect_timeout=controls['controller_connect_timeout_seconds'],
+-        read_timeout=controls['controller_read_timeout_seconds'], retries={'total_max_attempts': 1}))
++    from auditor_transport import configure_auditor_keepalive
++    invoke = configure_auditor_keepalive(session.client('lambda', config=Config(
++        connect_timeout=controls['controller_connect_timeout_seconds'],
++        read_timeout=controls['controller_read_timeout_seconds'], retries={'total_max_attempts': 1})))
+     # This host cannot resolve the bucket-specific virtual-host DNS name. The
+     # regional path-style endpoint is verified reachable, so use it consistently
+     # for archive registration, rehydration, and input checks from this controller.

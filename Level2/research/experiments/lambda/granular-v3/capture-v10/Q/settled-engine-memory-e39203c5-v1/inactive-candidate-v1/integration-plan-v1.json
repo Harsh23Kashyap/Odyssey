@@ -1,0 +1,17 @@
+{
+  "status": "INACTIVE_CANDIDATE_NOT_INSTALLED_NOT_OWNER_APPROVED",
+  "candidate_module_sha256": "860a4ff9e30918f5ecb1880e73b019e543cd40995cbc9b8dfc1b3f9d77f145e5",
+  "owner_approval_placeholder_unfilled": true,
+  "planned_integration": [
+    "Add exact new N1 off disposition to existing approved_unavailable wrapper only after owner approval",
+    "Skip the N1 subsequent-failure policy only when this exact validated unavailable disposition is active",
+    "Extend exact state-count and overhead missing-comparison approval maps for this named cell only",
+    "Retain all three raw charged excluded outcomes and preserve original extension-crash uncertainty",
+    "Implement separate Q6 cap12to16 amendment only after its owner approval",
+    "Qualify final source and renew affected gates before any deploy/dispatch"
+  ],
+  "active_source_changed": false,
+  "limits_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

@@ -1,0 +1,18 @@
+{
+  "status": "INACTIVE_CANDIDATE_REVIEW_BLOCKED_NO_DISPATCH",
+  "checked_at_utc": "2026-11-23T15:13:30.568830+00:00",
+  "latest_attempt": "e39203c5-7d05-4b77-94f1-0f22e2b35446",
+  "latest_attempt_state": "EXCLUDED_CHARGED_ENGINE_MEMORY_EXHAUSTED",
+  "query_controller_live": false,
+  "owner_decisions_pending": [
+    "Q18-sf10-m1769-n1-off exact unavailable disposition",
+    "Q6-sf10-m3072-n2-off cap 12 to 16"
+  ],
+  "candidate_review": "Corrected inactive candidates passed20 focused offline tests; independent v2 review running, not approved integration",
+  "implementation_followup": "Bind effective allocations from validated policy; do not invent an overhead ceiling config key. Bind original cap12 approval and proposal hashes, active retained target3 and stopped accounting snapshot. Re-review combined integration before qualification.",
+  "overall_estimate": "Approximately 35 percent done, 65 percent remaining, coarse documented milestone estimate",
+  "calendar_eta": "Estimate pending qualification",
+  "reserve_inspected": false,
+  "limits_changed": false,
+  "incident_archive_sha256": "a4ee78bf771487709ac6ef9d5d1d94c99f89de3bcb93457fc81dc63269e67da6"
+}

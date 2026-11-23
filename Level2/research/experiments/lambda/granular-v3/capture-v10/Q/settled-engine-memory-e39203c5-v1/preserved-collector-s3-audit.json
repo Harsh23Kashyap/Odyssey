@@ -1,0 +1,16 @@
+{
+  "artifact": {
+    "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/e39203c5-7d05-4b77-94f1-0f22e2b35446/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bytes": 0,
+  "complete": true,
+  "errors": [],
+  "head_attempts": 0,
+  "put_attempts": 0,
+  "records": 0,
+  "required": true,
+  "schema_version": 1,
+  "scope": "Independent mirrored-byte, logical chunk and SDK attempt audit. SDK attempts overlap collector work; no unavailable DNS/TLS/backoff time is invented.",
+  "status": "VERIFIED"
+}

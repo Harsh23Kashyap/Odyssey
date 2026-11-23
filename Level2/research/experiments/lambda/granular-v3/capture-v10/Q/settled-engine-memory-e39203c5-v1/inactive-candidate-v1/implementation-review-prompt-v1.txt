@@ -1,0 +1,233 @@
+Read-only independent implementation review; no tools. FINAL verdict max600words: PASS or concrete blocking bugs. These are INACTIVE candidates outside the production source graph; actual owner approval is pending. PENDING_EXACT_OWNER_APPROVAL placeholders must not be filled or treated as approvals. Integration and full qualification will occur only after owner decisions. Review three pieces: (1) exact named N1 off unavailable disposition preserving3 excluded charges/cap8/5unused/no OOM inference/no automaticfutureexceptions, (2) separate Q6 cap12to16 max4 preservingall12charges/global15584/overhead2291 and othercells, (3) same existing client-local guarded keepalive applied to main unused synchronous Lambda client; no retry/timeout/S3/native change. Test approvals are synthetic and only in temporary roots; actual caps stay8/12. Intended integration: call unavailable function only through normal approved-unavailable wrapper, add exact N1 expectedcount3/approvalhash to state/coverage maps, skip N1 later-failure policy only when this exact validated unavailable control is active. Q6 function chains after existing approvedcap12 predecessor. All normal source/build/admission/budget gates remain mandatory beforedispatch. Validate failclosed owner requirement, immutable row/accounting validation, no scope widening, no automatic cap increments, transport settings singleattempt. Do not request redundant checks already enforced by compile-time exact evidencehashes unless there is a bypass. No request to authorize scientific coverage or cap changes.
+
+FILE q18_n1_unavailable.py
+"""One exact owner-approved unavailable control; no samples or future exception."""
+import hashlib
+import json
+from pathlib import Path
+from q18_crash_recovery import checked_path, checked_ledger_prefix, require
+
+CELL='Q18-sf10-m1769-n1-off'
+STATUS='REVIEWED_CAPTURE_UNAVAILABLE'
+BASE='Q/settled-engine-memory-e39203c5-v1/'
+APPROVAL_SHA='PENDING_EXACT_OWNER_APPROVAL'
+PROPOSAL_SHA='2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c'
+ASSESSMENT_SHA='2648429f381d3136165ebf0706103c46096110063493ce6c11eff765f047a1e9'
+
+def approved_n1_off_unavailable(root,config,block,records):
+    if block!='overhead' or config.get('campaign_id')!='lambda-granular-v3-capture-r10':
+        return {}
+    root=Path(root).resolve()
+    approval_path=root/(BASE+'owner-unavailable-approval.json')
+    if not approval_path.exists() and not approval_path.is_symlink():
+        return {}
+    approval=json.loads(checked_path(root,{'path':BASE+'owner-unavailable-approval.json','sha256':APPROVAL_SHA}).read_bytes())
+    expected={'status':'EXPLICIT_OWNER_APPROVAL','campaign_id':'lambda-granular-v3-capture-r10','block':'overhead','cell_id':CELL,'disposition':STATUS,'proposal_sha256':PROPOSAL_SHA,'charged_attempts':3,'cell_cap':8,'unused_slots_left_unused':5,'overhead_ceiling':2291,'global_ceiling':15584,'automatic_future_exceptions':False,'charges_refunded':False,'excluded_attempts_promoted':False,'physical_infeasibility_inferred':False,'lambda_oom_inferred_from_pool_failure':False,'original_extension_crash_reclassified':False,'missing_control_comparison_disclosed':True}
+    require(all(type(approval.get(k)) is type(v) and approval[k]==v for k,v in expected.items()),'N1 unavailable owner scope changed')
+    control=config['blocks']['overhead']
+    require(type(config.get('attempt_ceiling')) is int and config['attempt_ceiling']==15584 and control.get('approved_cell_caps',{}).get(CELL,control['cap'])==8,'N1 unavailable configured cap changed')
+    proposal=json.loads(checked_path(root,{'path':BASE+'proposed-unavailable-disposition-v1.json','sha256':PROPOSAL_SHA}).read_bytes())
+    require(proposal['cell_id']==CELL and proposal['charged_attempts_preserved']==3 and proposal['cell_cap_unchanged']==8 and proposal['automatic_future_exceptions'] is False,'N1 unavailable proposal scope changed')
+    assessment=json.loads(checked_path(root,{'path':BASE+'assessment-and-preservation-v1.json','sha256':ASSESSMENT_SHA}).read_bytes())
+    docs={k:json.loads(checked_path(root,ref).read_bytes()) for k,ref in assessment['evidence'].items()}
+    require(docs['remote-artifact-verification-v1.json']['status']=='DECLARED_CAPTURE_ARTIFACTS_REVERIFIED' and len(docs['remote-artifact-verification-v1.json']['artifacts'])==13,'N1 capture preservation incomplete')
+    archive=json.loads(checked_path(root,assessment['ledger_archive_ref']).read_bytes())
+    proof=json.loads(checked_path(root,assessment['ledger_suffix_proof_ref']).read_bytes())
+    require(archive['status']=='IMMUTABLE_LEDGER_SUFFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED' and proof['closed_full_prefix_sha256']==assessment['ledger_source']['sha256'] and proof['end_offset']==assessment['ledger_source']['bytes'],'N1 ledger preservation incomplete')
+    ledger=checked_ledger_prefix(root,assessment['ledger_source']);actual=[];selected=[]
+    with ledger.open('rb') as stream:
+        for raw in stream:
+            if CELL.encode() not in raw:continue
+            row=json.loads(raw)
+            if row.get('cell_id')==CELL:
+                actual.append({'record_type':row['record_type'],'attempt_id':row['attempt_id'],'raw_row_sha256':hashlib.sha256(raw).hexdigest()});selected.append(row)
+    require(actual==assessment['settled_rows'] and [r for r in records if r.get('cell_id')==CELL]==selected,'N1 unavailable exact rows changed')
+    outcomes=[r for r in selected if r['record_type']=='OUTCOME']
+    require(len(selected)==6 and len(outcomes)==3 and [r['attempt_id'] for r in outcomes]==proposal['expected_failure_ids'] and all(r.get('cohort')=='excluded' and r.get('qualification',{}).get('benchmark_eligible') is False for r in outcomes),'N1 unavailable cannot promote or add attempts')
+    require([r['observation']['failure']['category'] for r in outcomes]==['ENGINE_MEMORY_EXHAUSTED','TELEMETRY_EXTENSION_FAILURE','ENGINE_MEMORY_EXHAUSTED'],'N1 unavailable failure classification changed')
+    return {CELL:{'status':STATUS,'approval_sha256':APPROVAL_SHA,'proposal_sha256':PROPOSAL_SHA,'charged_attempts':3,'cell_cap':8,'missing_control_comparison':True,'physical_infeasibility_claim':False,'lambda_oom_inferred_from_pool_failure':False,'attempt_ids':[r['attempt_id'] for r in outcomes]}}
+
+FILE q6_cap16_extension.py
+"""Inactive exact Q6 second cap amendment; never increments a future cap."""
+import json
+from pathlib import Path
+from q18_crash_recovery import checked_path,checked_ledger_prefix,require
+CELL='Q6-sf10-m3072-n2-off'
+BASE='Q/settled-engine-memory-e39203c5-v1/'
+APPROVAL_SHA='PENDING_EXACT_OWNER_APPROVAL'
+PROPOSAL_PATH='Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v2/proposal-v1.json'
+PROPOSAL_SHA='46c2eb8cea9832ed72faad5f7062ae4e02883f4272a51c98455483f4154199c8'
+SNAPSHOT_SHA='e70993fd8b6bdcf2d2a72a6bbc988186f8fa818c09fc2bf3451d2bd450172be7'
+def apply_q6_cap16(root,config,caps):
+    result=dict(caps)
+    if config.get('campaign_id')!='lambda-granular-v3-capture-r10':return result
+    root=Path(root).resolve();path=root/(BASE+'owner-q6-cap16-approval.json')
+    if not path.exists() and not path.is_symlink():return result
+    approval=json.loads(checked_path(root,{'path':BASE+'owner-q6-cap16-approval.json','sha256':APPROVAL_SHA}).read_bytes())
+    expected={'status':'EXPLICIT_OWNER_APPROVAL','campaign_id':'lambda-granular-v3-capture-r10','block':'overhead','cell_id':CELL,'proposal_sha256':PROPOSAL_SHA,'previous_cap':12,'cell_cap':16,'maximum_additional_attempts':4,'prior_charges_preserved':12,'retained_target':3,'retained_before_amendment':2,'shared_overhead_ceiling':2291,'global_ceiling':15584,'all_prior_charges_preserved':True,'excluded_recovery_remains_excluded':True,'unused_slots_stay_unused':True,'stop_when_retained_complete':True,'automatic_future_extensions':False,'other_limits_changed_by_this_amendment':False}
+    require(all(type(approval.get(k)) is type(v) and approval[k]==v for k,v in expected.items()),'Q6 cap16 owner scope changed')
+    require(type(config.get('attempt_ceiling')) is int and config['attempt_ceiling']==15584 and type(result.get(CELL)) is int and result[CELL]==12,'Q6 cap16 requires approved cap12 predecessor and unchanged global ceiling')
+    proposal=json.loads(checked_path(root,{'path':PROPOSAL_PATH,'sha256':PROPOSAL_SHA}).read_bytes())
+    require(proposal['cell_id']==CELL and proposal['current_cap']==12 and proposal['proposed_cap']==16 and proposal['maximum_additional_attempts']==4 and proposal['charged_current']==12 and proposal['retained_current']==2,'Q6 cap16 proposal changed')
+    snapshot=json.loads(checked_path(root,{'path':BASE+'related-cell-accounting-v1.json','sha256':SNAPSHOT_SHA}).read_bytes())[CELL]
+    require(snapshot['dispatches']==snapshot['outcomes']==12 and snapshot['cohorts']=={'conditioning':9,'excluded':1,'retained':2},'Q6 cap16 original charges or cohorts changed')
+    checked_ledger_prefix(root,{'path':'evidence/raw/overhead.jsonl','bytes':862721955,'sha256':'f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295'})
+    result[CELL]=16
+    return result
+
+FILE candidate_session_clients.py
+def session_clients(config):
+    import boto3
+    from botocore.config import Config
+    aws = config['aws']
+    controls = config['controls']
+    session = boto3.Session(profile_name=aws['profile'], region_name=aws['region'])
+    identity = session.client('sts').get_caller_identity()
+    if identity['Account'] != aws['account']:
+        raise ValueError('AWS_ACCOUNT_MISMATCH')
+    from auditor_transport import configure_auditor_keepalive
+    invoke = configure_auditor_keepalive(session.client('lambda', config=Config(connect_timeout=controls['controller_connect_timeout_seconds'], read_timeout=controls['controller_read_timeout_seconds'], retries={'total_max_attempts': 1})))
+    s3 = session.client('s3', config=Config(retries={'total_max_attempts': controls['s3_max_attempts'], 'mode': 'standard'}, s3={'addressing_style': 'path'}))
+    return (session, invoke, s3, identity)
+
+FILE test_candidate_unavailable.py
+"""Synthetic-owner tests in temporary roots; never installs an owner decision."""
+from pathlib import Path
+import unittest,tempfile,importlib.util,json,hashlib,shutil,os,copy,sys
+from unittest.mock import patch
+CAP=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(CAP/'python'))
+spec=importlib.util.spec_from_file_location('inactive_n1_unavailable_candidate',Path(__file__).with_name('q18_n1_unavailable.py'));module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+class CandidateTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name).resolve()
+  index=json.loads((CAP/module.BASE/'assessment-and-preservation-v1.json').read_bytes());paths={module.BASE+'assessment-and-preservation-v1.json',module.BASE+'proposed-unavailable-disposition-v1.json'}
+  paths.update(r['path'] for r in index['evidence'].values());paths.update([index['ledger_archive_ref']['path'],index['ledger_suffix_proof_ref']['path']])
+  for rel in paths:
+   target=self.root/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(CAP/rel,target)
+  ledger=self.root/'evidence/raw/overhead.jsonl';ledger.parent.mkdir(parents=True);os.link(CAP/'evidence/raw/overhead.jsonl',ledger)
+  # The ledger hardlink is read-only by convention; tests mutate caller copies only.
+  self.records=[]
+  with ledger.open('rb') as stream:
+   for raw in stream:
+    if module.CELL.encode() in raw:
+     row=json.loads(raw)
+     if row.get('cell_id')==module.CELL:self.records.append(row)
+  self.config={'campaign_id':'lambda-granular-v3-capture-r10','attempt_ceiling':15584,'blocks':{'overhead':{'cap':8}}}
+ def approval(self,**changes):
+  d={'status':'EXPLICIT_OWNER_APPROVAL','campaign_id':'lambda-granular-v3-capture-r10','block':'overhead','cell_id':module.CELL,'disposition':module.STATUS,'proposal_sha256':module.PROPOSAL_SHA,'charged_attempts':3,'cell_cap':8,'unused_slots_left_unused':5,'overhead_ceiling':2291,'global_ceiling':15584,'automatic_future_exceptions':False,'charges_refunded':False,'excluded_attempts_promoted':False,'physical_infeasibility_inferred':False,'lambda_oom_inferred_from_pool_failure':False,'original_extension_crash_reclassified':False,'missing_control_comparison_disclosed':True,'test_fixture_only':True}
+  d.update(changes);p=self.root/module.BASE/'owner-unavailable-approval.json';p.write_text(json.dumps(d));return hashlib.sha256(p.read_bytes()).hexdigest()
+ def call(self):return module.approved_n1_off_unavailable(self.root,self.config,'overhead',self.records)
+ def test_no_owner_record_cannot_grant_disposition(self):
+  self.assertEqual(self.call(),{})
+ def test_other_block_does_not_inspect_evidence(self):
+  with patch.object(module,'checked_path',side_effect=AssertionError('must not read')):
+   self.assertEqual(module.approved_n1_off_unavailable(self.root,self.config,'reserve',[]),{})
+ def test_exact_hypothetical_approval_preserves_charges_and_no_promotion(self):
+  before=copy.deepcopy(self.records)
+  with patch.object(module,'APPROVAL_SHA',self.approval()):result=self.call()
+  self.assertEqual(result[module.CELL]['charged_attempts'],3);self.assertEqual(result[module.CELL]['cell_cap'],8);self.assertFalse(result[module.CELL]['physical_infeasibility_claim']);self.assertEqual(before,self.records)
+ def test_changed_owner_flags_rejected(self):
+  with patch.object(module,'APPROVAL_SHA',self.approval(automatic_future_exceptions=True)):
+   with self.assertRaisesRegex(ValueError,'owner scope changed'):self.call()
+ def test_changed_cap_rejected(self):
+  self.config['blocks']['overhead']['cap']=9
+  with patch.object(module,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'configured cap changed'):self.call()
+ def test_changed_global_ceiling_rejected(self):
+  self.config['attempt_ceiling']=15585
+  with patch.object(module,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'configured cap changed'):self.call()
+ def test_new_caller_attempt_cannot_inherit_disposition(self):
+  self.records.append({'record_type':'DISPATCH','attempt_id':'synthetic-future','cell_id':module.CELL})
+  with patch.object(module,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'exact rows changed'):self.call()
+ def test_changed_preservation_document_rejected(self):
+  (self.root/module.BASE/'remote-artifact-verification-v1.json').write_text('{}')
+  with patch.object(module,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'evidence identity changed'):self.call()
+if __name__=='__main__':unittest.main(verbosity=2)
+
+FILE test_candidate_q6_cap16.py
+"""Exact cap amendment tests with synthetic approvals only in temporary roots."""
+from pathlib import Path
+import unittest,tempfile,importlib.util,json,hashlib,shutil,os,sys
+from unittest.mock import patch
+CAP=Path(__file__).resolve().parents[3];sys.path.insert(0,str(CAP/'python'))
+spec=importlib.util.spec_from_file_location('inactive_q6_cap16',Path(__file__).with_name('q6_cap16_extension.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+class CapTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name).resolve()
+  for rel in [m.PROPOSAL_PATH,m.BASE+'related-cell-accounting-v1.json']:
+   target=self.root/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(CAP/rel,target)
+  ledger=self.root/'evidence/raw/overhead.jsonl';ledger.parent.mkdir(parents=True);os.link(CAP/'evidence/raw/overhead.jsonl',ledger)
+  self.config={'campaign_id':'lambda-granular-v3-capture-r10','attempt_ceiling':15584};self.caps={m.CELL:12,'some-other-cell':16}
+ def approval(self,**changes):
+  d={'status':'EXPLICIT_OWNER_APPROVAL','campaign_id':'lambda-granular-v3-capture-r10','block':'overhead','cell_id':m.CELL,'proposal_sha256':m.PROPOSAL_SHA,'previous_cap':12,'cell_cap':16,'maximum_additional_attempts':4,'prior_charges_preserved':12,'retained_target':3,'retained_before_amendment':2,'shared_overhead_ceiling':2291,'global_ceiling':15584,'all_prior_charges_preserved':True,'excluded_recovery_remains_excluded':True,'unused_slots_stay_unused':True,'stop_when_retained_complete':True,'automatic_future_extensions':False,'other_limits_changed_by_this_amendment':False,'test_fixture_only':True}
+  d.update(changes);p=self.root/m.BASE/'owner-q6-cap16-approval.json';p.write_text(json.dumps(d));return hashlib.sha256(p.read_bytes()).hexdigest()
+ def call(self):return m.apply_q6_cap16(self.root,self.config,self.caps)
+ def test_no_owner_decision_keeps_cap12(self):self.assertEqual(self.call(),self.caps)
+ def test_hypothetical_exact_approval_changes_only_target_to16(self):
+  before=dict(self.caps)
+  with patch.object(m,'APPROVAL_SHA',self.approval()):result=self.call()
+  self.assertEqual(result,{m.CELL:16,'some-other-cell':16});self.assertEqual(self.caps,before)
+ def test_wrong_predecessor_cannot_add_four_again(self):
+  self.caps[m.CELL]=16
+  with patch.object(m,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'cap12 predecessor'):self.call()
+ def test_automatic_extension_or_refund_scope_rejected(self):
+  for fields in [{'automatic_future_extensions':True},{'all_prior_charges_preserved':False},{'cell_cap':20}]:
+   with self.subTest(fields=fields),patch.object(m,'APPROVAL_SHA',self.approval(**fields)):
+    with self.assertRaisesRegex(ValueError,'owner scope changed'):self.call()
+ def test_wrong_global_ceiling_rejected(self):
+  self.config['attempt_ceiling']=15585
+  with patch.object(m,'APPROVAL_SHA',self.approval()):
+   with self.assertRaisesRegex(ValueError,'unchanged global ceiling'):self.call()
+if __name__=='__main__':unittest.main(verbosity=2)
+
+FILE test_query_client_keepalive.py
+"""Offline SDK-client checks; never sends a request to Lambda or STS."""
+from pathlib import Path
+import unittest,sys,socket
+from unittest.mock import patch,Mock
+CAP=Path(__file__).resolve().parents[3];sys.path.insert(0,str(CAP/'python'))
+import boto3
+RealSession=boto3.Session
+namespace={};exec(compile(Path(__file__).with_name('candidate_session_clients.py').read_text(),'candidate_session_clients.py','exec'),namespace)
+class QueryClientTests(unittest.TestCase):
+ def setUp(self):
+  self.config={'aws':{'profile':'synthetic-test-only','region':'us-west-1','account':'000000000000'},'controls':{'controller_connect_timeout_seconds':7,'controller_read_timeout_seconds':900,'s3_max_attempts':3}}
+  self.calls=[];self.lambda_client=None;self.account='000000000000';self.used=False
+ def factory(self,**kwargs):
+  parent=self
+  class FakeSession:
+   def client(self,service,**options):
+    parent.calls.append((service,options))
+    if service=='sts':
+     stub=Mock();stub.get_caller_identity.return_value={'Account':parent.account};return stub
+    if service=='lambda':
+     client=RealSession(aws_access_key_id='test-only',aws_secret_access_key='test-only',region_name='us-west-1').client('lambda',endpoint_url='http://127.0.0.1:1',config=options['config'])
+     parent.lambda_client=client;parent.addCleanup(client.close)
+     if parent.used:client._endpoint.http_session._manager.connection_from_url('http://127.0.0.1:1')
+     return client
+    return Mock()
+  return FakeSession()
+ def call(self):
+  with patch('boto3.Session',side_effect=self.factory):return namespace['session_clients'](self.config)
+ def test_unused_real_sdk_client_gets_keepalive_and_single_attempt(self):
+  session,client,s3,identity=self.call();options=client._endpoint.http_session._socket_options
+  idle=getattr(socket,'TCP_KEEPIDLE',getattr(socket,'TCP_KEEPALIVE',None))
+  for setting in [(socket.SOL_SOCKET,socket.SO_KEEPALIVE,1),(socket.IPPROTO_TCP,idle,30),(socket.IPPROTO_TCP,socket.TCP_KEEPINTVL,10),(socket.IPPROTO_TCP,socket.TCP_KEEPCNT,5)]:self.assertIn(setting,options)
+  self.assertEqual(client.meta.config.retries['total_max_attempts'],1);self.assertEqual(client.meta.config.read_timeout,900);self.assertEqual(client.meta.config.connect_timeout,7)
+  self.assertEqual([x[0] for x in self.calls],['sts','lambda','s3'])
+  s3_config=self.calls[-1][1]['config'];self.assertEqual(s3_config.s3,{'addressing_style':'path'});self.assertEqual(s3_config.retries,{'total_max_attempts':3,'mode':'standard'})
+  self.assertFalse(client._endpoint.http_session._manager.pools)
+ def test_wrong_account_stops_before_lambda_client(self):
+  self.account='111111111111'
+  with self.assertRaisesRegex(ValueError,'AWS_ACCOUNT_MISMATCH'):self.call()
+  self.assertEqual([x[0] for x in self.calls],['sts'])
+ def test_used_sdk_client_cannot_be_reconfigured(self):
+  self.used=True
+  with self.assertRaisesRegex(RuntimeError,'UNUSED_SUPPORTED_CLIENT'):self.call()
+  self.assertEqual([x[0] for x in self.calls],['sts','lambda'])
+if __name__=='__main__':unittest.main(verbosity=2)

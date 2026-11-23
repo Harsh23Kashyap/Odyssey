@@ -634311,3 +634311,22 @@ Reverified the previously captured Q3/SF2/10,240 MB/N1 tracing-on cohort (two co
 Both diagnostics verify raw ledger record hashes and bound artifact references. They estimate incremental detailed-event capture cost relative to the same instrumented worker with tracing off; no total-overhead-versus-unmodified-worker, significance, cross-configuration aggregate, or full campaign qualification claim is made. Q3 historical cohort verification records current verifier-source identity separately from original capture-controller provenance, which is not reconstructed here. Analysis modules match their preserved pre-transition source hashes. No Lambda was invoked to produce these diagnostics. The scoped diagnostic bundle has a full S3 GET SHA256 match.
 
 At 14:27 UTC, normal controller action `da900951fa004e42bfa381775051ee50` recorded fresh attempt `e39203c5-7d05-4b77-94f1-0f22e2b35446` for Q18/SF10/1,769 MB/N1/tracing off. Its outcome was pending at observation. The original settled attempt was not retried, no charge was refunded and no limit changed. This establishes actual capture dispatch after startup, not successful recovery or campaign completion.
+
+
+### Recovery candidate review checkpoint — 2026-11-23
+
+The overhead controller is terminal after attempt `e39203c5-7d05-4b77-94f1-0f22e2b35446`, excluded and charged for an explicit DataFusion memory-pool reservation failure. This does not establish physical infeasibility or reclassify the earlier extension crash. Its raw ledger suffix and 13 original worker objects have been remotely verified. The compact stopped-state projection reports 291 complete overhead treatment groups; this is not full-project completion.
+
+Two exact owner decisions remain pending: the N1 tracing-off unavailable disposition and the Q6 cap12-to16 amendment. No approval is inferred from elapsed time. Independent implementation review found missing effective-budget binding and cap-predecessor provenance checks in inactive candidates. Neither candidate has been installed; no new Lambda dispatch or numeric limit change occurred. The effective overhead budget is supplied by validated allocation policy, rather than a new config field. Follow-up must bind that policy, the original cap12 approval, active retained target3, and preserved accounting before renewed review and source qualification.
+
+The documented coarse overall milestone estimate remains approximately35% complete and65% remaining. Calendar ETA remains pending qualification; auxiliary capture, discovery, fitting, confirmation, archive/replay/report and cleanup are still outstanding.
+
+
+### Inactive recovery hardening and incident preservation — 2026-11-23
+
+The corrected inactive candidates require an effective overhead allocation of2291, global15584, exact original Q6 cap12 approval/proposal hashes and retained target3. The integration contract requires effective allocations from the validated policy, not a caller-invented constant. Twenty focused offline tests passed (9 disposition,8 cap amendment,3 transport). Independent v2 review is still pending; production integration is untested and not installed. No owner decision has been manufactured or inferred.
+
+The stopped e39203c5 incident metadata bundle contains19 members and624640bytes; conditional content-addressed S3 preservation was followed by a full GET with SHA256 `a4ee78bf771487709ac6ef9d5d1d94c99f89de3bcb93457fc81dc63269e67da6` verified. This preserves the failure response, exact ledger pair, accounting/proposal and references to verified original worker objects. It does not close the entire campaign archive. No query invocation or reserve access occurred.
+
+
+Independent v2 review completed: both reviewers passed both inactive candidate functions. Sol approved the integration contract as a contract only; Terra correctly blocked any integration/admission claim because executable wiring, current accounting activation, full qualification and gate renewal are absent. No unresolved candidate-function defect was identified in this round. Conclusion: candidates reviewed, production integration not implemented or qualified. Owner decisions remain pending.

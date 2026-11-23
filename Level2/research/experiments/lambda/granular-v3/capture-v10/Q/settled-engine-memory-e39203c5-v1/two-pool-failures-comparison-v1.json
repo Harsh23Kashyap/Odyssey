@@ -1,0 +1,31 @@
+{
+  "status": "TWO_EXPLICIT_IDENTICAL_ENGINE_POOL_FAILURES_SAME_FROZEN_CELL",
+  "attempt_ids": [
+    "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+    "e39203c5-7d05-4b77-94f1-0f22e2b35446"
+  ],
+  "spec": {
+    "memory_mb": 1769,
+    "query": "Q18",
+    "scale_factor": 10,
+    "target_partitions": 1
+  },
+  "identities": {
+    "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "reference": "155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92",
+    "sql": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e",
+    "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+  },
+  "failure": {
+    "category": "ENGINE_MEMORY_EXHAUSTED",
+    "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+  },
+  "trace_enabled": false,
+  "lambda_oom_inferred": false,
+  "physical_infeasibility_inferred": false,
+  "earlier_extension_crash_reclassified": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

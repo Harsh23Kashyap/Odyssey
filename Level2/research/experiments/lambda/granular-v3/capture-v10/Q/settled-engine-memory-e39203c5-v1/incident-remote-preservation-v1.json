@@ -1,0 +1,107 @@
+{
+  "status": "INCIDENT_METADATA_BUNDLE_FULL_GET_SHA256_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-engine-memory-e39203c5-v1/a4ee78bf771487709ac6ef9d5d1d94c99f89de3bcb93457fc81dc63269e67da6/incident-v1.tar",
+  "bytes": 624640,
+  "sha256": "a4ee78bf771487709ac6ef9d5d1d94c99f89de3bcb93457fc81dc63269e67da6",
+  "members": [
+    {
+      "path": "dispatch-original.json",
+      "bytes": 798,
+      "sha256": "80cc77d9ad5bf5ff898de8c606b42f1091721bf18c78da589c86715750f57769"
+    },
+    {
+      "path": "outcome-original.json",
+      "bytes": 368125,
+      "sha256": "4fd0f96d4846fe32ceb5b3ea44fb0aa60db5fe76abe9257c0863670914cc5781"
+    },
+    {
+      "path": "preserved-request.json",
+      "bytes": 131962,
+      "sha256": "ecf5505d993660d03ad2964aaf72e0cc330435a9bdc1aeda73b329b47bf9743a"
+    },
+    {
+      "path": "preserved-invoke-response.bin",
+      "bytes": 21531,
+      "sha256": "078b3f597d78b5bb4bacaafa4d8c3569abfc04e2c785cebc5560cf6c65d06595"
+    },
+    {
+      "path": "preserved-invoke-metadata.json",
+      "bytes": 3138,
+      "sha256": "df09ecd72c438e14199ab233fd366c87a3c72dd059931443212f85fb2eb7f240"
+    },
+    {
+      "path": "preserved-invoke-controller-timing.json",
+      "bytes": 337,
+      "sha256": "31b17dabde5920dbf58aaf45fc3a82338dec50abed25e56141832bf5871f00f5"
+    },
+    {
+      "path": "preserved-artifact-index.json",
+      "bytes": 22407,
+      "sha256": "12955b93c389d6ae8db665ce5f944f97e5ea75af84f51c8ab61d2a4fc86648f1"
+    },
+    {
+      "path": "preserved-platform-tail.log",
+      "bytes": 916,
+      "sha256": "8b57056a90739bc4efc2813206d27eaff4b90cacb338350a0c966d871112e682"
+    },
+    {
+      "path": "preserved-trace-audit.json",
+      "bytes": 716,
+      "sha256": "e4476b61f116c0433be9785c950e5b764cea5697799bba6955d7a80b11ec04db"
+    },
+    {
+      "path": "preserved-collector-s3-audit.json",
+      "bytes": 619,
+      "sha256": "10f5b72136bfcb9a82917151484b2efe3bfe37a9e66b666afa94ca493ed7905c"
+    },
+    {
+      "path": "local-preservation-v1.json",
+      "bytes": 4401,
+      "sha256": "1f8c0bfd82ed4046ecf92766c3d321463ddc6d3f566acd6debe25b5e09e5f36f"
+    },
+    {
+      "path": "remote-artifact-verification-v1.json",
+      "bytes": 14793,
+      "sha256": "00af0c0c79535da0aea0bfa0c05fe4fdc13741073fa7d925d1cc71aeb506a819"
+    },
+    {
+      "path": "assessment-and-preservation-v1.json",
+      "bytes": 3380,
+      "sha256": "2648429f381d3136165ebf0706103c46096110063493ce6c11eff765f047a1e9"
+    },
+    {
+      "path": "two-pool-failures-comparison-v1.json",
+      "bytes": 1279,
+      "sha256": "75312082579b29e16e2dc89e0a3a15147edfa6e3ccf9cb8ce7ce6589bd1ed14f"
+    },
+    {
+      "path": "related-cell-accounting-v1.json",
+      "bytes": 4850,
+      "sha256": "e70993fd8b6bdcf2d2a72a6bbc988186f8fa818c09fc2bf3451d2bd450172be7"
+    },
+    {
+      "path": "proposed-unavailable-disposition-v1.json",
+      "bytes": 2550,
+      "sha256": "2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c"
+    },
+    {
+      "path": "disposition-independent-review-v1.json",
+      "bytes": 9093,
+      "sha256": "f351a0f6d54b07e887bebe46315ec3688bc3a86ba64c51026fe237025bdc38da"
+    },
+    {
+      "path": "controller-terminal-v1.log",
+      "bytes": 558,
+      "sha256": "144b348043530584a2ee02071affb942a255737a7bb62268b824b50614bc9ddf"
+    },
+    {
+      "path": "overhead-terminal-projection-v1.json",
+      "bytes": 17450,
+      "sha256": "b660e15499953d94df9a87aa864440be0ddf4382dc301cfe5259db15f6f62ce7"
+    }
+  ],
+  "scope": "Stopped failure response, raw ledger pair and original worker object verification references; not full campaign closure",
+  "query_invoked": false,
+  "reserve_accessed": false
+}

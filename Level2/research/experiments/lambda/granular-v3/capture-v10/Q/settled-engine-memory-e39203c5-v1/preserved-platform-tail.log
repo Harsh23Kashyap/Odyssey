@@ -1,0 +1,8 @@
+GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512
+GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18092032
+GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only
+TELEMETRY	Name: granular-telemetry	State: Subscribed	Types: [Platform]
+EXTENSION	Name: granular-telemetry	State: Ready	Events: [SHUTDOWN, INVOKE]
+START RequestId: 02717dd6-4714-43f6-9d3a-5958f9dc2947 Version: 1
+END RequestId: 02717dd6-4714-43f6-9d3a-5958f9dc2947
+REPORT RequestId: 02717dd6-4714-43f6-9d3a-5958f9dc2947	Duration: 74141.19 ms	Billed Duration: 74593 ms	Memory Size: 1769 MB	Max Memory Used: 1760 MB	Init Duration: 450.98 ms	

@@ -1,0 +1,20 @@
+{
+  "boundary_event_counts": {},
+  "complete": true,
+  "errors": [],
+  "events": 0,
+  "execution_mode": "LOCAL_FULL_GET",
+  "identity_coverage": {
+    "checked_boundary_event_counts": {},
+    "complete": true,
+    "contract": "parquet-reader-page-batch-v1",
+    "distinct_batch_calls": 0,
+    "distinct_pages": 0,
+    "errors": [],
+    "scope": "Page scopes require file/row-group/column/page; broad column scopes require file/row-group/column; multi-column batches require file/row-group/batch, without invented column/page IDs."
+  },
+  "inclusive_overlapping_duration_sums_ns": {},
+  "schema_version": 3,
+  "unfinished_spans": 0,
+  "warning": "These nested task/partition sums are not additive query wall time."
+}

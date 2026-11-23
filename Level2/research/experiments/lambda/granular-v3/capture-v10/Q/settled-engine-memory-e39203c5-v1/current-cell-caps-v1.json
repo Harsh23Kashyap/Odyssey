@@ -1,0 +1,13 @@
+{
+  "status": "CURRENT_CONFIGURED_CELL_CAPS_VERIFIED",
+  "caps": {
+    "Q18-sf10-m1769-n1-off": 8,
+    "Q18-sf10-m1769-n1-on": 8,
+    "Q6-sf10-m3072-n2-off": 12
+  },
+  "base_cap": 8,
+  "global_cap": 15584,
+  "configuration_file_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "query_invoked": false,
+  "reserve_accessed": false
+}

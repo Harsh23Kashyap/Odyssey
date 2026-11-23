@@ -1,0 +1,129 @@
+{
+  "Q18-sf10-m1769-n1-off": {
+    "dispatches": 3,
+    "outcomes": 3,
+    "cohorts": {
+      "excluded": 3
+    },
+    "failures": [
+      {
+        "attempt_id": "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      },
+      {
+        "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "message": null,
+        "identity_complete": false,
+        "platform_join_complete": true,
+        "archive_complete": false,
+        "trace_complete": false
+      },
+      {
+        "attempt_id": "e39203c5-7d05-4b77-94f1-0f22e2b35446",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      }
+    ]
+  },
+  "Q6-sf10-m3072-n2-off": {
+    "dispatches": 12,
+    "outcomes": 12,
+    "cohorts": {
+      "conditioning": 9,
+      "excluded": 1,
+      "retained": 2
+    },
+    "failures": []
+  },
+  "Q18-sf10-m1769-n1-on": {
+    "dispatches": 8,
+    "outcomes": 8,
+    "cohorts": {
+      "excluded": 8
+    },
+    "failures": [
+      {
+        "attempt_id": "978f5067-ad6c-435b-ae0e-c0980850a24a",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      },
+      {
+        "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+        "category": "OOM",
+        "message": null,
+        "identity_complete": false,
+        "platform_join_complete": true,
+        "archive_complete": false,
+        "trace_complete": false
+      },
+      {
+        "attempt_id": "96b400bb-0daa-46d3-977c-ce3ea6fe030f",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      },
+      {
+        "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+        "category": "OOM",
+        "message": null,
+        "identity_complete": false,
+        "platform_join_complete": true,
+        "archive_complete": false,
+        "trace_complete": false
+      },
+      {
+        "attempt_id": "7db542e3-ccd1-48ce-8646-10a0aa61a04f",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      },
+      {
+        "attempt_id": "c9f4cef1-6a8d-4096-91c0-dab96ed7a969",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      },
+      {
+        "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+        "category": "OOM",
+        "message": null,
+        "identity_complete": false,
+        "platform_join_complete": true,
+        "archive_complete": false,
+        "trace_complete": false
+      },
+      {
+        "attempt_id": "14878ce9-951a-4b66-9094-0feb0f359801",
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool",
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "archive_complete": true,
+        "trace_complete": true
+      }
+    ]
+  }
+}

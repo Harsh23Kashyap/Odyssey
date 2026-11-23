@@ -1,0 +1,78 @@
+{
+  "evidence": {
+    "current-cell-caps-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/current-cell-caps-v1.json",
+      "sha256": "cbb07c586059db1d03264dbef2b6fa5fee3354e891ecb80749ef62143a7ab56a"
+    },
+    "disposition-independent-review-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/disposition-independent-review-v1.json",
+      "sha256": "f351a0f6d54b07e887bebe46315ec3688bc3a86ba64c51026fe237025bdc38da"
+    },
+    "local-preservation-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/local-preservation-v1.json",
+      "sha256": "1f8c0bfd82ed4046ecf92766c3d321463ddc6d3f566acd6debe25b5e09e5f36f"
+    },
+    "related-cell-accounting-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/related-cell-accounting-v1.json",
+      "sha256": "e70993fd8b6bdcf2d2a72a6bbc988186f8fa818c09fc2bf3451d2bd450172be7"
+    },
+    "remote-artifact-verification-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/remote-artifact-verification-v1.json",
+      "sha256": "00af0c0c79535da0aea0bfa0c05fe4fdc13741073fa7d925d1cc71aeb506a819"
+    },
+    "two-pool-failures-comparison-v1.json": {
+      "path": "Q/settled-engine-memory-e39203c5-v1/two-pool-failures-comparison-v1.json",
+      "sha256": "75312082579b29e16e2dc89e0a3a15147edfa6e3ccf9cb8ce7ce6589bd1ed14f"
+    }
+  },
+  "ledger_archive_ref": {
+    "path": "Q/artifact-body-read-transport-v1/closed-suffix-archives-v1/a6afc98dc845459f85bb082c5e7e4532/result.json",
+    "sha256": "1a06caab0fc122eda5f2655015e887b0560cd63e63ea7e90493832b27b5c3084"
+  },
+  "ledger_source": {
+    "bytes": 862721955,
+    "path": "evidence/raw/overhead.jsonl",
+    "sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295"
+  },
+  "ledger_suffix_proof_ref": {
+    "path": "Q/artifact-body-read-transport-v1/closed-suffix-through-settled-e39203c5-20261123-source-proof-v1.json",
+    "sha256": "3fa349efc80e29e4b4c739f835e8dd1b0ba7da92a74c65e3f73f05130e59176e"
+  },
+  "no_disposition_installed": true,
+  "no_owner_approval_inferred": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "settled_rows": [
+    {
+      "attempt_id": "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+      "raw_row_sha256": "c30c0618f57a2a4d2016024cc93b61eb21488958e1d201a879b7285f23527384",
+      "record_type": "DISPATCH"
+    },
+    {
+      "attempt_id": "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+      "raw_row_sha256": "5688524eacb1f205fe6c6ff986878b57c582c660860dca6ea427bc9f8318a7b2",
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "raw_row_sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f",
+      "record_type": "DISPATCH"
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "raw_row_sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11",
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "e39203c5-7d05-4b77-94f1-0f22e2b35446",
+      "raw_row_sha256": "80cc77d9ad5bf5ff898de8c606b42f1091721bf18c78da589c86715750f57769",
+      "record_type": "DISPATCH"
+    },
+    {
+      "attempt_id": "e39203c5-7d05-4b77-94f1-0f22e2b35446",
+      "raw_row_sha256": "4fd0f96d4846fe32ceb5b3ea44fb0aa60db5fe76abe9257c0863670914cc5781",
+      "record_type": "OUTCOME"
+    }
+  ],
+  "status": "EXACT_SIX_SETTLED_ROWS_AND_COMPLETE_ENGINE_FAILURE_PRESERVED"
+}
