@@ -263,7 +263,25 @@ def _parse_line(line, block, order_ids, dispatches, terminals, counts, cell_caps
     return kind, cell
 
 
-def _scan_ledger(root, block, descriptor, order_ids, config=None):
+def _effective_scan_caps(root, block, descriptor, order_ids, config=None):
+    approved = set(descriptor["approved_cells"])
+    baseline = descriptor["baseline_dispatches_by_cell"]
+    caps = {cell: (baseline.get(cell, 0) + descriptor["additional_per_cell"]
+                   if cell in approved else descriptor["block_local_cap"])
+            for cell in order_ids}
+    if block == "overhead":
+        caps.update(_approved_overhead_caps(root))
+        from q6_cap16_extension import apply_q6_cap16, BASE
+        decision = Path(root) / (BASE + 'owner-q6-cap16-approval.json')
+        if decision.exists() or decision.is_symlink():
+            _validate_config(config)
+            contract = _load_documents(root)
+            effective, _policy = _overlay_validated_contract_allocations(contract, contract['base_allocations'], {})
+            caps = apply_q6_cap16(root, config, caps, effective_allocations=effective)
+    return caps
+
+
+def _scan_ledger_uncached(root, block, descriptor, order_ids, config=None):
     relative = descriptor["ledger_path"]
     path = Path(root).resolve(strict=True)
     for part in _canonical_parts(relative):
@@ -286,22 +304,7 @@ def _scan_ledger(root, block, descriptor, order_ids, config=None):
         dispatches = {}
         terminals = set()
         counts = {}
-        approved = set(descriptor["approved_cells"])
-        baseline = descriptor["baseline_dispatches_by_cell"]
-        cell_caps = {
-            cell: (baseline.get(cell, 0) + descriptor["additional_per_cell"]
-                   if cell in approved else descriptor["block_local_cap"])
-            for cell in order_ids
-        }
-        if block == "overhead":
-            cell_caps.update(_approved_overhead_caps(root))
-            from q6_cap16_extension import apply_q6_cap16, BASE
-            decision = Path(root) / (BASE + 'owner-q6-cap16-approval.json')
-            if decision.exists() or decision.is_symlink():
-                _validate_config(config)
-                contract = _load_documents(root)
-                effective, _policy = _overlay_validated_contract_allocations(contract, contract['base_allocations'], {})
-                cell_caps = apply_q6_cap16(root, config, cell_caps, effective_allocations=effective)
+        cell_caps = _effective_scan_caps(root, block, descriptor, order_ids, config=config)
         total = rows = 0
         with os.fdopen(fd, "rb", closefd=False) as stream:
             while True:
@@ -346,6 +349,90 @@ def _scan_ledger(root, block, descriptor, order_ids, config=None):
             "dispatches": dispatches, "terminals": terminals, "counts": counts}
 
 
+_PROCESS_SCAN_CACHE = {}
+
+
+def _scan_ledger(root, block, descriptor, order_ids, config=None):
+    # Cache is never authority: validate cap documents and rehash old bytes each call.
+    _need(block in {"stress", "calibration", "overhead"}
+          and descriptor.get("ledger_path") == f"evidence/raw/{block}.jsonl",
+          "BUDGET_SCAN_SCOPE")
+    root = Path(root).resolve(strict=True)
+    caps = _effective_scan_caps(root, block, descriptor, order_ids, config=config)
+    key = (str(root), block, json.dumps(descriptor, sort_keys=True, allow_nan=False),
+           tuple(sorted(order_ids)), json.dumps(caps, sort_keys=True, allow_nan=False))
+    path = root
+    for part in _canonical_parts(descriptor["ledger_path"]):
+        path = path / part
+        _need(not path.is_symlink(), "BUDGET_LEDGER_SYMLINK:" + block)
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError:
+        raise BudgetPolicyError("BUDGET_LEDGER_MISSING:" + block) from None
+    def stamp(value):
+        return (value.st_dev, value.st_ino, value.st_mode, value.st_size,
+                value.st_mtime_ns, value.st_ctime_ns)
+    try:
+        before = os.fstat(fd)
+        _need(stat.S_ISREG(before.st_mode) and before.st_size <= MAX_LEDGER_BYTES,
+              "BUDGET_LEDGER_SIZE_INVALID:" + block)
+        cached = _PROCESS_SCAN_CACHE.get(key)
+        if cached is None:
+            result = _scan_ledger_uncached(root, block, descriptor, order_ids, config=config)
+            _need(result["identity"] == (before.st_dev, before.st_ino)
+                  and result["size"] == before.st_size, "BUDGET_LEDGER_CHANGED_DURING_READ:" + block)
+            full = hashlib.sha256()
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                while chunk := stream.read(CHUNK_BYTES):
+                    full.update(chunk)
+        else:
+            previous = cached["result"]
+            _need(before.st_size >= previous["size"], "BUDGET_LEDGER_SIZE_REGRESSED:" + block)
+            full = hashlib.sha256()
+            result = {"identity": (before.st_dev, before.st_ino), "size": before.st_size,
+                      "dispatches": dict(previous["dispatches"]),
+                      "terminals": set(previous["terminals"]), "counts": dict(previous["counts"])}
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                remaining = previous["size"]
+                while remaining:
+                    chunk = stream.read(min(CHUNK_BYTES, remaining))
+                    _need(bool(chunk), "BUDGET_LEDGER_VALIDATED_PREFIX_CHANGED:" + block)
+                    full.update(chunk); remaining -= len(chunk)
+                _need(full.hexdigest() == cached["sha256"], "BUDGET_LEDGER_VALIDATED_PREFIX_CHANGED:" + block)
+                total = previous["size"]
+                while line := stream.readline(MAX_LEDGER_LINE_BYTES + 1):
+                    _need(len(line) <= MAX_LEDGER_LINE_BYTES and line.endswith(b"\n"),
+                          "BUDGET_LEDGER_LINE_INVALID:" + block)
+                    total += len(line)
+                    _need(total <= MAX_LEDGER_BYTES, "BUDGET_LEDGER_SIZE_LIMIT:" + block)
+                    _parse_line(line, block, order_ids, result["dispatches"],
+                                result["terminals"], result["counts"], caps)
+                    full.update(line)
+                _need(total == before.st_size, "BUDGET_LEDGER_CHANGED_DURING_READ:" + block)
+        _need(stamp(before) == stamp(os.fstat(fd)), "BUDGET_LEDGER_CHANGED_DURING_READ:" + block)
+        for cell in order_ids:
+            _need(result["counts"].get(cell, 0) <= caps[cell], "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
+        # The authoritative pathname must still name the descriptor we read.
+        check_path = root
+        for part in _canonical_parts(descriptor["ledger_path"]):
+            check_path = check_path / part
+            _need(not check_path.is_symlink(), "BUDGET_LEDGER_SYMLINK:" + block)
+        check_fd = os.open(check_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        try:
+            _need(stamp(before) == stamp(os.fstat(check_fd)), "BUDGET_LEDGER_AUTHORITATIVE_PATH_CHANGED:" + block)
+        finally:
+            os.close(check_fd)
+        saved = {"identity": result["identity"], "size": result["size"],
+                 "dispatches": dict(result["dispatches"]), "terminals": set(result["terminals"]),
+                 "counts": dict(result["counts"])}
+        if len(_PROCESS_SCAN_CACHE) >= 16 and key not in _PROCESS_SCAN_CACHE:
+            _PROCESS_SCAN_CACHE.pop(next(iter(_PROCESS_SCAN_CACHE)))
+        _PROCESS_SCAN_CACHE[key] = {"result": saved, "sha256": full.hexdigest()}
+        return result
+    finally:
+        os.close(fd)
+
+
 def _validate_ledgers(root, contract, config=None):
     root = Path(root).resolve(strict=True)
     descriptors = contract.get("ledger_baselines")
@@ -383,12 +470,9 @@ def _validate_ledgers(root, contract, config=None):
                      >= descriptor["baseline_dispatches_by_cell"].get(cell, 0)
                      for cell in order_ids),
               "BUDGET_LEDGER_DISPATCH_COUNT_ROLLBACK:" + block)
+        effective_caps = _effective_scan_caps(root, block, descriptor, set(order_ids), config=config)
         for cell in order_ids:
-            base_count = descriptor["baseline_dispatches_by_cell"].get(cell, 0)
-            cap = base_count + descriptor["additional_per_cell"] if cell in approved else descriptor["block_local_cap"]
-            if block == "overhead":
-                cap = _approved_overhead_caps(root).get(cell, cap)
-            _need(scanned["counts"].get(cell, 0) <= cap,
+            _need(scanned["counts"].get(cell, 0) <= effective_caps[cell],
                   "BUDGET_CELL_CAP_EXCEEDED:" + block + ":" + cell)
         state[block] = scanned
     return state
@@ -464,5 +548,5 @@ def approved_cell_caps(root, config):
 
 
 def clear_process_cache_for_tests():
-    """Compatibility no-op: every validation re-hashes the exact baseline prefixes."""
-    return None
+    """Clear process-local counts; every validation still rehashes prior bytes."""
+    _PROCESS_SCAN_CACHE.clear()
