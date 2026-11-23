@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-11-23T22:21:07.572454+00:00",
+  "action_id": "1f15d9c9bce04f3d80c7ab293ffdc465",
+  "status": "SUCCEEDED",
+  "state": "CAPTURE_COMPLETE",
+  "capture_completion_status": "COMPLETE_WITH_REVIEWED_UNAVAILABLE_CONTROL",
+  "original_full_matched_comparison_satisfied": false,
+  "exhausted_cells": 1,
+  "ledger_bytes": 936675571,
+  "ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+  "gate_path": "evidence/gates/overhead.json",
+  "gate_sha256": "a4c08640f1c86731222a6ab47fd332e880c13cea2dcb7ed1e7b49ad039c812d3",
+  "terminal_receipt_sha256": "123e8c25d2436808ff7e9ad1f19f56810eaaac15f4f8886907dad913add3befe",
+  "scientific_qualification_complete": false,
+  "reserve_accessed": false
+}
