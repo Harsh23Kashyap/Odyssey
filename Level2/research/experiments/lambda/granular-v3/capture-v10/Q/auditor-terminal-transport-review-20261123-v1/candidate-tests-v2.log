@@ -1,0 +1,9 @@
+test_already_used_client_is_rejected (__main__.Tests.test_already_used_client_is_rejected) ... ok
+test_dropped_response_does_not_retry_invoke (__main__.Tests.test_dropped_response_does_not_retry_invoke) ... ok
+test_real_socket_has_short_keepalive_without_changing_global_defaults (__main__.Tests.test_real_socket_has_short_keepalive_without_changing_global_defaults) ... ok
+test_unsupported_platform_fails_closed (__main__.Tests.test_unsupported_platform_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.597s
+
+OK

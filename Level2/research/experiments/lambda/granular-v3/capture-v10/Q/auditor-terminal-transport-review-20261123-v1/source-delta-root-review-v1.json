@@ -1,0 +1,107 @@
+{
+  "behavior": "Both auditor Lambda clients set SO_KEEPALIVE plus client-local idle 30 seconds, probe interval 10 seconds, probe count 5 before any request. Supported unused SDK pool required; unsupported platform or changed pool layout fails closed. Existing TCP_NODELAY and other options preserved.",
+  "budget_changes": false,
+  "campaign_admission": false,
+  "full_qualification": "RUNNING",
+  "global_network_settings_modified": false,
+  "integration": "Refresh exact controller/accounting source pins; preserve predecessor fixture tests through their exact archived source objects; isolate transport setup in fake-client tests, with separate real socket tests.",
+  "invocation_retries": false,
+  "reserve_accessed": false,
+  "review_limit": "SDK private transport fields are used because public Config exposes only the keepalive boolean; pointer, empty-pool and proxy-manager guards plus actual socket qualification constrain compatibility. This does not prove the root cause of earlier disconnects or cloud robustness.",
+  "reviewed_utc": "2026-11-23T11:56:52.714698+00:00",
+  "reviewer": "root",
+  "scientific_coverage_changes": false,
+  "source_delta": [
+    {
+      "after_bytes": 1317,
+      "after_sha256": "53431af64ec335055867a297df02b36de983df2cf198f545577e5c6cfec4f9e2",
+      "before": null,
+      "path": "python/auditor_transport.py"
+    },
+    {
+      "after_bytes": 225416,
+      "after_sha256": "850ed8247586f3c198ae3973fe355cf240d9217b289ae22442d87ddb32c624b9",
+      "before": {
+        "archived_path": "evidence/source/objects/013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8",
+        "bytes": 225144,
+        "path": "python/controller.py",
+        "sha256": "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8"
+      },
+      "path": "python/controller.py"
+    },
+    {
+      "after_bytes": 10577,
+      "after_sha256": "6267c8dc17cfce3fcc45550e22f00f4150b3eb0c6c328cce58351fa9f5b1f209",
+      "before": {
+        "archived_path": "evidence/source/objects/94bdc8ee79221fb37f48a0ad7fd46f19905126e2f5d13f0c13105f099f7c0b8a",
+        "bytes": 10434,
+        "path": "python/allocation_runtime_continuity.py",
+        "sha256": "94bdc8ee79221fb37f48a0ad7fd46f19905126e2f5d13f0c13105f099f7c0b8a"
+      },
+      "path": "python/allocation_runtime_continuity.py"
+    },
+    {
+      "after_bytes": 37364,
+      "after_sha256": "f7f2027b8394f0f5431a0ee6b7fd3ad832b30eee0bcb3e3e79ab1a25d40e9f40",
+      "before": {
+        "archived_path": "evidence/source/objects/bcc24a6222e620e8c94704931c8471da17c8675de86304b6eae5d37a2a411d56",
+        "bytes": 37364,
+        "path": "python/expected_failure_accounting.py",
+        "sha256": "bcc24a6222e620e8c94704931c8471da17c8675de86304b6eae5d37a2a411d56"
+      },
+      "path": "python/expected_failure_accounting.py"
+    },
+    {
+      "after_bytes": 37201,
+      "after_sha256": "2c5a150e846cae668f87940a55633a04c85172809c104c42afbe61458ff8b72e",
+      "before": {
+        "archived_path": "evidence/source/objects/5e9aec102467d0e7efeb994017fdb921c8ba6604abf3d0ef58aa3b9cab0f6798",
+        "bytes": 37201,
+        "path": "python/expected_fault_accounting.py",
+        "sha256": "5e9aec102467d0e7efeb994017fdb921c8ba6604abf3d0ef58aa3b9cab0f6798"
+      },
+      "path": "python/expected_fault_accounting.py"
+    },
+    {
+      "after_bytes": 148792,
+      "after_sha256": "1f14082fa7dce513d22a221a1eb8e330870fac7ba3f78c7802ab35ef80ddd9ea",
+      "before": {
+        "archived_path": "evidence/source/objects/9703c52672b987d9d748feac2a39bd4c69359c970a665c5ca28c52f25a7d69ec",
+        "bytes": 148792,
+        "path": "python/campaign.py",
+        "sha256": "9703c52672b987d9d748feac2a39bd4c69359c970a665c5ca28c52f25a7d69ec"
+      },
+      "path": "python/campaign.py"
+    },
+    {
+      "after_bytes": 3376,
+      "after_sha256": "350adbaee6cf7467fd8db3ef096f37beb55ded2e70474c72a1ed52b0137edf82",
+      "before": null,
+      "path": "tests/test_auditor_transport.py"
+    },
+    {
+      "after_bytes": 29111,
+      "after_sha256": "92e137dd596af1a4798eabe78b53132d5e4f2964922df8175749d4e79c741cb9",
+      "before": {
+        "archived_path": "evidence/source/objects/9c44a9a4cb7eb2b32754922ff54c531905242282ad93c61bcd450c86cfa31890",
+        "bytes": 28953,
+        "path": "tests/test_controller_current_generation_auditor.py",
+        "sha256": "9c44a9a4cb7eb2b32754922ff54c531905242282ad93c61bcd450c86cfa31890"
+      },
+      "path": "tests/test_controller_current_generation_auditor.py"
+    },
+    {
+      "after_bytes": 28450,
+      "after_sha256": "281ac09249c464bf10488e168d8cff3686483c7a5ca128839dce2a5f5a9cc164",
+      "before": {
+        "archived_path": "evidence/source/objects/e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+        "bytes": 28340,
+        "path": "tests/test_controller_auditor_generation_bridge.py",
+        "sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28"
+      },
+      "path": "tests/test_controller_auditor_generation_bridge.py"
+    }
+  ],
+  "status": "ROOT_REVIEWED_CLIENT_SCOPED_KEEPALIVE_CANDIDATE_NOT_ADMITTED",
+  "terminal_response_requirement_relaxed": false
+}

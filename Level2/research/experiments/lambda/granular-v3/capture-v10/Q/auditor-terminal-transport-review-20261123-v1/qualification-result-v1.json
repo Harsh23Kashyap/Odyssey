@@ -1,0 +1,16 @@
+{
+  "action_id": "852033e7467a4d30abf5a3c49db03a8d",
+  "cloud_execution_proven": false,
+  "native_reuse": false,
+  "native_tests_passed": 490,
+  "python_tests_passed": 1009,
+  "query_invoked": false,
+  "recorded_utc": "2026-11-23T12:02:52.897316+00:00",
+  "reserve_accessed": false,
+  "status": "OFFICIAL_LOCAL_QUALIFICATION_PASSED_NOT_CAMPAIGN_ADMITTED",
+  "terminal_ref": {
+    "bytes": 35052,
+    "path": "evidence/actions/852033e7467a4d30abf5a3c49db03a8d/terminal.json",
+    "sha256": "56085811035aa7902037d5bc0202ddcdda7d2b1bebfcb2ce9dd71688a75bffe7"
+  }
+}

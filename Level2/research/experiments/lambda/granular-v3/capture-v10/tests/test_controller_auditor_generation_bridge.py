@@ -373,7 +373,8 @@ class GenerationBridgeTests(unittest.TestCase):
                 + 'LEDGER = ROOT / ' + repr(controller.ARCHIVE_AUDITOR_SESSION_LEDGER) + '\n'
                 + 'def _record_terminal(session_id, record_type, status, evidence_path):\n'
                 + '    return {"status": "TERMINAL_RECORDED", "session_id": session_id}\n')
-            with patch.object(archive, 'verify_sources', return_value='f' * 64), \
+            with patch('auditor_transport.configure_auditor_keepalive', side_effect=lambda client: client), \
+                 patch.object(archive, 'verify_sources', return_value='f' * 64), \
                  patch.object(controller, 'platform_capture_mode', return_value='cloudwatch_only'), \
                  patch.object(controller, 'build_artifact_path', return_value=root / 'worker.zip'), \
                  patch.object(controller, 'resolve_controller_generation', return_value=(generation, bridge)), \

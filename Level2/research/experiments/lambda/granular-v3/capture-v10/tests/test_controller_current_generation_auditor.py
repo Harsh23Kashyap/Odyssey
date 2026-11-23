@@ -309,12 +309,14 @@ class CurrentGenerationAuditorControllerTests(unittest.TestCase):
         config={"aws":{"region":binding["region"],"bucket":binding["bucket"],
                        "account":binding["function_arn"].split(":")[4]}}
         module=__import__("archive_auditor_session")
-        with patch.object(module,"verify_published_lambda_config",return_value=live), \
+        with patch("auditor_transport.configure_auditor_keepalive", side_effect=lambda client: client) as transport, \
+             patch.object(module,"verify_published_lambda_config",return_value=live), \
              patch.object(module,"existing_admission_terminal_callback",return_value="terminal"), \
              patch.object(module,"SessionClient",return_value="activated") as client_factory:
             result=controller.create_activated_current_generation_archive_auditor_client(
                 ROOT,config,FakeSession(),"readiness",selection)
         self.assertEqual(result,"activated")
+        transport.assert_called_once()
         client_factory.assert_called_once()
         self.assertEqual(client_factory.call_args.args[3],binding)
 

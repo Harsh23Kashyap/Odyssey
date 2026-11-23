@@ -20,7 +20,7 @@ POLICY_REPO_PATH = "python/current-stress-policy-v2.json"
 POLICY_MODULE_FILENAME = "current-stress-policy-v2.json"
 POLICY_SHA256 = "fd5613b9136b1c61cbfe906d57666f6ee0cbf6744e12d96fdf601aaa51be9d0e"
 POLICY_CANONICAL_SHA256 = "1c90b8246cc637154dc3112da47952a4cad67f94ce55304b491a1cc8f7966158"
-CONTROLLER_REF = ("python/controller.py", "013c77bfb9a29eadf235dbbb3ccc06f2f2525ba3ea581d574fc2f44f243133b8")
+CONTROLLER_REF = ("python/controller.py", "850ed8247586f3c198ae3973fe355cf240d9217b289ae22442d87ddb32c624b9")
 MAX_CONTROLLER_BYTES = 32 * 1024 * 1024
 INPUT_PINS = {
     "config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",

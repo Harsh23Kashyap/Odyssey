@@ -920,8 +920,11 @@ def create_activated_current_generation_archive_auditor_client(root, config, ses
     if (binding['region'] != aws['region'] or binding['bucket'] != aws['bucket']
             or aws['account'] not in binding['function_arn']):
         raise ValueError('AUDITOR_AWS_SCOPE_MISMATCH')
-    lambda_client = session.client('lambda', region_name=binding['region'], config=Config(
-        connect_timeout=5, read_timeout=900, retries={'total_max_attempts': 1, 'mode': 'standard'}))
+    from auditor_transport import configure_auditor_keepalive
+    lambda_client = configure_auditor_keepalive(session.client(
+        'lambda', region_name=binding['region'], config=Config(
+            connect_timeout=5, read_timeout=900, tcp_keepalive=True,
+            retries={'total_max_attempts': 1, 'mode': 'standard'})))
     actual = lambda_client.get_function_configuration(FunctionName=binding['function_arn'])
     live = verify_published_lambda_config(actual, binding)
     if live != selection.get('live_configuration_verified'):
@@ -992,8 +995,11 @@ def create_archive_auditor_client(root, config, session, block, *, current_gener
     if (binding['region'] != aws['region'] or binding['bucket'] != aws['bucket']
             or aws['account'] not in binding['function_arn']):
         raise ValueError('AUDITOR_AWS_SCOPE_MISMATCH')
-    lambda_client = session.client('lambda', region_name=binding['region'], config=Config(
-        connect_timeout=5, read_timeout=900, retries={'total_max_attempts': 1, 'mode': 'standard'}))
+    from auditor_transport import configure_auditor_keepalive
+    lambda_client = configure_auditor_keepalive(session.client(
+        'lambda', region_name=binding['region'], config=Config(
+            connect_timeout=5, read_timeout=900, tcp_keepalive=True,
+            retries={'total_max_attempts': 1, 'mode': 'standard'})))
     actual = lambda_client.get_function_configuration(FunctionName=binding['function_arn'])
     live = verify_published_lambda_config(actual, binding)
     compat = policy['compatibility']

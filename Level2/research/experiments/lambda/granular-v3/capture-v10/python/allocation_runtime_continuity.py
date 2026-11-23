@@ -121,6 +121,8 @@ def archived_parent_view(root, references):
                  "python/runtime99_controller_bridge.py", "python/controller.py",
                  "python/expected_failure_accounting.py",
                  "tests/test_readiness_budget_epoch_admission.py",
+                 "tests/test_controller_current_generation_auditor.py",
+                 "tests/test_controller_auditor_generation_bridge.py",
                  "python/fresh_qualification_budget_policy.py",
                  "tests/test_runtime99_controller_bridge.py",
                  "python/archive_auditor_session.py",
