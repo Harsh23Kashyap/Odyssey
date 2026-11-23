@@ -1,0 +1,100 @@
+{
+  "status": "THREE_QUALIFIED_RETAINED_OUTCOMES_OBSERVED",
+  "cell_id": "Q3-sf1-m1769-n2-on",
+  "observed_utc": "2026-11-23T11:01:36.582863+00:00",
+  "rows": [
+    {
+      "attempt_id": "8ea7ff04-08c9-43c8-8bd8-4c6d4cb65539",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "ecd57f64d8c091ec5e32d6885bcebeda432f22fb2fdedcd0996f5f9f8610f970",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "8ea7ff04-08c9-43c8-8bd8-4c6d4cb65539",
+      "benchmark_eligible": true,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": "conditioning",
+      "raw_record_sha256_excluding_newline": "a0932f440988ecfc466cf2a75686d9cbcc88f085e6664cce20e8ee5d46d1cc04",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "867903df-5c28-437c-afe4-a293e86b2b2b",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "89f94a336a36861d6b5af61dc44d5b108cd31f47a84e11c2c7b45f66c42294fd",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "867903df-5c28-437c-afe4-a293e86b2b2b",
+      "benchmark_eligible": true,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": "conditioning",
+      "raw_record_sha256_excluding_newline": "bb352f5c4bf81bff93a2b408dca31a1c154e60aacb8cbdace53b9deab8623e39",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "9a4275db-ba18-4a08-8bb8-7b09f6e77752",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "fe0c8501b76b072e53cb323a8f0dd83c4406707a5ab8a8ce3c0dbfc4b774f1a6",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "9a4275db-ba18-4a08-8bb8-7b09f6e77752",
+      "benchmark_eligible": true,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "73c1edd74029c4212ca27a113c205b5575833d9deee7de73e580ad01921a8fd3",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "22331082-163d-43d3-87e4-b1bf1ef56a28",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "134cf0dcbac3a0eed851cbbb4270b4cc1a44758b6ddf5f79fed9160081d1e7ff",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "22331082-163d-43d3-87e4-b1bf1ef56a28",
+      "benchmark_eligible": true,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "ec0d6230f99d715c1b8a19eed7bc79c2932f0c19583525e1c57c91f18c1f488e",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    },
+    {
+      "attempt_id": "316f6374-5903-4c16-9a67-f56811a5f8ac",
+      "benchmark_eligible": null,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": null,
+      "raw_record_sha256_excluding_newline": "4f500cbbd554e28025a09447f771f19dd5d47be0917f151af6441d81153d6aff",
+      "record_type": "DISPATCH",
+      "trace_complete": null
+    },
+    {
+      "attempt_id": "316f6374-5903-4c16-9a67-f56811a5f8ac",
+      "benchmark_eligible": true,
+      "cell_id": "Q3-sf1-m1769-n2-on",
+      "cohort": "retained",
+      "raw_record_sha256_excluding_newline": "4fbcfa399bc372108755022ed361e9cbceac0f9df8fdf09b7dd94e151bf0a9d2",
+      "record_type": "OUTCOME",
+      "trace_complete": true
+    }
+  ],
+  "scope": "Exact post-recovery ledger row identities; not full campaign qualification",
+  "query_invoked_by_observer": false,
+  "reserve_accessed": false
+}
