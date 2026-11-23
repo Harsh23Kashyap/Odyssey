@@ -1,0 +1,53 @@
+{
+  "status": "THREE_SCOPED_MATCHED_CONFIGURATION_DIAGNOSTICS_NOT_STUDY_RESULT",
+  "recorded_utc": "2026-11-23T14:24:08.921466+00:00",
+  "rows": [
+    {
+      "cell_id": "Q1-sf10-m10240-n1",
+      "on_median_seconds": 66.176929613,
+      "off_median_seconds": 56.790958428,
+      "median_delta_seconds": 9.385971185,
+      "incremental_detailed_tracing_percent": 16.527228003907712,
+      "n_per_treatment": 3,
+      "physical_plan_parity": "MATCH",
+      "result_ref": {
+        "path": "Q/settled-extension-failure-ae34f567-v1/q1-sf10-m10240-n1-matched-diagnostics-v1.json",
+        "sha256": "43a071ff9937236ac2fb8742e84f7d7cab422baa1ef78c9d5c35c7f6e92b2c5e"
+      }
+    },
+    {
+      "cell_id": "Q3-sf2-m10240-n1",
+      "on_median_seconds": 14.089970052,
+      "off_median_seconds": 11.482068122,
+      "median_delta_seconds": 2.60790193,
+      "incremental_detailed_tracing_percent": 22.712824051297687,
+      "n_per_treatment": 3,
+      "physical_plan_parity": "MATCH",
+      "result_ref": {
+        "path": "Q/settled-extension-failure-ae34f567-v1/q3-sf2-m10240-n1-matched-diagnostics-v1.json",
+        "sha256": "8789107d8a8021398c98764345443d4f34bb18663f3643111330885861851f36"
+      }
+    },
+    {
+      "cell_id": "Q9-sf2-m6144-n2",
+      "on_median_seconds": 17.193531554,
+      "off_median_seconds": 13.660970057,
+      "median_delta_seconds": 3.532561497,
+      "incremental_detailed_tracing_percent": 25.85878954613392,
+      "n_per_treatment": 3,
+      "physical_plan_parity": "MATCH",
+      "result_ref": {
+        "path": "Q/auditor-terminal-transport-review-20261123-v1/q9-sf2-m6144-n2-matched-diagnostics-v2.json",
+        "sha256": "0c761b6ac1ba4e817806e5ff921a73be70225593d754be9c201ad1636d970575"
+      }
+    }
+  ],
+  "expected_base_configurations": 160,
+  "studied_configurations_here": 3,
+  "cross_configuration_aggregate_claimed": false,
+  "statistical_significance_claimed": false,
+  "total_instrumentation_cost_vs_unmodified_worker_estimated": false,
+  "campaign_qualification_gate_written": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

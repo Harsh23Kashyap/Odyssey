@@ -1,0 +1,47 @@
+{
+  "status": "SCOPED_MATCHED_DIAGNOSTICS_BUNDLE_FULL_GET_SHA256_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-extension-failure-ae34f567-v1/e1198bbfb39a7be7d454738a0568043af0d7a41d67438faa59d433843e64014e/matched-diagnostics-preservation-v1.tar",
+  "bytes": 133120,
+  "sha256": "e1198bbfb39a7be7d454738a0568043af0d7a41d67438faa59d433843e64014e",
+  "members": [
+    {
+      "path": "q1_matched_pair_diagnostics_v1.py",
+      "bytes": 5149,
+      "sha256": "6d2e697bc6f7eb75b7f6412ab263398ae6807f9b9b3be825cce40fe28d4fdd94"
+    },
+    {
+      "path": "q3_matched_pair_diagnostics_v1.py",
+      "bytes": 5307,
+      "sha256": "90dd01f751338a083d5e5750d9dbe6196b42185a46d1b35fd500bd4ab804ac4e"
+    },
+    {
+      "path": "verify_historical_q3_traced_cohort.py",
+      "bytes": 4992,
+      "sha256": "dffe9a823e09049f22346d97c1c9a7e59e26910aa61929d2cedce764a874bfa3"
+    },
+    {
+      "path": "q1-sf10-m10240-n1-matched-diagnostics-v1.json",
+      "bytes": 45671,
+      "sha256": "43a071ff9937236ac2fb8742e84f7d7cab422baa1ef78c9d5c35c7f6e92b2c5e"
+    },
+    {
+      "path": "q3-sf2-m10240-n1-matched-diagnostics-v1.json",
+      "bytes": 46039,
+      "sha256": "8789107d8a8021398c98764345443d4f34bb18663f3643111330885861851f36"
+    },
+    {
+      "path": "q3-sf2-m10240-n1-on-retained-cohort-v1.json",
+      "bytes": 10746,
+      "sha256": "5cddbaacc3babac64af4bff303acc4f7e01f58540adb95b3d5687b770711daa2"
+    },
+    {
+      "path": "three-matched-configurations-diagnostic-summary-v1.json",
+      "bytes": 2085,
+      "sha256": "65bbc6b385ebd11f8fdc86367e10fbb63d92b956c02e137bb8ec36076105c551"
+    }
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "scope": "Two scoped new matched comparisons and historical tracing-on cohort verification; not full study or campaign archive closure"
+}

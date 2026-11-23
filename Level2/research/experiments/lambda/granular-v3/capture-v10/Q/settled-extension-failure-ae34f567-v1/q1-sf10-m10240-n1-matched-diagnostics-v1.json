@@ -1,0 +1,1014 @@
+{
+  "analysis_controller_source_freeze_sha256": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367",
+  "campaign_gate_written": false,
+  "cell_id": "Q1-sf10-m10240-n1",
+  "cohort_proof_refs": [
+    {
+      "bytes": 11910,
+      "path": "Q/settled-extension-failure-ae34f567-v1/Q1-sf10-m10240-n1-off-retained-cohort-v1.json",
+      "sha256": "3e669d123e68e35780907bb12d3ee7ce458a97c62ffe7cf03b4100a48a923864"
+    },
+    {
+      "bytes": 10712,
+      "path": "Q/auditor-terminal-transport-review-20261123-v1/Q1-sf10-m10240-n1-on-retained-cohort-v1.json",
+      "sha256": "ad374e773a4212d4fe9228bfed6a16e831f512daa0197b93df0d86ec4ae9378d"
+    }
+  ],
+  "covered_base_cells": 1,
+  "created_utc": "2026-11-23T14:19:35.477903+00:00",
+  "diagnostics": {
+    "attempts": [
+      {
+        "attempt_id": "7d80ea14-a1b7-4a76-8614-892bdc22c43d",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "MEASURED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 678,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "conditioning",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 69159.0,
+          "duration_ms": 68777.53,
+          "init_duration_ms": 380.82,
+          "join_complete": true,
+          "max_memory_used_mb": 2769.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: be73959b-c2df-402b-9679-b382f46c1e0a\tDuration: 68777.53 ms\tBilled Duration: 69159 ms\tMemory Size: 10240 MB\tMax Memory Used: 2769 MB\tInit Duration: 380.82 ms\t",
+          "request_id": "be73959b-c2df-402b-9679-b382f46c1e0a"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/7d80ea14-a1b7-4a76-8614-892bdc22c43d/objects/7774f043b24be95cc21770c987796a42af765a045ed8f57662f868c6ae672f55",
+          "sha256": "7774f043b24be95cc21770c987796a42af765a045ed8f57662f868c6ae672f55"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "on",
+        "values": {
+          "finalization_suffix_ns": 6778718436,
+          "handler_ns": 66576722398,
+          "handler_prefix_ns": 59798003962,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": 15800683000,
+          "process_lifetime_peak_rss_bytes": 92061696,
+          "query_collect_ns": 15867701150,
+          "sampled_attempt_workspace_peak_bytes": 121820307,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 92061696,
+          "trace_chunk_bytes": 454004608
+        }
+      },
+      {
+        "attempt_id": "62b4b14a-22a5-4e9c-a4e5-9028296806f1",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "MEASURED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 691,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "conditioning",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 70006.0,
+          "duration_ms": 70005.28,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2806.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: d614bbd0-ba70-4cd8-aea7-6490dea2a87f\tDuration: 70005.28 ms\tBilled Duration: 70006 ms\tMemory Size: 10240 MB\tMax Memory Used: 2806 MB\t",
+          "request_id": "d614bbd0-ba70-4cd8-aea7-6490dea2a87f"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/62b4b14a-22a5-4e9c-a4e5-9028296806f1/objects/5a39891c693f30a074f21c050125290ead305880288acea1fd37567e8c85a244",
+          "sha256": "5a39891c693f30a074f21c050125290ead305880288acea1fd37567e8c85a244"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "on",
+        "values": {
+          "finalization_suffix_ns": 8847726337,
+          "handler_ns": 67779730916,
+          "handler_prefix_ns": 58932004579,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": 15501395000,
+          "process_lifetime_peak_rss_bytes": 97075200,
+          "query_collect_ns": 15566372883,
+          "sampled_attempt_workspace_peak_bytes": 155351960,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 97075200,
+          "trace_chunk_bytes": 453198344
+        }
+      },
+      {
+        "attempt_id": "d0d81682-5839-4598-964c-10cc1ec507f7",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "MEASURED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 675,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 68380.0,
+          "duration_ms": 68379.92,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2806.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 2e1fa3c2-10f7-42e6-b610-534eb57eff9c\tDuration: 68379.92 ms\tBilled Duration: 68380 ms\tMemory Size: 10240 MB\tMax Memory Used: 2806 MB\t",
+          "request_id": "2e1fa3c2-10f7-42e6-b610-534eb57eff9c"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/objects/30635989680fc109ae97fff4218148458e2d397b8337a307e4194866f44c2970",
+          "sha256": "30635989680fc109ae97fff4218148458e2d397b8337a307e4194866f44c2970"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "on",
+        "values": {
+          "finalization_suffix_ns": 7362683758,
+          "handler_ns": 66176929613,
+          "handler_prefix_ns": 58814245855,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": 15311292000,
+          "process_lifetime_peak_rss_bytes": 97316864,
+          "query_collect_ns": 15385174077,
+          "sampled_attempt_workspace_peak_bytes": 130200953,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 97316864,
+          "trace_chunk_bytes": 452927832
+        }
+      },
+      {
+        "attempt_id": "bbf586fb-59c4-47ef-9db9-cf4741f0b3c8",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "MEASURED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 673,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 68241.0,
+          "duration_ms": 68240.04,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2806.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 69ac0d38-9d6a-4b98-b25c-4255f43186f4\tDuration: 68240.04 ms\tBilled Duration: 68241 ms\tMemory Size: 10240 MB\tMax Memory Used: 2806 MB\t",
+          "request_id": "69ac0d38-9d6a-4b98-b25c-4255f43186f4"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/bbf586fb-59c4-47ef-9db9-cf4741f0b3c8/objects/3153a5ecc72d50c90dd1d9a4a4285aae4118b4d471305755bdad0314b2fe5885",
+          "sha256": "3153a5ecc72d50c90dd1d9a4a4285aae4118b4d471305755bdad0314b2fe5885"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "on",
+        "values": {
+          "finalization_suffix_ns": 7179417077,
+          "handler_ns": 66043243521,
+          "handler_prefix_ns": 58863826444,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": 15478395000,
+          "process_lifetime_peak_rss_bytes": 97587200,
+          "query_collect_ns": 15537710754,
+          "sampled_attempt_workspace_peak_bytes": 130200877,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 97587200,
+          "trace_chunk_bytes": 453489624
+        }
+      },
+      {
+        "attempt_id": "949c22ad-fb9c-45b0-967a-196a47f8ecbc",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "MEASURED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 680,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 68909.0,
+          "duration_ms": 68908.26,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2806.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: d73b3fd3-d363-4150-8028-2dd427713cf9\tDuration: 68908.26 ms\tBilled Duration: 68909 ms\tMemory Size: 10240 MB\tMax Memory Used: 2806 MB\t",
+          "request_id": "d73b3fd3-d363-4150-8028-2dd427713cf9"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/949c22ad-fb9c-45b0-967a-196a47f8ecbc/objects/d140feef13cdc1ab8058493218b36cd7a6ee02e9a65d005242da5d2ecdc4e198",
+          "sha256": "d140feef13cdc1ab8058493218b36cd7a6ee02e9a65d005242da5d2ecdc4e198"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "on",
+        "values": {
+          "finalization_suffix_ns": 7832979983,
+          "handler_ns": 66694944118,
+          "handler_prefix_ns": 58861964135,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": 15367899000,
+          "process_lifetime_peak_rss_bytes": 97857536,
+          "query_collect_ns": 15432875076,
+          "sampled_attempt_workspace_peak_bytes": 142776438,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 97857536,
+          "trace_chunk_bytes": 453742712
+        }
+      },
+      {
+        "attempt_id": "08611154-8b99-4707-9d39-c71ba2ccd638",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "NOT_RECORDED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 581,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "conditioning",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 59377.0,
+          "duration_ms": 58987.15,
+          "init_duration_ms": 389.11,
+          "join_complete": true,
+          "max_memory_used_mb": 2652.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 5ebb77e3-e3f4-4607-a58d-a76e32f9860e\tDuration: 58987.15 ms\tBilled Duration: 59377 ms\tMemory Size: 10240 MB\tMax Memory Used: 2652 MB\tInit Duration: 389.11 ms\t",
+          "request_id": "5ebb77e3-e3f4-4607-a58d-a76e32f9860e"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-off/08611154-8b99-4707-9d39-c71ba2ccd638/objects/109c89a334e8ced891d231305e07b391b9d3a95f86b05a8ceac4ecf5059e2374",
+          "sha256": "109c89a334e8ced891d231305e07b391b9d3a95f86b05a8ceac4ecf5059e2374"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "off",
+        "values": {
+          "finalization_suffix_ns": 1141519777,
+          "handler_ns": 56789258919,
+          "handler_prefix_ns": 55647739142,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": null,
+          "process_lifetime_peak_rss_bytes": 91979776,
+          "query_collect_ns": 11798662747,
+          "sampled_attempt_workspace_peak_bytes": 4020642,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 91979776,
+          "trace_chunk_bytes": 0
+        }
+      },
+      {
+        "attempt_id": "1e2a7b88-32e1-4d55-bf0a-b382f8ea2ad4",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "NOT_RECORDED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 582,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "conditioning",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 59083.0,
+          "duration_ms": 59082.42,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2655.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 538796c2-6f2d-4a97-9dad-118a6ebb87e0\tDuration: 59082.42 ms\tBilled Duration: 59083 ms\tMemory Size: 10240 MB\tMax Memory Used: 2655 MB\t",
+          "request_id": "538796c2-6f2d-4a97-9dad-118a6ebb87e0"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-off/1e2a7b88-32e1-4d55-bf0a-b382f8ea2ad4/objects/e11138ca87aeaf1634ce866344ae409fd6ad48cc939d2149c39b8e47bfebc1d3",
+          "sha256": "e11138ca87aeaf1634ce866344ae409fd6ad48cc939d2149c39b8e47bfebc1d3"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "off",
+        "values": {
+          "finalization_suffix_ns": 1127338084,
+          "handler_ns": 56885541349,
+          "handler_prefix_ns": 55758203265,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": null,
+          "process_lifetime_peak_rss_bytes": 93827072,
+          "query_collect_ns": 11929554235,
+          "sampled_attempt_workspace_peak_bytes": 4020196,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 93827072,
+          "trace_chunk_bytes": 0
+        }
+      },
+      {
+        "attempt_id": "b224629f-3563-4f64-8983-23de6d7e669d",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "NOT_RECORDED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 581,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 58995.0,
+          "duration_ms": 58994.36,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2657.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 4257c955-226a-4b2e-9d58-2c657deed86b\tDuration: 58994.36 ms\tBilled Duration: 58995 ms\tMemory Size: 10240 MB\tMax Memory Used: 2657 MB\t",
+          "request_id": "4257c955-226a-4b2e-9d58-2c657deed86b"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-off/b224629f-3563-4f64-8983-23de6d7e669d/objects/5d91cc91460097c592695c69411d8e3c7f4adce59aca77f8a790396fe9ae76c3",
+          "sha256": "5d91cc91460097c592695c69411d8e3c7f4adce59aca77f8a790396fe9ae76c3"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "off",
+        "values": {
+          "finalization_suffix_ns": 1081223000,
+          "handler_ns": 56790958428,
+          "handler_prefix_ns": 55709735428,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": null,
+          "process_lifetime_peak_rss_bytes": 95625216,
+          "query_collect_ns": 11882860156,
+          "sampled_attempt_workspace_peak_bytes": 4018289,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 95625216,
+          "trace_chunk_bytes": 0
+        }
+      },
+      {
+        "attempt_id": "ce01445c-e103-4909-a4eb-646d1d0046df",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "NOT_RECORDED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 579,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 58833.0,
+          "duration_ms": 58832.94,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2657.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 95601d27-2d69-4bde-8b04-98dc9806af38\tDuration: 58832.94 ms\tBilled Duration: 58833 ms\tMemory Size: 10240 MB\tMax Memory Used: 2657 MB\t",
+          "request_id": "95601d27-2d69-4bde-8b04-98dc9806af38"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-off/ce01445c-e103-4909-a4eb-646d1d0046df/objects/9e38e1f559fbe3d4e2c0e900e3c19d553241f205b8992d2fceb928bd69bca9f9",
+          "sha256": "9e38e1f559fbe3d4e2c0e900e3c19d553241f205b8992d2fceb928bd69bca9f9"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "off",
+        "values": {
+          "finalization_suffix_ns": 1183425987,
+          "handler_ns": 56645300636,
+          "handler_prefix_ns": 55461874649,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": null,
+          "process_lifetime_peak_rss_bytes": 95825920,
+          "query_collect_ns": 11621097491,
+          "sampled_attempt_workspace_peak_bytes": 4020956,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 95825920,
+          "trace_chunk_bytes": 0
+        }
+      },
+      {
+        "attempt_id": "384505bb-7740-418b-bf7e-5426f614698b",
+        "availability": {
+          "finalization_suffix_ns": "MEASURED",
+          "handler_ns": "MEASURED",
+          "handler_prefix_ns": "MEASURED",
+          "native_cumulative_spilled_bytes": "MEASURED",
+          "planning_end_to_collection_end_process_cpu_ns": "NOT_RECORDED",
+          "process_lifetime_peak_rss_bytes": "MEASURED",
+          "query_collect_ns": "MEASURED",
+          "resource_samples": {
+            "count": 582,
+            "missing_worker_lifetime_rss_samples": 0,
+            "partial_workspace_samples": 0,
+            "schema_versions": [
+              4
+            ]
+          },
+          "sampled_attempt_workspace_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "sampled_spill_workspace_peak_bytes": "NOT_RECORDED",
+          "sampled_worker_rss_peak_bytes": "MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK",
+          "trace_chunk_bytes": "MEASURED"
+        },
+        "cell_id": "Q1-sf10-m10240-n1",
+        "cohort": "retained",
+        "eligible": true,
+        "failure_category": null,
+        "physical_plan_fingerprint": {
+          "sha256": "6ef8b52bd52a9ef38346dfae928d7d47a7ad716c9bbc596ebc07886c466a147d",
+          "version": "canonical-input-files-v2"
+        },
+        "plan_parity_status": "MATCH",
+        "platform": {
+          "billed_duration_ms": 59135.0,
+          "duration_ms": 59134.96,
+          "init_duration_ms": null,
+          "join_complete": true,
+          "max_memory_used_mb": 2657.0,
+          "memory_mb": 10240.0,
+          "raw_report": "REPORT RequestId: 93fc4623-8954-4879-b128-77da7ae51b0e\tDuration: 59134.96 ms\tBilled Duration: 59135 ms\tMemory Size: 10240 MB\tMax Memory Used: 2657 MB\t",
+          "request_id": "93fc4623-8954-4879-b128-77da7ae51b0e"
+        },
+        "query_correct": true,
+        "resource_source": {
+          "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-off/384505bb-7740-418b-bf7e-5426f614698b/objects/5f0fb4f8aecacfde58b75bc11831d2dab3eb1d62602e4abd9e74dc3349fb77b1",
+          "sha256": "5f0fb4f8aecacfde58b75bc11831d2dab3eb1d62602e4abd9e74dc3349fb77b1"
+        },
+        "scope": {
+          "cpu": "Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.",
+          "handler_timing_boundary": "application-future-wall-v1",
+          "rss": "Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.",
+          "spill": "Sum of native cumulative SpilledBytes counters; not peak spill storage.",
+          "workspace": "Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero."
+        },
+        "trace_complete": true,
+        "treatment": "off",
+        "values": {
+          "finalization_suffix_ns": 1147888567,
+          "handler_ns": 56895368449,
+          "handler_prefix_ns": 55747479882,
+          "native_cumulative_spilled_bytes": 0,
+          "planning_end_to_collection_end_process_cpu_ns": null,
+          "process_lifetime_peak_rss_bytes": 96096256,
+          "query_collect_ns": 11928695755,
+          "sampled_attempt_workspace_peak_bytes": 4020558,
+          "sampled_spill_workspace_peak_bytes": null,
+          "sampled_worker_rss_peak_bytes": 96096256,
+          "trace_chunk_bytes": 0
+        }
+      }
+    ],
+    "cells": [
+      {
+        "cell_id": "Q1-sf10-m10240-n1",
+        "correctness": {
+          "off": {
+            "True": 5
+          },
+          "on": {
+            "True": 5
+          }
+        },
+        "failures": {
+          "off": {
+            "NONE_REPORTED": 5
+          },
+          "on": {
+            "NONE_REPORTED": 5
+          }
+        },
+        "metrics": {
+          "finalization_suffix_ns": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 1147888567,
+            "on_median": 7362683758,
+            "on_minus_off": 6214795191,
+            "on_over_off": 6.414110192980083,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "handler_ns": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 56790958428,
+            "on_median": 66176929613,
+            "on_minus_off": 9385971185,
+            "on_over_off": 1.1652722800390771,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "handler_prefix_ns": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 55709735428,
+            "on_median": 58861964135,
+            "on_minus_off": 3152228707,
+            "on_over_off": 1.0565830852145042,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "native_cumulative_spilled_bytes": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 0,
+            "on_median": 0,
+            "on_minus_off": 0,
+            "on_over_off": null,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "planning_end_to_collection_end_process_cpu_ns": {
+            "available_counts": {
+              "off": 0,
+              "on": 3
+            },
+            "off_median": null,
+            "on_median": 15367899000,
+            "on_minus_off": null,
+            "on_over_off": null,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "MISSING_PAIRED_MEASUREMENTS"
+          },
+          "process_lifetime_peak_rss_bytes": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 95825920,
+            "on_median": 97587200,
+            "on_minus_off": 1761280,
+            "on_over_off": 1.0183799957255824,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "query_collect_ns": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 11882860156,
+            "on_median": 15432875076,
+            "on_minus_off": 3550014920,
+            "on_over_off": 1.298750879282838,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "sampled_attempt_workspace_peak_bytes": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 4020558,
+            "on_median": 130200953,
+            "on_minus_off": 126180395,
+            "on_over_off": 32.383801701156905,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "sampled_spill_workspace_peak_bytes": {
+            "available_counts": {
+              "off": 0,
+              "on": 0
+            },
+            "off_median": null,
+            "on_median": null,
+            "on_minus_off": null,
+            "on_over_off": null,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "MISSING_PAIRED_MEASUREMENTS"
+          },
+          "sampled_worker_rss_peak_bytes": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 95825920,
+            "on_median": 97587200,
+            "on_minus_off": 1761280,
+            "on_over_off": 1.0183799957255824,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          },
+          "trace_chunk_bytes": {
+            "available_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "off_median": 0,
+            "on_median": 453489624,
+            "on_minus_off": 453489624,
+            "on_over_off": null,
+            "retained_counts": {
+              "off": 3,
+              "on": 3
+            },
+            "status": "PAIRED"
+          }
+        },
+        "on_off_plan_parity": "MATCH",
+        "trace_completeness": {
+          "off": {
+            "True": 5
+          },
+          "on": {
+            "True": 5
+          }
+        }
+      }
+    ],
+    "interpretation": "Matched retained cell medians for timing/resource comparisons; all attempts remain visible for correctness, trace and feasibility outcomes. Missing measurements stay null.",
+    "same_physical_plan_violations": [],
+    "schema_version": 3
+  },
+  "expected_full_campaign_base_cells": 160,
+  "full_campaign_complete": false,
+  "implementation_refs": [
+    {
+      "bytes": 46070,
+      "path": "python/qualification.py",
+      "sha256": "f675ede1963aff6c7f7ebe826fed3bda692a0b766fecfac9695ebdc244ae96ce"
+    },
+    {
+      "bytes": 21014,
+      "path": "python/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "bytes": 21259,
+      "path": "python/application_timing.py",
+      "sha256": "7df3162826d217dacf67fede7cc13cea7805ed0815f3591c51aeaed67310fd83"
+    },
+    {
+      "bytes": 5149,
+      "path": "Q/settled-extension-failure-ae34f567-v1/q1_matched_pair_diagnostics_v1.py",
+      "sha256": "6d2e697bc6f7eb75b7f6412ab263398ae6807f9b9b3be825cce40fe28d4fdd94"
+    }
+  ],
+  "incremental_detailed_event_overhead": {
+    "acceptance": "USER_ACCEPTS_HIGHER_OVERHEAD_REPORT_INSTRUMENTED_TIMINGS",
+    "feasibility_coverage": null,
+    "measurement_scope": {
+      "common_controls": [
+        "same instrumented worker binary",
+        "same query and resource configuration",
+        "outer stage timers",
+        "worker resource sampler",
+        "same external Telemetry API extension",
+        "same result validation and artifact persistence protocol"
+      ],
+      "differing_control": {
+        "off": {
+          "trace_enabled": false
+        },
+        "on": {
+          "trace_enabled": true
+        }
+      },
+      "estimand": "INCREMENTAL_DETAILED_EVENT_TRACING_OVERHEAD",
+      "external_extension": "SHARED_DEPLOYED_CONTROL",
+      "internal_collector": "NOT_DEPLOYED",
+      "interpretation": "The on/off ratio measures the incremental detailed-event capture cost under shared instrumentation.",
+      "not_estimated": [
+        "total instrumentation overhead versus unmodified DataFusion",
+        "external extension cost versus an extension-free worker",
+        "outer timers or resource sampler cost",
+        "internal collector cost versus a collector-free worker"
+      ],
+      "platform_capture_mode": "telemetry_api_and_cloudwatch",
+      "raw_telemetry_api_events": "REQUIRED_FOR_PLATFORM_QUALIFICATION",
+      "worker_resource_sampler_includes_collector_threads": false
+    },
+    "median_overhead_fraction": 0.16527228003907712,
+    "missing_cells": [],
+    "observation_label": "FULLY_INSTRUMENTED_RUNTIME",
+    "overhead_is_a_rejection_gate": false,
+    "p95_overhead_fraction": 0.16527228003907712,
+    "paired_cells": 1,
+    "preferred_targets_met": false
+  },
+  "ledger_fragment": {
+    "bytes": 22177313,
+    "end_offset": 860212743,
+    "path": "evidence/raw/overhead.jsonl",
+    "sha256": "f6a6fdb55d3d046a13844827a79604d233da168831bba4319434e197582b7faa",
+    "start_offset": 838035430
+  },
+  "measurement_controller_source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "measurement_identities": {
+    "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "reference": "6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3",
+    "sql": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+    "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+  },
+  "original_full_matched_comparison_satisfied": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "retained_counts": {
+    "off": 3,
+    "on": 3
+  },
+  "scope": "One matched pair from the verified accepted cohorts only. Earlier lifetime conditioning/failures remain charged in the full ledger and are not summarized here. Incremental detailed-event tracing versus the same instrumented worker with detailed events off; not comparison to unmodified DataFusion.",
+  "status": "ONE_MATCHED_CELL_DIAGNOSTIC_NOT_CAMPAIGN_QUALIFICATION"
+}
