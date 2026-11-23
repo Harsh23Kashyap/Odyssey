@@ -1,0 +1,57 @@
+{
+  "status": "Q9_SF5_CONTROL_RAW_CELL_STATE_COMPLETE",
+  "recorded_utc": "2026-11-23T17:42:17.976866+00:00",
+  "cell_id": "Q9-sf5-m10240-n1-off",
+  "charged_attempts": 5,
+  "cap": 8,
+  "unused_attempt_slots": 3,
+  "retained": 3,
+  "pending": [],
+  "retained_outcomes": [
+    {
+      "attempt_id": "12a13d6b-82b9-49bf-8ead-bf0e33b98cd5",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "7a3ba702-c1f6-4496-a336-566ac62880f0",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "961675f2-8d49-4ecf-8a4b-c3f8d08c8b0e",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    }
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "scope": "Raw single-cell accounting and recorded qualification checks, not a full campaign scientific qualification gate"
+}

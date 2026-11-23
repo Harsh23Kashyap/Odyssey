@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-23T17:34:27.415474+00:00",
+  "status": "NEW_CONDITIONING_OUTCOME_COMPLETE_NEXT_ATTEMPT_PENDING",
+  "baseline_offset": 862721955,
+  "ledger_bytes": 862899143,
+  "new_records": [
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "d59bcd44-4308-4d13-819f-01fffa3dbfee",
+      "cell_id": "Q6-sf10-m3072-n2-off"
+    },
+    {
+      "record_type": "OUTCOME",
+      "attempt_id": "d59bcd44-4308-4d13-819f-01fffa3dbfee",
+      "cell_id": "Q6-sf10-m3072-n2-off",
+      "cohort": "conditioning",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "failure": null
+    },
+    {
+      "record_type": "DISPATCH",
+      "attempt_id": "d8b2b300-0a8c-403b-a132-e58cc424db61",
+      "cell_id": "Q6-sf10-m3072-n2-off"
+    }
+  ],
+  "retained_measurement_claimed": false,
+  "reserve_accessed": false
+}

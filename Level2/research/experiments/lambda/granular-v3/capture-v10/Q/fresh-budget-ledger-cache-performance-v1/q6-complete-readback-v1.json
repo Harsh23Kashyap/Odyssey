@@ -1,0 +1,83 @@
+{
+  "status": "Q6_RAW_CELL_STATE_COMPLETE_PRIOR_CHARGES_PRESERVED",
+  "recorded_utc": "2026-11-23T17:37:23.939604+00:00",
+  "cell_id": "Q6-sf10-m3072-n2-off",
+  "charged_attempts": 15,
+  "approved_cap": 16,
+  "unused_attempt_slots": 1,
+  "retained": 3,
+  "pending": [],
+  "prior_12_charges_prefix_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "retained_outcomes": [
+    {
+      "attempt_id": "b35f5075-864b-4ad7-9864-965433cfd580",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "identities": {
+        "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+        "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "reference": "da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224",
+        "sql": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      }
+    },
+    {
+      "attempt_id": "99191f8e-b184-469b-ba2b-17b8814a4925",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "identities": {
+        "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+        "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "reference": "da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224",
+        "sql": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      }
+    },
+    {
+      "attempt_id": "d3b71ef8-7aa2-43ad-a0d3-30dedc470ccd",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "identities": {
+        "build": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+        "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "reference": "da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224",
+        "sql": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a"
+      }
+    }
+  ],
+  "new_retained_attempt": "d3b71ef8-7aa2-43ad-a0d3-30dedc470ccd",
+  "scope": "Exact raw Q6 CellState replay and prefix preservation; not full overhead or scientific qualification gate",
+  "query_invoked": false,
+  "reserve_accessed": false
+}

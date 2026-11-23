@@ -1,0 +1,51 @@
+{
+  "status": "READ_ONLY_EXACT_OVERHEAD_REQUEST_LOG_LOOKUP_NOT_SETTLEMENT",
+  "recorded_utc": "2026-11-23T18:10:07.502006+00:00",
+  "attempt_id": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+  "request_id": "e9b95a83-d1df-4f7b-a0a2-7d6670ab2979",
+  "function_name": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072",
+  "query_invoked": false,
+  "ledger_changed": false,
+  "reserve_accessed": false,
+  "events": [
+    {
+      "logStreamName": "2026/11/23/[1]9529884bd3b5480383f049faddf22fde",
+      "timestamp": 1795456783890,
+      "message": "START RequestId: e9b95a83-d1df-4f7b-a0a2-7d6670ab2979 Version: 1\n",
+      "ingestionTime": 1795456792904,
+      "eventId": "40040024252504152181549903080315021001211623388846358528"
+    },
+    {
+      "logStreamName": "2026/11/23/[1]9529884bd3b5480383f049faddf22fde",
+      "timestamp": 1795456833927,
+      "message": "END RequestId: e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\n",
+      "ingestionTime": 1795456842935,
+      "eventId": "40040025368366539680426693273821521618376820005586141184"
+    },
+    {
+      "logStreamName": "2026/11/23/[1]9529884bd3b5480383f049faddf22fde",
+      "timestamp": 1795456833927,
+      "message": "REPORT RequestId: e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\tDuration: 50035.22 ms\tBilled Duration: 50036 ms\tMemory Size: 3072 MB\tMax Memory Used: 3063 MB\t\n",
+      "ingestionTime": 1795456842935,
+      "eventId": "40040025368366539680426693273821521618376820005586141185"
+    },
+    {
+      "logStreamName": "2026/11/23/[1]9529884bd3b5480383f049faddf22fde",
+      "timestamp": 1795457173911,
+      "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"b0cd1da7-e083-421d-b396-6db37ff5f073\",\"updated_unix_ms\":1795457173886,\"revision\":32,\"status_write_errors\":0,\"accepted_batches\":12,\"exported_batches\":12,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":341,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/b0cd1da7-e083-421d-b396-6db37ff5f073/9195ecba-8dc9-4a21-b609-b6a34272a793.json\",\"sha256\":\"89525518e7f7f196e9bc8c5b92668da8d738920d3083b1d6de7e97436ba80d58\",\"version_id\":null},\"runtime_done_archived_requests\":[\"3ce0b591-a0f0-4910-a4b7-1b741bb01820\",\"116af79c-f873-4808-a6d4-d7e99c948c46\",\"177abe11-c28e-4a4f-83bd-2cfd65b36731\",\"e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\"],\"helper_capture_archived_requests\":[\"3ce0b591-a0f0-4910-a4b7-1b741bb01820\",\"116af79c-f873-4808-a6d4-d7e99c948c46\",\"177abe11-c28e-4a4f-83bd-2cfd65b36731\",\"e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"3ce0b591-a0f0-4910-a4b7-1b741bb01820\",\"116af79c-f873-4808-a6d4-d7e99c948c46\",\"177abe11-c28e-4a4f-83bd-2cfd65b36731\",\"e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1381,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":1670403213,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+      "ingestionTime": 1795457173933,
+      "eventId": "40040032950263095257662071825852935005562481748678868993"
+    }
+  ],
+  "next_token_present": true,
+  "report_events": [
+    {
+      "logStreamName": "2026/11/23/[1]9529884bd3b5480383f049faddf22fde",
+      "timestamp": 1795456833927,
+      "message": "REPORT RequestId: e9b95a83-d1df-4f7b-a0a2-7d6670ab2979\tDuration: 50035.22 ms\tBilled Duration: 50036 ms\tMemory Size: 3072 MB\tMax Memory Used: 3063 MB\t\n",
+      "ingestionTime": 1795456842935,
+      "eventId": "40040025368366539680426693273821521618376820005586141185"
+    }
+  ],
+  "limitation": "Exact-request CloudWatch evidence only; missing Invoke response and controller archive/platform joins are not reconstructed"
+}

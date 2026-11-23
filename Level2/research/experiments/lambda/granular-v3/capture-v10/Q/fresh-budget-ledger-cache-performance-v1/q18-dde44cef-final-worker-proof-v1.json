@@ -1,0 +1,48 @@
+{
+  "kind": "FINAL_WORKER_ARTIFACT",
+  "attempt_id": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+  "status": "EXACT_POSITIVE_FINAL_WORKER_ARTIFACT_PROOF_FOR_EXISTING_RECONCILIATION",
+  "recorded_utc": "2026-11-23T18:19:37.808039+00:00",
+  "original_overhead_action": "53ffc5a090644b93856783f1af590d29",
+  "original_invoke_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "controller_round_trip_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "request_and_observation_identities_match": true,
+  "refs": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/request.json",
+      "bytes": 141511,
+      "sha256": "2ce31bf1f493216949414e5942baf21968b0547747ab2613d20e84e3a81fae29"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/controller-error.json",
+      "bytes": 403,
+      "sha256": "069480a35bf3aa3328f5e49aaf3b194571a85ee2c4dbcc386cbf4b9645743e3e"
+    },
+    {
+      "path": "evidence/actions/53ffc5a090644b93856783f1af590d29/terminal.json",
+      "bytes": 22700,
+      "sha256": "c6fde5aa46df572c32ebc1767915d00ce832a99debe2260533312b26b12e8bcb"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-observation-verified-v1.json",
+      "bytes": 993450,
+      "sha256": "866c3107307ae733099a1bcdf8755929d60129f13d591f271dd15097d906eefe"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-observation-readback-v1.json",
+      "bytes": 18241,
+      "sha256": "2d6ce432f63edd7b357588f34a1fe59dbfbb647c727a49f1324f91f2846052bf"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-platform-readonly-v1.json",
+      "bytes": 3961,
+      "sha256": "7eaf4a1935925d3ebe5c39b499b3246402daccea827296b2d59dc2430ead3be4"
+    }
+  ],
+  "original_attempt_reinvoked": false,
+  "attempt_refunded": false,
+  "budget_changed": false,
+  "scientific_coverage_changed": false,
+  "new_exception_granted": false,
+  "reserve_accessed": false
+}

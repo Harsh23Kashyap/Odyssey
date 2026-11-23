@@ -1,0 +1,32 @@
+{
+  "status": "POSITIVE_ARTIFACT_RECONCILIATION_EXCLUDED_CHARGED_NO_REINVOKE",
+  "recorded_utc": "2026-11-23T18:23:44.150384+00:00",
+  "attempt_id": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+  "reconciliation_action": "1c422668195446dd8180c411ab7c1290",
+  "cell_id": "Q18-sf5-m3072-n2-on",
+  "charged_attempts": 4,
+  "cap": 8,
+  "retained": 1,
+  "conditioned": 0,
+  "pending": [],
+  "remaining_attempt_slots": 4,
+  "outcome_raw_sha256_excluding_delimiter": "994e6d6c1432f3e8ae30765716de1f6620b973a2659dfd63ac145788be6e8682",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": []
+  },
+  "controller_round_trip_ns": null,
+  "original_invoke_response_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "attempt_refunded": false,
+  "original_attempt_reinvoked": false,
+  "scientific_coverage_changed": false,
+  "reserve_accessed": false,
+  "next": "Ordinary gated overhead continuation v2 is live; no new source or numerical exception"
+}

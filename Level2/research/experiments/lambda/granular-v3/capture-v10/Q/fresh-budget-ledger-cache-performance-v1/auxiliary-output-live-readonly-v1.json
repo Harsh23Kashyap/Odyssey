@@ -1,0 +1,30 @@
+{
+  "status": "READ_ONLY_OUTPUT_ROLE_LIVE_CONFIGURATIONS_MATCH_NOT_ADMISSION",
+  "recorded_utc": "2026-11-23T18:00:58.565540+00:00",
+  "account": "356764711652",
+  "manifest_sha256": "c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35",
+  "index_sha256": "766ca5c6dc031ec60714aa9896e7d23fa78617f0b8f05b23307a0e5c4ab6957e",
+  "checked_functions": [
+    {
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m1769",
+      "version": "1",
+      "memory_mb": 1769,
+      "actual_code_sha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+      "actual_state": "Active",
+      "actual_last_update_status": "Successful"
+    },
+    {
+      "function_name": "harsh-lambda-v3-output-13285c62-3a752e08-m10240",
+      "version": "1",
+      "memory_mb": 10240,
+      "actual_code_sha256": "OnUuCJBnXGCVaLJY0bmee1K/16rP7J/efF0otMn1fzs=",
+      "actual_state": "Active",
+      "actual_last_update_status": "Successful"
+    }
+  ],
+  "query_invoked": false,
+  "deployment_changed": false,
+  "qualification_gate_written": false,
+  "reserve_accessed": false,
+  "scope": "Two pinned output-role versions checked with production runtime validator; normal future auxiliary admission and immediate pre-invoke readback remain required"
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PENDING_ORIGINAL_INVOKE_WITH_VERIFIED_REMOTE_EXECUTION_EVIDENCE_NOT_SETTLEMENT",
+  "recorded_utc": "2026-11-23T18:11:53.527670+00:00",
+  "attempt_id": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+  "cell_id": "Q18-sf5-m3072-n2-on",
+  "dispatch_raw_sha256_excluding_line_delimiter": "038b7e95f701067f15cc9129819cc6eb0ebbc7cee81716997ccabd096c327952",
+  "request_expected_identities_match": true,
+  "observation_sha256": "866c3107307ae733099a1bcdf8755929d60129f13d591f271dd15097d906eefe",
+  "worker_reported_query_and_correctness_success": true,
+  "exact_platform_report_present": true,
+  "original_invoke_response_present": false,
+  "original_invoke_status_unknown": true,
+  "controller_sdk_scope_still_open_at_last_check": true,
+  "controller_read_timeout_seconds": 930,
+  "ledger_terminal_present": false,
+  "refs": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/request.json",
+      "bytes": 141511,
+      "sha256": "2ce31bf1f493216949414e5942baf21968b0547747ab2613d20e84e3a81fae29"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-observation-verified-v1.json",
+      "bytes": 993450,
+      "sha256": "866c3107307ae733099a1bcdf8755929d60129f13d591f271dd15097d906eefe"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-observation-readback-v1.json",
+      "bytes": 18241,
+      "sha256": "2d6ce432f63edd7b357588f34a1fe59dbfbb647c727a49f1324f91f2846052bf"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q18-dde44cef-platform-readonly-v1.json",
+      "bytes": 3961,
+      "sha256": "7eaf4a1935925d3ebe5c39b499b3246402daccea827296b2d59dc2430ead3be4"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/controller-timings/8a8457d48b684cddb4c5aea856078f2a/started.json",
+      "bytes": 425,
+      "sha256": "fb5771458d4007afdbf79766dbea9d9c9c333866e62236932077a9b930defce4"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/controller-timings/8a8457d48b684cddb4c5aea856078f2a/events.jsonl",
+      "bytes": 5157,
+      "sha256": "2c9bc9d68a6f4fa6eaccbd2e2531de265a96dc4fcaa68fdee179930323d18a0b"
+    }
+  ],
+  "action_taken": "Preserved only exact-attempt observation and platform evidence; continue observing the original live call",
+  "benchmark_eligibility_promoted": false,
+  "attempt_refunded": false,
+  "attempt_retried": false,
+  "budget_changed": false,
+  "new_exceptions_granted": false,
+  "reserve_accessed": false
+}

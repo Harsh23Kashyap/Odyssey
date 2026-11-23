@@ -1,0 +1,18 @@
+{
+  "status": "READ_ONLY_PENDING_ATTEMPT_HEAD_OBSERVATION_NOT_SETTLEMENT",
+  "recorded_utc": "2026-11-23T18:05:24.897086+00:00",
+  "attempt_id": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q18-sf5-m3072-n2-on/dde44cef-9ac9-4a78-b25c-81ea04675330/observation.json",
+  "query_invoked": false,
+  "ledger_changed": false,
+  "reserve_accessed": false,
+  "object_exists": true,
+  "bytes": 993450,
+  "etag": "\"3964aa9bd0113611589c265b38a6e2a3\"",
+  "last_modified": "2026-11-23T18:00:32+00:00",
+  "metadata": {
+    "sha256": "866c3107307ae733099a1bcdf8755929d60129f13d591f271dd15097d906eefe"
+  },
+  "interpretation": "Remote observation object exists; no content integrity, Invoke result or accepted outcome inferred"
+}
