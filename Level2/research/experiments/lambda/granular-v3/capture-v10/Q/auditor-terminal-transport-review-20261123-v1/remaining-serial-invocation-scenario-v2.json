@@ -1,0 +1,64 @@
+{
+  "blocks": [
+    {
+      "block": "auxiliary",
+      "cells": 124,
+      "fallback_cell_count": 124,
+      "planned_attempts": 620,
+      "planned_attempts_per_cell": 5,
+      "serial_invoke_hours": 155.0,
+      "verified_administrative_dispatch_count": 0
+    },
+    {
+      "block": "discovery",
+      "cells": 160,
+      "fallback_cell_count": 0,
+      "planned_attempts": 1920,
+      "planned_attempts_per_cell": 12,
+      "serial_invoke_hours": 15.210456666666673,
+      "verified_administrative_dispatch_count": 0
+    },
+    {
+      "block": "confirmation",
+      "cells": 160,
+      "fallback_cell_count": 0,
+      "planned_attempts": 1920,
+      "planned_attempts_per_cell": 12,
+      "serial_invoke_hours": 15.210456666666671,
+      "verified_administrative_dispatch_count": 0
+    },
+    {
+      "block": "reserve",
+      "cells": 160,
+      "fallback_cell_count": 0,
+      "planned_attempts": 1920,
+      "planned_attempts_per_cell": 12,
+      "serial_invoke_hours": 15.21045666666667,
+      "verified_administrative_dispatch_count": 0
+    }
+  ],
+  "derived_utc": "2026-11-23T12:25:36.466415+00:00",
+  "exclusions": [
+    "Remaining overhead capture",
+    "Engineering and qualification",
+    "Auditor sessions and archive transfer latency",
+    "Retries or failed attempts",
+    "Model fitting and freezing",
+    "Full archive closure, network-disabled replay, reporting and cleanup",
+    "Authentication and network pauses"
+  ],
+  "forecast_ref": {
+    "bytes": 50783,
+    "path": "evidence/budget/launch-forecast.json",
+    "sha256": "b52024c1b62a3d89aa82a7c820130e75243448f2080032a27ad5f192c6b59b3f"
+  },
+  "limitations": [
+    "Old v2 medians are a planning anchor, not measured current R10 rates.",
+    "Unmatched auxiliary cells use the 900-second maximum, not measured durations.",
+    "This is not a completion percentage, calendar estimate, promised lower bound or full remaining-work forecast."
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "serial_invoke_hours_for_listed_blocks": 200.63137,
+  "status": "DECLARED_UNSTARTED_BLOCKS_HISTORICAL_INVOKE_SCENARIO_NOT_CALENDAR_ETA"
+}

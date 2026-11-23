@@ -1,0 +1,1 @@
+{"status": "CURRENT_SOURCE_AUXILIARY_QUALIFICATION_ARTIFACTS_BOUND", "observed_utc": "2026-11-23T12:23:53.921419+00:00", "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564", "bound_artifact_count": 191, "gate_written": false, "AWS_called": false, "measurements_claimed": false, "reserve_accessed": false}
