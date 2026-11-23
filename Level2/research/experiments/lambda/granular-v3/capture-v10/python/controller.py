@@ -2764,6 +2764,8 @@ def require_no_unresolved_query_dispatches(root, config):
 
 def run_block(root, config, block, limit=None):
     root = Path(root)
+    from recovery_activation import require_activation
+    require_activation(root, config, block)
     require_no_unresolved_query_dispatches(root, config)
     verify_sources(root)
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
@@ -2840,7 +2842,7 @@ def run_block(root, config, block, limit=None):
         REVIEW_PATH as n1_review, subsequent_failure as n1_subsequent_failure)
     n1_recovery_policy = False
     if (block == 'overhead' and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'
-            and (root / n1_review).exists()):
+            and (root / n1_review).exists() and n1_cell not in unavailable_controls):
         anchors = [r for r in records if r.get('record_type') == 'OUTCOME'
                    and r.get('block') == block and r.get('cell_id') == n1_cell
                    and r.get('attempt_id') == n1_anchor]
@@ -3325,7 +3327,8 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epo
         if disposition is not None:
             if (state.pending or state.complete
                     or len(state.dispatches) != {'Q18-sf10-m1769-n2-off': 6,
-                                                  'Q18-sf10-m1769-n2-on': 3}.get(cell['cell_id'])
+                                                  'Q18-sf10-m1769-n2-on': 3,
+                                                  'Q18-sf10-m1769-n1-off': 3}.get(cell['cell_id'])
                     or len(state.dispatches) != disposition.get('charged_attempts')):
                 raise ValueError('Q18_UNAVAILABLE_STATE_CONTRADICTION')
             status, feasibility = 'REVIEWED_CAPTURE_UNAVAILABLE', 'REVIEWED_CAPTURE_UNAVAILABLE'

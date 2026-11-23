@@ -263,7 +263,7 @@ def _parse_line(line, block, order_ids, dispatches, terminals, counts, cell_caps
     return kind, cell
 
 
-def _scan_ledger(root, block, descriptor, order_ids):
+def _scan_ledger(root, block, descriptor, order_ids, config=None):
     relative = descriptor["ledger_path"]
     path = Path(root).resolve(strict=True)
     for part in _canonical_parts(relative):
@@ -295,6 +295,13 @@ def _scan_ledger(root, block, descriptor, order_ids):
         }
         if block == "overhead":
             cell_caps.update(_approved_overhead_caps(root))
+            from q6_cap16_extension import apply_q6_cap16, BASE
+            decision = Path(root) / (BASE + 'owner-q6-cap16-approval.json')
+            if decision.exists() or decision.is_symlink():
+                _validate_config(config)
+                contract = _load_documents(root)
+                effective, _policy = _overlay_validated_contract_allocations(contract, contract['base_allocations'], {})
+                cell_caps = apply_q6_cap16(root, config, cell_caps, effective_allocations=effective)
         total = rows = 0
         with os.fdopen(fd, "rb", closefd=False) as stream:
             while True:
@@ -339,7 +346,7 @@ def _scan_ledger(root, block, descriptor, order_ids):
             "dispatches": dispatches, "terminals": terminals, "counts": counts}
 
 
-def _validate_ledgers(root, contract):
+def _validate_ledgers(root, contract, config=None):
     root = Path(root).resolve(strict=True)
     descriptors = contract.get("ledger_baselines")
     _need(isinstance(descriptors, dict)
@@ -370,7 +377,7 @@ def _validate_ledgers(root, contract):
         else:
             _need(tuple(approved) == OVERHEAD_APPROVED_CELLS,
                   "BUDGET_OVERHEAD_APPROVED_CELL_SCOPE_INVALID")
-        scanned = _scan_ledger(root, block, descriptor, set(order_ids))
+        scanned = _scan_ledger(root, block, descriptor, set(order_ids), config=config)
         _need(scanned["counts"] == descriptor["baseline_dispatches_by_cell"]
               or all(scanned["counts"].get(cell, 0)
                      >= descriptor["baseline_dispatches_by_cell"].get(cell, 0)
@@ -389,13 +396,17 @@ def _validate_ledgers(root, contract):
 def _validate(root, config):
     _validate_config(config)
     contract = _load_documents(root)
-    ledgers = _validate_ledgers(root, contract)
+    ledgers = _validate_ledgers(root, contract, config=config)
     return contract, ledgers
 
 
 def overlay_allocations(root, config, allocations, policy):
     """Apply only the approved shared stress/calibration deltas; never admit the campaign."""
     contract, _ledgers = _validate(root, config)
+    return _overlay_validated_contract_allocations(contract, allocations, policy)
+
+
+def _overlay_validated_contract_allocations(contract, allocations, policy):
     _need(isinstance(allocations, dict) and all(type(value) is int for value in allocations.values())
           and allocations == contract["base_allocations"], "BUDGET_BASE_ALLOCATIONS_MISMATCH")
     _need(isinstance(policy, dict), "BUDGET_POLICY_METADATA_NOT_OBJECT")
@@ -425,6 +436,13 @@ def overlay_allocations(root, config, allocations, policy):
     return updated, metadata
 
 
+def recovery_effective_allocations(root, config):
+    # Use the same validated overlay as normal shared allocation accounting.
+    contract = _load_documents(root)
+    effective, _policy = overlay_allocations(root, config, contract['base_allocations'], {})
+    return effective
+
+
 def approved_cell_caps(root, config):
     """Return only approved absolute cell caps; non-target cells retain their existing limits."""
     contract, _ledgers = _validate(root, config)
@@ -437,6 +455,11 @@ def approved_cell_caps(root, config):
         for block in ("stress", "calibration", "overhead")
     }
     caps["overhead"].update(_approved_overhead_caps(root))
+    from q6_cap16_extension import apply_q6_cap16, BASE
+    decision = Path(root) / (BASE + 'owner-q6-cap16-approval.json')
+    if decision.exists() or decision.is_symlink():
+        effective = recovery_effective_allocations(root, config)
+        caps['overhead'] = apply_q6_cap16(root, config, caps['overhead'], effective_allocations=effective)
     return caps
 
 

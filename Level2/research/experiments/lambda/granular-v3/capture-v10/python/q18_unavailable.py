@@ -74,4 +74,10 @@ def approved_unavailable(root, config, block, records):
     from q18_on_unavailable import approved_on_unavailable
     result = approved_off_unavailable(root, config, block, records)
     result.update(approved_on_unavailable(root, config, block, records))
+    from q18_n1_unavailable import approved_n1_off_unavailable, BASE as N1_BASE
+    decision = Path(root) / (N1_BASE + 'owner-unavailable-approval.json')
+    if block == 'overhead' and (decision.exists() or decision.is_symlink()):
+        from fresh_qualification_budget_policy import recovery_effective_allocations
+        effective = recovery_effective_allocations(root, config)
+        result.update(approved_n1_off_unavailable(root, config, block, records, effective_allocations=effective))
     return result

@@ -332,7 +332,8 @@ def overhead_report(pairs, config, cell_statuses=None):
             if unavailable:
                 from q18_unavailable import CELL, APPROVAL_SHA
                 from q18_on_unavailable import CELL as ON_CELL, APPROVAL_SHA as ON_APPROVAL_SHA
-                approved_hashes = {CELL: APPROVAL_SHA, ON_CELL: ON_APPROVAL_SHA}
+                from q18_n1_unavailable import CELL as N1_CELL, APPROVAL_SHA as N1_APPROVAL_SHA
+                approved_hashes = {CELL: APPROVAL_SHA, ON_CELL: ON_APPROVAL_SHA, N1_CELL: N1_APPROVAL_SHA}
                 reviews = {t: cell_statuses.get(cell + '-' + t, {}).get('reviewed_unavailable')
                            for t in unavailable}
                 valid = all(cell + '-' + t in approved_hashes and reviews[t]
@@ -634,9 +635,13 @@ def write_admission_supplement(root,config):
         from q18_on_unavailable import BASE as ON_BASE
         inputs.extend(root/(ON_BASE+name) for name in ('owner-on-unavailable-approval-20261114.json',
             'proposed-on-unavailable-disposition.json'))
+    if 'Q18-sf10-m1769-n1-off' in unavailable:
+        from q18_n1_unavailable import BASE as N1_BASE
+        inputs.extend(root/(N1_BASE+name) for name in ('owner-unavailable-approval.json',
+            'proposed-unavailable-disposition-v1.json','assessment-and-preservation-v1.json'))
     provenance=output.with_suffix('.provenance.json')
     atomic_create_json(provenance,derivation_provenance(root,[output],inputs,
-        ['qualification.py','controller.py','q18_unavailable.py','q18_on_unavailable.py','operations.py'],'instrumentation_admission_supplement'))
+        ['qualification.py','controller.py','q18_unavailable.py','q18_on_unavailable.py','q18_n1_unavailable.py','q6_cap16_extension.py','fresh_qualification_budget_policy.py','budget_policy.py','recovery_activation.py','q6_activation_state.py','operations.py'],'instrumentation_admission_supplement'))
     if not coverage['complete']:raise ValueError('INSTRUMENTATION_SCENARIO_COVERAGE_INCOMPLETE:'+','.join(coverage.get('missing',[])))
     if diagnostics['same_physical_plan_violations']:raise ValueError('ON_OFF_PHYSICAL_PLAN_MISMATCH')
     return {'status':'ADMISSION_SUPPLEMENT_VERIFIED','artifact_paths':[output,provenance]}

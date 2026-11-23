@@ -1,0 +1,8 @@
+test_changed_or_extra_on_row_rejected (approved_disposition_candidate.ApprovedOnUnavailableTests.test_changed_or_extra_on_row_rejected) ... ok
+test_exact_lifetime_charges_and_no_success (approved_disposition_candidate.ApprovedOnUnavailableTests.test_exact_lifetime_charges_and_no_success) ... ok
+test_named_dispositions_count_as_two_missing_pairs (approved_disposition_candidate.ApprovedOnUnavailableTests.test_named_dispositions_count_as_two_missing_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.475s
+
+OK

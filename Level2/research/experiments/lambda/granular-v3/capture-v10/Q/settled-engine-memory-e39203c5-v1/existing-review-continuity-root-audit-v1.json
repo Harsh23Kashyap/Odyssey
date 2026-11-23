@@ -1,0 +1,45 @@
+{
+  "status": "ROOT_FACTUAL_CONTINUITY_REVIEW_PASS",
+  "reviewer": "root",
+  "reviewed_utc": "2026-11-23T15:52:28.558851+00:00",
+  "audit_execution": "Root reran existing read-only continuity audit; no new independent-review claim",
+  "audit_ref": {
+    "path": "Q/settled-engine-memory-e39203c5-v1/review-binding-audit-v1/root-review-binding-audit.json",
+    "bytes": 30987,
+    "sha256": "a59a28d938d737c13c3ef2057f0e80ff8192e15793ad51bf0e651b4982a79064"
+  },
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "64997002-9107-4576-b0a8-19e7821f6c17",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "controller_sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "source_freeze_sha256": "d73e8673e29b897b8aec3192cba947a9003940fa68bc1c724f799a9aa7be3a33",
+  "ledger_bytes": 862721955,
+  "ledger_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "review_sha256s": {
+    "2f495869-014d-4cc3-a224-35f142190820": "9dde1a28fd0c6a4769d1e46bc553a8419010d927c5484d07187ec1154e47be4a",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f": "314b40d5809800dbd4300a748f25976ca7b3d3512dbe7b0aafe63e1fe9807261",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27": "fefa8746cec105b59c7bc47a2cb2f8cb148f06cbf3dab60e03e998952e1527b2",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc": "1c745caca1cb34468d931f722a1f33c8a74b6a6c252bd026967c48582565e994",
+    "64997002-9107-4576-b0a8-19e7821f6c17": "8d6d41d116f15bbf5cdffba45f29c2441de213573075652938680eccca15eab0",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a": "dd7fa1c7509b5f4aa03bd92d895c83b1c19ef345a5818b86f60b6f1e21102e7d",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa": "2bdee38afb17645830b83f8049593d0a42c18910e8a23d86cf432b341889ad25",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad": "c712deb0d1f7c25c71b02f49f6ee347a80cec978cee023b761b67a39f6f2bfa3",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5": "3c8ff18b64d033cb9d0d9145087b05b605703c907efdefdba9af82a9d13ce5fa"
+  },
+  "allowed_actual_changes": [
+    "controller_sha256",
+    "source_freeze_sha256",
+    "reviewed_utc"
+  ],
+  "protected_flags_preserved": true,
+  "no_new_recovery_permission": true
+}

@@ -1,0 +1,40 @@
+{
+  "status": "OFFICIAL_FULL_QUALIFICATION_PASSED_SOURCE_FROZEN_SUCCESSOR_BUILT_GATE_REFRESH_RUNNING",
+  "recorded_utc": "2026-11-23T15:54:33.689093+00:00",
+  "owner_approvals": [
+    {
+      "path": "owner-unavailable-approval.json",
+      "sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17"
+    },
+    {
+      "path": "owner-q6-cap16-approval.json",
+      "sha256": "8c6d997db3be90a3025159ed9cac182dbc48cf7f3bfbc186f0de44f1078f529e"
+    }
+  ],
+  "prepare_action": "b67f38a6e24944c188814337aadc2bb3",
+  "references_action": "492ef6b170dc42d1a2dba2877d62872b",
+  "focused_production_tests_passed": 33,
+  "verify_local_exec_session": 89030,
+  "activation_receipts_issued": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "initial_full_verification": {
+    "action": "2539f1b39a4b44849c28cec6cca6fce3",
+    "status": "FAILED_EXISTING_FIXTURE_OMITTED_NEW_N1_ROWS",
+    "tests_executed": 1053,
+    "errors": 1,
+    "revised_fixture_checks_passed": 3
+  },
+  "fresh_qualification_exec_session": 9757,
+  "source_binding": "approved-working-source-binding-v2.json",
+  "official_verification_action": "9e9b5c455c3c4c18821e6d68373c7626",
+  "python_tests_passed": 1056,
+  "fresh_native_tests_passed": 490,
+  "source_freeze_sha256": "d73e8673e29b897b8aec3192cba947a9003940fa68bc1c724f799a9aa7be3a33",
+  "freeze_action": "4e50e1c6da3040a5bf05c62af07cfb80",
+  "build_action": "66100b2438b2440bbf003800d8ffe4f1",
+  "build_manifest_sha256": "2dd71a7f8ac62a8b7fbd115911f137d52931ceb2b7acd72a426ee94d5d67b297",
+  "gate_refresh_exec_session": 71497
+}

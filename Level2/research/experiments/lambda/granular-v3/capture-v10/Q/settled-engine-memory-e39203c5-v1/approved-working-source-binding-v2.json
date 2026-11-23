@@ -1,0 +1,117 @@
+{
+  "status": "EXACT_APPROVED_WORKING_SOURCE_BOUND_QUALIFICATION_PENDING",
+  "authority": "EXPLICIT_OWNER_APPROVAL_FOR_TWO_NAMED_CHANGES",
+  "owner_approval_refs": [
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/owner-unavailable-approval.json",
+      "sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17"
+    },
+    {
+      "path": "Q/settled-engine-memory-e39203c5-v1/owner-q6-cap16-approval.json",
+      "sha256": "8c6d997db3be90a3025159ed9cac182dbc48cf7f3bfbc186f0de44f1078f529e"
+    }
+  ],
+  "production_refs": [
+    {
+      "path": "python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "path": "python/fresh_qualification_budget_policy.py",
+      "sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894"
+    },
+    {
+      "path": "python/q18_n1_unavailable.py",
+      "sha256": "d6ca88c87f77c1db31127450ce156176e2f02019065e2a929d3cb0b9fa08a05f"
+    },
+    {
+      "path": "python/q18_unavailable.py",
+      "sha256": "9838476c1b67d710596e37a24e8cf5a87b8b4f3ddca181a6e9e3d44c03ce0a32"
+    },
+    {
+      "path": "python/q6_activation_state.py",
+      "sha256": "aad231e7b020c0a697da3f14d0ed4524e35b1933b6dc2a9ab20186844063a95c"
+    },
+    {
+      "path": "python/q6_cap16_extension.py",
+      "sha256": "fc58555357962b87e3273de4499bbaedfbf800325bf58098709f4b2c158f2326"
+    },
+    {
+      "path": "python/qualification.py",
+      "sha256": "1c0f9bc93ca3a33b2257bd942029f4e5cff824565e1260fa5ab5d758f0fec1a8"
+    },
+    {
+      "path": "python/recovery_activation.py",
+      "sha256": "b268ff5940fff38b20400c8ec83fb5d39dcd3de3452f1628d5f1992b7c5cd469"
+    },
+    {
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "dac9b9213327417c04644d07ca5288c639a32297f335de8f9d17c41e3a3574f7"
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "sha256": "371d584fefe32be802c1fd31cc20246b02a0b949d14fee381650c743c8912f12"
+    },
+    {
+      "path": "python/campaign.py",
+      "sha256": "b65d2bab0f50caa9fd457c3f0a646d6ddf553438e2832de5d7a8bb2699a6dcc6"
+    },
+    {
+      "path": "tests/test_approved_recovery_activation_gate.py",
+      "sha256": "8bbb330da9f94068c088ccf5dd010db9d5fae0f486b2dd9cd06b619fe0d78662"
+    },
+    {
+      "path": "tests/test_approved_recovery_candidate_q6_cap16.py",
+      "sha256": "e6518d06b0bdacb287c8698dc0543033406823ef90973a6fd63a04c7f97d1485"
+    },
+    {
+      "path": "tests/test_approved_recovery_candidate_unavailable.py",
+      "sha256": "b04195c0fbb7d0376328729b169e1709eb68025dfd9190744c3bb2a9b02b3a53"
+    },
+    {
+      "path": "tests/test_approved_recovery_integration_dataflow.py",
+      "sha256": "b17a119e1be58da23f48f5fdbfc80a8089dbe9329d61bafe1869f0d252bd3e09"
+    },
+    {
+      "path": "tests/test_approved_recovery_integration_scanner.py",
+      "sha256": "4d492482cb274009256b726315f33108a82cf96c07032534d07a3e70d7d1b500"
+    },
+    {
+      "path": "tests/test_approved_recovery_integration_state.py",
+      "sha256": "24bea3d1490e41f3a9f179ebfefb3d20212bac9ecfe1fbd3f74e6c4f9854b729"
+    },
+    {
+      "path": "tests/test_q18_on_unavailable.py",
+      "sha256": "0c941edaf4ceec8f96fa6a66ce9b5f934cbb9b8cc4ff5f197caa4b67555942d6"
+    }
+  ],
+  "expected_changed_paths_since_previous_freeze": [
+    "python/campaign.py",
+    "python/controller.py",
+    "python/expected_failure_accounting.py",
+    "python/expected_fault_accounting.py",
+    "python/fresh_qualification_budget_policy.py",
+    "python/q18_n1_unavailable.py",
+    "python/q18_unavailable.py",
+    "python/q6_activation_state.py",
+    "python/q6_cap16_extension.py",
+    "python/qualification.py",
+    "python/recovery_activation.py",
+    "tests/test_approved_recovery_activation_gate.py",
+    "tests/test_approved_recovery_candidate_q6_cap16.py",
+    "tests/test_approved_recovery_candidate_unavailable.py",
+    "tests/test_approved_recovery_integration_dataflow.py",
+    "tests/test_approved_recovery_integration_scanner.py",
+    "tests/test_approved_recovery_integration_state.py",
+    "tests/test_q18_on_unavailable.py"
+  ],
+  "independent_static_review_ref": {
+    "path": "Q/settled-engine-memory-e39203c5-v1/inactive-candidate-v1/integration-review-v2.json",
+    "sha256": "20d790d4c74b3b028e6ab3742ca8f49468fd60b122b4dde46635baa37d604c15"
+  },
+  "review_scope": "Exact reviewed integration; approval placeholders filled only with actual direct owner-record hashes; actual15 gate names verified; test paths adapted to production tests directory; accounting hash pins updated in dependency order. Native runtime unchanged. Existing unavailable-control regression now supplies all three approved controls and verifies two missing comparisons; all three revised checks passed before installation.",
+  "recorded_utc": "2026-11-23T15:38:13.399236+00:00",
+  "campaign_admission": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}
