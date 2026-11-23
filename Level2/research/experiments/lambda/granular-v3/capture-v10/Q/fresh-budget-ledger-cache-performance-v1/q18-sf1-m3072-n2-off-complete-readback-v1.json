@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETE_CELLSTATE_REPLAY",
+  "observed_utc": "2026-11-23T20:04:04.800965+00:00",
+  "cell_id": "Q18-sf1-m3072-n2-off",
+  "charged_attempts": 5,
+  "cap": 8,
+  "retained": 3,
+  "pending": [],
+  "remaining_slots": 3,
+  "ledger_bytes": 898852808,
+  "ledger_sha256": "ab583cd6adb414a186270c60558d581ae03ddd3ae1104e3c75903723176490aa",
+  "reserve_accessed": false,
+  "gate_written": false
+}
