@@ -634254,3 +634254,8 @@ Normal overhead action `64b013d83a9741119032c5ed5881ba16` completed startup and 
 ### 2026-11-23 — two accepted post-repair conditioning pairs archived
 
 Both first post-repair Q1/SF10/10,240 MB/N1/tracing-on outcomes were classified as conditioning, with benchmark eligibility and trace completeness true. Archive `87e170a7b78c4a8da219656e82f5581a` conditionally preserved exact overhead bytes 838035430..838993565 (958,135 bytes). Full remote GET SHA and complete local gzip decode matched. The verified closed prefix now has SHA `96103c65ebea0ac6da8782521d38fe92065983236057bece7f03d50071a36e9e`. This preserves two conditioning pairs, not retained completion, auditor-session terminal success or full archive closure. The live auditor session is `93c108bc-ae3d-4ec0-8dd2-e4c5893c807d`; its first job receipt proves complete byte verification, while its administrative terminal response remains pending. Capture session 1333 remains live and has dispatched the next query. Reserve untouched.
+
+
+### 2026-11-23 — first post-repair retained Q1 result accepted
+
+Attempt `d0d81682-5839-4598-964c-10cc1ec507f7` for Q1/SF10/10,240 MB/N1/tracing on has a retained OUTCOME with benchmark eligibility and trace completeness true. Its complete independent byte-verification receipt belongs to auditor session `93c108bc-ae3d-4ec0-8dd2-e4c5893c807d`, job 2. Exact ledger-pair and artifact hashes are preserved in `capture-v10/Q/auditor-terminal-transport-review-20261123-v1/first-post-repair-accepted-retained-v1.json`. This establishes one newly retained result, not full cohort or auditor-session terminal completion. The normal controller remains live and has dispatched another Q1 attempt. No reserve access occurred.

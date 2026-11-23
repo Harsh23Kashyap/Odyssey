@@ -1,0 +1,61 @@
+{
+  "action_id": "64b013d83a9741119032c5ed5881ba16",
+  "attempt_id": "d0d81682-5839-4598-964c-10cc1ec507f7",
+  "auditor_job_number": 2,
+  "auditor_session_id": "93c108bc-ae3d-4ec0-8dd2-e4c5893c807d",
+  "auditor_session_terminal_proven": false,
+  "benchmark_eligible": true,
+  "cell_id": "Q1-sf10-m10240-n1-on",
+  "cohort": "retained",
+  "evidence_refs": [
+    {
+      "bytes": 45062,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/request.json",
+      "sha256": "2e99f3159e94724d9c0076ba7e58f77de454eeceebb3e6a4f5ba7a02fd5fbc88"
+    },
+    {
+      "bytes": 21579,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/invoke-response.bin",
+      "sha256": "d070f7e6d2c14c069508d667362a93b8c7e294305f827bb0fdfa928b3adc2802"
+    },
+    {
+      "bytes": 1410,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/invoke-metadata.json",
+      "sha256": "90b62979f32bb1efc20e2b9acdb1f09af98456df7b359032e60c06111ca9c2d9"
+    },
+    {
+      "bytes": 283320,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/artifact-index.json",
+      "sha256": "4b344439b46d87b564fcce86afbb6f164b87571ccfe26257a9c77c1bd1da090e"
+    },
+    {
+      "bytes": 122239,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/trace-auditor-receipt.json",
+      "sha256": "9ac3d8baafeb42288ef763216abb50d16cfeb800fdf200f7884f91c299f8c7f8"
+    },
+    {
+      "bytes": 48968,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/plan-comparison.json",
+      "sha256": "c783c8d943d8eb406919dc4f278391d68fb58485ba87dcbf276b665dfdc4ad23"
+    },
+    {
+      "bytes": 337,
+      "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/d0d81682-5839-4598-964c-10cc1ec507f7/invoke-controller-timing.json",
+      "sha256": "76aa358d4c1b2aeeef2dc7d7de300365acd03f341a014862aa07a9bb4da52b38"
+    }
+  ],
+  "full_cloud_robustness_proven": false,
+  "ledger_end_offset": 839472103,
+  "ledger_start_offset": 838993565,
+  "observed_utc": "2026-11-23T12:45:14.274596+00:00",
+  "pair_sha256": "7a43583fbb2306f15af77cb482cbe8dc316062b44247a8b3adaeb4514611136d",
+  "query_invoked_by_observer": false,
+  "record_sha256s": [
+    "307665415da21af53af82e309fee9d75619f0f3886f3b33bb6385e3fe7de1ecd",
+    "5c8bfe0a3f9fc74da8e0261f2e95357d72bd4911f1b9df8b46bcb0baffef4682"
+  ],
+  "reserve_accessed": false,
+  "retained_cohort_complete_proven": false,
+  "status": "FIRST_POST_REPAIR_RETAINED_OUTCOME_ACCEPTED",
+  "trace_complete": true
+}
