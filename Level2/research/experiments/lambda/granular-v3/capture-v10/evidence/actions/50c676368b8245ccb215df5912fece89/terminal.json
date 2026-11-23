@@ -1,0 +1,88 @@
+{
+  "action_id": "50c676368b8245ccb215df5912fece89",
+  "argv": [
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+    "readiness",
+    "calibration",
+    "faults",
+    "readiness-capture",
+    "fault-capture",
+    "stress-capture",
+    "calibration-capture",
+    "--apply"
+  ],
+  "completed_utc_ns": 1795442494507858000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 2542,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+      "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/platform-revalidation-baseline-v1.json",
+      "sha256": "a74410de3fc3e2301a9a26eea5f24d0a0fe7addaaf83f0704c8ce2004d9d392c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "7847b83f798b054c6b27f249a1af82491ef5cc723f57e2ee20569f3d5070444c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/faults.jsonl",
+      "sha256": "59ace980787fc5ff8f2bf82e3bbc8587f2177f3dafde82b9faf8826435101210"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/faults.json",
+      "sha256": "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9a3b474426c24da78e4da986578c7825/terminal.json",
+      "sha256": "544420e4d8bae5f3e49b1fa3a2c076e2249beb0e89fff7780541bcc52e9bf1b4"
+    }
+  ],
+  "operation": "platform-faults",
+  "outputs": [
+    {
+      "bytes": 2900862,
+      "path": "evidence/platform/faults/de5e8d8e04554643b55403f3e9a743e4/index.json",
+      "sha256": "52e858bfacb8052a78444c0ae60131edb32180205231bbb340fdae351fa25120"
+    }
+  ],
+  "result": {
+    "block": "faults",
+    "historical_receipt_ref": {
+      "path": "evidence/actions/9a3b474426c24da78e4da986578c7825/terminal.json",
+      "sha256": "544420e4d8bae5f3e49b1fa3a2c076e2249beb0e89fff7780541bcc52e9bf1b4"
+    },
+    "ledger_binding": {
+      "block": "faults",
+      "deployment_cohort": {
+        "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+        "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+        "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+        "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+        "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+      },
+      "ledger_path": "evidence/raw/faults.jsonl",
+      "ledger_sha256": "59ace980787fc5ff8f2bf82e3bbc8587f2177f3dafde82b9faf8826435101210",
+      "order_path": "evidence/orders/faults.json",
+      "order_sha256": "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d",
+      "restart_review_sha256": null,
+      "terminal_full_block": true
+    },
+    "platform_gate_eligible": true
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795442494482225000,
+  "status": "SUCCEEDED",
+  "why": "Revalidate archived outputs against the current terminal block."
+}

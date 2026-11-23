@@ -1,0 +1,21 @@
+{
+  "controller_sha256": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4",
+  "source_changes": [
+    {
+      "path": "python/expected_failure_accounting.py",
+      "before_sha256": "f7f2027b8394f0f5431a0ee6b7fd3ad832b30eee0bcb3e3e79ab1a25d40e9f40",
+      "after_sha256": "0c7cfac75e431e3a011ffb36ba3cd3643e5260dbf4b9952b5287d4b6d20f7c77"
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "before_sha256": "2c5a150e846cae668f87940a55633a04c85172809c104c42afbe61458ff8b72e",
+      "after_sha256": "4c080f1098aae64cc8396f626c5d788789a6413c7a39d448c2e835677f873216"
+    },
+    {
+      "path": "python/campaign.py",
+      "before_sha256": "1f14082fa7dce513d22a221a1eb8e330870fac7ba3f78c7802ab35ef80ddd9ea",
+      "after_sha256": "9798ccbbea7faae16cce6cfcb801c4804589fe1755eda8129fca032318ba5a87"
+    }
+  ],
+  "scope": "Exact source identity pins only; existing expected-failure policies and samples unchanged."
+}

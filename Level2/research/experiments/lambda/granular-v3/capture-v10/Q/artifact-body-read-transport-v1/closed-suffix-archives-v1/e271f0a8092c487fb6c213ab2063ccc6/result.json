@@ -1,0 +1,36 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "compressed_ref": {
+    "bytes": 282006,
+    "path": "Q/artifact-body-read-transport-v1/closed-suffix-archives-v1/e271f0a8092c487fb6c213ab2063ccc6/overhead-ledger-suffix.jsonl.gz",
+    "sha256": "df2b3f8f221119dd41d7690bc9c0fc042abcb5bfbb40b0b63c668284d738221c"
+  },
+  "finished_utc": "2026-11-23T13:33:07.488436+00:00",
+  "gzip_mtime": 0,
+  "live_ledger_mutated": false,
+  "local_decode_verification": "FULL_DECOMPRESSED_BYTES_SHA256_MATCH",
+  "put_status": "CREATED_CONDITIONALLY",
+  "query_invoked": false,
+  "remote_ref": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 282006,
+    "etag": "\"9691fd682564cee9f5cb6f432f3047ef\"",
+    "key": "campaigns/lambda-granular-v3-capture-r10/engineering/artifact-body-read-transport-v1/ledger-suffix/df2b3f8f221119dd41d7690bc9c0fc042abcb5bfbb40b0b63c668284d738221c/overhead-ledger-suffix.jsonl.gz",
+    "sha256": "df2b3f8f221119dd41d7690bc9c0fc042abcb5bfbb40b0b63c668284d738221c",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "version_id": null
+  },
+  "reserve_access": false,
+  "schema_version": 1,
+  "scope": "One exact closed overhead suffix bound to an independently preserved preceding baseline; not full campaign archive closure.",
+  "source_proof_ref": {
+    "path": "Q/artifact-body-read-transport-v1/closed-suffix-through-settled-ae34f567-20261123-source-proof-v1.json",
+    "sha256": "f94535ab7c9d98ed34bf7094faf8c5e845a64ace74cc7bda9295fa7c621bb19a"
+  },
+  "source_ref": {
+    "bytes": 3256688,
+    "path": "Q/artifact-body-read-transport-v1/closed-suffix-through-settled-ae34f567-20261123.jsonl",
+    "sha256": "08333df1d17cdcbe7e3f6c81b8c58334fc5c36dc1ff639fac97063675e79a363"
+  },
+  "status": "IMMUTABLE_LEDGER_SUFFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED"
+}

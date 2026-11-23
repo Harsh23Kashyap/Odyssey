@@ -1,0 +1,104 @@
+.....F..............................................................................................................................................................................................................................................................................................................................................................................................................................EE.F.........E../Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/forecast.py:279: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/tmpxmzemhr0/evidence/historical/v2/raw/confirmation.jsonl' mode='r' encoding='UTF-8'>
+  for line in history_path.open():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_exact_historical_branch_accounts_stress_without_platform_gate_bypass (test_expected_failure_qualification_integration.ExpectedFailureQualificationIntegrationTests.test_exact_historical_branch_accounts_stress_without_platform_gate_bypass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_expected_failure_qualification_integration.py", line 101, in test_exact_historical_branch_accounts_stress_without_platform_gate_bypass
+    campaign.qualification_platform_evidence(ROOT)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1537, in qualification_platform_evidence
+    stress_evidence = _platform_stress_evidence(root)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1492, in _platform_stress_evidence
+    stress_accounting = stress_module.evaluate(root)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1259, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 567, in evaluate
+    loaded = read_pinned_stress_inputs(root, policy_path)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 487, in read_pinned_stress_inputs
+    controller_module, controller_ref = _load_controller(root)
+                                        ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 448, in _load_controller
+    _need(actual_sha == CONTROLLER_REF[1], "CONTROLLER_SOURCE_PIN_MISMATCH")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 58, in _need
+    raise AccountingError(code)
+expected_failure_accounting.AccountingError: CONTROLLER_SOURCE_PIN_MISMATCH
+
+======================================================================
+ERROR: test_exact_historical_stress_gate_is_accounted_without_completeness_promotion (test_expected_failure_qualification_integration.ExpectedFailureQualificationIntegrationTests.test_exact_historical_stress_gate_is_accounted_without_completeness_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_expected_failure_qualification_integration.py", line 30, in test_exact_historical_stress_gate_is_accounted_without_completeness_promotion
+    stress = stress_accounting_module.evaluate(ROOT)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 567, in evaluate
+    loaded = read_pinned_stress_inputs(root, policy_path)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 487, in read_pinned_stress_inputs
+    controller_module, controller_ref = _load_controller(root)
+                                        ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 448, in _load_controller
+    _need(actual_sha == CONTROLLER_REF[1], "CONTROLLER_SOURCE_PIN_MISMATCH")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_failure_accounting.py", line 58, in _need
+    raise AccountingError(code)
+expected_failure_accounting.AccountingError: CONTROLLER_SOURCE_PIN_MISMATCH
+
+======================================================================
+ERROR: test_real_pinned_evaluator_accepts_synthetic_schema3_16_cell_capture (test_fault_capture_binding_producer_v3.ProducerTests.test_real_pinned_evaluator_accepts_synthetic_schema3_16_cell_capture)
+Use actual pinned controller/evaluator with temporary synthetic evidence only.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_fault_capture_binding_producer_v3.py", line 243, in test_real_pinned_evaluator_accepts_synthetic_schema3_16_cell_capture
+    result = producer.materialize_fault_capture_binding(root, evaluator, api)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/fault_capture_binding_producer_v3.py", line 332, in materialize_fault_capture_binding
+    fault_module.load_fault_capture_inputs(root, temp_rel)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 523, in load_fault_capture_inputs
+    config, order, read_records, static_refs = _pin_static_inputs(root)
+                                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 200, in _pin_static_inputs
+    need(actual_sha == expected_sha, "STATIC_INPUT_PIN_MISMATCH:" + relative)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/expected_fault_accounting.py", line 51, in need
+    raise AccountingError(code)
+real_expected_fault_accounting_test.AccountingError: STATIC_INPUT_PIN_MISMATCH:python/controller.py
+
+======================================================================
+FAIL: test_stress_loader_rejects_wrong_origin_cached_controller (test_accounting_source_pins.AccountingSourcePinTests.test_stress_loader_rejects_wrong_origin_cached_controller)
+----------------------------------------------------------------------
+expected_failure_accounting.AccountingError: CONTROLLER_SOURCE_PIN_MISMATCH
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_accounting_source_pins.py", line 62, in test_stress_loader_rejects_wrong_origin_cached_controller
+    with self.assertRaisesRegex(stress.AccountingError, 'CONTROLLER_CACHED_MODULE_ORIGIN_MISMATCH'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "CONTROLLER_CACHED_MODULE_ORIGIN_MISMATCH" does not match "CONTROLLER_SOURCE_PIN_MISMATCH"
+
+======================================================================
+FAIL: test_real_fault_accounting_refuses_when_fault_ledger_is_absent (test_expected_failure_qualification_integration.ExpectedFailureQualificationIntegrationTests.test_real_fault_accounting_refuses_when_fault_ledger_is_absent)
+----------------------------------------------------------------------
+expected_fault_accounting.AccountingError: STATIC_INPUT_PIN_MISMATCH:python/controller.py
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_expected_failure_qualification_integration.py", line 120, in test_real_fault_accounting_refuses_when_fault_ledger_is_absent
+    with self.assertRaisesRegex(fault_accounting_module.AccountingError, 'FAULT_LEDGER_MISSING'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "FAULT_LEDGER_MISSING" does not match "STATIC_INPUT_PIN_MISMATCH:python/controller.py"
+
+----------------------------------------------------------------------
+Ran 1020 tests in 197.216s
+
+FAILED (failures=2, errors=3)

@@ -1,0 +1,67 @@
+{
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "authority": "DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL",
+  "automatic_future_recovery": false,
+  "caps_changed": false,
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "evidence": {
+    "cell-accounting-snapshot-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/cell-accounting-snapshot-v1.json",
+      "sha256": "008af80a6a87f44b757d9dc21c9ee141233b4893d04594e0350f99a12bc2c9c6"
+    },
+    "cloudwatch-window-events-v2.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/cloudwatch-window-events-v2.json",
+      "sha256": "72a3f2805a76d73417dcab9b4f98053c582cb4cd24fb610eb331b05a75eb9f44"
+    },
+    "dispatch-original.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/dispatch-original.json",
+      "sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f"
+    },
+    "incident-remote-preservation-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/incident-remote-preservation-v1.json",
+      "sha256": "ea6fb2dcb9f4efae7d801e5558c9e01586aa602e7e7e79e1d7f053eefbc39e94"
+    },
+    "independent-review-panel.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/independent-review-panel.json",
+      "sha256": "0e379e1c97e2e169cef33a73de58dc8e2fddda9d0f6d97267222321df950a911"
+    },
+    "ledger-archive": {
+      "path": "Q/artifact-body-read-transport-v1/closed-suffix-archives-v1/e271f0a8092c487fb6c213ab2063ccc6/result.json",
+      "sha256": "d20234dfc6d6c773896d68e7b2a4a235f53725c8582d3053f8877cc039c9c82e"
+    },
+    "ledger-proof": {
+      "path": "Q/artifact-body-read-transport-v1/closed-suffix-through-settled-ae34f567-20261123-source-proof-v1.json",
+      "sha256": "f94535ab7c9d98ed34bf7094faf8c5e845a64ace74cc7bda9295fa7c621bb19a"
+    },
+    "local-preservation-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/local-preservation-v1.json",
+      "sha256": "b7efdb78db7050d578899308b934f8ddf6c7a61b7fa7cd5a74202ac0ab59bcc9"
+    },
+    "outcome-original.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/outcome-original.json",
+      "sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11"
+    },
+    "preserved-invoke-metadata.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-metadata.json",
+      "sha256": "ca4a2f52b1c7700eeea38bc3fd8932d7ff5b96d5f5dd330f475314c60984e7b7"
+    },
+    "preserved-invoke-response.bin": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-response.bin",
+      "sha256": "fbe162d9b87ade0015d7f6225513be48175df86f0ea9b17397cc20d38e0c2652"
+    },
+    "preserved-request.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-request.json",
+      "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60"
+    },
+    "remote-artifact-verification-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/remote-artifact-verification-v1.json",
+      "sha256": "04c65f9aad5c6de39f21e7dcc2df9163f2154e2b02caed8e99853a6c2d6e9ac6"
+    },
+    "root-review-and-recovery-proposal-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/root-review-and-recovery-proposal-v1.json",
+      "sha256": "c19c339e36e77ffccd57ea454ea852abe5aebe33fe913b746c28a55c526f8c00"
+    }
+  },
+  "scientific_coverage_changed": false,
+  "status": "EXACT_INCIDENT_RECOVERY_PRESERVATION_BINDING"
+}

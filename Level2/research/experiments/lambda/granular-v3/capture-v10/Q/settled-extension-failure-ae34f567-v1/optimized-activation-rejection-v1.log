@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/activate_exact_recovery.py", line 5, in <module>
+    raise RuntimeError("OPTIMIZED_ACTIVATION_FORBIDDEN")
+RuntimeError: OPTIMIZED_ACTIVATION_FORBIDDEN

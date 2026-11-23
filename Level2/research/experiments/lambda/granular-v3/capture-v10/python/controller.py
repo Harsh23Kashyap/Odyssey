@@ -2836,6 +2836,22 @@ def run_block(root, config, block, limit=None):
     unavailable_controls = approved_unavailable(root, config, block, records)
     unavailable_attempts = {aid for item in unavailable_controls.values() for aid in item['attempt_ids']}
     reviewed_capacity_losses = set()
+    from q18_n1_crash_recovery import (ATTEMPT as n1_anchor, CELL as n1_cell,
+        REVIEW_PATH as n1_review, subsequent_failure as n1_subsequent_failure)
+    n1_recovery_policy = False
+    if (block == 'overhead' and config.get('campaign_id') == 'lambda-granular-v3-capture-r10'
+            and (root / n1_review).exists()):
+        anchors = [r for r in records if r.get('record_type') == 'OUTCOME'
+                   and r.get('block') == block and r.get('cell_id') == n1_cell
+                   and r.get('attempt_id') == n1_anchor]
+        if len(anchors) != 1 or not reviewed_recorder_capacity_loss(
+                root, config, block, anchors[0], records):
+            raise ValueError('EXACT_N1_RECOVERY_SOURCE_BOUND_ANCHOR_REQUIRED')
+        n1_recovery_policy = True
+        reviewed_capacity_losses.add(n1_anchor)
+        failure = n1_subsequent_failure(records, block, config['campaign_id'])
+        if failure is not None:
+            return exact_recovery_pause_result(root, block, failure, 0, existing=True)
     from q18_on_crash_recovery import (ATTEMPT as on_anchor, CELL as on_cell,
         REVIEW_PATH as on_review, subsequent_failure)
     on_recovery_policy = False
@@ -2995,6 +3011,14 @@ def run_block(root, config, block, limit=None):
                 last_partial_audit_outcome = outcome
             if on_recovery_policy and outcome.get('cell_id') == on_cell:
                 failure = subsequent_failure(records + [outcome], block, config['campaign_id'])
+                if failure is not None:
+                    close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
+                    if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+                        return partial_audit_close_pause(root, block, attempted, close_status)
+                    return exact_recovery_pause_result(root, block, failure, attempted,
+                                                       close_status=close_status)
+            if n1_recovery_policy and outcome.get('cell_id') == n1_cell:
+                failure = n1_subsequent_failure(records + [outcome], block, config['campaign_id'])
                 if failure is not None:
                     close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
                     if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
@@ -3236,6 +3260,13 @@ def export_block(root, block, output, unseal=None):
         if cohort['restart_review_sha256']:
             provenance_inputs.append(root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json'))
     transform_modules = ['controller.py', 'plan_diff.py', 'rust_debug.py', 'operations.py', 'actions.py']
+    from q18_n1_crash_recovery import ATTEMPT as n1_attempt, BASE as n1_base, REVIEW_PATH as n1_review
+    if block == 'overhead' and any(r.get('attempt_id') == n1_attempt for r in records) and (root / n1_review).is_file():
+        transform_modules.extend(['q18_n1_crash_recovery.py', 'q18_crash_recovery.py'])
+        binding_path = root / (n1_base + 'recovery-preservation-binding-v1.json')
+        provenance_inputs.extend([root / n1_review, binding_path])
+        binding = json.loads(binding_path.read_bytes())
+        provenance_inputs.extend(root / ref['path'] for ref in binding['evidence'].values())
     from q18_on_crash_recovery import ATTEMPT as on_attempt, BASE as on_base, REVIEW_PATH as on_review
     if block == 'overhead' and any(r.get('attempt_id') == on_attempt for r in records) and (root / on_review).is_file():
         transform_modules.extend(['q18_on_crash_recovery.py', 'q18_crash_recovery.py'])
@@ -3393,6 +3424,9 @@ def reviewed_recorder_capacity_loss(root, config, block, outcome, records):
     root = Path(root).resolve()
     if block == 'reserve':
         return False
+    from q18_n1_crash_recovery import ATTEMPT as n1_attempt, reviewed_crash as reviewed_n1_crash
+    if block == 'overhead' and outcome.get('attempt_id') == n1_attempt:
+        return reviewed_n1_crash(root, config, block, outcome, records)
     from q18_on_crash_recovery import ATTEMPT as q18_on_attempt, reviewed_crash as reviewed_on_crash
     if block == 'overhead' and outcome.get('attempt_id') == q18_on_attempt:
         return reviewed_on_crash(root, config, block, outcome, records)

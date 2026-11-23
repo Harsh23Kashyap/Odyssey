@@ -1,0 +1,7 @@
+{
+  "boundary": "Immediately before SDK invoke through response body drain; includes nested controller timing receipt overhead, excludes request JSON encode and post-response archive work.",
+  "boundary_version": "controller-invoke-payload-v2",
+  "clock": "time.monotonic_ns",
+  "controller_round_trip_ns": 95243990584,
+  "unit": "ns"
+}

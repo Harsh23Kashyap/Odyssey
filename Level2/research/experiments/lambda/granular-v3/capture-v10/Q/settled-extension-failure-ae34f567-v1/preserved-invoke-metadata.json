@@ -1,0 +1,23 @@
+{
+  "ExecutedVersion": "1",
+  "FunctionError": "Unhandled",
+  "LogResult": "U1RBUlQgUmVxdWVzdElkOiAzMjNiNzZjMC1hNjEzLTQwZTUtOGJjYy00MTE1ZTVlOGIzNzkgVmVyc2lvbjogMQpFTkQgUmVxdWVzdElkOiAzMjNiNzZjMC1hNjEzLTQwZTUtOGJjYy00MTE1ZTVlOGIzNzkKUkVQT1JUIFJlcXVlc3RJZDogMzIzYjc2YzAtYTYxMy00MGU1LThiY2MtNDExNWU1ZThiMzc5CUR1cmF0aW9uOiA5NDk3OS4xNCBtcwlCaWxsZWQgRHVyYXRpb246IDk0OTgwIG1zCU1lbW9yeSBTaXplOiAxNzY5IE1CCU1heCBNZW1vcnkgVXNlZDogMTc2OSBNQglTdGF0dXM6IGVycm9yCUVycm9yIFR5cGU6IEV4dGVuc2lvbi5DcmFzaAo=",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "connection": "keep-alive",
+      "content-length": "118",
+      "content-type": "application/json",
+      "date": "Mon, 23 Nov 2026 13:24:40 GMT",
+      "x-amz-executed-version": "1",
+      "x-amz-function-error": "Unhandled",
+      "x-amz-log-result": "U1RBUlQgUmVxdWVzdElkOiAzMjNiNzZjMC1hNjEzLTQwZTUtOGJjYy00MTE1ZTVlOGIzNzkgVmVyc2lvbjogMQpFTkQgUmVxdWVzdElkOiAzMjNiNzZjMC1hNjEzLTQwZTUtOGJjYy00MTE1ZTVlOGIzNzkKUkVQT1JUIFJlcXVlc3RJZDogMzIzYjc2YzAtYTYxMy00MGU1LThiY2MtNDExNWU1ZThiMzc5CUR1cmF0aW9uOiA5NDk3OS4xNCBtcwlCaWxsZWQgRHVyYXRpb246IDk0OTgwIG1zCU1lbW9yeSBTaXplOiAxNzY5IE1CCU1heCBNZW1vcnkgVXNlZDogMTc2OSBNQglTdGF0dXM6IGVycm9yCUVycm9yIFR5cGU6IEV4dGVuc2lvbi5DcmFzaAo=",
+      "x-amzn-remapped-content-length": "0",
+      "x-amzn-requestid": "323b76c0-a613-40e5-8bcc-4115e5e8b379",
+      "x-amzn-trace-id": "Root=1-6b043e39-548f5ccc6e6f03847e5862a9;Parent=7462a6ee99fddc70;Sampled=0;Lineage=1:9aaf83ba:0"
+    },
+    "HTTPStatusCode": 200,
+    "RequestId": "323b76c0-a613-40e5-8bcc-4115e5e8b379",
+    "RetryAttempts": 0
+  },
+  "StatusCode": 200
+}

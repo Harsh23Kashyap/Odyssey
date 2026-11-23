@@ -1,0 +1,87 @@
+{
+  "status": "INCIDENT_BUNDLE_FULL_GET_SHA256_VERIFIED",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/settled-extension-failure-ae34f567-v1/6cc3837a4b6085ac63af87781e436f1ca7fac75ed23a49b91751b0d73be5aef7/incident-preservation-v1.tar",
+  "bytes": 225280,
+  "sha256": "6cc3837a4b6085ac63af87781e436f1ca7fac75ed23a49b91751b0d73be5aef7",
+  "members": [
+    {
+      "path": "dispatch-original.json",
+      "bytes": 798,
+      "sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f"
+    },
+    {
+      "path": "outcome-original.json",
+      "bytes": 49057,
+      "sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11"
+    },
+    {
+      "path": "local-preservation-v1.json",
+      "bytes": 3504,
+      "sha256": "b7efdb78db7050d578899308b934f8ddf6c7a61b7fa7cd5a74202ac0ab59bcc9"
+    },
+    {
+      "path": "preserved-request.json",
+      "bytes": 131962,
+      "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60"
+    },
+    {
+      "path": "preserved-invoke-response.bin",
+      "bytes": 118,
+      "sha256": "fbe162d9b87ade0015d7f6225513be48175df86f0ea9b17397cc20d38e0c2652"
+    },
+    {
+      "path": "preserved-invoke-metadata.json",
+      "bytes": 1587,
+      "sha256": "ca4a2f52b1c7700eeea38bc3fd8932d7ff5b96d5f5dd330f475314c60984e7b7"
+    },
+    {
+      "path": "preserved-invoke-controller-timing.json",
+      "bytes": 337,
+      "sha256": "b3d1aaecf30053b22adca4278a4e939a23f42c062fb85677355d768c4679385a"
+    },
+    {
+      "path": "preserved-platform-tail.log",
+      "bytes": 308,
+      "sha256": "7ecd2aa00156ca3fed170474884e427cde8edcc869d5d854257aefc14bd7b025"
+    },
+    {
+      "path": "preserved-artifact-index.json",
+      "bytes": 2021,
+      "sha256": "b963a4c87ead24ba62cb6bc993a7a8cf1cadc28b5409c6a4ee4851b2ebf79f8d"
+    },
+    {
+      "path": "original-controller-terminal.log",
+      "bytes": 603,
+      "sha256": "76d2ab0bd196af9b2a809ff1d0893bd07eb2d2f09d8745c83761fcc895e248a2"
+    },
+    {
+      "path": "remote-artifact-verification-v1.json",
+      "bytes": 1892,
+      "sha256": "04c65f9aad5c6de39f21e7dcc2df9163f2154e2b02caed8e99853a6c2d6e9ac6"
+    },
+    {
+      "path": "cloudwatch-window-events-v2.json",
+      "bytes": 3825,
+      "sha256": "72a3f2805a76d73417dcab9b4f98053c582cb4cd24fb610eb331b05a75eb9f44"
+    },
+    {
+      "path": "cell-accounting-snapshot-v1.json",
+      "bytes": 453,
+      "sha256": "008af80a6a87f44b757d9dc21c9ee141233b4893d04594e0350f99a12bc2c9c6"
+    },
+    {
+      "path": "independent-review-panel.json",
+      "bytes": 13259,
+      "sha256": "0e379e1c97e2e169cef33a73de58dc8e2fddda9d0f6d97267222321df950a911"
+    },
+    {
+      "path": "recovery-review-prompt.txt",
+      "bytes": 1789,
+      "sha256": "44a778cbf14ab6ff78b3f59851c1d5b651fee777bff2caa65677f8f2216b0247"
+    }
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "scope": "Exact settled incident evidence, not full campaign archive closure"
+}

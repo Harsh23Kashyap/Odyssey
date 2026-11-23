@@ -1,0 +1,97 @@
+
+running 87 tests
+test arena::tests::zero_sized_allocations_are_rejected_and_failure_is_sticky ... ok
+test arena::tests::admits_only_within_fixed_capacity_and_fails_closed ... ok
+test arena::tests::aligns_each_admitted_slice ... ok
+test tests::arena_chunk_indexes_are_fixed_capacity_and_round_trip_bounded_fields ... ok
+test tests::arena_chunk_buffer_keeps_fixed_encoding_and_rejects_overflow ... ok
+test memory_pool::tests::approved_caps_sum_to_64_mib_and_leave_safety_reserve ... ok
+test arena::tests::failed_reservation_races_are_linearized_and_no_later_allocation_succeeds ... ok
+test memory_pool::tests::aggregate_and_per_class_exhaustion_fail_closed_and_release ... ok
+test memory_pool::tests::peak_reservations_survive_component_release_for_final_trace_summary ... ok
+test memory_pool::tests::remote_helper_accounting_manifest_is_distinct_from_legacy_pool_classes ... ok
+test arena::tests::concurrent_allocations_are_disjoint_and_never_exceed_capacity ... ok
+test tests::boundary_registry_preserves_names_and_fails_closed_at_capacity ... ok
+test tests::capped_writer_never_writes_past_its_declared_serialization_limit ... ok
+test tests::blocked_remote_metadata_makes_seal_return_timed_out_without_waiting_on_maps ... ok
+test tests::compact_metadata_key_forms_share_textual_equality_and_order ... ok
+test tests::append_only_directory_rejects_reuse ... ok
+test tests::borrowed_and_legacy_metadata_keep_semantic_dedup_and_overwrite ... ok
+test tests::borrowed_metadata_fallback_preserves_object_order_and_number_equality ... ok
+test tests::borrowed_metadata_equal_value_race_keeps_one_semantic_entry ... ok
+test tests::arena_metadata_registry_reports_capacity_and_keeps_lexical_wire_order ... ok
+test tests::borrowed_metadata_serializes_as_legacy_json_object_and_round_trips ... ok
+test tests::disabled_capture_does_not_install_context_or_emit ... ok
+test tests::failure_reason_concurrent_recording_stays_with_fixed_capacity ... ok
+test tests::failure_reason_table_is_bounded_deduplicated_and_marks_overflow ... ok
+test tests::event_metadata_control_cap_still_fails_closed ... ok
+test tests::dedicated_sink_acknowledges_before_local_delete ... ok
+test tests::fixed_records_hashes_nested_scopes_and_no_context_leak ... ok
+test tests::live_long_utf8_metadata_key_is_bounded_deduplicated_and_ordered ... ok
+test tests::live_metadata_key_cap_and_arena_exhaustion_fail_closed ... ok
+test tests::event_metadata_uses_serialized_charge_and_preserves_nested_wire_values ... ok
+test tests::bounded_committer_index_cap_does_not_write_an_unindexed_extra_chunk ... ok
+test tests::metadata_map_deserializes_historical_json_object_shape ... ok
+test tests::node_registry_is_bounded_and_concurrent_duplicate_registration_is_stable ... ok
+test tests::bounded_backpressure_fails_capture_without_deadlocking_worker ... ok
+test tests::dropped_recorder_cancels_upload_backlog_after_current_call ... ok
+test tests::metadata_map_preserves_historical_keys_longer_than_live_capture_limit ... ok
+test tests::producer_wait_above_approved_maximum_is_rejected ... ok
+test tests::metadata_retention_rejects_oversized_values_and_moves_index_at_finish ... ok
+test tests::bounded_committer_failure_keeps_only_durable_prefix_and_finishes_drain ... ok
+test tests::recorder_indexes_are_preallocated_and_fail_closed_at_the_declared_bound ... ok
+test tests::node_registry_overflow_marks_finished_trace_incomplete ... ok
+test tests::q9_captured_metadata_shape_fits_the_worker_control_budget ... ok
+test tests::remote_chunk_index_capacity_accounts_for_upload_ack_control ... ok
+test tests::remote_contexts_do_not_leak_between_invocations ... ok
+test tests::remote_drain_costs_report_lifecycle_and_partial_measurements ... ok
+test tests::collector_costs_cover_every_chunk_without_recording_themselves ... ok
+test tests::open_span_prevents_complete_capture ... ok
+test tests::futures_keep_context_per_poll_and_across_concurrency ... ok
+test tests::remote_metadata_after_seal_fails_without_changing_returned_control ... ok
+test tests::remote_producer_overflow_and_late_context_events_are_explicit ... ok
+test tests::remote_producer_preserves_event_bytes_span_ids_and_terminal_control ... ok
+test tests::consecutive_recorders_share_the_pool_but_get_fresh_non_accumulating_arenas ... ok
+test tests::remote_producer_rejects_events_when_ring_was_closed ... ok
+test tests::remote_admission_gate_makes_seal_linearizable_and_current_incomplete_sticky ... ok
+test tests::remote_drain_fifo_cancel_wakes_full_producer_and_records_wait_cost ... ok
+test tests::oversize_acknowledgement_fails_closed_and_retains_local_evidence ... ok
+test tests::recorder_lease_uses_shared_pool_class_and_releases_after_finish ... ok
+test tests::in_flight_upload_retains_spool_reservation_until_ack_and_delete ... ok
+test tests::remote_writer_rejects_mismatched_enabled_finalization_flag ... ok
+test tests::remote_writer_startup_allocates_full_production_index_and_ack_capacity ... ok
+test tests::repeated_borrowed_metadata_uses_the_serialized_bytes_fast_path ... ok
+test tests::remote_writer_drains_wire_records_and_uses_worker_finalization_metadata ... ok
+test tests::sink_index_capacity_respects_the_memory_budget_and_ack_bound ... ok
+test tests::remote_writer_keeps_durable_prefix_when_reservation_never_resolves ... ok
+test tests::failed_upload_stops_backlog_and_retains_every_unacknowledged_file ... ok
+test tests::storage_cap_is_incomplete_and_never_silently_truncates ... ok
+test tests::remote_drain_fifo_exhaustion_backpressures_and_stays_incomplete ... ok
+test tests::scoped_identities_are_unique_and_finer_ids_can_be_cleared ... ok
+test tests::runtime_done_style_close_keeps_unsealed_producer_prefix_incomplete ... ok
+test tests::bounded_committer_overlaps_180ms_sync_stall_with_producer_and_drain ... ok
+test tests::upload_control_memory_reservations_cover_slots_audits_and_bounded_errors ... ok
+test tests::sink_failure_preserves_local_chunk_and_explicit_failure ... ok
+test tests::remote_writer_waits_for_long_lived_producer_before_starting_drain_deadline ... ok
+test wire::tests::literal_independent_word_layout_is_exact ... ok
+test wire::tests::recorder_event_append_matches_independent_fixture ... ok
+test wire::tests::unknown_kind_outcome_and_reserved_words_round_trip_raw ... ok
+test tests::sync_result_error_does_not_claim_success ... ok
+test tests::unpolled_cancelled_future_has_a_closed_lifecycle ... ok
+test tests::remote_writer_active_deadline_bounds_continuously_publishing_unclosed_producer ... ok
+test tests::remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall ... ok
+test tests::uploader_panic_preserves_chunk_and_produces_typed_partial_summary ... ok
+test tests::stream_context_and_disabled_future_do_not_inherit_other_invocation ... ok
+test tests::writer_seal_pause_beyond_budget_is_typed_incomplete ... ok
+test tests::upload_descriptor_queue_exhaustion_is_explicit_and_bounded ... ok
+test tests::slow_upload_cannot_block_event_writer_or_force_sampling ... ok
+test tests::writer_seal_pause_above_old_budget_retains_concurrent_burst ... ok
+test tests::production_ten_mib_arena_preserves_multi_chunk_trace_and_full_index ... ok
+
+test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.71s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

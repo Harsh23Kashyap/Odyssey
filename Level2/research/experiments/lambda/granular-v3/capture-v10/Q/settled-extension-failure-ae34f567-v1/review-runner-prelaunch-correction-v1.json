@@ -1,0 +1,21 @@
+{
+  "status": "LOCAL_PRELAUNCH_SHELL_BOTTLENECK_CORRECTED",
+  "original_pid": 37053,
+  "original_process_terminated": true,
+  "models_not_yet_launched": true,
+  "evidence": "Empty output and no launch banner; sampled shell busy in wcslen during whitespace substitution before launching models.",
+  "change": "Replace shell-wide whitespace substitution with equivalent bounded printf/tr empty-input check in case-local script copies. Original skill scripts unchanged.",
+  "source_refs": [
+    {
+      "name": "opencode-panel.sh",
+      "original_sha256": "20db091de5b6f10e2aa61cca71b9a512f92ae196c1ff87e8cf0d4fe1ab67a7d6",
+      "adapted_sha256": "ca2129f6ba84f902fef5734a5e77e93833dcde1e852125935dc05c5431e4c092"
+    },
+    {
+      "name": "consult-codex.sh",
+      "original_sha256": "323bcff29ac7ea21338ce1465828898afe6ac7f586cb388d09a908f6767b265a",
+      "adapted_sha256": "653ad3821c697802a5c200150481ded48fbb9587b342f25863d340235e0fb6fc"
+    }
+  ],
+  "query_invoked": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ACTIVATION_GUARDS_UNCONDITIONAL_AND_OPTIMIZED_MODE_REJECTED",
+  "helper_sha256": "8c530126bad4822887133907767e39462d10c914f19e96558c14b6b3b04f4c4c",
+  "ast_assert_count": 0,
+  "optimized_guard_before_campaign_import": true,
+  "optimized_exit_observed": true,
+  "conclusion_bound": true,
+  "activation_executed": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

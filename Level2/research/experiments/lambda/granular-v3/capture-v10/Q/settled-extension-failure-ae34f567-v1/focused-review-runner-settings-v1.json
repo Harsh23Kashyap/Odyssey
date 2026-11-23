@@ -1,0 +1,9 @@
+{
+  "scope": "Case-local read-only independent consultation only",
+  "reason": "Inherited local Codex ultra reasoning caused both model reviews to hit244-second walltime without verdict. No timeout output treated as approval.",
+  "effort_override": "medium",
+  "prompt_scope": "Production recovery module and exact controller diff",
+  "original_scripts_modified": false,
+  "wrapper_sha256": "85508f5ebc48863d9642019cdcd9ae4c60708f367ca90d0c9fe2e9d6b1958422",
+  "query_invoked": false
+}

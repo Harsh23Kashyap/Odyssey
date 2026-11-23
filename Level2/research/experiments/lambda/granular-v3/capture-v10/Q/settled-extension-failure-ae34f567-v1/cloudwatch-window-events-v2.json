@@ -1,0 +1,86 @@
+{
+  "status": "REQUEST_SCOPED_CLOUDWATCH_WINDOW_CAPTURED",
+  "events": [
+    {
+      "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+      "timestamp": 1795440185607,
+      "message": "START RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379 Version: 1\n",
+      "ingestionTime": 1795440194696,
+      "eventId": "40039654098424236079082813455406246930281181294686044160"
+    },
+    {
+      "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+      "timestamp": 1795440280588,
+      "message": "END RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379\n",
+      "ingestionTime": 1795440289601,
+      "eventId": "40039656216571315780719930176343438638345011916908396544"
+    },
+    {
+      "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+      "timestamp": 1795440280589,
+      "message": "REPORT RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379\tDuration: 94979.14 ms\tBilled Duration: 94980 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+      "ingestionTime": 1795440289601,
+      "eventId": "40039656216593616525918460799484974356617660278414376961"
+    }
+  ],
+  "pages": [
+    {
+      "events": [
+        {
+          "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+          "timestamp": 1795440185607,
+          "message": "START RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379 Version: 1\n",
+          "ingestionTime": 1795440194696,
+          "eventId": "40039654098424236079082813455406246930281181294686044160"
+        },
+        {
+          "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+          "timestamp": 1795440280588,
+          "message": "END RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379\n",
+          "ingestionTime": 1795440289601,
+          "eventId": "40039656216571315780719930176343438638345011916908396544"
+        },
+        {
+          "logStreamName": "2026/11/23/[1]eea4f76beb08432f9f908403ae347a27",
+          "timestamp": 1795440280589,
+          "message": "REPORT RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379\tDuration: 94979.14 ms\tBilled Duration: 94980 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+          "ingestionTime": 1795440289601,
+          "eventId": "40039656216593616525918460799484974356617660278414376961"
+        }
+      ],
+      "searchedLogStreams": [],
+      "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCrpYIEnR2lInyS84EyEJbi94Q6TNWM5p8SFO9j3nWqKynwATK6By4MnAF8-tt2RPaZlMjqxDAy7HUVRPM8L0G8tI5gkP_L-rjW0LnVKs0UrSP1buDK8ZiXGGn92d_m3Cuy2SfXU8zxaz8RRqqSM7juJSl44_QcDfYa72HSGUk1jIdCDOT03ysH_CvbyKZfuJhuPr3fV3ouH_fPFlsjQCdH4nY1ZR1k3F0erJ8V_DbFPM8VodL2WGnEaO-kGnCPVfq7gik_cdz5ErFRkGiu0pvhBrgJ0y7oi9OEjURzxkvvPmM2JfjkE-8_j3pPPzMFKnic",
+      "ResponseMetadata": {
+        "RequestId": "08dcb788-45d7-4750-99a0-a05ac409da10",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+          "x-amzn-requestid": "08dcb788-45d7-4750-99a0-a05ac409da10",
+          "content-type": "application/x-amz-json-1.1",
+          "content-length": "1431",
+          "date": "Mon, 23 Nov 2026 13:35:06 GMT"
+        },
+        "RetryAttempts": 0
+      }
+    },
+    {
+      "events": [],
+      "searchedLogStreams": [],
+      "ResponseMetadata": {
+        "RequestId": "3521ad9a-0418-4184-9506-c4ea6b4bb1a8",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+          "x-amzn-requestid": "3521ad9a-0418-4184-9506-c4ea6b4bb1a8",
+          "content-type": "application/x-amz-json-1.1",
+          "content-length": "121",
+          "date": "Mon, 23 Nov 2026 13:35:06 GMT"
+        },
+        "RetryAttempts": 0
+      }
+    }
+  ],
+  "start_time_ms": 1795440115522,
+  "end_time_ms": 1795440475522,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "nonexecution_inferred": false
+}

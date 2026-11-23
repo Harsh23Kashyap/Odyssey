@@ -1,0 +1,21 @@
+{
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "records": {
+    "DISPATCH": 2,
+    "OUTCOME": 2
+  },
+  "outcomes": [
+    {
+      "attempt_id": "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+      "cohort": "excluded",
+      "failure": "ENGINE_MEMORY_EXHAUSTED"
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "cohort": "excluded",
+      "failure": "TELEMETRY_EXTENSION_FAILURE"
+    }
+  ],
+  "refund": false,
+  "new_dispatch": false
+}

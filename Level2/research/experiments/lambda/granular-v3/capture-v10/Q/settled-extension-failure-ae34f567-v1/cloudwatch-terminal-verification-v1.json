@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_REQUEST_CLOUDWATCH_TERMINAL_REPORT_VERIFIED",
+  "request_id": "323b76c0-a613-40e5-8bcc-4115e5e8b379",
+  "events": 3,
+  "report": "REPORT RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379\tDuration: 94979.14 ms\tBilled Duration: 94980 ms\tMemory Size: 1769 MB\tMax Memory Used: 1769 MB\tStatus: error\tError Type: Extension.Crash\n",
+  "raw_source_sha256": "72a3f2805a76d73417dcab9b4f98053c582cb4cd24fb610eb331b05a75eb9f44",
+  "raw_source_path": "cloudwatch-window-events-v2.json",
+  "resource_exhaustion_proven": false,
+  "physical_infeasibility_inferred": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

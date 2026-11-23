@@ -1,0 +1,18 @@
+{
+  "models": [
+    "codex/gpt-5.6-terra"
+  ],
+  "results": [
+    {
+      "model": "codex/gpt-5.6-terra",
+      "answer": "**FINAL PASS**\n\nThe corrected helper closes the previously identified `python -O` bypass: it now rejects optimized mode immediately at module startup\u2014before deriving paths, changing `sys.path`, importing campaign/action modules, acquiring the lock, evaluating admission gates, reading campaign state, or accessing the ledger. Replacing all activation-relevant assertions with unconditional `recovery.require(...)` also makes every listed recovery, preservation, source-identity, accounting, budget, and post-create condition enforceable under normal Python execution semantics.\n\nThe activation remains deliberately blocked because `CONCLUSION_SHA` is still `PENDING_IMPLEMENTATION_REVIEW`; therefore its digest equality check cannot pass until the independently reviewed conclusion artifact is finalized. No activation has been performed, and no campaign state or ledger mutation follows from this helper review.\n\nI find no remaining concrete defect in the supplied corrected helper.",
+      "key_points": ["**FINAL PASS**\n", "The corrected helper closes the previously identified `python -O` bypass: it now rejects optimized mode immediately at module startup\u2014before deriving paths, changing `sys.path`, importing campaign/action modules, acquiring the lock, evaluating admission gates, reading campaign state, or accessing the ledger. Replacing all activation-relevant assertions with unconditional `recovery.require(...)` also makes every listed recovery, preservation, source-identity, accounting, budget, and post-create condition enforceable under normal Python execution semantics.\n", "The activation remains deliberately blocked because `CONCLUSION_SHA` is still `PENDING_IMPLEMENTATION_REVIEW`; therefore its digest equality check cannot pass until the independently reviewed conclusion artifact is finalized. No activation has been performed, and no campaign state or ledger mutation follows from this helper review.\n", "I find no remaining concrete defect in the supplied corrected helper.\n"],
+      "ok": true,
+      "error": null,
+      "time_s": 18,
+      "killed": null
+    }
+  ],
+  "failed": [],
+  "meta": {"ok_count": 1, "total": 1, "min_success": 2, "degraded": true, "primary_ok": 1, "spare_used": 0, "spare_ok": 0}
+}

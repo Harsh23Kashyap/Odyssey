@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--workspace",
+    "--features",
+    "lambda",
+    "-j",
+    "4"
+  ],
+  "completed_utc_ns": 1795441778182431000,
+  "exit_code": 0,
+  "stderr_sha256": "37916fec19134be52f6f42fc5698b600ba6e7ccdf617aac14834ac6219298339",
+  "stdout_sha256": "fdfba3283c2796c7108663b0aaf4f4812a9946c497e9f06c704bb714c323e44c"
+}

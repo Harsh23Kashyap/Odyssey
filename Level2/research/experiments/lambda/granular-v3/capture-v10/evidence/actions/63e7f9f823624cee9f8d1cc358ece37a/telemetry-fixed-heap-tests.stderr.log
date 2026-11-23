@@ -1,0 +1,4 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (crates/telemetry-fixed-heap/target/debug/deps/telemetry_fixed_heap-0e4b090070576819)
+     Running unittests src/bin/heap_qualify.rs (crates/telemetry-fixed-heap/target/debug/deps/heap_qualify-25020664dd1d4905)
+   Doc-tests telemetry_fixed_heap

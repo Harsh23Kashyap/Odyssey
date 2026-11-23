@@ -1,0 +1,387 @@
+Follow-up to YOUR blocking implementation review. Reassess the SAME two findings with the omitted preservation binding and activation path facts below; do not invent an approval. Return FINAL PASS or specific remaining BLOCK, max500words, no tools. Another reviewer found no defect. The alleged changed/malformed preservation bundle must pass the COMPILE-TIME fixed BINDING_SHA, which transitively pins every evidence document including original DISPATCH/OUTCOME, cell accounting snapshot(two charges), and local-preservation booleans oom_inferred=false, charges_refunded=false, physical_infeasibility_inferred=false. Module compares the exact original DISPATCH to runtime records; normal budget logic counts DISPATCH rows and offers no refund/relabel operation. Outcomes are byte-pinned and excluded, categoryExtension.Crash. Does cryptographic exact-document pinning already enforce their contents? To make admission accounting explicit, the unexecuted activation helper now requires exactly the two original same-cell DISPATCH IDs and all prohibited inference/refund flags false before creating its source-bound review; helper also writes oom_inferred=false. Any actual future same-cell failure stops before another query. It does not pin totalchargecount to2 forever because new properlycharged attempts mustincreaseit. No OOM conclusion or unavailable disposition is being introduced. Explain whether the initial findings remain concrete exploits in this implementation, distinguishing activation-time2charges and later monotonically increasingcharges. You need not demand structural field checks redundant with immutable exact hashes unless there is a bypass of the hash validation.
+MODULE
+"""Exact delegated engineering review of one settled failure; no sample creation."""
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+
+from q18_crash_recovery import require
+
+ATTEMPT = 'ae34f567-4887-49f7-acce-64c2c620dce4'
+CELL = 'Q18-sf10-m1769-n1-off'
+CAMPAIGN = 'lambda-granular-v3-capture-r10'
+BASE = 'Q/settled-extension-failure-ae34f567-v1/'
+BINDING_SHA = '453251b0026840522d130a162809b581c4896751e89b93c54a5b5a96f0816ece'
+REVIEW_PATH = 'evidence/reviews/q18-n1-settled-extension-recovery.json'
+
+
+def checked_path(root, ref):
+    """Read only this incident, its archive receipts, and active source identities."""
+    root = Path(root).resolve()
+    relative = Path(ref['path'])
+    active = {'config/campaign.json', 'evidence/source/freeze.json',
+              'python/controller.py', 'python/q18_n1_crash_recovery.py',
+              'evidence/build/manifest.json', 'evidence/gates/deploy.json'}
+    prefixes = (BASE, 'Q/artifact-body-read-transport-v1/',
+                'evidence/attempts/overhead/' + CELL + '/' + ATTEMPT + '/')
+    require(not relative.is_absolute() and '..' not in relative.parts
+            and (relative.as_posix() in active or relative.as_posix().startswith(prefixes))
+            and not any(part.casefold().startswith(('reserve', 'sealed'))
+                        for part in relative.parts), 'Q18 N1 evidence path outside scope')
+    path = root / relative
+    require(path.resolve() == path and path.is_file()
+            and path.stat().st_size <= 32 * 1024 * 1024, 'Q18 N1 evidence path or size')
+    raw = path.read_bytes()
+    require(len(raw) <= 32 * 1024 * 1024
+            and hashlib.sha256(raw).hexdigest() == ref['sha256'],
+            'Q18 N1 evidence hash changed')
+    return path
+
+
+def subsequent_failure(records, block, campaign_id):
+    """Require fresh review after any later failure of this same cell."""
+    if block != 'overhead' or campaign_id != CAMPAIGN:
+        return None
+    outcomes = [r for r in records if r.get('record_type') == 'OUTCOME'
+                and r.get('block') == block and r.get('cell_id') == CELL]
+    require(sum(r.get('attempt_id') == ATTEMPT for r in outcomes) == 1,
+            'Q18 N1 recovery requires one settled anchor')
+    seen = False
+    for row in outcomes:
+        if row.get('attempt_id') == ATTEMPT:
+            seen = True
+            continue
+        if not seen:
+            continue
+        obs = row.get('observation') or {}
+        q = row.get('qualification') or {}
+        if (obs.get('failure') is not None or obs.get('query_success') is not True
+                or q.get('query_correct') is not True
+                or q.get('benchmark_eligible') is not True
+                or q.get('qualification_errors') != []):
+            return {'attempt_id': row.get('attempt_id'), 'cell_id': CELL,
+                    'failure_category': (obs.get('failure') or {}).get('category'),
+                    'reason': 'EXACT_RECOVERY_SUBSEQUENT_FAILURE_REQUIRES_FRESH_REVIEW'}
+    return None
+
+
+def preserved_failure(root, config, block, outcome, records):
+    if block != 'overhead' or outcome.get('attempt_id') != ATTEMPT:
+        return False
+    root = Path(root).resolve()
+    require(config.get('campaign_id') == CAMPAIGN
+            and type(config.get('attempt_ceiling')) is int
+            and config['attempt_ceiling'] == 15584
+            and type(config['blocks']['overhead']['cap']) is int
+            and config['blocks']['overhead']['cap'] == 8,
+            'Q18 N1 campaign or cap changed')
+    binding = json.loads(checked_path(root, {
+        'path': BASE + 'recovery-preservation-binding-v1.json',
+        'sha256': BINDING_SHA}).read_bytes())
+    require(binding['authority'] == 'DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL'
+            and binding['attempt_id'] == ATTEMPT and binding['cell_id'] == CELL
+            and all(binding[k] is False for k in ('automatic_future_recovery',
+                'scientific_coverage_changed', 'caps_changed')), 'Q18 N1 authority changed')
+    docs = {key: json.loads(checked_path(root, ref).read_bytes())
+            for key, ref in binding['evidence'].items()}
+    preservation = docs['local-preservation-v1.json']
+    selected = [r for r in records if r.get('attempt_id') == ATTEMPT]
+    require(selected == [docs['dispatch-original.json'], docs['outcome-original.json']]
+            and len(selected) == 2
+            and [r['record_type'] for r in selected] == ['DISPATCH', 'OUTCOME']
+            and all(r['block'] == block and r['cell_id'] == CELL for r in selected)
+            and outcome == selected[1], 'Q18 N1 settled pair changed')
+    ledger = root / 'evidence/raw/overhead.jsonl'
+    for ref in preservation['evidence_refs']:
+        preserved = checked_path(root, ref).read_bytes()
+        if 'ledger_begin_offset' in ref:
+            with ledger.open('rb') as stream:
+                stream.seek(ref['ledger_begin_offset'])
+                require(stream.read(ref['ledger_end_offset'] - ref['ledger_begin_offset'])
+                        == preserved, 'Q18 N1 original ledger bytes changed')
+        if 'source_path' in ref:
+            require(checked_path(root, {'path': ref['source_path'],
+                    'sha256': ref['sha256']}).read_bytes() == preserved,
+                    'Q18 N1 original artifact changed')
+    request = docs['preserved-request.json']
+    require(request['attempt_id'] == ATTEMPT and request['cell_id'] == CELL
+            and request['trace_enabled'] is False
+            and hashlib.sha256(checked_path(root, {
+                'path': selected[0]['request_path'],
+                'sha256': selected[0]['request_sha256']}).read_bytes()).hexdigest()
+                == selected[0]['request_sha256'], 'Q18 N1 request changed')
+    require(outcome['cohort'] == 'excluded'
+            and outcome['qualification']['benchmark_eligible'] is False
+            and outcome['qualification']['failure_identity_complete'] is True
+            and outcome['qualification']['platform_join_complete'] is True
+            and outcome['observation']['controller_terminal_failure'] is True
+            and outcome['observation']['failure']['category'] == 'TELEMETRY_EXTENSION_FAILURE'
+            and docs['preserved-invoke-response.bin']['errorType'] == 'Extension.Crash'
+            and docs['preserved-invoke-metadata.json']['FunctionError'] == 'Unhandled',
+            'Q18 N1 final failure changed')
+    require(docs['incident-remote-preservation-v1.json']['status']
+                == 'INCIDENT_BUNDLE_FULL_GET_SHA256_VERIFIED'
+            and docs['remote-artifact-verification-v1.json']['status']
+                == 'DECLARED_ORPHAN_ARTIFACTS_REVERIFIED'
+            and len(docs['remote-artifact-verification-v1.json']['artifacts']) == 2
+            and docs['ledger-archive']['status']
+                == 'IMMUTABLE_LEDGER_SUFFIX_ARCHIVED_AND_FULL_GET_SHA_VERIFIED'
+            and docs['ledger-proof']['end_offset'] == preservation['ledger_bytes']
+            and docs['ledger-proof']['closed_full_prefix_sha256']
+                == preservation['ledger_sha256'], 'Q18 N1 remote preservation changed')
+    return True
+
+
+def reviewed_crash(root, config, block, outcome, records):
+    if block != 'overhead' or outcome.get('attempt_id') != ATTEMPT:
+        return False
+    root = Path(root).resolve()
+    path = root / REVIEW_PATH
+    if not path.exists() and not path.is_symlink():
+        return False
+    require(path.resolve() == path and path.is_file()
+            and path.stat().st_size <= 256 * 1024, 'Q18 N1 review path or size')
+    review = json.loads(path.read_bytes())
+    expected = {'status': 'REVIEWED_EXACT_DELEGATED_SETTLED_EXTENSION_CRASH',
+                'authority': 'DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL',
+                'attempt_id': ATTEMPT, 'cell_id': CELL, 'binding_sha256': BINDING_SHA,
+                'automatic_future_recovery': False, 'budget_refunded': False,
+                'trace_promoted': False, 'caps_changed': False,
+                'scientific_coverage_changed': False, 'cell_declared_infeasible': False}
+    require(all(type(review.get(k)) is type(v) and review[k] == v
+                for k, v in expected.items()), 'Q18 N1 review scope changed')
+    require(review.get('independent_implementation_review_passed') is True
+            and isinstance(review.get('reviewed_by'), list)
+            and len(set(review['reviewed_by'])) >= 2
+            and all(isinstance(x, str) and x.strip() for x in review['reviewed_by'])
+            and isinstance(review.get('rationale'), str) and review['rationale'].strip(),
+            'Q18 N1 implementation review missing')
+    require(datetime.fromisoformat(review['reviewed_utc']).utcoffset() is not None,
+            'Q18 N1 review timezone missing')
+    paths = {'config': 'config/campaign.json', 'freeze': 'evidence/source/freeze.json',
+             'controller': 'python/controller.py', 'module': 'python/q18_n1_crash_recovery.py',
+             'build': 'evidence/build/manifest.json', 'deployment': 'evidence/gates/deploy.json'}
+    require(set(review.get('active_identities', {})) == set(paths), 'Q18 N1 identity set')
+    for key, relative in paths.items():
+        checked_path(root, {'path': relative, 'sha256': review['active_identities'][key]})
+    return preserved_failure(root, config, block, outcome, records)
+
+ACTIVATION HELPER
+"""Activate one delegated incident review only after source and runtime admission."""
+from pathlib import Path
+import sys,json,datetime
+ROOT=Path(__file__).resolve().parents[2];CASE=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'python'))
+import actions,campaign,controller
+import q18_n1_crash_recovery as recovery
+from archive import verify_sources
+CONCLUSION_SHA='PENDING_IMPLEMENTATION_REVIEW'
+def body(directory):
+    for gate in ('verify-local','freeze-source','build','deploy','readiness'):
+        campaign.require_gate(ROOT,gate)
+    verify_sources(ROOT);campaign.require_verified_sources(ROOT)
+    config=campaign.configuration(ROOT)
+    controller.require_no_unresolved_query_dispatches(ROOT,config)
+    ledger=ROOT/'evidence/raw/overhead.jsonl';before=actions.digest(ledger)
+    records=controller.read_records(ledger)
+    outcomes=[r for r in records if r.get('record_type')=='OUTCOME' and r.get('attempt_id')==recovery.ATTEMPT]
+    assert len(outcomes)==1 and recovery.preserved_failure(ROOT,config,'overhead',outcomes[0],records)
+    original_cell_dispatches=[r for r in records if r.get('record_type')=='DISPATCH' and r.get('cell_id')==recovery.CELL]
+    assert [r['attempt_id'] for r in original_cell_dispatches]==['a522aad7-7641-4a96-85ec-8d6861c3cb98',recovery.ATTEMPT]
+    preservation=json.loads((CASE/'local-preservation-v1.json').read_bytes())
+    assert all(preservation[key] is False for key in ('charges_refunded','trace_promoted','oom_inferred','physical_infeasibility_inferred','automatic_future_exception'))
+    conclusion_path=CASE/'implementation-review-conclusion-v1.json'
+    assert actions.digest(conclusion_path)==CONCLUSION_SHA
+    conclusion=json.loads(conclusion_path.read_bytes())
+    assert conclusion['status']=='IMPLEMENTATION_REVIEW_PASSED'
+    for ref in conclusion['production_refs']:assert actions.digest(ROOT/ref['path'])==ref['sha256']
+    assert {ref['path'] for ref in conclusion['production_refs']}=={'config/campaign.json','python/controller.py','python/q18_n1_crash_recovery.py','python/expected_failure_accounting.py','python/expected_fault_accounting.py','python/campaign.py','tests/test_q18_n1_crash_recovery.py','tests/test_q18_n1_post_recovery_stop.py'}
+    budget=controller.assert_dispatch_budget(ROOT,config,'overhead')
+    assert budget['attempt_ceiling']==15584 and budget['blocks']['overhead']['allocation']==2291
+    paths={'config':'config/campaign.json','freeze':'evidence/source/freeze.json','controller':'python/controller.py','module':'python/q18_n1_crash_recovery.py','build':'evidence/build/manifest.json','deployment':'evidence/gates/deploy.json'}
+    review={'status':'REVIEWED_EXACT_DELEGATED_SETTLED_EXTENSION_CRASH','authority':'DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL','attempt_id':recovery.ATTEMPT,'cell_id':recovery.CELL,'binding_sha256':recovery.BINDING_SHA,'automatic_future_recovery':False,'budget_refunded':False,'trace_promoted':False,'caps_changed':False,'scientific_coverage_changed':False,'cell_declared_infeasible':False,'oom_inferred':False,'reviewed_by':['root','codex/gpt-5.6-sol','codex/gpt-5.6-terra'],'independent_implementation_review_passed':True,'implementation_review_ref':{'path':str(conclusion_path.relative_to(ROOT)),'sha256':CONCLUSION_SHA},'reviewed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rationale':'Fresh incident-specific engineering decision under owner delegation. Exact definite final failure preserved, excluded and charged. Same approved tracing-off cell and cap; no inference of OOM or infeasibility. All ordinary admission checks remain. Any subsequent failed outcome in this cell requires fresh review.','active_identities':{key:actions.digest(ROOT/path) for key,path in paths.items()}}
+    target=ROOT/recovery.REVIEW_PATH
+    assert not target.exists() and not target.is_symlink()
+    actions.atomic_create_json(target,review)
+    assert recovery.reviewed_crash(ROOT,config,'overhead',outcomes[0],records)
+    assert controller.reviewed_recorder_capacity_loss(ROOT,config,'overhead',outcomes[0],records)
+    assert actions.digest(ledger)==before
+    return {'status':'EXACT_DELEGATED_INCIDENT_REVIEW_ACTIVATED_NO_QUERY','artifact_paths':[target],'query_invoked':False,'ledger_sha256_unchanged':before,'caps_changed':False,'automatic_future_recovery':False}
+if __name__=='__main__':
+    with actions.campaign_lock(ROOT):
+        receipt=actions.run_action(ROOT,'activate-exact-q18-n1-recovery',sys.argv,body,inputs=[Path(__file__),CASE/'recovery-preservation-binding-v1.json',CASE/'implementation-review-conclusion-v1.json'],why='Activate only this reviewed delegated engineering recovery after source/build/deployment/readiness gates; no query invocation.')
+        print(json.dumps({'action_id':receipt['action_id'],'status':receipt['status'],'result':receipt['result']},default=str))
+
+BOUND DOCUMENT recovery-preservation-binding-v1.json
+{
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "authority": "DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL",
+  "automatic_future_recovery": false,
+  "caps_changed": false,
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "evidence": {
+    "cell-accounting-snapshot-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/cell-accounting-snapshot-v1.json",
+      "sha256": "008af80a6a87f44b757d9dc21c9ee141233b4893d04594e0350f99a12bc2c9c6"
+    },
+    "cloudwatch-window-events-v2.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/cloudwatch-window-events-v2.json",
+      "sha256": "72a3f2805a76d73417dcab9b4f98053c582cb4cd24fb610eb331b05a75eb9f44"
+    },
+    "dispatch-original.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/dispatch-original.json",
+      "sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f"
+    },
+    "incident-remote-preservation-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/incident-remote-preservation-v1.json",
+      "sha256": "ea6fb2dcb9f4efae7d801e5558c9e01586aa602e7e7e79e1d7f053eefbc39e94"
+    },
+    "independent-review-panel.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/independent-review-panel.json",
+      "sha256": "0e379e1c97e2e169cef33a73de58dc8e2fddda9d0f6d97267222321df950a911"
+    },
+    "ledger-archive": {
+      "path": "Q/artifact-body-read-transport-v1/closed-suffix-archives-v1/e271f0a8092c487fb6c213ab2063ccc6/result.json",
+      "sha256": "d20234dfc6d6c773896d68e7b2a4a235f53725c8582d3053f8877cc039c9c82e"
+    },
+    "ledger-proof": {
+      "path": "Q/artifact-body-read-transport-v1/closed-suffix-through-settled-ae34f567-20261123-source-proof-v1.json",
+      "sha256": "f94535ab7c9d98ed34bf7094faf8c5e845a64ace74cc7bda9295fa7c621bb19a"
+    },
+    "local-preservation-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/local-preservation-v1.json",
+      "sha256": "b7efdb78db7050d578899308b934f8ddf6c7a61b7fa7cd5a74202ac0ab59bcc9"
+    },
+    "outcome-original.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/outcome-original.json",
+      "sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11"
+    },
+    "preserved-invoke-metadata.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-metadata.json",
+      "sha256": "ca4a2f52b1c7700eeea38bc3fd8932d7ff5b96d5f5dd330f475314c60984e7b7"
+    },
+    "preserved-invoke-response.bin": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-response.bin",
+      "sha256": "fbe162d9b87ade0015d7f6225513be48175df86f0ea9b17397cc20d38e0c2652"
+    },
+    "preserved-request.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-request.json",
+      "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60"
+    },
+    "remote-artifact-verification-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/remote-artifact-verification-v1.json",
+      "sha256": "04c65f9aad5c6de39f21e7dcc2df9163f2154e2b02caed8e99853a6c2d6e9ac6"
+    },
+    "root-review-and-recovery-proposal-v1.json": {
+      "path": "Q/settled-extension-failure-ae34f567-v1/root-review-and-recovery-proposal-v1.json",
+      "sha256": "c19c339e36e77ffccd57ea454ea852abe5aebe33fe913b746c28a55c526f8c00"
+    }
+  },
+  "scientific_coverage_changed": false,
+  "status": "EXACT_INCIDENT_RECOVERY_PRESERVATION_BINDING"
+}
+
+BOUND DOCUMENT cell-accounting-snapshot-v1.json
+{
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "records": {
+    "DISPATCH": 2,
+    "OUTCOME": 2
+  },
+  "outcomes": [
+    {
+      "attempt_id": "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+      "cohort": "excluded",
+      "failure": "ENGINE_MEMORY_EXHAUSTED"
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "cohort": "excluded",
+      "failure": "TELEMETRY_EXTENSION_FAILURE"
+    }
+  ],
+  "refund": false,
+  "new_dispatch": false
+}
+
+BOUND DOCUMENT local-preservation-v1.json
+{
+  "action_id": "64b013d83a9741119032c5ed5881ba16",
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "automatic_future_exception": false,
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "charges_refunded": false,
+  "cohort": "excluded",
+  "evidence_refs": [
+    {
+      "bytes": 798,
+      "ledger_begin_offset": 862303177,
+      "ledger_end_offset": 862303975,
+      "path": "Q/settled-extension-failure-ae34f567-v1/dispatch-original.json",
+      "sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f"
+    },
+    {
+      "bytes": 49057,
+      "ledger_begin_offset": 862303975,
+      "ledger_end_offset": 862353032,
+      "path": "Q/settled-extension-failure-ae34f567-v1/outcome-original.json",
+      "sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11"
+    },
+    {
+      "bytes": 131962,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-request.json",
+      "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/request.json"
+    },
+    {
+      "bytes": 118,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-response.bin",
+      "sha256": "fbe162d9b87ade0015d7f6225513be48175df86f0ea9b17397cc20d38e0c2652",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-response.bin"
+    },
+    {
+      "bytes": 1587,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-metadata.json",
+      "sha256": "ca4a2f52b1c7700eeea38bc3fd8932d7ff5b96d5f5dd330f475314c60984e7b7",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-metadata.json"
+    },
+    {
+      "bytes": 337,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-controller-timing.json",
+      "sha256": "b3d1aaecf30053b22adca4278a4e939a23f42c062fb85677355d768c4679385a",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-controller-timing.json"
+    },
+    {
+      "bytes": 308,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-platform-tail.log",
+      "sha256": "7ecd2aa00156ca3fed170474884e427cde8edcc869d5d854257aefc14bd7b025",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/platform-tail.log"
+    },
+    {
+      "bytes": 2021,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-artifact-index.json",
+      "sha256": "b963a4c87ead24ba62cb6bc993a7a8cf1cadc28b5409c6a4ee4851b2ebf79f8d",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/artifact-index.json"
+    }
+  ],
+  "final_response_present": true,
+  "ledger_bytes": 862353032,
+  "ledger_sha256": "8adce2bd3b6ae0e9a4ee1b82a03f5e0cc8fc9fc4faf069ed0402748b0bfcf095",
+  "new_query_authorized_by_this_record": false,
+  "observed_utc": "2026-11-23T13:28:50.534242+00:00",
+  "oom_inferred": false,
+  "physical_infeasibility_inferred": false,
+  "present_attempt_files": [
+    "request.json",
+    "invoke-metadata.json",
+    "invoke-controller-timing.json",
+    "application-timing-unavailable.json",
+    "invoke-response.bin",
+    "artifact-index.json",
+    "platform-tail.log"
+  ],
+  "reserve_accessed": false,
+  "status": "SETTLED_EXTENSION_FAILURE_PRESERVED_REVIEW_PENDING",
+  "trace_promoted": false
+}

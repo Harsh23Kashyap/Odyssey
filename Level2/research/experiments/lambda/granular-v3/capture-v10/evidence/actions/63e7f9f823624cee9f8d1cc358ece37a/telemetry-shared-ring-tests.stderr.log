@@ -1,0 +1,4 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/lib.rs (crates/telemetry-shared-ring/target/debug/deps/telemetry_shared_ring-90e83484d3b48963)
+     Running unittests src/bin/ring_qualify.rs (crates/telemetry-shared-ring/target/debug/deps/ring_qualify-ee56c5c2359cc1fb)
+   Doc-tests telemetry_shared_ring

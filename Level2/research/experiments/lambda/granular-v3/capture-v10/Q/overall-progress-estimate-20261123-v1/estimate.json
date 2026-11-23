@@ -1,0 +1,92 @@
+{
+  "basis": "Revalidate existing documented full-scope milestone weights. No estimate from test-pass counts or invocation-budget consumption. Coarse milestone credits stay unchanged while overhead qualification remains open; later deliverables have no proven completion and receive no credit.",
+  "calendar_eta_supported": false,
+  "campaign_gate_written": false,
+  "current_evidence": [
+    {
+      "path": "evidence/actions/63e7f9f823624cee9f8d1cc358ece37a/terminal.json",
+      "sha256": "5ad4bbdf0f1fb8e62a9a47047064ddfae230a1bd9d6211b372084a42f9e057c0"
+    },
+    {
+      "path": "evidence/source/freeze.json",
+      "sha256": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367"
+    },
+    {
+      "path": "evidence/actions/98eef60aa374439588238676de2d1cc2/terminal.json",
+      "sha256": "7ceef6d2d2b29ec1fd1006d22f37ffed8c8add82f6d620fc83effdcad450dda4"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/implementation-review-conclusion-v1.json",
+      "sha256": "8dc2533b89a4faddb203fae1017274fd0011e8ef6b16a238e18910f597f37eec"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/q1-sf10-m10240-n1-off-retained-cohort-v1.json",
+      "sha256": "3e669d123e68e35780907bb12d3ee7ce458a97c62ffe7cf03b4100a48a923864"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/q3-sf2-m10240-n1-off-retained-cohort-v1.json",
+      "sha256": "fcfc6a3001a0dfa39beec4b42500fd3ae88325cc67e82f6365203348d7b0e0df"
+    }
+  ],
+  "eta_reason": "Auxiliary workload timings remain unmeasured; ongoing incident/gate recovery and final closure work make the old Nov10 cadence extrapolation stale. A serial-invocation scenario is not a calendar completion estimate.",
+  "milestones": [
+    {
+      "basis": "Current controller recovery source passed official local qualification and source freeze; unchanged native runtime retained in successor build. End-to-end acceptance remains incomplete.",
+      "earned_percent": 28,
+      "phase": "Implementation, historical recovery, instrumentation, tooling and source/build preservation",
+      "weight_percent": 30
+    },
+    {
+      "basis": "Existing readiness/fault/stress/calibration measurements retained; overhead block and instrumentation qualification still incomplete. Rebinding to the current controller is in progress. No extra phase-completion credit assigned to individual cells.",
+      "earned_percent": 7,
+      "phase": "Campaign qualification and instrumentation overhead",
+      "weight_percent": 15
+    },
+    {
+      "basis": "124-cell worker roles prepared; measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Auxiliary operator/output measurements",
+      "weight_percent": 10
+    },
+    {
+      "basis": "160-cell discovery measurement block not complete.",
+      "earned_percent": 0,
+      "phase": "Discovery measurements",
+      "weight_percent": 15
+    },
+    {
+      "basis": "Tools implemented; no granularv3 fitted/frozen model results yet.",
+      "earned_percent": 0,
+      "phase": "Model fitting, validation, selection and freeze",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Neithermeasurementblockcomplete; reservemustremainunopened.",
+      "earned_percent": 0,
+      "phase": "Confirmation and unopened reserve capture",
+      "weight_percent": 10
+    },
+    {
+      "basis": "Finalwholecampaignacceptance incomplete; initial source closure credited only inimplementation.",
+      "earned_percent": 0,
+      "phase": "Final archive closure, offline replay, reporting and cleanup",
+      "weight_percent": 10
+    }
+  ],
+  "overall_done_percent_approx": 35,
+  "overall_left_percent_approx": 65,
+  "plan_sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+  "previous_calendar_range_reused": false,
+  "prior_estimate_ref": {
+    "path": "Q/overall-progress-estimate-20261110-v6/estimate.json",
+    "sha256": "81479e50e97041a9559338911ddc889709e2839d1a1f38a20dc4680eede9f094"
+  },
+  "query_invoked": false,
+  "recorded_utc": "2026-11-23T13:59:24.723863+00:00",
+  "remaining_time": "Estimate pending qualification",
+  "reserve_accessed": false,
+  "schema": "granular-v3-overall-milestone-estimate-20261123-v1",
+  "scientific_completion_proven": false,
+  "scope": "Full approved next-phase plan, including all measurement blocks, fitting/freeze, confirmation, reserve integrity capture without human inspection, final archive, network-disabled replay/report and cleanup.",
+  "status": "APPROXIMATE_SUBJECTIVE_ENGINEERING_MILESTONE_ESTIMATE_NOT_ACCEPTANCE"
+}

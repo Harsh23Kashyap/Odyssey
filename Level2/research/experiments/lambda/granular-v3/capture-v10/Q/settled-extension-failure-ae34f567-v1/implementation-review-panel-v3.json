@@ -1,0 +1,28 @@
+{
+  "models": [
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "results": [
+    {
+      "model": "codex/gpt-5.6-sol",
+      "answer": "I\u2019m reviewing this strictly from the supplied source, with no tools. I\u2019m tracing the activation gate, pre-client and post-settlement stop paths, byte-level preservation checks, identity pinning, and export provenance separately.\n\n[truncated: hard-timeout at 244s; partial answer above]",
+      "key_points": ["I\u2019m reviewing this strictly from the supplied source, with no tools. I\u2019m tracing the activation gate, pre-client and post-settlement stop paths, byte-level preservation checks, identity pinning, and export provenance separately.\n"],
+      "ok": true,
+      "error": null,
+      "time_s": 244,
+      "killed": "hard"
+    },
+    {
+      "model": "codex/gpt-5.6-terra",
+      "answer": "",
+      "key_points": [],
+      "ok": false,
+      "error": "[consult-codex] hard-timeout for gpt-5.6-terra after 244s",
+      "time_s": 244,
+      "killed": null
+    }
+  ],
+  "failed": ["codex/gpt-5.6-terra"],
+  "meta": {"ok_count": 1, "total": 2, "min_success": 2, "degraded": true, "primary_ok": 1, "spare_used": 0, "spare_ok": 0}
+}

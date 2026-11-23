@@ -1,0 +1,23 @@
+{
+  "status": "PASS_NINE_EXISTING_REVIEW_CONTINUITY_ONLY",
+  "count": 9,
+  "ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "64997002-9107-4576-b0a8-19e7821f6c17",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "ledger_bytes": 862353032,
+  "ledger_sha256": "8adce2bd3b6ae0e9a4ee1b82a03f5e0cc8fc9fc4faf069ed0402748b0bfcf095",
+  "controller_sha256": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4",
+  "q18_counts": {
+    "Q18-sf10-m1769-n2-off": 6,
+    "Q18-sf10-m1769-n2-on": 3
+  },
+  "report": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/review-binding-audit-v1/root-review-binding-audit.json"
+}

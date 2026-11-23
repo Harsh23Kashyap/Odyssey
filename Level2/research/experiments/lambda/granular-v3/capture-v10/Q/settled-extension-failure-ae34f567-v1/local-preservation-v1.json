@@ -1,0 +1,79 @@
+{
+  "action_id": "64b013d83a9741119032c5ed5881ba16",
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "automatic_future_exception": false,
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "charges_refunded": false,
+  "cohort": "excluded",
+  "evidence_refs": [
+    {
+      "bytes": 798,
+      "ledger_begin_offset": 862303177,
+      "ledger_end_offset": 862303975,
+      "path": "Q/settled-extension-failure-ae34f567-v1/dispatch-original.json",
+      "sha256": "5f94729f197a8a7e81ff02f5858171f0043dc54d220c1f6e974c655075d45f1f"
+    },
+    {
+      "bytes": 49057,
+      "ledger_begin_offset": 862303975,
+      "ledger_end_offset": 862353032,
+      "path": "Q/settled-extension-failure-ae34f567-v1/outcome-original.json",
+      "sha256": "6332bb316c04ec8fa3120282dbe34c90ba5cdd793be3f2baffda7ca7ecb09a11"
+    },
+    {
+      "bytes": 131962,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-request.json",
+      "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/request.json"
+    },
+    {
+      "bytes": 118,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-response.bin",
+      "sha256": "fbe162d9b87ade0015d7f6225513be48175df86f0ea9b17397cc20d38e0c2652",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-response.bin"
+    },
+    {
+      "bytes": 1587,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-metadata.json",
+      "sha256": "ca4a2f52b1c7700eeea38bc3fd8932d7ff5b96d5f5dd330f475314c60984e7b7",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-metadata.json"
+    },
+    {
+      "bytes": 337,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-invoke-controller-timing.json",
+      "sha256": "b3d1aaecf30053b22adca4278a4e939a23f42c062fb85677355d768c4679385a",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/invoke-controller-timing.json"
+    },
+    {
+      "bytes": 308,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-platform-tail.log",
+      "sha256": "7ecd2aa00156ca3fed170474884e427cde8edcc869d5d854257aefc14bd7b025",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/platform-tail.log"
+    },
+    {
+      "bytes": 2021,
+      "path": "Q/settled-extension-failure-ae34f567-v1/preserved-artifact-index.json",
+      "sha256": "b963a4c87ead24ba62cb6bc993a7a8cf1cadc28b5409c6a4ee4851b2ebf79f8d",
+      "source_path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/artifact-index.json"
+    }
+  ],
+  "final_response_present": true,
+  "ledger_bytes": 862353032,
+  "ledger_sha256": "8adce2bd3b6ae0e9a4ee1b82a03f5e0cc8fc9fc4faf069ed0402748b0bfcf095",
+  "new_query_authorized_by_this_record": false,
+  "observed_utc": "2026-11-23T13:28:50.534242+00:00",
+  "oom_inferred": false,
+  "physical_infeasibility_inferred": false,
+  "present_attempt_files": [
+    "request.json",
+    "invoke-metadata.json",
+    "invoke-controller-timing.json",
+    "application-timing-unavailable.json",
+    "invoke-response.bin",
+    "artifact-index.json",
+    "platform-tail.log"
+  ],
+  "reserve_accessed": false,
+  "status": "SETTLED_EXTENSION_FAILURE_PRESERVED_REVIEW_PENDING",
+  "trace_promoted": false
+}

@@ -1,0 +1,28 @@
+{
+  "models": [
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "results": [
+    {
+      "model": "codex/gpt-5.6-sol",
+      "answer": "PASS.\n\nNo substantive correctness or safety defect is apparent in the module or controller diff under the stated invariants.\n\nThe implementation is fail-closed and narrowly scoped to the exact campaign, overhead block, cell, and attempt. Activation requires the manually created review file, validates current source identities, revalidates the hard-pinned preservation binding and evidence hashes, preserves the settled `Extension.Crash` outcome as excluded and non-benchmark-eligible, and expressly forbids refunds, trace promotion, cap changes, scientific-coverage changes, infeasibility declarations, and automatic future recovery.\n\nThe controller validates the source-bound anchor before enabling the policy, records only that exact attempt as a reviewed capacity loss, and pauses when a later same-cell outcome fails qualification. The ordinary controller paths remain responsible for incomplete dispatches, durable accounting, audit closure, and other failures. Export provenance includes the review, binding, bound evidence, and both recovery modules.\n\nActivation not yet having been run is an operational state, not a code-review defect.",
+      "key_points": ["No substantive correctness or safety defect is apparent in the module or controller diff under the stated invariants.\n", "The implementation is fail-closed and narrowly scoped to the exact campaign, overhead block, cell, and attempt. Activation requires the manually created review file, validates current source identities, revalidates the hard-pinned preservation binding and evidence hashes, preserves the settled `Extension.Crash` outcome as excluded and non-benchmark-eligible, and expressly forbids refunds, trace promotion, cap changes, scientific-coverage changes, infeasibility declarations, and automatic future recovery.\n", "The controller validates the source-bound anchor before enabling the policy, records only that exact attempt as a reviewed capacity loss, and pauses when a later same-cell outcome fails qualification. The ordinary controller paths remain responsible for incomplete dispatches, durable accounting, audit closure, and other failures. Export provenance includes the review, binding, bound evidence, and both recovery modules.\n", "Activation not yet having been run is an operational state, not a code-review defect.\n"],
+      "ok": true,
+      "error": null,
+      "time_s": 19,
+      "killed": null
+    },
+    {
+      "model": "codex/gpt-5.6-terra",
+      "answer": "**BLOCK \u2014 substantive preservation checks are incomplete.**\n\nThe module does not enforce several fixed facts that define the narrow authority for this incident:\n\n- **No verification that the settled failure was charged, or that there are exactly two charges against overhead cap 8.** `preserved_failure()` checks `attempt_ceiling == 15584`, overhead `cap == 8`, and `cohort == 'excluded'`, but it never checks the failure\u2019s charge status, a charge ledger/accounting record, or the required total of two charged attempts. A malformed or altered preservation bundle could therefore authorize recovery despite the incident no longer having the required charged/excluded, two-of-eight disposition.\n\n- **No explicit prohibition on OOM inference.** The module asserts `TELEMETRY_EXTENSION_FAILURE` and preserved `Extension.Crash`, but it does not reject an `oom_inferred` / equivalent classification field in the outcome, preservation records, or review rationale. The fixed constraint is stronger than simply requiring the Extension.Crash category: no OOM conclusion may be introduced.\n\nThese are correctness/safety defects, not stylistic concerns. The controller\u2019s normal budget gates may limit future execution, but they do not substitute for source-bound validation that this one settled anchor retains its mandated charge and interpretation status.",
+      "key_points": ["**BLOCK \u2014 substantive preservation checks are incomplete.**\n", "The module does not enforce several fixed facts that define the narrow authority for this incident:\n", "- **No verification that the settled failure was charged, or that there are exactly two charges against overhead cap 8.** `preserved_failure()` checks `attempt_ceiling == 15584`, overhead `cap == 8`, and `cohort == 'excluded'`, but it never checks the failure\u2019s charge status, a charge ledger/accounting record, or the required total of two charged attempts. A malformed or altered preservation bundle could therefore authorize recovery despite the incident no longer having the required charged/excluded, two-of-eight disposition.\n", "- **No explicit prohibition on OOM inference.** The module asserts `TELEMETRY_EXTENSION_FAILURE` and preserved `Extension.Crash`, but it does not reject an `oom_inferred` / equivalent classification field in the outcome, preservation records, or review rationale. The fixed constraint is stronger than simply requiring the Extension.Crash category: no OOM conclusion may be introduced.\n", "These are correctness/safety defects, not stylistic concerns. The controller\u2019s normal budget gates may limit future execution, but they do not substitute for source-bound validation that this one settled anchor retains its mandated charge and interpretation status.\n"],
+      "ok": true,
+      "error": null,
+      "time_s": 31,
+      "killed": null
+    }
+  ],
+  "failed": [],
+  "meta": {"ok_count": 2, "total": 2, "min_success": 2, "degraded": false, "primary_ok": 2, "spare_used": 0, "spare_ok": 0}
+}

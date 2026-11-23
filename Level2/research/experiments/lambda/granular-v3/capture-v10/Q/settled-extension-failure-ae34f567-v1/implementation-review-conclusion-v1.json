@@ -1,0 +1,79 @@
+{
+  "authority": "DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL",
+  "automatic_future_recovery": false,
+  "caps_changed": false,
+  "findings_resolution": "Exact immutable hash binding enforces original preservation facts. Activation explicitly checks original two charges. Genuine optimized-assertion bypass in Q helper fixed with unconditional guards and early optimizer rejection; reviewer final PASS. Initial timeouts are not approvals.",
+  "independent_reviewers": [
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "native_tests": 490,
+  "production_refs": [
+    {
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "python/controller.py",
+      "sha256": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4"
+    },
+    {
+      "path": "python/q18_n1_crash_recovery.py",
+      "sha256": "a5a88d1a6272a20b1bac42cb760ee67a5316a27b9ff318d27e133bfab7363f50"
+    },
+    {
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "0c7cfac75e431e3a011ffb36ba3cd3643e5260dbf4b9952b5287d4b6d20f7c77"
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "sha256": "4c080f1098aae64cc8396f626c5d788789a6413c7a39d448c2e835677f873216"
+    },
+    {
+      "path": "python/campaign.py",
+      "sha256": "9798ccbbea7faae16cce6cfcb801c4804589fe1755eda8129fca032318ba5a87"
+    },
+    {
+      "path": "tests/test_q18_n1_crash_recovery.py",
+      "sha256": "eb4a0f6ca1ad60dfe64004e847ae3a0d2628da9340cccbe3738653aaeb2895e1"
+    },
+    {
+      "path": "tests/test_q18_n1_post_recovery_stop.py",
+      "sha256": "de5fa05630926b093a47a17f96145897c8e52d9c40336733230a1456dc22a7a8"
+    }
+  ],
+  "python_tests": 1023,
+  "query_invoked": false,
+  "review_evidence": [
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/implementation-review-panel-v4.json",
+      "sha256": "8b185654f5fd76ef8492f88542fc2e4b9108cc0fd2712ad0960ce640e70f0fde"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/implementation-review-findings-response-v1.json",
+      "sha256": "94d3e454c042340422ae81860fa310c89bbba064b7925fdb7d4290f7c7bda3ad"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/activation-final-review-v1.json",
+      "sha256": "457cc767d4473f52b111b364e82fbf6be837fec03a1f50ed63898864314257b1"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/review-findings-negative-checks-v2.json",
+      "sha256": "0312bbc6c59b98f75347d79a131447ed7e1b02ff30f93e4b95eec5616d5bdcd3"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/optimized-activation-rejection-v1.log",
+      "sha256": "4f26488b43d5a39d7d2ad509d39cd74c402cd36df4061141834fb82a2247895d"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/accounting-pin-transition-v1.json",
+      "sha256": "66dcfb8bcac58c5fc63dfccf53b7d6c44b0b186f6cfcfcd0adc1db9f4123c017"
+    }
+  ],
+  "reviewed_utc": "2026-11-23T13:55:31.429216+00:00",
+  "root_reviewer": "root",
+  "scientific_coverage_changed": false,
+  "source_freeze_sha256": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367",
+  "status": "IMPLEMENTATION_REVIEW_PASSED",
+  "verification_action": "63e7f9f823624cee9f8d1cc358ece37a"
+}

@@ -66,3 +66,8 @@ Discovery, new fitting, confirmation, and reserve capture have not started. The 
 The new R10 campaign has not run on Lambda. Its instrumentation and local qualification are still in progress. The strict 64 MiB total telemetry-memory requirement is not yet demonstrated, so deployment and benchmark dispatch remain gated. This note describes the planned work; it does not report new campaign results.
 
 The full engineering record, including implementation details, commands, checks, decisions and limitations, is in [ENGINEERING-JOURNAL.md](ENGINEERING-JOURNAL.md).
+
+
+### Latest checkpoint — 23 November 2026
+
+The controller stopped at the required failure-review gate for `Q18-sf10-m1769-n1-off` after a definite Extension.Crash. Its two attempts remain charged and excluded; the crash does not establish OOM. The original N2 dispositions do not apply. Incident preservation and a two-reviewer assessment are complete; an exact within-cap recovery protocol still needs implementation qualification before any further dispatch. No automatic future exception is granted. Two additional completed control cohorts (`Q1-sf10-m10240-n1-off` and `Q3-sf2-m10240-n1-off`) have each passed scoped verification of three retained measurements. The closed ledger is remotely preserved through byte 862353032. Full auxiliary/main campaigns and final analysis remain incomplete.

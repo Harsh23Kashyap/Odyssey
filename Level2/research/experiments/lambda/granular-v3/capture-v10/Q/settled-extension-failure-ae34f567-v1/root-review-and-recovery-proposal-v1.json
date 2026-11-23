@@ -1,0 +1,27 @@
+{
+  "status": "REVIEW_COMPLETE_RECOVERY_IMPLEMENTATION_NOT_YET_ADMITTED",
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "authority": "OWNER_ROUTINE_ENGINEERING_DELEGATION_ONLY_NOT_EXACT_OWNER_APPROVAL",
+  "classification": "DEFINITE_EXTENSION_CRASH_CAUSE_UNRESOLVED",
+  "charged_attempts": 2,
+  "existing_cap": 8,
+  "proposed_cap_change": false,
+  "scientific_disposition_change": false,
+  "decision": "Prepare one incident-specific fresh same-cell recovery within existing cap; no dispatch until implementation qualification and all existing gates pass. Another failure requires fresh review. Do not reuse N2 exception or successful-query capacity-loss rule.",
+  "new_query_authorized_now": false,
+  "automatic_future_exception": false,
+  "original_retry_allowed": false,
+  "refund": false,
+  "unavailable_disposition": false,
+  "oom_inferred": false,
+  "physical_infeasibility_inferred": false,
+  "reserve_accessed": false,
+  "independent_review": "independent-review-panel.json",
+  "remaining_work": [
+    "Implement exact incident-specific normal-controller review protocol without invented owner approval",
+    "Validate full durable accounting and unchanged scientific identities",
+    "Qualify implementation and refresh affected source bindings/gates",
+    "Admit at most one fresh UUID only after all gates pass"
+  ]
+}

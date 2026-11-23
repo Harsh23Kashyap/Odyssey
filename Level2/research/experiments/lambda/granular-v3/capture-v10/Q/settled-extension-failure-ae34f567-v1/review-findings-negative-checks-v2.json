@@ -1,0 +1,29 @@
+{
+  "status": "REVIEW_FINDING_ADVERSARIAL_CHECKS_PASSED",
+  "checks": [
+    {
+      "case": "local-preservation-v1.json:oom_inferred",
+      "result": "REJECTED",
+      "reason": "Q18 N1 evidence hash changed"
+    },
+    {
+      "case": "local-preservation-v1.json:charges_refunded",
+      "result": "REJECTED",
+      "reason": "Q18 N1 evidence hash changed"
+    },
+    {
+      "case": "cell-accounting-snapshot-v1.json:records",
+      "result": "REJECTED",
+      "reason": "Q18 N1 evidence hash changed"
+    },
+    {
+      "case": "original anchor DISPATCH removed",
+      "result": "REJECTED",
+      "reason": "Q18 N1 settled pair changed"
+    }
+  ],
+  "module_sha256": "a5a88d1a6272a20b1bac42cb760ee67a5316a27b9ff318d27e133bfab7363f50",
+  "controller_sha256": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4",
+  "query_invoked": false,
+  "reserve_accessed": false
+}
