@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-23T16:59:14.586700+00:00",
+  "status": "QUALIFIED_FROZEN_BUILT_GATE_REFRESH_RUNNING",
+  "qualification_action": "949e418eec1e4c368edb49ef5e0df563",
+  "freeze_action": "5dce761b2586469e828e84c9b4bc6c52",
+  "build_action": "ecf782e05b7541b49aa734b599f537bd",
+  "freeze_sha256": "542f6b2fda0b519d33a5e92a260d6dbc319b1236c6a51fd9e20d23caf8b3cb73",
+  "build_manifest_sha256": "b2562f775e66099026bbe204f63b1882682d3a423b8bea059b6886b316fdc50c",
+  "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+  "native_runtime_unchanged": true,
+  "official_python_tests": 1074,
+  "official_native_tests": 490,
+  "gate_refresh_session": 33957,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "full_research_complete": false
+}

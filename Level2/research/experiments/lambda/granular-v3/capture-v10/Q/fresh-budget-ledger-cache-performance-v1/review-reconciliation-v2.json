@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-11-23T16:43:59.524696+00:00",
+  "status": "ISOLATED_REPAIR_REVIEWED_PRODUCTION_INSTALL_PENDING_SAFE_STOP",
+  "review_models": [
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "review_scope": "Both accept isolated candidate; production qualification and admission still required",
+  "prepared_regression_sha256": "32c0e40472db8cbdd388cf033fc748a3a51b81c48a86530307e7f9e2256203b8",
+  "active_production_changed": false,
+  "reserve_accessed": false,
+  "query_invoked": false
+}

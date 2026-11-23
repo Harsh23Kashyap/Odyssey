@@ -1,0 +1,14 @@
+{
+  "attempt_limits_changed": false,
+  "changed_sources": {
+    "python/fresh_qualification_budget_policy.py": "e84e19e2aa5952ea539e003c28350409242d198a137493d5fe738144c2a8d344",
+    "tests/test_approved_recovery_integration_scanner.py": "160c6c2af175aec7b27763429a5a220e633b85973b2af68db7192a50d0e83749",
+    "tests/test_fresh_budget_incremental_scan.py": "32c0e40472db8cbdd388cf033fc748a3a51b81c48a86530307e7f9e2256203b8"
+  },
+  "prior_policy_sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894",
+  "prior_state_path": "evidence/actions/6c7b010e3d1b4dfc967ece441c0343e0/prior-state",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "status": "INSTALLED_PENDING_FULL_QUALIFICATION",
+  "stopped_action": "9bf9636df17c4545bf47db0e96e49045"
+}

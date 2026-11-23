@@ -1,0 +1,7 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/engineering/fresh-budget-ledger-cache-performance-v1/qualified-controller/14082598867106e8a82be525deb2d2e6a584fdfe1b6d8d0c6bd06a9645b37981/approved-source-v1.tar.gz",
+  "bytes": 2664100,
+  "sha256": "14082598867106e8a82be525deb2d2e6a584fdfe1b6d8d0c6bd06a9645b37981",
+  "status": "LOCAL_BUNDLE_IDENTITY_NOT_REMOTE_VERIFICATION"
+}

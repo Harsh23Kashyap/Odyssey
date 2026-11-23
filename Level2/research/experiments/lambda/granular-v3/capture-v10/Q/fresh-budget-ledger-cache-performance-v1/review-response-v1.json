@@ -1,0 +1,12 @@
+{
+  "status": "REVIEW_FINDINGS_ADDRESSED_IN_ISOLATED_CANDIDATE_NOT_INSTALLED",
+  "accepted": [
+    "Authoritative pathname must still identify the fd snapshot before cache commit: added safe reopen/fstat comparison and real os.replace test",
+    "Existing production final cap validator omitted Q6 cap16: factored one effective-cap resolver for cold scan, cache and final validator; public three-block tests accept13/16 and reject17"
+  ],
+  "clarified": [
+    "Reduced-cap cache concern was not reproduced: cap mapping is part of cache key, so a changed cap triggers cold validation. Existing executable tests passed. Added explicit defensive post-count cap check anyway."
+  ],
+  "live_capture_control": "Durable STOP_AFTER_CURRENT_ATTEMPT requested; raw overhead ledger unchanged at last check. No active source edit.",
+  "tests": "18 isolated synthetic tests pass; no full qualification/admission claim"
+}

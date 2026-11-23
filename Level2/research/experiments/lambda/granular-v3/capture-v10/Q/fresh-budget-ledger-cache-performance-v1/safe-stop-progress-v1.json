@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-23T16:44:53.075169+00:00",
+  "state": "SAFE_STOP_PENDING_PROCESS_CONFIRMED_LIVE",
+  "action": "9bf9636df17c4545bf47db0e96e49045",
+  "pid": 73096,
+  "production_policy_sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894",
+  "production_unchanged": true,
+  "targeted_candidate_tests_passed": 18,
+  "adapted_existing_integration_tests_passed": 3,
+  "review_scope": "isolated candidate accepted; full production qualification pending",
+  "stop_request_sha256": "d3cf002bf3a1d2f39b1a82859fce2617aebe39c6c2d84d597b41aea87ec85075",
+  "terminal_exists": false,
+  "process_sample": "/tmp/edinburgh-controller-stop-sample.txt",
+  "sample_observation": "CPU active in JSON parsing; not terminal or permission blocker",
+  "next": "Wait for supported stop; preserve source/build/activation receipts; install and fully qualify cap/cache correction before gated continuation",
+  "query_invoked_by_this_work": false,
+  "reserve_accessed": false
+}

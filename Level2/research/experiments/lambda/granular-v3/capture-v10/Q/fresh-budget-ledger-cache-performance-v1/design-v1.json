@@ -1,0 +1,15 @@
+{
+  "status": "ISOLATED_PERFORMANCE_REPAIR_DESIGN_NOT_INSTALLED",
+  "scope": "Eliminate repeated JSON decoding in fresh-budget ledger validation, preserving per-call cryptographic prefix validation and fresh authority checks",
+  "observed_evidence": "Activation one-second sample dominated JSON decoding; current scanner parses full immutable overhead ledger on each validation",
+  "approach": "Process-local cache of previously validated counts/dispatches/terminals. Rehash all previously validated bytes on every call. Parse only append suffix; full original validation on cache miss. Validate current cap authority every call. Reject prefix mutation, truncation, torn append, concurrent mutation, pending/duplicate/orphan errors unchanged. Defensive copies prevent cache poisoning. No persisted cache, no reserve access, no change to limits or native code.",
+  "alternatives_rejected": [
+    "Trust only mtime/size: insufficient integrity",
+    "Skip validation: violates admission",
+    "Reparse full history forever: unnecessary controller cost"
+  ],
+  "baseline_sha256": "13f871ec1746bcd38552515926062e81ccf87d8c19c4727084eb5ffad747e894",
+  "active_source_changed": false,
+  "qualification_required_before_install": true,
+  "review_required_before_install": true
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_NONRESERVE_GUARD_COST_OBSERVATION_NOT_QUALIFICATION",
+  "original_seconds": 10.07618979200197,
+  "candidate_cold_seconds": 11.037230709000141,
+  "candidate_rehashed_hit_seconds": 1.763360165998165,
+  "ratio_original_over_rehashed": 5.714198373250796,
+  "counts_identical": true,
+  "overhead_ledger_bytes": 862721955,
+  "blocks_read": [
+    "stress",
+    "calibration",
+    "overhead"
+  ],
+  "prior_bytes_rehashed": true,
+  "source_or_ledger_changed": false,
+  "active_code_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "limitation": "One read-only invocation per path under current machine load; not end-to-end capture speed, calendar ETA or admission"
+}

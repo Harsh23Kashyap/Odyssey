@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-23T16:55:57.763362+00:00",
+  "status": "FULL_LOCAL_QUALIFICATION_PASSED_SUCCESSOR_FREEZE_RUNNING",
+  "official_action": "949e418eec1e4c368edb49ef5e0df563",
+  "official_receipt_sha256": "362bb8b10290c2593338e8e89e82ea517ca90894a3f6a09de4feebcd3a9e0bf2",
+  "python_tests_passed": 1074,
+  "native_tests_passed": 490,
+  "commands": "Original campaign verify-local commands; no serial override",
+  "prior_failed_qualification": "9bc6af1cd06047d299bc14fc382d3b69",
+  "serial_diagnostic": "e0c5aee3fb5748128d2fb50dc51e1ef5",
+  "failure_disclosure": "One earlier recorder concurrency timeout preserved; not reproduced in fresh full original-command qualification",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "full_research_complete": false
+}

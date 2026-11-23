@@ -1,0 +1,45 @@
+{
+  "status": "ROOT_FACTUAL_CONTINUITY_REVIEW_PASS",
+  "reviewer": "root",
+  "reviewed_utc": "2026-11-23T16:58:13.348545+00:00",
+  "audit_execution": "Root reran exact read-only continuity audit; no new independent-review claim",
+  "audit_ref": {
+    "path": "Q/fresh-budget-ledger-cache-performance-v1/review-binding-audit-v1/root-review-binding-audit.json",
+    "bytes": 28781,
+    "sha256": "5b9b9b205421aa7295b0cd696c3860fbbf18223d6c35bbb015c4ff8be1106b8f"
+  },
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "64997002-9107-4576-b0a8-19e7821f6c17",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "controller_sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "source_freeze_sha256": "542f6b2fda0b519d33a5e92a260d6dbc319b1236c6a51fd9e20d23caf8b3cb73",
+  "ledger_bytes": 862721955,
+  "ledger_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "review_sha256s": {
+    "2f495869-014d-4cc3-a224-35f142190820": "8c85707277fb52f9ae94cc947c6321706a97664a1e6e23176e2f0c7f108a4bfe",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f": "e7323d2ca8326d0303ba7021fe72b547718e2c5726d1d4c3b53033ba40b525e9",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27": "e8bb0fba2ed930700280ad6e7b20c294f070796f2642880a12fa78327e076de0",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc": "41379d2b604634ff1a46cde31cfa4934867e531745bf9ab6ed8ad0759b55a49c",
+    "64997002-9107-4576-b0a8-19e7821f6c17": "92bc2eb03f684fe86f738403bc853730303d3ddccf5433909d6b4a99e2ca0ff3",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a": "b1fd40a2f40899462756498a158c792ed96dde83baed91f14c0802352c0d260d",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa": "8d46b0532389dab06c6a82664f8948081d257803e204812b0e75d5ed7ed449d5",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad": "ef3db549d88a8bc3e11af834b9d0dc185dc6d1d4bb94bbfbca0b1d5c9db556c3",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5": "c77411851348b6184f4b276c4116a506518fc95f49e5ebbc424d56273d3d90fa"
+  },
+  "allowed_actual_changes": [
+    "controller_sha256",
+    "source_freeze_sha256",
+    "reviewed_utc"
+  ],
+  "protected_flags_preserved": true,
+  "no_new_recovery_permission": true
+}

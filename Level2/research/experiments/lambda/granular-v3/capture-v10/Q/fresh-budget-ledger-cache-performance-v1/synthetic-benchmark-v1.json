@@ -1,0 +1,28 @@
+{
+  "status": "SYNTHETIC_CACHE_COST_COMPARISON_NOT_QUALIFICATION",
+  "ledger_bytes": 2685380,
+  "rows": 800,
+  "cold_original_seconds": [
+    0.04432466700018267,
+    0.04134916700058966,
+    0.04005920800045715,
+    0.04133687500143424,
+    0.04098837499986985
+  ],
+  "rehashed_cache_hit_seconds": [
+    0.002360249996854691,
+    0.001651709000725532,
+    0.0016793340000731405,
+    0.0016282919968944043,
+    0.0016829580017656554
+  ],
+  "median_original_seconds": 0.04133687500143424,
+  "median_rehashed_hit_seconds": 0.0016793340000731405,
+  "median_ratio_original_over_cached": 24.615040843354496,
+  "identical_accounting_states": true,
+  "prior_bytes_rehashed_each_call": true,
+  "campaign_data_read": false,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "limitation": "Synthetic nested-metric ledger and hot filesystem cache; not an estimate of real campaign wall time or end-to-end speedup"
+}

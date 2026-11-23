@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-23T16:52:50.037466+00:00",
+  "status": "FAILED_OFFICIAL_QUALIFICATION_PRESERVED_FRESH_ORIGINAL_COMMAND_RUN_ACTIVE",
+  "failed_action": "9bc6af1cd06047d299bc14fc382d3b69",
+  "python_tests": {
+    "ran": 1074,
+    "status": "PASS"
+  },
+  "native_result_lines": {
+    "rust-tests": [
+      "test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s",
+      "test result: ok. 112 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+      "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s",
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "telemetry-fixed-heap-tests": [
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+    ],
+    "telemetry-shared-ring-tests": [
+      "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "recorder-tests": [
+      "test result: FAILED. 86 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.63s"
+    ]
+  },
+  "failure": "writer_seal_pause_above_old_budget_retains_concurrent_burst: PRODUCER_BACKPRESSURE_TIMEOUT and EVENT_COUNT_MISMATCH",
+  "serial_diagnostic_action": "e0c5aee3fb5748128d2fb50dc51e1ef5",
+  "serial_diagnostic_status": "PASS_DIAGNOSTIC_ONLY",
+  "interpretation": "Scheduling contention plausible but not established; fresh original-command qualification required",
+  "source_changed_since_failed_run": false,
+  "runtime_limits_changed": false,
+  "capture_admitted": false,
+  "reserve_accessed": false
+}
