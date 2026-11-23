@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE_CELLSTATE_REPLAY",
+  "observed_utc": "2026-11-23T19:42:21.479327+00:00",
+  "cell_id": "Q1-sf10-m6144-n2-on",
+  "charged_attempts": 8,
+  "cap": 8,
+  "retained": 3,
+  "pending": [],
+  "ledger_bytes": 885317739,
+  "ledger_sha256": "15df9522e44a64e0f05a60ff2806db7e07131c14317fdd4c6cddd583d155eca2",
+  "excluded_transport_attempt": "c4690864-289a-40c7-8c7c-bd85d4cbf40f",
+  "original_transport_response": "UNKNOWN_NOT_RECONSTRUCTED",
+  "attempt_refunded": false,
+  "reserve_accessed": false,
+  "gate_written": false
+}
