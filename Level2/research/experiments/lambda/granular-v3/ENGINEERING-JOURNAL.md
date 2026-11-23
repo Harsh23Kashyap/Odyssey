@@ -634207,3 +634207,8 @@ Fresh STS verified account 356764711652. Normal reconciliation action `c0cc52e51
 ### 2026-11-23 — settled overhead suffix archived through recovered Q18 result
 
 Conditional S3 archive action `cb5688fb312946cc96ddbebb2d139179` preserved exact overhead bytes 771748859..824683832 (52,934,973 bytes). Full remote download SHA-256 and full local gzip decode matched. Source proof `capture-v10/Q/artifact-body-read-transport-v1/closed-suffix-through-q18-recovery-ebbbc54b-20261123-source-proof-v1.json` binds 102 settled pairs to the preceding verified prefix. Full prefix SHA-256 `42a3ee3ab50abfaa431192ed452ce4f0739fcab14b0371c2bc85616185223a3b`. This is partial campaign preservation, not full archive closure or Object Lock. No query was invoked or reserve accessed by this action. Controller session 69711/PID 4287 remains live in startup validation.
+
+
+### 2026-11-23 — Q3 SF5 auditor terminal-response recovery
+
+Capture session 69711 terminated with SESSION_END_WITHOUT_LAMBDA_RESPONSE during both audit session rotation and final closure after attempt `832ff907-6bd3-4d41-ac90-560b3865ff93`. Original worker response and failure log preserved in `capture-v10/Q/settled-auditor-terminal-failure-832ff907-v1/`. Normal reconciliation `c5c27815dea24a3f926b1a380f5bddc2` succeeded as retained with no worker retry or cap refund. Normal overhead continuation session 13517 is live. This recovers evidence but does not establish a fix for lost auditor terminal responses; no admission rule relaxed. Reserve untouched.

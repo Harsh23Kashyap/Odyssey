@@ -1,0 +1,58 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2953, in run_block
+    outcome = execute_attempt(root, config, block, cell, state, client, s3,
+                              (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]),
+                              **attempt_kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2573, in execute_attempt
+    return settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, round_trip,
+                          auditor=auditor)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 88, in wrapped
+    return timed_call(name, function, *args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2042, in settle_response
+    auditor_proof = timed_call('in_region_full_trace_audit_session', auditor.audit_trace,
+        request, observation, receipt_observation, mode=remote_audit_mode,
+        helper_retention=retention)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/operations.py", line 81, in timed_call
+    return function(*args, **kwargs)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1324, in audit_trace
+    self._close_and_terminalize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1165, in _close_and_terminalize
+    end = self._wait_end(self.clock() + self.timeout)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1024, in _wait_end
+    raise SessionAuditError("SESSION_END_WITHOUT_LAMBDA_RESPONSE")
+archive_auditor_session.SessionAuditError: SESSION_END_WITHOUT_LAMBDA_RESPONSE
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2329, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2310, in main
+    receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+        lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+        why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2311, in <lambda>
+    lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1948, in dispatch
+    return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 2983, in run_block
+    auditor.close()
+    ~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1374, in close
+    return self._close_and_terminalize()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1165, in _close_and_terminalize
+    end = self._wait_end(self.clock() + self.timeout)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_session.py", line 1024, in _wait_end
+    raise SessionAuditError("SESSION_END_WITHOUT_LAMBDA_RESPONSE")
+archive_auditor_session.SessionAuditError: SESSION_END_WITHOUT_LAMBDA_RESPONSE
