@@ -1,0 +1,34 @@
+{
+  "active_identities": {
+    "build": "7847b83f798b054c6b27f249a1af82491ef5cc723f57e2ee20569f3d5070444c",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "controller": "f9be9e97d1c05ab96a64f8f5649cebca818a3e740fa82becafd6269dd0d9c1f4",
+    "deployment": "54952b828fb64d60e1d4f399353d181a236a540752e010ef447f90bed920b496",
+    "freeze": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367",
+    "module": "a5a88d1a6272a20b1bac42cb760ee67a5316a27b9ff318d27e133bfab7363f50"
+  },
+  "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+  "authority": "DELEGATED_ROUTINE_ENGINEERING_NOT_EXACT_OWNER_APPROVAL",
+  "automatic_future_recovery": false,
+  "binding_sha256": "453251b0026840522d130a162809b581c4896751e89b93c54a5b5a96f0816ece",
+  "budget_refunded": false,
+  "caps_changed": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q18-sf10-m1769-n1-off",
+  "implementation_review_ref": {
+    "path": "Q/settled-extension-failure-ae34f567-v1/implementation-review-conclusion-v1.json",
+    "sha256": "8dc2533b89a4faddb203fae1017274fd0011e8ef6b16a238e18910f597f37eec"
+  },
+  "independent_implementation_review_passed": true,
+  "oom_inferred": false,
+  "rationale": "Fresh incident-specific engineering decision under owner delegation. Exact definite final failure preserved, excluded and charged. Same approved tracing-off cell and cap; no inference of OOM or infeasibility. All ordinary admission checks remain. Any subsequent failed outcome in this cell requires fresh review.",
+  "reviewed_by": [
+    "root",
+    "codex/gpt-5.6-sol",
+    "codex/gpt-5.6-terra"
+  ],
+  "reviewed_utc": "2026-11-23T14:10:45.735905+00:00",
+  "scientific_coverage_changed": false,
+  "status": "REVIEWED_EXACT_DELEGATED_SETTLED_EXTENSION_CRASH",
+  "trace_promoted": false
+}

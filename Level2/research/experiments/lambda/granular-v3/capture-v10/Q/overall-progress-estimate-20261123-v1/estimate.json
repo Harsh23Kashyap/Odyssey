@@ -26,6 +26,10 @@
     {
       "path": "Q/settled-extension-failure-ae34f567-v1/q3-sf2-m10240-n1-off-retained-cohort-v1.json",
       "sha256": "fcfc6a3001a0dfa39beec4b42500fd3ae88325cc67e82f6365203348d7b0e0df"
+    },
+    {
+      "path": "Q/settled-extension-failure-ae34f567-v1/refreshed-admission-receipts-v1.json",
+      "sha256": "8782e8e81f30bb6ac35eb4f26ab80685465c89669d350c62d7b3ed08a0aa3c10"
     }
   ],
   "eta_reason": "Auxiliary workload timings remain unmeasured; ongoing incident/gate recovery and final closure work make the old Nov10 cadence extrapolation stale. A serial-invocation scenario is not a calendar completion estimate.",
@@ -37,7 +41,7 @@
       "weight_percent": 30
     },
     {
-      "basis": "Existing readiness/fault/stress/calibration measurements retained; overhead block and instrumentation qualification still incomplete. Rebinding to the current controller is in progress. No extra phase-completion credit assigned to individual cells.",
+      "basis": "Existing prerequisite measurements and current-source platform/capture bindings revalidated. All15 admission receipts passed; overhead and ordinary instrumentation qualification remain incomplete. No extra phase-completion credit assigned to individual cells.",
       "earned_percent": 7,
       "phase": "Campaign qualification and instrumentation overhead",
       "weight_percent": 15
@@ -82,7 +86,7 @@
     "sha256": "81479e50e97041a9559338911ddc889709e2839d1a1f38a20dc4680eede9f094"
   },
   "query_invoked": false,
-  "recorded_utc": "2026-11-23T13:59:24.723863+00:00",
+  "recorded_utc": "2026-11-23T14:14:32.015543+00:00",
   "remaining_time": "Estimate pending qualification",
   "reserve_accessed": false,
   "schema": "granular-v3-overall-milestone-estimate-20261123-v1",

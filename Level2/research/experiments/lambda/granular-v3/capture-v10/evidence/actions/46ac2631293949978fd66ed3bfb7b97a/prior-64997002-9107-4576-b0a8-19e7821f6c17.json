@@ -1,0 +1,59 @@
+{
+  "attempt_id": "64997002-9107-4576-b0a8-19e7821f6c17",
+  "automatic_future_recovery": false,
+  "block": "overhead",
+  "budget_refunded": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "caps_changed": false,
+  "cell_declared_infeasible": false,
+  "cell_id": "Q3-sf5-m6144-n1-on",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_sha256": "850ed8247586f3c198ae3973fe355cf240d9217b289ae22442d87ddb32c624b9",
+  "decision": "ALLOW_ONLY_ORDINARY_BUDGETED_NEW_ATTEMPTS",
+  "evidence_refs": {
+    "artifact_index": {
+      "bytes": 22541,
+      "path": "evidence/attempts/overhead/Q3-sf5-m6144-n1-on/64997002-9107-4576-b0a8-19e7821f6c17/artifact-index.json",
+      "sha256": "ca0811bbe37735e028353352a5683158f77df9419d5dbed895b474ae234382d7"
+    },
+    "auditor": {
+      "bytes": 3618,
+      "path": "evidence/attempts/overhead/Q3-sf5-m6144-n1-on/64997002-9107-4576-b0a8-19e7821f6c17/trace-auditor-receipt.json",
+      "sha256": "81385b8782f75eef7ba4ba526a163d11e5ebf5604ef423593539ab5838958fae"
+    },
+    "helper": {
+      "bytes": 1220,
+      "path": "evidence/attempts/overhead/Q3-sf5-m6144-n1-on/64997002-9107-4576-b0a8-19e7821f6c17/helper-capture-join.json",
+      "sha256": "ce4d1f883fc2c202d2ab092494b989a49e48e0ebe229ccf428fdb4607552f624"
+    },
+    "preservation": {
+      "bytes": 27767,
+      "path": "Q/settled-recorder-loss-64997002-v1/archive-check-result.json",
+      "sha256": "b849996a99da86e8a29cd0617220c2636b850a5122d3b38bc7de6e5b87179c24"
+    },
+    "request": {
+      "bytes": 55449,
+      "path": "evidence/attempts/overhead/Q3-sf5-m6144-n1-on/64997002-9107-4576-b0a8-19e7821f6c17/request.json",
+      "sha256": "97afa11f5efd086f10a9b5eaab5c7f21baa7b5017beb16529b7edfd251dd4124"
+    }
+  },
+  "rationale": "Fresh exact-case engineering review; not inherited from earlier Q18 dispositions. Query succeeded but rejected events leave trace incomplete/excluded. All67 declared partial objects/130378097bytes were full-GET/SHA verified. Independent current-loader validation and root isolation passed. Permit only ordinary separately charged attempts under unchanged cap8, overhead2291/global15584; no promotion, refund, infeasibility claim, missing-cell waiver, source change or automatic future exception. Later failures require fresh review.",
+  "raw_evidence_sha256": {
+    "artifact_index": "ca0811bbe37735e028353352a5683158f77df9419d5dbed895b474ae234382d7",
+    "auditor": "81385b8782f75eef7ba4ba526a163d11e5ebf5604ef423593539ab5838958fae",
+    "dispatch": "f5105fd87c4e0e73f60eccd6467c23c554ae4e18e28bf03835a50feb9ea314f4",
+    "helper": "ce4d1f883fc2c202d2ab092494b989a49e48e0ebe229ccf428fdb4607552f624",
+    "outcome": "b94b05855777adb6a940c19e032fa6cf1404bd31e37e913415a0b0c2c962bd95",
+    "preservation": "b849996a99da86e8a29cd0617220c2636b850a5122d3b38bc7de6e5b87179c24",
+    "request": "97afa11f5efd086f10a9b5eaab5c7f21baa7b5017beb16529b7edfd251dd4124"
+  },
+  "reviewed_by": [
+    "root",
+    "q18_review_luna"
+  ],
+  "reviewed_utc": "2026-11-23T12:19:17.410615+00:00",
+  "schema_version": 1,
+  "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "status": "ENGINEERING_REVIEWED_SETTLED_CAPTURE_LOSS",
+  "trace_promoted": false
+}

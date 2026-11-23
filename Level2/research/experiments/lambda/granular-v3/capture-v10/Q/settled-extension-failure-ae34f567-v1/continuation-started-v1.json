@@ -1,0 +1,15 @@
+{
+  "status": "NORMAL_OVERHEAD_CONTROLLER_STARTED_STARTUP_PENDING",
+  "recorded_utc": "2026-11-23T14:13:23.945769+00:00",
+  "session_id": 78367,
+  "source_freeze_sha256": "1cb71e9ba830f55c1cf1c04af9cb43f0c637fe7ac7967a036387e7bcb1be7367",
+  "build_manifest_sha256": "7847b83f798b054c6b27f249a1af82491ef5cc723f57e2ee20569f3d5070444c",
+  "rebind_action_id": "46ac2631293949978fd66ed3bfb7b97a",
+  "exact_review_activation_action_id": "b5bca9dfdf1249b085beab0f42cd9335",
+  "baseline_overhead_ledger_bytes": 862353032,
+  "query_dispatch_observed_at_recording": false,
+  "caps_changed": false,
+  "automatic_future_recovery": false,
+  "reserve_accessed": false,
+  "campaign_complete": false
+}

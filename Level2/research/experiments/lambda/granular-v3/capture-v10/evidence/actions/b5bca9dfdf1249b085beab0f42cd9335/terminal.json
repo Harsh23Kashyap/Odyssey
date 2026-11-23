@@ -1,0 +1,43 @@
+{
+  "action_id": "b5bca9dfdf1249b085beab0f42cd9335",
+  "argv": [
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/activate_exact_recovery.py"
+  ],
+  "completed_utc_ns": 1795443046297578000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 78134832291,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/activate_exact_recovery.py",
+      "sha256": "8c530126bad4822887133907767e39462d10c914f19e96558c14b6b3b04f4c4c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/recovery-preservation-binding-v1.json",
+      "sha256": "453251b0026840522d130a162809b581c4896751e89b93c54a5b5a96f0816ece"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/implementation-review-conclusion-v1.json",
+      "sha256": "8dc2533b89a4faddb203fae1017274fd0011e8ef6b16a238e18910f597f37eec"
+    }
+  ],
+  "operation": "activate-exact-q18-n1-recovery",
+  "outputs": [
+    {
+      "bytes": 1809,
+      "path": "evidence/reviews/q18-n1-settled-extension-recovery.json",
+      "sha256": "b803d6079f526729890f16178fd34d228fcf39bcc51a591a1e24cf3a2d4f2e98"
+    }
+  ],
+  "result": {
+    "automatic_future_recovery": false,
+    "caps_changed": false,
+    "ledger_sha256_unchanged": "8adce2bd3b6ae0e9a4ee1b82a03f5e0cc8fc9fc4faf069ed0402748b0bfcf095",
+    "query_invoked": false,
+    "status": "EXACT_DELEGATED_INCIDENT_REVIEW_ACTIVATED_NO_QUERY"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795442968160826000,
+  "status": "SUCCEEDED",
+  "why": "Activate only this reviewed delegated engineering recovery after source/build/deployment/readiness gates; no query invocation."
+}

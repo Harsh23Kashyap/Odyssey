@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "operator-mapping",
-  "receipt_path": "evidence/actions/7ab0c2f84aee4255b07391767e0d34ee/terminal.json",
-  "receipt_sha256": "2908b8c893529ac4e32e68236fa0c4d7dd0ed100d5a64de68ac6defc700aa769"
+  "receipt_path": "evidence/actions/5c8bf49293ce4277b0c7beeeb51551a7/terminal.json",
+  "receipt_sha256": "c0f3cb1f4d13a32e44f48d3fc0fcc9faf25aca0acb7455fcc30626e81f4275e5"
 }

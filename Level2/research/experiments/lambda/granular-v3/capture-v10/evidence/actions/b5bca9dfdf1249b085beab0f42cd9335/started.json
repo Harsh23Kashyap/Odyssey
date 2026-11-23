@@ -1,0 +1,26 @@
+{
+  "action_id": "b5bca9dfdf1249b085beab0f42cd9335",
+  "argv": [
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/activate_exact_recovery.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/activate_exact_recovery.py",
+      "sha256": "8c530126bad4822887133907767e39462d10c914f19e96558c14b6b3b04f4c4c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/recovery-preservation-binding-v1.json",
+      "sha256": "453251b0026840522d130a162809b581c4896751e89b93c54a5b5a96f0816ece"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/settled-extension-failure-ae34f567-v1/implementation-review-conclusion-v1.json",
+      "sha256": "8dc2533b89a4faddb203fae1017274fd0011e8ef6b16a238e18910f597f37eec"
+    }
+  ],
+  "operation": "activate-exact-q18-n1-recovery",
+  "schema_version": 3,
+  "started_utc_ns": 1795442968160826000,
+  "status": "STARTED",
+  "why": "Activate only this reviewed delegated engineering recovery after source/build/deployment/readiness gates; no query invocation."
+}

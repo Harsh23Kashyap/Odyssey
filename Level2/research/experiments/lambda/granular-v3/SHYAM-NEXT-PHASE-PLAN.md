@@ -71,3 +71,10 @@ The full engineering record, including implementation details, commands, checks,
 ### Latest checkpoint — 23 November 2026
 
 The controller stopped at the required failure-review gate for `Q18-sf10-m1769-n1-off` after a definite Extension.Crash. Its two attempts remain charged and excluded; the crash does not establish OOM. The original N2 dispositions do not apply. Incident preservation and a two-reviewer assessment are complete; an exact within-cap recovery protocol still needs implementation qualification before any further dispatch. No automatic future exception is granted. Two additional completed control cohorts (`Q1-sf10-m10240-n1-off` and `Q3-sf2-m10240-n1-off`) have each passed scoped verification of three retained measurements. The closed ledger is remotely preserved through byte 862353032. Full auxiliary/main campaigns and final analysis remain incomplete.
+
+
+### 2026-11-23 — Normal overhead continuation restarted
+
+All fifteen current admission receipts passed. Deployment action `584aa0e7f5c14a319558552812022e4b` verified the four existing runtime functions; native generation remains unchanged. Action `46ac2631293949978fd66ed3bfb7b97a` renewed only nine existing recorder-loss source bindings. Action `b5bca9dfdf1249b085beab0f42cd9335` activated only the delegated exact N1 incident review with the original ledger unchanged. The auxiliary handoff was rechecked successfully: 191 preparation artifacts bound, no measured auxiliary coverage claimed.
+
+Normal serial overhead controller started in exec session 78367 after those checks; its startup was pending at this observation, with no new query dispatch yet observed. No original invocation was retried. Existing attempt limits, unavailable dispositions and scientific coverage remain unchanged. New same-cell failure still requires fresh review. Source qualification and preservation were pushed in commit `874ebaf6c`; full campaign and final analysis remain incomplete.

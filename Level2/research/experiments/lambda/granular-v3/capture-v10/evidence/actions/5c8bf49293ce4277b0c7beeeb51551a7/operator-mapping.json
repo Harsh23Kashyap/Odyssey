@@ -1,0 +1,5269 @@
+{
+  "build_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+  "calibration_observations_sha256": "768c934e3ef07d8f1776ddaba1ea24199486f43b34c0ce5e9bac9e2c012bf8cf",
+  "examples": [
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 3308916
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 221245
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 10425751
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 10209185
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 789735120
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 1893813
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 6,
+      "value_ns": 94628798
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 1175332
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 8,
+      "value_ns": 8370942
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 9,
+      "value_ns": 27972107
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 10,
+      "value_ns": 5034833
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 11,
+      "value_ns": 21162730
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 12,
+      "value_ns": 303158915
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 32238799
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 14,
+      "value_ns": 109988653
+    },
+    {
+      "attempt_id": "3772403c-53a1-45b0-a022-eaa56a94a849",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 1252394567
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 12101501
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 49869
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 75830459
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 99989925
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 19180317
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 5,
+      "value_ns": 43308091
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 6583529
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 15707066
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 14816891
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 2294707126
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 369252764
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 17564858
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 9227641250
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 13,
+      "value_ns": 22360991
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 17677516
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 15,
+      "value_ns": 102905568
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 2280205
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 45864104
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 18,
+      "value_ns": 831965766
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 752223
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 20,
+      "value_ns": 24801513
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 21,
+      "value_ns": 105464388
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 3989842533
+    },
+    {
+      "attempt_id": "2eec7a13-1cca-453a-9719-22bf1f1b341b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 23,
+      "value_ns": 1225196077
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 1925187
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 86473
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 376841
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 730281
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 204892
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 255182
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 1353911877
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 510292389
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 366646271
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 9,
+      "value_ns": 239825129
+    },
+    {
+      "attempt_id": "1bed7ee2-78b4-4e03-9aae-e6803155f643",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 4327647920
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 27991
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 81200
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 381638
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 425226
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 80076
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 107865
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 3390761191
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 1295030856
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 929306492
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 9,
+      "value_ns": 654453949
+    },
+    {
+      "attempt_id": "6d9519c1-5134-4c6c-b6eb-d1efd73dcd76",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 11335267233
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 28090
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 79346
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 368558
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 427141
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 237827
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 85405
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 6759419288
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 2531897389
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 1864345245
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 9,
+      "value_ns": 1263622000
+    },
+    {
+      "attempt_id": "ef02e461-b8f6-45ef-bcb3-63fbef4bc64d",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 22158166957
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 543641
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 139516
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 2958007
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 6864267
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 351315200
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 957405
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 6,
+      "value_ns": 27860840
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 164901
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 8,
+      "value_ns": 1101306
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 9,
+      "value_ns": 7139121
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 10,
+      "value_ns": 3113561
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 11,
+      "value_ns": 12082194
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 12,
+      "value_ns": 151730989
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 16590553
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 14,
+      "value_ns": 60469467
+    },
+    {
+      "attempt_id": "01669a62-8b04-400e-8158-75af3a5562b7",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 631022605
+    },
+    {
+      "attempt_id": "d7921f88-14c6-4ed6-9073-46c49a0185ac",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 21092
+    },
+    {
+      "attempt_id": "d7921f88-14c6-4ed6-9073-46c49a0185ac",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 12152060
+    },
+    {
+      "attempt_id": "d7921f88-14c6-4ed6-9073-46c49a0185ac",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 2,
+      "value_ns": 67106082
+    },
+    {
+      "attempt_id": "d7921f88-14c6-4ed6-9073-46c49a0185ac",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 3,
+      "value_ns": 2087340384
+    },
+    {
+      "attempt_id": "d7921f88-14c6-4ed6-9073-46c49a0185ac",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 4,
+      "value_ns": 6979824190
+    },
+    {
+      "attempt_id": "e5b7955a-2673-4d09-b8fd-12982445de88",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 180077
+    },
+    {
+      "attempt_id": "e5b7955a-2673-4d09-b8fd-12982445de88",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 6000100
+    },
+    {
+      "attempt_id": "e5b7955a-2673-4d09-b8fd-12982445de88",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 2,
+      "value_ns": 33931471
+    },
+    {
+      "attempt_id": "e5b7955a-2673-4d09-b8fd-12982445de88",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 3,
+      "value_ns": 1041690997
+    },
+    {
+      "attempt_id": "e5b7955a-2673-4d09-b8fd-12982445de88",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 4,
+      "value_ns": 3491989399
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 39693
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 160417
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 123894
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 279919
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 192809
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 107227
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 161490800
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 220553097
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 51283766
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 81854078
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 490833
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 11,
+      "value_ns": 39890415
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 41735808
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 13,
+      "value_ns": 4798751005
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 184641324
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 15,
+      "value_ns": 515760884
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 3398253475
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 42583737
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 18,
+      "value_ns": 121799788
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 47063912
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 20,
+      "value_ns": 2198940849
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 21,
+      "value_ns": 55345411
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 22,
+      "value_ns": 154826790
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 23,
+      "value_ns": 156578627
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 24,
+      "value_ns": 57015139
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 25,
+      "value_ns": 230196264
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 26,
+      "value_ns": 537805
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 27,
+      "value_ns": 2783017
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 29,
+      "value_ns": 9298870
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 30,
+      "value_ns": 58366549
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 31,
+      "value_ns": 137424845
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 32,
+      "value_ns": 258832917
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 33,
+      "value_ns": 2064515446
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 34,
+      "value_ns": 529368
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 35,
+      "value_ns": 2974433
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 36,
+      "value_ns": 1718769
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 37,
+      "value_ns": 47016513
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 38,
+      "value_ns": 241865955
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 39,
+      "value_ns": 1000669902
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 40,
+      "value_ns": 2567044553
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 41,
+      "value_ns": 23324339010
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 42,
+      "value_ns": 58355386
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 43,
+      "value_ns": 273830976
+    },
+    {
+      "attempt_id": "cf864a74-b56e-4b3d-8ccf-715fb6359c15",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 44,
+      "value_ns": 3652186896
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 66363
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 50129
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 14195908
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 19627097
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 3459512
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 5,
+      "value_ns": 7510552
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 442399
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 3207471
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 2827625
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 210102937
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 58304334
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 3406851
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 1737805005
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 13,
+      "value_ns": 4340208
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 3845337
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 15,
+      "value_ns": 15056385
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 687264
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 8834382
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 18,
+      "value_ns": 98955541
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 150995
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 20,
+      "value_ns": 4368843
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 21,
+      "value_ns": 19215222
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 792058145
+    },
+    {
+      "attempt_id": "8daa6740-d235-432b-be0c-3274790909ea",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 23,
+      "value_ns": 194471141
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 31444
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 287230
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 238185
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 507213
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 243376
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 95578
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 472865
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 71570146
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 3878350241
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 966195
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 10,
+      "value_ns": 89552751
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 11,
+      "value_ns": 1534045764
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 48930698
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 13,
+      "value_ns": 218676883
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 14,
+      "value_ns": 2358325613
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 3732926800
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 16,
+      "value_ns": 937951769
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 17,
+      "value_ns": 4082817588
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 143148037
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 265452435
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 488259045
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 21,
+      "value_ns": 702287737
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 22,
+      "value_ns": 17183329
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 23,
+      "value_ns": 24253649
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 24,
+      "value_ns": 164039263
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 70885434
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 26,
+      "value_ns": 250509988
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 3040801126
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 28,
+      "value_ns": 312626717
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 29,
+      "value_ns": 1003893848
+    },
+    {
+      "attempt_id": "63e5bd07-545f-4021-8ee3-e638ff383736",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 30,
+      "value_ns": 8762935389
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 44580
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 152112
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 6132908388
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 1752689553
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 1720626150
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 713229927
+    },
+    {
+      "attempt_id": "55080851-a969-4b64-9666-c44091314c68",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 15265601110
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 180716
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 97182
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 254578
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 42011267
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 14920812362
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 770310
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 6,
+      "value_ns": 90098475
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 7,
+      "value_ns": 5695852992
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 8,
+      "value_ns": 7149065905
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 1108874182
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 10,
+      "value_ns": 17196731070
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 1014213092
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 2055960334
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 13,
+      "value_ns": 92436172
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 14,
+      "value_ns": 4186276465
+    },
+    {
+      "attempt_id": "1f24a2ee-2c8b-45fc-8ea9-481c52674017",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 8729284410
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 34227
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 106775
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 119038
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 263051
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 109903
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 95375
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 31950562
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 44470122
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 10424888
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 17017415
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 10073293
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 11,
+      "value_ns": 9204643
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 8090551
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 13,
+      "value_ns": 563275967
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 31446065
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 15,
+      "value_ns": 103853132
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 707955050
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 8960575
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 18,
+      "value_ns": 23963941
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 8956047
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 20,
+      "value_ns": 257991169
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 21,
+      "value_ns": 12017270
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 22,
+      "value_ns": 33206277
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 23,
+      "value_ns": 37820540
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 24,
+      "value_ns": 13728700
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 25,
+      "value_ns": 34891988
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 26,
+      "value_ns": 152523
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 27,
+      "value_ns": 696540
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 29,
+      "value_ns": 1761733
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 30,
+      "value_ns": 13713451
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 31,
+      "value_ns": 27371293
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 32,
+      "value_ns": 36529499
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 33,
+      "value_ns": 238064791
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 34,
+      "value_ns": 21781
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 35,
+      "value_ns": 530580
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 36,
+      "value_ns": 9627363
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 37,
+      "value_ns": 47433848
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 38,
+      "value_ns": 3236797880
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 39,
+      "value_ns": 13400929
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 40,
+      "value_ns": 57939208
+    },
+    {
+      "attempt_id": "d4e0f77a-bef7-41c2-a300-c6b1c05d0eee",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 41,
+      "value_ns": 667993681
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 22808
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 254840
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 2,
+      "value_ns": 21259
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 5530626
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 45132274
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 819972787
+    },
+    {
+      "attempt_id": "5ee25fe4-c559-46b6-8e5b-df3cb25d4e69",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 2787019025
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 7958
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 9319539
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 4503721
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 9981515
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 940756
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 4610067
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 33506528
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 169227207
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 1363262128
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 13263160
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 10,
+      "value_ns": 48827706
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 32692533
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 294868874
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 3134871
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 14,
+      "value_ns": 10918544
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 15,
+      "value_ns": 6947680
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 16,
+      "value_ns": 31094731
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 17,
+      "value_ns": 234068630
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 68204409
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 241831862
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 81042907
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 21,
+      "value_ns": 241389379
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 3685575026
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 23,
+      "value_ns": 416511398
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 24,
+      "value_ns": 1158226154
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 392656641
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 26,
+      "value_ns": 1104476465
+    },
+    {
+      "attempt_id": "dffaa52b-836a-4d50-a0c3-7458cbc09987",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 16007854767
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 34557
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 787875
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 1166132
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 758184
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 242677
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 274809
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 439449
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 18353150
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 450995573
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 694776
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 10,
+      "value_ns": 26966815
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 11,
+      "value_ns": 136009853
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 7530426
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 13,
+      "value_ns": 46105046
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 14,
+      "value_ns": 310160423
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 637923678
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 16,
+      "value_ns": 157572459
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 17,
+      "value_ns": 533628142
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 26509599
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 50665562
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 70088922
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 21,
+      "value_ns": 103346954
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 22,
+      "value_ns": 3592958
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 23,
+      "value_ns": 4224920
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 24,
+      "value_ns": 28391973
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 17580423
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 26,
+      "value_ns": 52518104
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 627371380
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 28,
+      "value_ns": 67214100
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 29,
+      "value_ns": 200609315
+    },
+    {
+      "attempt_id": "de6873f0-aa08-4378-8096-27be44681408",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 30,
+      "value_ns": 1802917798
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 87247
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 97936
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 176926
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 8245207
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 1862132708
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 126593
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 6,
+      "value_ns": 14691332
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 7,
+      "value_ns": 615130157
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 8,
+      "value_ns": 898723472
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 177041791
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 10,
+      "value_ns": 1987805333
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 140132415
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 233956152
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 13,
+      "value_ns": 19123504
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 14,
+      "value_ns": 577389251
+    },
+    {
+      "attempt_id": "b481a42f-4e68-4abc-8407-5f42b3c358b8",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 1313876115
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 46062
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 153167
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 617527997
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 175978418
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 173128617
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 76529331
+    },
+    {
+      "attempt_id": "68a7814f-794b-42d7-ac55-d5d0acdbfbd8",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 1559316681
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 36320
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 257419
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 589994
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 889503
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 260109
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 251986
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 16040809
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 24658530
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 4806385
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 9013015
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 461757
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 11,
+      "value_ns": 7039252
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 3942741
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 13,
+      "value_ns": 244170371
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 17182167
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 15,
+      "value_ns": 50229511
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 352584012
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 4175746
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 18,
+      "value_ns": 11925574
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 4292445
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 20,
+      "value_ns": 112271069
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 21,
+      "value_ns": 5438039
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 22,
+      "value_ns": 16323207
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 23,
+      "value_ns": 19301278
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 24,
+      "value_ns": 7020776
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 25,
+      "value_ns": 14911479
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 26,
+      "value_ns": 85151
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 27,
+      "value_ns": 358849
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 29,
+      "value_ns": 800727
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 30,
+      "value_ns": 7094657
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 31,
+      "value_ns": 13059966
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 32,
+      "value_ns": 20765087
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 33,
+      "value_ns": 123072899
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 34,
+      "value_ns": 24651
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 35,
+      "value_ns": 175119
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 36,
+      "value_ns": 5211870
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 38,
+      "value_ns": 54894294
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 39,
+      "value_ns": 1644313007
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 40,
+      "value_ns": 7716896
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 41,
+      "value_ns": 32284794
+    },
+    {
+      "attempt_id": "32f1c649-3191-4cc1-9af9-938fd93112d9",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 42,
+      "value_ns": 350012621
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 73473
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 51241
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 146462496
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 200370373
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 42446036
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 5,
+      "value_ns": 71775184
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 506239
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 31283504
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 32917107
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 4751434743
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 742919898
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 37642190
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 19074791405
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 13,
+      "value_ns": 44655834
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 38223093
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 15,
+      "value_ns": 238442062
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 4007362
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 100825017
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 18,
+      "value_ns": 1821028744
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 1460707
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 20,
+      "value_ns": 43574029
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 21,
+      "value_ns": 189530100
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 8185846088
+    },
+    {
+      "attempt_id": "59928a8d-9016-4532-9ba0-bdc02f2885e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 23,
+      "value_ns": 2768551963
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 37506
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 146059
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 133946
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 526655
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 186530
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 106798
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 76945308
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 105659836
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 27012402
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 40630926
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 525718
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 11,
+      "value_ns": 18461911
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 22180127
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 13,
+      "value_ns": 2005003693
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 86104752
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 15,
+      "value_ns": 254885639
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 1679186924
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 21743214
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 18,
+      "value_ns": 60027295
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 24731274
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 20,
+      "value_ns": 719511011
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 21,
+      "value_ns": 30225221
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 22,
+      "value_ns": 79043875
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 23,
+      "value_ns": 82725250
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 24,
+      "value_ns": 25366950
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 25,
+      "value_ns": 102874228
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 26,
+      "value_ns": 333647
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 27,
+      "value_ns": 1529403
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 29,
+      "value_ns": 4700331
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 30,
+      "value_ns": 27373217
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 31,
+      "value_ns": 67921105
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 32,
+      "value_ns": 140516443
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 33,
+      "value_ns": 1028552595
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 34,
+      "value_ns": 219449
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 35,
+      "value_ns": 1519865
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 36,
+      "value_ns": 840524
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 37,
+      "value_ns": 22206621
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 38,
+      "value_ns": 101492558
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 39,
+      "value_ns": 529254918
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 40,
+      "value_ns": 1316685254
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 41,
+      "value_ns": 11751161824
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 42,
+      "value_ns": 33025031
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 43,
+      "value_ns": 142647386
+    },
+    {
+      "attempt_id": "3b78400f-b2bb-4f4c-ac67-b5cff06a5839",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 44,
+      "value_ns": 1729612576
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 3318020
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 2169590
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 32251343
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 53536929
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 4284720919
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 10091999
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 6,
+      "value_ns": 415258762
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 2479976
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 8,
+      "value_ns": 15831626
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 9,
+      "value_ns": 108247701
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 10,
+      "value_ns": 30651971
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 11,
+      "value_ns": 133670923
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 12,
+      "value_ns": 1577104029
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 170118548
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 14,
+      "value_ns": 613340458
+    },
+    {
+      "attempt_id": "e81a56a5-d19f-4c0f-a82a-87143a1b3d10",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 6489602920
+    },
+    {
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 19714
+    },
+    {
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 1367541
+    },
+    {
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 2,
+      "value_ns": 7116790
+    },
+    {
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 3,
+      "value_ns": 207610431
+    },
+    {
+      "attempt_id": "f683efe5-f8c7-4a06-8aec-36d1b5c4c4ef",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 4,
+      "value_ns": 699609334
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 36414
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 186152
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 216426
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 267064
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 66529
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 105498
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 376769
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 33927937
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 1026904911
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 141986
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 10,
+      "value_ns": 23371867
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 11,
+      "value_ns": 353019754
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 22574264
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 13,
+      "value_ns": 90015279
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 14,
+      "value_ns": 694363342
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 1276582311
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 16,
+      "value_ns": 332173566
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 17,
+      "value_ns": 1124901912
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 48488962
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 100370311
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 159356987
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 21,
+      "value_ns": 240756248
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 22,
+      "value_ns": 6794179
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 23,
+      "value_ns": 9819326
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 24,
+      "value_ns": 64978336
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 29492756
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 26,
+      "value_ns": 100823332
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 1213868674
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 28,
+      "value_ns": 119275179
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 29,
+      "value_ns": 402058620
+    },
+    {
+      "attempt_id": "94196e19-e7c0-4143-86b2-a9e813eb1b03",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 30,
+      "value_ns": 3502657966
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 44335
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "SortExec",
+      "node_id": 1,
+      "value_ns": 87176
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 384743
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 461813
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 242798
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 122038
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 690870982
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 258693085
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 181202021
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 9,
+      "value_ns": 125629293
+    },
+    {
+      "attempt_id": "1ad1d9da-d855-4aff-9940-b33eceb678e4",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 2175371208
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 26029
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 236461
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 226700
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 686198
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 203119
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 142660
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 915972
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 101413829
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 7970505794
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 1728709
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 10,
+      "value_ns": 155426666
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 11,
+      "value_ns": 3244952937
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 12,
+      "value_ns": 79909354
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 13,
+      "value_ns": 440901395
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 14,
+      "value_ns": 5555433655
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 7922349313
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 16,
+      "value_ns": 2445134396
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 17,
+      "value_ns": 10283424035
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 316365249
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 544723527
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 1160535037
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 21,
+      "value_ns": 1634109440
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 22,
+      "value_ns": 32232914
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 23,
+      "value_ns": 48164415
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 24,
+      "value_ns": 518456538
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 143286409
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 26,
+      "value_ns": 502247034
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 6294890207
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 28,
+      "value_ns": 642252056
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 29,
+      "value_ns": 1974569797
+    },
+    {
+      "attempt_id": "9aca46e4-07f2-4d4f-a588-ed63d7bd08cc",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 30,
+      "value_ns": 17937785164
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 11717
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 2205232
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 1098675
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 2145996
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 199297
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 1005429
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 6549835
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 41009024
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 231765702
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 2740183
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 10,
+      "value_ns": 11057424
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 5916811
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 48610901
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 13,
+      "value_ns": 24209
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 339664
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 15,
+      "value_ns": 2491160
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 15983265
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 19287167
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 18,
+      "value_ns": 48347032
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 19,
+      "value_ns": 631699900
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 82529403
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 21,
+      "value_ns": 241200568
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 22,
+      "value_ns": 78716527
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 23,
+      "value_ns": 222741355
+    },
+    {
+      "attempt_id": "126ae5d9-0c51-400f-a8fd-f6fc7a25e03c",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 24,
+      "value_ns": 3181009292
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 2145585
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 1096818
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 15364211
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 26428725
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 1971166422
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 4801589
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 6,
+      "value_ns": 177120971
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 710128
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 8,
+      "value_ns": 7176821
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 9,
+      "value_ns": 45119067
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 10,
+      "value_ns": 14156212
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 11,
+      "value_ns": 66141773
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 12,
+      "value_ns": 759108127
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 80823290
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 14,
+      "value_ns": 312736028
+    },
+    {
+      "attempt_id": "a02f3397-1f27-4271-9498-967c866696e6",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 3233689138
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 10030
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 1514916
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 629875
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 8775256
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 518248
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 2935813
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 17521123
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 89504039
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 654448571
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 5966417
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 10,
+      "value_ns": 28050163
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 15451060
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 139716600
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 1480643
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 14,
+      "value_ns": 5319378
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 15,
+      "value_ns": 3342165
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 16,
+      "value_ns": 12191542
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 17,
+      "value_ns": 98964291
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 18,
+      "value_ns": 31921304
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 19,
+      "value_ns": 125282555
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 20,
+      "value_ns": 38979004
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 21,
+      "value_ns": 118209970
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 1813508682
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 23,
+      "value_ns": 214382401
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 24,
+      "value_ns": 585357618
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 25,
+      "value_ns": 203970062
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 26,
+      "value_ns": 553975360
+    },
+    {
+      "attempt_id": "a134dabc-4211-4315-802d-de5de53711b3",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 27,
+      "value_ns": 8134637770
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 98195
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 96764
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 199231
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 20659717
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 5803487230
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 609619
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 6,
+      "value_ns": 46526038
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 7,
+      "value_ns": 2056736740
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 8,
+      "value_ns": 2778074133
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 477642675
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 10,
+      "value_ns": 6746462317
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 405047848
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 734505506
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 13,
+      "value_ns": 50977998
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 14,
+      "value_ns": 1648201145
+    },
+    {
+      "attempt_id": "a5993345-d607-47c7-be09-daf80bf950cd",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 3915343972
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 22044
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 237167
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 2,
+      "value_ns": 24056
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 3094524
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 22812228
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 418362684
+    },
+    {
+      "attempt_id": "b7a7632b-2d89-4add-95d7-35003d98d5d6",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 1397749887
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 1,
+      "name": "SortPreservingMergeExec",
+      "node_id": 0,
+      "value_ns": 9230
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "SortExec(TopK)",
+      "node_id": 1,
+      "value_ns": 738365
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "ProjectionExec",
+      "node_id": 2,
+      "value_ns": 313359
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 958647
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 144713
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "RepartitionExec",
+      "node_id": 5,
+      "value_ns": 552166
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 6,
+      "value_ns": 3237865
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 7,
+      "value_ns": 15591446
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 8,
+      "value_ns": 91218278
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 9,
+      "value_ns": 22592
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 10,
+      "value_ns": 3232171
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "HashJoinExec",
+      "node_id": 11,
+      "value_ns": 19472121
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 12,
+      "value_ns": 22656
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 13,
+      "value_ns": 181954
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 14,
+      "value_ns": 1145349
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 7531961
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 16,
+      "value_ns": 8058610
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 17,
+      "value_ns": 22433426
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 18,
+      "value_ns": 289702098
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 39983036
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 20,
+      "value_ns": 109391173
+    },
+    {
+      "attempt_id": "45a51654-60a2-49b2-b0ce-cdec8e591348",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 21,
+      "value_ns": 1237072415
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 22228
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 229079
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 2,
+      "value_ns": 21398
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 30271735
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 218784579
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 4179624881
+    },
+    {
+      "attempt_id": "dac2c104-0141-4c58-a9fc-bad77eedaaac",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 13794059518
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "SortExec(TopK)",
+      "node_id": 0,
+      "value_ns": 79025
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 97371
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 141594
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 3,
+      "value_ns": 4125145
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 4,
+      "value_ns": 880899267
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 5,
+      "value_ns": 64654
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 6,
+      "value_ns": 7405084
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 7,
+      "value_ns": 281099112
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 8,
+      "value_ns": 426434685
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 9,
+      "value_ns": 88347701
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 10,
+      "value_ns": 871878629
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 59891798
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 96733080
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 13,
+      "value_ns": 9397106
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 14,
+      "value_ns": 257369908
+    },
+    {
+      "attempt_id": "be6c1740-c488-4a92-bc50-e3ed9399998b",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 15,
+      "value_ns": 630229645
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 45273
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 152135
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 1241340876
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 350288239
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 345597208
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 154139321
+    },
+    {
+      "attempt_id": "c2425761-755d-44fd-b5fd-496dbf682189",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 3109446553
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 69116
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 50413
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 28982158
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 40708189
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 7906564
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 5,
+      "value_ns": 15025453
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 446468
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 7,
+      "value_ns": 6553967
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 8,
+      "value_ns": 6165389
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 9,
+      "value_ns": 519131764
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 10,
+      "value_ns": 131952108
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 11,
+      "value_ns": 7258154
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 12,
+      "value_ns": 3582190507
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 13,
+      "value_ns": 8983711
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 14,
+      "value_ns": 8617837
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 15,
+      "value_ns": 34937570
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 16,
+      "value_ns": 933833
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 17,
+      "value_ns": 17994770
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "HashJoinExec",
+      "node_id": 18,
+      "value_ns": 236344689
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 19,
+      "value_ns": 309822
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 20,
+      "value_ns": 8545664
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 21,
+      "value_ns": 38392416
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 22,
+      "value_ns": 1600993085
+    },
+    {
+      "attempt_id": "60bdb166-7663-4e55-aa1c-29773c883807",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 23,
+      "value_ns": 441793213
+    },
+    {
+      "attempt_id": "5e146778-6b69-4738-967f-c9364c2c8bf5",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 21501
+    },
+    {
+      "attempt_id": "5e146778-6b69-4738-967f-c9364c2c8bf5",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 2513869
+    },
+    {
+      "attempt_id": "5e146778-6b69-4738-967f-c9364c2c8bf5",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 2,
+      "value_ns": 17614843
+    },
+    {
+      "attempt_id": "5e146778-6b69-4738-967f-c9364c2c8bf5",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 3,
+      "value_ns": 405982095
+    },
+    {
+      "attempt_id": "5e146778-6b69-4738-967f-c9364c2c8bf5",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 4,
+      "value_ns": 1435509258
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "SortExec",
+      "node_id": 0,
+      "value_ns": 9793947
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 1,
+      "value_ns": 154516
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 2,
+      "value_ns": 3155980662
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 3,
+      "value_ns": 898128967
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 917614116
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 426889984
+    },
+    {
+      "attempt_id": "4e93f7df-d368-4a26-970f-508823cd4f6e",
+      "metric_count": 1,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 8061251427
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 1,
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "value_ns": 21070
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 1,
+      "name": "AggregateExec",
+      "node_id": 1,
+      "value_ns": 384236
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 1,
+      "name": "CoalescePartitionsExec",
+      "node_id": 2,
+      "value_ns": 25205
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 2,
+      "name": "AggregateExec",
+      "node_id": 3,
+      "value_ns": 13359258
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 2,
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "value_ns": 111013031
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 2,
+      "name": "FilterExec",
+      "node_id": 5,
+      "value_ns": 2089429229
+    },
+    {
+      "attempt_id": "4d6188f6-bfbc-4727-bda1-44a20f12edd9",
+      "metric_count": 2,
+      "name": "DataSourceExec",
+      "node_id": 6,
+      "value_ns": 6969033019
+    }
+  ],
+  "mapping_sha256": "10f4718bbc3de5c71c46bc091d50ddd989bc5cc4221077bab401a6c3eb3ab1dd",
+  "mapping_version": "datafusion50.3-native-work-v1",
+  "operators_without_supported_metric": [
+    "RepartitionExec"
+  ],
+  "schema_version": 3,
+  "semantics": "native elapsed work summed across reported partitions; scopes differ by metric; overlap prevents summation as wall or CPU",
+  "source_identities": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+      "sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985"
+    }
+  ],
+  "status": "VALIDATED_NATIVE_EXTRACTION",
+  "supported_operators": {
+    "AggregateExec": {
+      "family": "aggregate",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "CoalesceBatchesExec": {
+      "family": "other",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "CoalescePartitionsExec": {
+      "family": "other",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "DataSourceExec": {
+      "family": "scan",
+      "native_name": "time_elapsed_scanning_total",
+      "variant": "Time"
+    },
+    "FilterExec": {
+      "family": "filter",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "HashJoinExec": {
+      "family": "join",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "ProjectionExec": {
+      "family": "projection",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "RepartitionExec": {
+      "family": "repartition",
+      "native_name": "repartition_time",
+      "variant": "Time"
+    },
+    "SortExec": {
+      "family": "sort",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "SortExec(TopK)": {
+      "family": "sort",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    },
+    "SortPreservingMergeExec": {
+      "family": "sort",
+      "native_name": "elapsed_compute",
+      "variant": "ElapsedCompute"
+    }
+  },
+  "unknown_nodes": "retained; not assigned zero; query wall regression learns unmodeled remainder"
+}

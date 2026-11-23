@@ -634295,3 +634295,10 @@ Official verification action `63e7f9f823624cee9f8d1cc358ece37a` passed 1,023 Pyt
 Seven archived platform/capture gates were revalidated without new queries. Source bundle was conditionally archived, full-GET SHA verified and gzip-decode verified. Current forecast/input admission, deployment readback, historical review rebinding and exact new recovery activation remain pending before any new query. The auxiliary check attempted during intermediate parent-manifest activation failed the expected old-source bridge guard; it will be repeated only after deployment readback. No source or scientific fix is inferred from that intermediate-state check. No reserve read or unseal.
 
 The documented full-scope milestone estimate was revalidated at approximately 35% done / 65% remaining, with coarse milestone weights unchanged. This is a subjective engineering planning estimate, not measured scientific completion or attempt/test progress. The old calendar range is stale; current ETA remains pending qualification. See `capture-v10/Q/overall-progress-estimate-20261123-v1/estimate.json`.
+
+
+### 2026-11-23 — Normal overhead continuation restarted
+
+All fifteen current admission receipts passed. Deployment action `584aa0e7f5c14a319558552812022e4b` verified the four existing runtime functions; native generation remains unchanged. Action `46ac2631293949978fd66ed3bfb7b97a` renewed only nine existing recorder-loss source bindings. Action `b5bca9dfdf1249b085beab0f42cd9335` activated only the delegated exact N1 incident review with the original ledger unchanged. The auxiliary handoff was rechecked successfully: 191 preparation artifacts bound, no measured auxiliary coverage claimed.
+
+Normal serial overhead controller started in exec session 78367 after those checks; its startup was pending at this observation, with no new query dispatch yet observed. No original invocation was retried. Existing attempt limits, unavailable dispositions and scientific coverage remain unchanged. New same-cell failure still requires fresh review. Source qualification and preservation were pushed in commit `874ebaf6c`; full campaign and final analysis remain incomplete.
