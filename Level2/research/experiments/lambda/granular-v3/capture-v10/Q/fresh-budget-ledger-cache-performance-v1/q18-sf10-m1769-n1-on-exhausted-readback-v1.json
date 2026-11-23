@@ -1,0 +1,129 @@
+{
+  "observed_utc": "2026-11-23T20:42:58.676718+00:00",
+  "scope": "Full matching cell records with exact frozen native descriptor eligibility; not full generation closure or qualification gate",
+  "ledger_bytes": 905130345,
+  "ledger_sha256": "6b18eb2930b1645a813062dac106c8e8a9bc81a0cc45859715d799332c2d5d37",
+  "cell_id": "Q18-sf10-m1769-n1-on",
+  "state": {
+    "reviewed_unavailable": null,
+    "terminal_status": "CAP_EXHAUSTED",
+    "feasibility_status": "CONFIRMED_INFEASIBLE_IN_CAPTURE",
+    "attempts": 8,
+    "retained": 0,
+    "failure_counts": {
+      "ENGINE_MEMORY_EXHAUSTED": 5,
+      "OOM": 3
+    },
+    "current_generation_attempts": 8,
+    "spec": {
+      "base_cell_id": "Q18-sf10-m1769-n1",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "memory_mb": 1769,
+      "query": "Q18",
+      "scale_factor": 10,
+      "target_partitions": 1,
+      "treatment": "on"
+    },
+    "limitation": "Observed frozen settings only; missing data never implies infeasibility."
+  },
+  "current_outcomes": [
+    {
+      "attempt_id": "978f5067-ad6c-435b-ae0e-c0980850a24a",
+      "failure": {
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+      },
+      "identity_complete": true,
+      "failure_identity_complete": null,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: 681a1d2d-54da-4f82-be44-4ef25042fd79 Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "identity_complete": false,
+      "failure_identity_complete": true,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "96b400bb-0daa-46d3-977c-ce3ea6fe030f",
+      "failure": {
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+      },
+      "identity_complete": true,
+      "failure_identity_complete": null,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: e41f5b10-bb53-4097-a327-d7f0f12d2bbb Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "identity_complete": false,
+      "failure_identity_complete": true,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "7db542e3-ccd1-48ce-8646-10a0aa61a04f",
+      "failure": {
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+      },
+      "identity_complete": true,
+      "failure_identity_complete": null,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "c9f4cef1-6a8d-4096-91c0-dab96ed7a969",
+      "failure": {
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+      },
+      "identity_complete": true,
+      "failure_identity_complete": null,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: 7184e0c7-05d9-4926-aad5-9b04f3fb5e9f Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "identity_complete": false,
+      "failure_identity_complete": true,
+      "platform_join_complete": true
+    },
+    {
+      "attempt_id": "14878ce9-951a-4b66-9094-0feb0f359801",
+      "failure": {
+        "category": "ENGINE_MEMORY_EXHAUSTED",
+        "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+      },
+      "identity_complete": true,
+      "failure_identity_complete": null,
+      "platform_join_complete": true
+    }
+  ],
+  "gate_written": false,
+  "reserve_accessed": false,
+  "query_invoked": false
+}
