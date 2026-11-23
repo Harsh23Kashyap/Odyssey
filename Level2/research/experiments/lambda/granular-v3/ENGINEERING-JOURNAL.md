@@ -2,6 +2,8 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Latest cohort completion 2026-11-23T22:07:26.197681+00:00: Q9/SF10/10,240 MB/N1/off completed3 retained measurements with5 charges/cap8,no pending query and3 unused slots. Every retained outcome passed every recorded qualification check with no errors. Continuation v4 remains live and advanced to the last unstarted overhead treatment, Q1/SF10/6,144 MB/N1/on attempt `37026d5a-cc5f-45c9-845e-a7280fb18e55`. This completion is not full overhead or scientific qualification. [Completed Q9 SF10 accounting](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/q9-sf10-m10240-n1-off-complete-readback-v1.json).
+
 Latest cohort completion 2026-11-23T21:57:28.398408+00:00: Q6/SF10/10,240 MB/N1/off completed3 retained measurements with5 charges/cap8,no pending query and3 unused slots. Every retained outcome passed every recorded qualification check with no errors. Continuation v4 remains live and advanced to Q9/SF10/10,240 MB/N1/off attempt `d552898a-61e8-4b50-9efe-2782e5e65487`. This completion is not full overhead or scientific qualification. [Completed Q6 SF10 accounting](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/q6-sf10-m10240-n1-off-complete-readback-v1.json).
 
 Latest cohort completion 2026-11-23T21:50:48.851996+00:00: Q9/SF1/3,072 MB/N1/off completed3 retained measurements with5 charges/cap8,no pending query and3 unused slots. Every retained outcome passed every recorded qualification check with no errors. Continuation v4 remains live. This completion is not full overhead or scientific qualification. [Completed Q9 SF1 accounting](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/q9-sf1-m3072-n1-off-complete-readback-v1.json).
