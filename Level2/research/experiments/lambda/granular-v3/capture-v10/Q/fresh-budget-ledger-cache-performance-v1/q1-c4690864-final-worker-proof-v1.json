@@ -1,0 +1,46 @@
+{
+  "kind": "FINAL_WORKER_ARTIFACT",
+  "attempt_id": "c4690864-289a-40c7-8c7c-bd85d4cbf40f",
+  "recorded_utc": "2026-11-23T19:15:34.620366+00:00",
+  "original_overhead_action": "68c0f6b4155e45ad9e39b5d6d8593b40",
+  "original_invoke_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "controller_round_trip_status": "UNKNOWN_NOT_RECONSTRUCTED",
+  "refs": [
+    {
+      "path": "evidence/attempts/overhead/Q1-sf10-m6144-n2-on/c4690864-289a-40c7-8c7c-bd85d4cbf40f/request.json",
+      "bytes": 72118,
+      "sha256": "101f4e74a889410b722586fd2b49c86e2c8678216c6f02a63c8bbe5314d4d735"
+    },
+    {
+      "path": "evidence/attempts/overhead/Q1-sf10-m6144-n2-on/c4690864-289a-40c7-8c7c-bd85d4cbf40f/controller-error.json",
+      "bytes": 403,
+      "sha256": "eb2008f21de4c0b0a7e25933c84422484d0852c0e17397941594c974b3c3b75e"
+    },
+    {
+      "path": "evidence/actions/68c0f6b4155e45ad9e39b5d6d8593b40/terminal.json",
+      "bytes": 22700,
+      "sha256": "a26629df42f318a3f352b893606dff5ab2564ed3d38e105d0911c29ec9a4584e"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q1-c4690864-observation-preserved-v1.json",
+      "bytes": 630145,
+      "sha256": "9ec166c5c118efff1e9a019e3c8a3304d37713d95b0cd5ecba2caa7cb62665ea"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q1-c4690864-observation-readback-v1.json",
+      "bytes": 732,
+      "sha256": "23fae3430ea865ebf5c1814eed34c96909cea44964f6cc1849301b8571b6ac2f"
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/q1-c4690864-platform-readonly-v1.json",
+      "bytes": 1078,
+      "sha256": "4a57a337e77f9ab1b1738ce946d96f916e4c25829b9321c3c7d43f469017575e"
+    }
+  ],
+  "original_attempt_reinvoked": false,
+  "attempt_refunded": false,
+  "budget_changed": false,
+  "scientific_coverage_changed": false,
+  "new_exception_granted": false,
+  "reserve_accessed": false
+}

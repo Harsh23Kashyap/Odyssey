@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-11-23T18:59:26.562260+00:00",
+  "attempt_id": "c4690864-289a-40c7-8c7c-bd85d4cbf40f",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/overhead/Q1-sf10-m6144-n2-on/c4690864-289a-40c7-8c7c-bd85d4cbf40f/observation.json",
+  "content_length": 630145,
+  "etag": "\"f2a57c797fda31fe6acccf76efa3b760\"",
+  "last_modified": "2026-11-23T18:57:26+00:00",
+  "status": "EXACT_PENDING_OBSERVATION_HEAD_PRESENT_NOT_BODY_VALIDATION",
+  "original_invoke_response": "UNKNOWN_PENDING",
+  "query_reinvoked": false,
+  "gate_written": false,
+  "reserve_accessed": false
+}

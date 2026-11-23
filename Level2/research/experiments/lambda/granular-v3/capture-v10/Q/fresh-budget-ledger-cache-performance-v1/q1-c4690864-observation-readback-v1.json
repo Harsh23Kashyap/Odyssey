@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-11-23T19:00:09.925416+00:00",
+  "status": "EXACT_OBSERVATION_BYTES_AND_IDENTITIES_VERIFIED_NOT_INVOKE_RESPONSE",
+  "attempt_id": "c4690864-289a-40c7-8c7c-bd85d4cbf40f",
+  "bytes": 630145,
+  "sha256": "9ec166c5c118efff1e9a019e3c8a3304d37713d95b0cd5ecba2caa7cb62665ea",
+  "etag": "\"f2a57c797fda31fe6acccf76efa3b760\"",
+  "worker_summary": {
+    "query_success": true,
+    "correctness_success": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "benchmark_eligible": false,
+    "failure": null,
+    "request_id": "146a695f-e8fd-4e20-af82-30539db151e4"
+  },
+  "original_invoke_response": "UNKNOWN_PENDING",
+  "query_reinvoked": false,
+  "reserve_accessed": false,
+  "gate_written": false
+}

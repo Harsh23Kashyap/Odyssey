@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-23T19:00:47.113602+00:00",
+  "attempt_id": "c4690864-289a-40c7-8c7c-bd85d4cbf40f",
+  "exact_request_id": "146a695f-e8fd-4e20-af82-30539db151e4",
+  "events": [
+    {
+      "timestamp": 1795460182740,
+      "message": "START RequestId: 146a695f-e8fd-4e20-af82-30539db151e4 Version: 1\n",
+      "logStreamName": "2026/11/23/[1]1b281895e39b4f3a9e914083b3bc857a"
+    },
+    {
+      "timestamp": 1795460247884,
+      "message": "END RequestId: 146a695f-e8fd-4e20-af82-30539db151e4\n",
+      "logStreamName": "2026/11/23/[1]1b281895e39b4f3a9e914083b3bc857a"
+    },
+    {
+      "timestamp": 1795460247884,
+      "message": "REPORT RequestId: 146a695f-e8fd-4e20-af82-30539db151e4\tDuration: 65142.79 ms\tBilled Duration: 65143 ms\tMemory Size: 6144 MB\tMax Memory Used: 2895 MB\t\n",
+      "logStreamName": "2026/11/23/[1]1b281895e39b4f3a9e914083b3bc857a"
+    }
+  ],
+  "next_page_present": true,
+  "scope": "Exact request filter only; no whole-log coverage or original Invoke response reconstruction",
+  "query_invoked": false,
+  "reserve_accessed": false
+}
