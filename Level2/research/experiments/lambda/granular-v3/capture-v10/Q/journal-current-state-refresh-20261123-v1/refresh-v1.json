@@ -1,0 +1,12 @@
+{
+  "status": "STALE_CURRENT_SECTION_REPLACED_WITH_VERIFIED_STOPPED_STATE",
+  "checked_at": "2026-11-23T15:31:57.120094+00:00",
+  "prior_section_sha256": "494bf87298117fa7179167dd0702a3ca05d5cbde8d006a566b2564fef2253a49",
+  "current_section_sha256": "28c80d0355a2ad56ab7f2ce6ea4815af6f3ae29f287a7c653631ed977821a73e",
+  "full_scope_preserved": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "gate_written": false,
+  "relative_evidence_links_checked": 7,
+  "missing_evidence_links": []
+}
