@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-23T18:46:17.457462+00:00",
+  "status": "COMPLETE_CELL_REPLAY_PLUS_FINAL_OUTCOME",
+  "cell_id": "Q18-sf5-m3072-n2-on",
+  "prior_replay_ref": "q18-sf5-current-cellstate-v1.json",
+  "charged_attempts": 8,
+  "cap": 8,
+  "retained": 3,
+  "pending": [],
+  "complete": true,
+  "final_attempt_id": "d1a1b2ea-5408-41d3-a968-f2af459959d1",
+  "final_outcome_sha256": "09c21a3fac309eaf156088edf8ea14a601e529333c91e037d24edb083e841906",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "reserve_accessed": false,
+  "gate_written": false
+}

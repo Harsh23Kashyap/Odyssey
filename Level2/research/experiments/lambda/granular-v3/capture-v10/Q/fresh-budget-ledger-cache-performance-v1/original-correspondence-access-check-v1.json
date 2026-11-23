@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-23T18:40:16.053275+00:00",
+  "connected_mailbox": "harshk@neatlogs.com",
+  "query": "{from:shyam.jesalpura@ed.ac.uk to:shyam.jesalpura@ed.ac.uk from:boris.grot@ed.ac.uk to:boris.grot@ed.ac.uk}",
+  "matched_emails": 0,
+  "next_page_token": null,
+  "original_personal_mailbox": "harsh29kashyap01@gmail.com",
+  "original_chain_read": false,
+  "interpretation": "No matching correspondence in the connected work mailbox; this does not establish absence from the personal mailbox or full email coverage.",
+  "external_messages_sent": false,
+  "reserve_accessed": false
+}

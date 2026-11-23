@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-23T18:45:46.487692+00:00",
+  "cell_id": "Q18-sf5-m3072-n2-on",
+  "status": "READONLY_CELLSTATE_REPLAY_NOT_QUALIFICATION_GATE",
+  "charged_attempts": 8,
+  "cap": 8,
+  "retained": 2,
+  "conditioned": 2,
+  "pending": [
+    "d1a1b2ea-5408-41d3-a968-f2af459959d1"
+  ],
+  "complete": false,
+  "ledger_bytes": 879097185,
+  "ledger_sha256": "d18f8837cbbb776d93f3b0101c3a9bdf2cd17d08de6806f49a64dfb66f41560e",
+  "reserve_accessed": false,
+  "gate_written": false
+}

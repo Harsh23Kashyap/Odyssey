@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-11-23T18:39:05.707035+00:00",
+  "status": "RESPONSE_AND_APPLICATION_JOIN_PRESENT_LEDGER_SETTLEMENT_PENDING",
+  "attempt_id": "77896efa-9167-44e6-89bc-b10154c7c1eb",
+  "http_status": 200,
+  "sdk_retry_attempts": 0,
+  "application_join_audit": {
+    "contract": "application-future-wall-v1",
+    "errors": [],
+    "measurement_complete": true,
+    "model_partition_complete": true,
+    "remote_archive_complete": true,
+    "source": "DIRECT_MONOTONIC_WORKER_FUTURE_COMPLETION"
+  },
+  "controller_round_trip_ns": 52726264583,
+  "evidence": [
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/77896efa-9167-44e6-89bc-b10154c7c1eb/request.json",
+      "sha256": "7c3d75279491a1e468016ea8f384eb9dbb7a43e2449b59393f04ebba6c10b2d8",
+      "bytes": 141511
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/77896efa-9167-44e6-89bc-b10154c7c1eb/invoke-metadata.json",
+      "sha256": "d3f4bc500cd162ba9e46b571123855ad646ff917785db51d687861b6678a6061",
+      "bytes": 3138
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/77896efa-9167-44e6-89bc-b10154c7c1eb/invoke-response.bin",
+      "sha256": "09effd73f15edc75d028c9841ff922279fbb6431ce9bb84224ab9d13b98c5e5c",
+      "bytes": 21516
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/77896efa-9167-44e6-89bc-b10154c7c1eb/invoke-controller-timing.json",
+      "sha256": "aec6df13ab3e08fe8acb93a43525dc744d9637c7bafc7ca266086929c91d6c2f",
+      "bytes": 337
+    },
+    {
+      "path": "evidence/attempts/overhead/Q18-sf5-m3072-n2-on/77896efa-9167-44e6-89bc-b10154c7c1eb/application-timing-join.json",
+      "sha256": "563e59a68970680419250df6ba18b7918ac1f001577482e547bd3338871cc50b",
+      "bytes": 13955
+    }
+  ],
+  "qualification_claimed": false,
+  "gate_written": false,
+  "reserve_accessed": false
+}

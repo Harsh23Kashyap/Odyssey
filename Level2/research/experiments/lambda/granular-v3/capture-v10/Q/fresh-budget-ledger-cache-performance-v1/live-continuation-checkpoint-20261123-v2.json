@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-11-23T18:36:33.902654+00:00",
+  "controller_process": "977 13:58 100.0 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python python/campaign.py overhead",
+  "session_id": 61299,
+  "status": "LIVE_PROCESS_VERIFIED_WAIT",
+  "mail_chain_refresh": {
+    "connected_mailbox": "harshk@neatlogs.com",
+    "original_research_chain_read": false,
+    "coverage_gap": "Connected work mailbox is not proof of access to original personal research correspondence."
+  },
+  "query_invoked_by_this_checkpoint": false,
+  "reserve_accessed": false,
+  "campaign_gate_written": false
+}

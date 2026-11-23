@@ -1,0 +1,116 @@
+{
+  "status": "FULL_APPROVED_PLAN_TEXT_REREAD_SCOPE_AUDIT_NOT_COMPLETION",
+  "recorded_utc": "2026-11-23T18:32:13.419458+00:00",
+  "fully_read_text_files": [
+    {
+      "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+      "bytes": 54723,
+      "lines": 1179,
+      "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/HANDOFF-REFERENCES/04-SHYAM-THREAD.md",
+      "bytes": 12704,
+      "lines": 113,
+      "sha256": "cd7a0f5bee07beccbdc0b58fb0deebf25cb6a42585adfca6451a5a1538b5833f",
+      "scope": "Complete local distilled correspondence reference, not original live inbox chain"
+    }
+  ],
+  "plan_read_ranges_without_unseen_truncation": [
+    [
+      1,
+      300
+    ],
+    [
+      301,
+      600
+    ],
+    [
+      601,
+      900
+    ],
+    [
+      901,
+      990
+    ],
+    [
+      991,
+      1139
+    ],
+    [
+      1140,
+      1179
+    ]
+  ],
+  "coverage_gaps": [
+    "Live original email chain was not freshly accessed; local summary does not establish full inbox coverage",
+    "Linked papers, web documentation and baseline report references were not all reread in this pass",
+    "This is plan-text coverage, not an implementation or final-acceptance audit"
+  ],
+  "mentor_core_direction": [
+    "DataFusion on Lambda",
+    "Parquet on S3",
+    "Scale factors at most10",
+    "Lambda memory as resource proxy",
+    "Separate remote reading and decompression measurements"
+  ],
+  "approved_added_scope": [
+    "Full declared event catalog on every main attempt",
+    "Measured instrumentation overhead across the160-configuration on/off grid",
+    "124 auxiliary operator/output cells",
+    "Discovery plus frozen current confirmation plus unopened future reserve",
+    "Additional model coefficients only when grouped validation supports them",
+    "Source/data/artifact provenance and preserved failure evidence",
+    "Actual network-disabled analysis replay",
+    "One canonical explanatory journal and exact-resource cleanup"
+  ],
+  "main_capture_contract": {
+    "configurations_per_block": 160,
+    "blocks": [
+      "discovery",
+      "current confirmation",
+      "future unopened reserve"
+    ],
+    "conditioning_successes_in_same_process_cell": 2,
+    "retained_warm_target_per_complete_cell": 10,
+    "maximum_attempts_per_main_cell": 24,
+    "main_retained_target_if_all_cells_complete": 4800
+  },
+  "model_protocol": [
+    "Training-only preprocessing inside grouped folds",
+    "Five-fold cell grouping and separate query/scale/memory holdouts",
+    "Nested cross-fitting for operator-to-wall stacking",
+    "Keep related auxiliary data out of held-out dimensions",
+    "Handler candidate choice by discovery MAPE with1-percentage-point simplicity rule and A-B-C tie order",
+    "Freeze separate query-stage predictor",
+    "No confirmation retuning; no reserve inspection"
+  ],
+  "current_evidence_scope": "Qualified controller repair and ordinary overhead capture/recovery; full scientific campaign not yet qualified",
+  "current_controller": {
+    "session": 61299,
+    "pid": 977,
+    "last_verified": "live in startup/admission; no post-reconciliation dispatch at last observation"
+  },
+  "transport_recovery": {
+    "failed_action": "53ffc5a090644b93856783f1af590d29",
+    "reconciliation_action": "1c422668195446dd8180c411ab7c1290",
+    "attempt": "dde44cef-9ac9-4a78-b25c-81ea04675330",
+    "result": "excluded; charged; original Invoke response unknown; controller round-trip null; no reinvoke"
+  },
+  "remaining_full_scope": [
+    "Finish overhead and ordinary instrument qualification",
+    "Capture124 auxiliary cells",
+    "Capture160 discovery configurations",
+    "Fit, validate, select and freeze models and predictions",
+    "Capture and evaluate current confirmation",
+    "Capture reserve and validate integrity without opening its substantive results",
+    "Complete remote archive closure and real network-disabled analysis replay",
+    "Finish report and readable journal",
+    "Clean up only exact approved worker resources after archive verification"
+  ],
+  "attempt_limit_authority": "Original allocation table is historical. Later exact owner decisions, hash-bound approval artifacts and current effective policy remain authoritative. Global15584 unchanged. This reread changes no limits.",
+  "calendar_eta": "Estimate pending qualification; no unsupported new range introduced",
+  "campaign_state_changed": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

@@ -1,0 +1,24 @@
+{
+  "observed_utc": "2026-11-23T18:39:36.239938+00:00",
+  "status": "QUALIFIED_CONDITIONING_OUTCOME_VERIFIED",
+  "attempt_id": "77896efa-9167-44e6-89bc-b10154c7c1eb",
+  "cell_id": "Q18-sf5-m3072-n2-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "raw_outcome_sha256": "30c6bbb8f2b198ca68183620ea283ae1a0f25663ad6c494f557907487eeef01a",
+  "ledger_path": "evidence/raw/overhead.jsonl",
+  "retained_measurement_added": false,
+  "query_invoked": false,
+  "gate_written": false,
+  "reserve_accessed": false
+}
