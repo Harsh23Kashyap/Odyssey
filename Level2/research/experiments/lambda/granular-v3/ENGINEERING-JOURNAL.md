@@ -2,6 +2,8 @@
 
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 
+Latest cohort completion 2026-11-23T21:13:02.704674+00:00: Q3/SF5/10,240 MB/N2/on completed3 retained measurements with5 charges/cap8,no pending query and3 unused slots. Every retained outcome passed every recorded qualification check with no errors. Continuation v4 remains live and advanced to Q3/SF1/3,072 MB/N1/off attempt `4d171a67-61c0-4c95-8a11-0e7986acc2b6`. This completion does not constitute full overhead or scientific qualification. [Completed Q3 accounting](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/q3-sf5-m10240-n2-on-complete-readback-v1.json).
+
 Latest update 2026-11-23T21:05:13.599610+00:00: **Overhead continuation v4 remains live and has advanced to Q3/SF5/10,240 MB/N2/on** (attempt `b40948d9-4d4c-42cd-a526-6cfc1dee6b01`). Q9/SF10/1,769 MB/N1/on is complete with3 qualified retained measurements,7 charges/cap8,no pending query and1 unused slot. Its earlier transport-recovered attempt remains excluded and charged. Full matching-cell replay verifies every retained qualification check and no errors. [Completed Q9 accounting](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/q9-sf10-m1769-n1-on-complete-readback-v1.json).
 
 The updated compact descriptor projection at909,706,015 bytes reports305 COMPLETE,10 INCOMPLETE,1 PENDING_TRANSPORT_OR_ARCHIVE,3 REVIEWED_CAPTURE_UNAVAILABLE and1 CAP_EXHAUSTED treatment. This projection is not full generation closure or scientific qualification. Approximate overall35%/65% and calendar estimate pending qualification are unchanged. [Projection v5](capture-v10/Q/fresh-budget-ledger-cache-performance-v1/overhead-terminal-projection-v5.json). Earlier snapshots below are historical.
