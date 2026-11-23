@@ -1,0 +1,64 @@
+{
+  "active_controller": {
+    "action_id": "64b013d83a9741119032c5ed5881ba16",
+    "current_cell": "Q9-sf2-m6144-n2-on",
+    "log": "Q/auditor-terminal-transport-review-20261123-v1/overhead-continuation-v1.log",
+    "pending_attempt_ids": [
+      "4f353c3a-3160-426f-8a7f-2f26f4979e02"
+    ],
+    "pid": 24837,
+    "session_id": 1333,
+    "status": "LIVE_WHEN_POLLED"
+  },
+  "build_manifest_sha256": "cb6ade53fe7c11670e1f3a71f4b6b36eb73940bce11d18bda309edc1bc3390b7",
+  "first_completed_auditor_session": "93c108bc-ae3d-4ec0-8dd2-e4c5893c807d",
+  "goal_complete": false,
+  "goal_plan": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+  "goal_plan_sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+  "hard_constraints": [
+    "Never inspect or unseal reserve.",
+    "Never deploy or dispatch Lambda unless all approved admission gates pass.",
+    "Keep all earlier attempts charged; overhead ceiling 2291 and global ceiling 15584 remain fixed.",
+    "Keep both approved Q18-sf10-m1769-n2 controls reviewed unavailable and disclose the missing matched comparison.",
+    "Slack is read-only."
+  ],
+  "latest_verified_archive": {
+    "action_id": "84caf38ea5184fd5858319d063ce9973",
+    "end_offset": 851827836,
+    "full_prefix_sha256": "3c2d0e30a37abbc8c3e68de1c2b45ca1a63b18339c3459bb6dbea765f8df1f02"
+  },
+  "mail_chain_lookup": "Connected Gmail is work mailbox and has no matching research thread; browser Gmail route was blocked. Owner was asked which mailbox or saved copy contains the research chain; no reply yet.",
+  "next_safe_actions": [
+    "Poll the same live controller handle; never restart solely because an observation wait expires.",
+    "Verify and preserve subsequent accepted cohorts; Q1-sf1-m3072-n1-on has been passed by normal control flow but has no dedicated new cohort receipt yet.",
+    "Archive only exact closed overhead prefixes and preserve the hash chain.",
+    "When normal overhead capture truly completes, run normal qualification with evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json; auxiliary measurements remain unstarted."
+  ],
+  "observed_utc": "2026-11-23T13:06:04.180042+00:00",
+  "pending_owner_amendment": {
+    "approval_received": false,
+    "cell": "Q6-sf10-m3072-n2-off",
+    "current_cap": 12,
+    "instruction": "Do not infer approval from the earlier 8-to-12 approval or generic ownership.",
+    "proposal": "Q/q6-sf10-m3072-n2-off-cap-proposal-20261114-v2/proposal-v1.json",
+    "proposed_cap": 16
+  },
+  "remaining_full_scope": [
+    "Overhead closeout and qualification",
+    "124 measured auxiliary cells",
+    "160-configuration discovery",
+    "Fitting, selection and model freeze",
+    "Confirmation",
+    "Reserve capture/integrity only",
+    "Full archive closure",
+    "Actual network-disabled replay/refit",
+    "Final report and journal",
+    "Exact approved-resource cleanup"
+  ],
+  "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "verified_postrepair_cohorts": [
+    "Q1-sf10-m10240-n1-on",
+    "Q9-sf2-m6144-n2-off",
+    "Q9-sf1-m10240-n2-off"
+  ]
+}
