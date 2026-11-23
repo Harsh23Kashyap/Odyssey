@@ -1,0 +1,24 @@
+{
+  "observed_utc": "2026-11-23T20:49:58.024774+00:00",
+  "attempt_id": "0a5e3388-d435-40c6-bcfe-2c0d2b514352",
+  "cell_id": "Q9-sf10-m1769-n1-on",
+  "cohort": "conditioning",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "outcome_canonical_sha256": "4929fdc7a795cd8cedd276e96de448250dbf9359cdc29012d04c30e2ea16b538",
+  "original_controller_timing_path": "evidence/attempts/overhead/Q9-sf10-m1769-n1-on/0a5e3388-d435-40c6-bcfe-2c0d2b514352/invoke-controller-timing.json",
+  "original_controller_timing_sha256": "9f152841a4f44d1daf5c206b93fd7776582a0096d4731bf3ee3b910dfb4a9725",
+  "controller_round_trip_ns": 111131641375,
+  "retained_measurement": false,
+  "query_reinvoked": false,
+  "campaign_complete": false
+}
