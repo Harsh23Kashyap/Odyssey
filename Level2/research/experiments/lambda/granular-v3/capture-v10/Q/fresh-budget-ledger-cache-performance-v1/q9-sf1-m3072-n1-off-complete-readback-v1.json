@@ -1,0 +1,60 @@
+{
+  "observed_utc": "2026-11-23T21:50:48.851996+00:00",
+  "cell_id": "Q9-sf1-m3072-n1-off",
+  "scope": "Full matching-cell ledger replay, not whole-campaign qualification",
+  "ledger_bytes": 930648519,
+  "ledger_sha256": "9bac354b6a684d71408b55262aed76d0b308a5cc38ced5f52646f83669d58e56",
+  "complete": true,
+  "charged_attempts": 5,
+  "cap": 8,
+  "unused_slots": 3,
+  "retained": 3,
+  "pending": [],
+  "retained_attempts": [
+    {
+      "attempt_id": "346aed28-4b57-4204-8632-4aa52b345f2c",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "20032d74-9768-4606-a825-51b6635e8164",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    },
+    {
+      "attempt_id": "f7e19d1e-21b6-4da4-a4cd-111682da2ba1",
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      }
+    }
+  ],
+  "gate_written": false,
+  "reserve_accessed": false,
+  "query_invoked": false
+}
