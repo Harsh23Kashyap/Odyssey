@@ -1,0 +1,15 @@
+{
+  "auditor_session_terminal_proven": false,
+  "byte_verification_complete": true,
+  "job_number": 0,
+  "observed_utc": "2026-11-23T12:39:42.911887+00:00",
+  "receipt_ref": {
+    "bytes": 123010,
+    "path": "evidence/attempts/overhead/Q1-sf10-m10240-n1-on/7d80ea14-a1b7-4a76-8614-892bdc22c43d/trace-auditor-receipt.json",
+    "sha256": "b2ccee3f7085d1345779b8fe1b402ae8bc79cb01c9b748a3fe8f2e724101e9e4"
+  },
+  "reserve_accessed": false,
+  "session_id": "93c108bc-ae3d-4ec0-8dd2-e4c5893c807d",
+  "status": "FIRST_POST_REPAIR_AUDITOR_JOB_RECEIPT_BOUND_SESSION_TERMINAL_PENDING",
+  "trace_integrity_status": "COMPLETE"
+}
