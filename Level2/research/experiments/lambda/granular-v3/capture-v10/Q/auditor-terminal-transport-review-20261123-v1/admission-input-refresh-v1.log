@@ -1,0 +1,10 @@
+{"status": "STARTING", "command": "forecast", "utc": "2026-11-23T12:11:40.781767+00:00"}
+{"status": "SUCCEEDED", "command": "forecast", "action_id": "2a09bb20827b4593968bdca3d2823ad5"}
+{"status": "STARTING", "command": "input-heads", "utc": "2026-11-23T12:11:57.047778+00:00"}
+{"status": "SUCCEEDED", "command": "input-heads", "action_id": "c137fdc898a84df98ca68c3f1d36d5bb"}
+{"status": "STARTING", "command": "inputs", "utc": "2026-11-23T12:12:02.835134+00:00"}
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/auditor-terminal-transport-review-20261123-v1/refresh_admission_inputs.py", line 11, in <module>
+    if result['status']!='SUCCEEDED':raise RuntimeError('ADMISSION_CHECK_FAILED:'+command)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ADMISSION_CHECK_FAILED:inputs

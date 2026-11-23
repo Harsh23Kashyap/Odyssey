@@ -96,7 +96,7 @@
     "No free tier, discounts, credits or tax assumptions; first-tier rates conservatively ignore volume discounts.",
     "Lambda 1802-second scenario includes 900 invoke + 900 retry-init + 2 shutdown; it is not a guaranteed platform bill bound.",
     "Largest archive scenario assumes 16 GiB trace plus 16 MiB ancillary per attempt. Ancillary/platform files have no validated global size bound yet.",
-    "S3 request scenario assumes at most three attempts per logical operation and bounded timed/size trace flushes; additional manual reads or retries cost extra.",
+    "Baseline S3 request illustration uses three SDK attempts and assumed timed/size trace flushes; object_read_retry_sensitivity separately models bounded full-verification cycles and does not establish aggregate audit/restore cost.",
     "Initial full mirror downloads incur regional internet egress even when verified raw payloads are later evicted; local gzip does not reduce bytes already transferred.",
     "Additional remote full-object validation, complete-archive audit and explicit rehydration cost extra GETs and internet egress beyond these illustrative initial-mirror scenarios.",
     "Bounded cache authorization changes local retention, not remote full evidence, trace coverage or scientific gates; retained evidence and incomplete/pending captures can consume additional local space.",
@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-11-13T20:22:22.130528+00:00",
+  "created_utc": "2026-11-23T12:11:56.986475+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 49678020608,
+  "local_disk_free_bytes_at_forecast": 347097706496,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1016,35 +1016,98 @@
     "source_campaign_id": "lambda-granular-v3-capture-r9",
     "source_scope": "PREDECESSOR_R9_LOCAL_TRACE_INDEX_ILLUSTRATION_NOT_R10_QUALIFICATION"
   },
+  "object_read_retry_sensitivity": {
+    "additional_verification_work": {
+      "aggregate_calls": null,
+      "aggregate_cost_ceiling_usd": null,
+      "closure_audits_and_explicit_restorations": "For N actual verifier calls with expected byte sum S in each declared operation: N*sdk*cycles HEAD and GET attempts separately, and S*sdk*cycles full-object-equivalent bytes. Repeat operation counts are not bounded here.",
+      "fresh_input_verification": "For N inputs missing valid progress receipts and expected byte sum S: N*sdk outer HEAD attempts, plus N*sdk*cycles wrapper HEAD and GET attempts separately, and S*sdk*cycles full-object-equivalent bytes."
+    },
+    "application_full_verification_cycles": 3,
+    "get_http_attempts_per_wrapper_call_scenario": 9,
+    "head_http_attempts_per_wrapper_call_scenario": 9,
+    "initial_mirror_conditional_scenarios": [
+      {
+        "conditional_verifier_calls_if_one_per_assumed_object": 28612224,
+        "incremental_wrapper_get_attempts_vs_one_cycle": 171673344,
+        "incremental_wrapper_head_attempts_vs_one_cycle": 171673344,
+        "name": "REPEATED_LOCAL_Q6_SIZE_ILLUSTRATION",
+        "separate_unmapped_get_allowance_http_attempts": 374016,
+        "verification_full_object_equivalent_bytes_scenario": 3888231812352,
+        "verification_full_object_equivalent_egress_usd_scenario": 325.90782559633254,
+        "wrapper_get_http_attempts_scenario": 257510016,
+        "wrapper_head_and_get_request_usd_scenario": 226.60881408,
+        "wrapper_head_http_attempts_scenario": 257510016,
+        "wrapper_plus_unmapped_get_allowance_http_attempts": 257884032
+      },
+      {
+        "conditional_verifier_calls_if_one_per_assumed_object": 30575808,
+        "incremental_wrapper_get_attempts_vs_one_cycle": 183454848,
+        "incremental_wrapper_head_attempts_vs_one_cycle": 183454848,
+        "name": "ONE_GIB_PER_ATTEMPT",
+        "separate_unmapped_get_allowance_http_attempts": 374016,
+        "verification_full_object_equivalent_bytes_scenario": 152951838474240,
+        "verification_full_object_equivalent_egress_usd_scenario": 12820.275,
+        "wrapper_get_http_attempts_scenario": 275182272,
+        "wrapper_head_and_get_request_usd_scenario": 242.16039936,
+        "wrapper_head_http_attempts_scenario": 275182272,
+        "wrapper_plus_unmapped_get_allowance_http_attempts": 275556288
+      },
+      {
+        "conditional_verifier_calls_if_one_per_assumed_object": 60497088,
+        "incremental_wrapper_get_attempts_vs_one_cycle": 362982528,
+        "incremental_wrapper_head_attempts_vs_one_cycle": 362982528,
+        "name": "SIXTEEN_GIB_TRACE_CAP_PER_ATTEMPT",
+        "separate_unmapped_get_allowance_http_attempts": 374016,
+        "verification_full_object_equivalent_bytes_scenario": 2411932837478400,
+        "verification_full_object_equivalent_egress_usd_scenario": 202165.875,
+        "wrapper_get_http_attempts_scenario": 544473792,
+        "wrapper_head_and_get_request_usd_scenario": 479.13693696,
+        "wrapper_head_http_attempts_scenario": 544473792,
+        "wrapper_plus_unmapped_get_allowance_http_attempts": 544847808
+      }
+    ],
+    "kind": "CONDITIONAL_RETRY_SENSITIVITY_NOT_AGGREGATE_BILL_CEILING",
+    "limitations": [
+      "Object counts are inherited illustration assumptions, not proved runtime verifier-call bounds.",
+      "Initial mirror streaming may be the same byte transfer as verification; these sensitivity transfer rows must not be added to the existing one-pass mirror field without resolving overlap.",
+      "The separate eight-GET-per-attempt allowance retains only SDK retries; its paths are not proved to use the new wrapper.",
+      "Preliminary, size-discovery and deduplication-reuse HEADs remain separate SDK-only operations.",
+      "PUT, Lambda invocation counts, fixed budgets, archive size and storage rates are unchanged by this sensitivity section.",
+      "Full-object-equivalent bytes are a conservative retry scenario, not measured traffic or a guaranteed transfer bound.",
+      "The legacy top-level request-cost scenario excludes this separate sensitivity and additional audits/restorations; it is not the total bill."
+    ],
+    "sdk_total_max_attempts_including_initial_request": 3
+  },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-11-13T20:22:11.935510+00:00",
+    "checked_at_utc": "2026-11-23T12:11:55.883464+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "d77d9ee329d6964cea55f52196d04f7b64f01affffe6b207ab7a5cf0bb15367a"
+    "sha256": "1142a463fda4893994fee0a5277eb5b9548281c543245fa4c5acd7fc0cb3066b"
   },
   "price_sources": [
     {
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json",
-      "publication_date": "2026-11-11T22:30:04Z",
-      "sha256": "2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AWSLambda-e1c2eec159b7e724cd98f33af1374903e011cb80ed86de1fb5ab0f02b1a69e9a.json",
+      "publication_date": "2026-11-20T20:36:47Z",
+      "sha256": "e1c2eec159b7e724cd98f33af1374903e011cb80ed86de1fb5ab0f02b1a69e9a",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
-      "publication_date": "2026-11-04T21:35:32Z",
-      "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AmazonCloudWatch-884fd0298004211b66a6ddc9017c6c5b5d458add4828ac28468d94c5574959e5.json",
+      "publication_date": "2026-11-19T17:10:40Z",
+      "sha256": "884fd0298004211b66a6ddc9017c6c5b5d458add4828ac28468d94c5574959e5",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
-      "publication_date": "2026-11-09T15:43:10Z",
-      "sha256": "54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AmazonS3-7b9927ca0d962b39694ae83e433cbb31d356bbccebaad69ef7b485d5d8f659ab.json",
+      "publication_date": "2026-11-21T17:29:19Z",
+      "sha256": "7b9927ca0d962b39694ae83e433cbb31d356bbccebaad69ef7b485d5d8f659ab",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
     },
     {
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSDataTransfer-77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab.json",
-      "publication_date": "2026-11-11T19:19:41Z",
-      "sha256": "77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AWSDataTransfer-347fd12834a3c442320593f41aeaa41e6b0a8b104317c4b1de79b3312d406884.json",
+      "publication_date": "2026-11-19T10:58:41Z",
+      "sha256": "347fd12834a3c442320593f41aeaa41e6b0a8b104317c4b1de79b3312d406884",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
     }
   ],
@@ -1095,7 +1158,7 @@
           "confirmation": 0,
           "discovery": 0,
           "faults": 16,
-          "overhead": 1067,
+          "overhead": 1538,
           "readiness": 121,
           "reserve": 0,
           "stress": 36
@@ -1195,8 +1258,8 @@
     },
     "attempt_ceiling": 15584,
     "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
-    "auditor_job_assignments": 1218,
-    "auditor_session_dispatches": 255,
+    "auditor_job_assignments": 1456,
+    "auditor_session_dispatches": 311,
     "blocks": {
       "auxiliary": {
         "allocation": 992,
@@ -1225,8 +1288,8 @@
       },
       "overhead": {
         "allocation": 2291,
-        "dispatches": 1415,
-        "remaining": 876
+        "dispatches": 1886,
+        "remaining": 405
       },
       "readiness": {
         "allocation": 231,
@@ -1268,7 +1331,7 @@
           "confirmation": 0,
           "discovery": 0,
           "faults": 16,
-          "overhead": 1067,
+          "overhead": 1538,
           "readiness": 121,
           "reserve": 0,
           "stress": 36
@@ -1411,11 +1474,11 @@
         "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
       }
     ],
-    "query_dispatches": 2484,
-    "remaining_global": 12845,
+    "query_dispatches": 2955,
+    "remaining_global": 12318,
     "schema_version": 4,
     "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
-    "total_dispatches": 2739
+    "total_dispatches": 3266
   },
   "storage_arrangement": {
     "contract": "complete-s3-raw-bounded-local-v1",
@@ -1431,6 +1494,7 @@
       "ancillary_bytes_per_attempt_assumed": 16777216,
       "archive_bytes": 432025756928,
       "archive_gib": 402.35534024238586,
+      "assumed_remote_objects_per_attempt": 1836,
       "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
       "get_attempts_scenario": 86210688,
       "internet_full_mirror_first_tier_usd": 36.211980621814725,
@@ -1446,6 +1510,7 @@
       "ancillary_bytes_per_attempt_assumed": 16777216,
       "archive_bytes": 16994648719360,
       "archive_gib": 15827.5,
+      "assumed_remote_objects_per_attempt": 1962,
       "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
       "get_attempts_scenario": 92101440,
       "internet_full_mirror_first_tier_usd": 1424.475,
@@ -1461,6 +1526,7 @@
       "ancillary_bytes_per_attempt_assumed": 16777216,
       "archive_bytes": 267992537497600,
       "archive_gib": 249587.5,
+      "assumed_remote_objects_per_attempt": 3882,
       "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
       "get_attempts_scenario": 181865280,
       "internet_full_mirror_first_tier_usd": 22462.875,

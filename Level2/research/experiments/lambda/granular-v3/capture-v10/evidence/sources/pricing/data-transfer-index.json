@@ -1640,6 +1640,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US East (N. Virginia)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-east-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USW1-USE1-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USE1-MultipathResilience-Out-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "9CGAGK9GTSPV8V27",
+      "unit": "GB",
+      "usd": "0.0300000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "US West (N. California)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "us-west-1",
@@ -2963,6 +2988,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (Oregon)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-2",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USW1-USW2-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USW2-MultipathResilience-Out-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "9ARZBYD3VTPTJ7UG",
+      "unit": "GB",
+      "usd": "0.0300000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "US West (N. California)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "us-west-1",
@@ -3233,6 +3283,31 @@
       "sku": "HHE9VXWURC5ZB9FR",
       "unit": "GB",
       "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "EU (Ireland)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "eu-west-1",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "EU-USW1-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USW1-MultipathResilience-Out-Bytes in EU (Ireland)",
+      "end": "Inf",
+      "sku": "BKQSF46FA3VVEF7E",
+      "unit": "GB",
+      "usd": "0.0300000000"
     },
     {
       "attributes": {
@@ -5504,6 +5579,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US East (Ohio)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-east-2",
+        "location": "US East (Ohio)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-east-2",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USE2-USW1-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USW1-MultipathResilience-Out-Bytes in US East (Ohio)",
+      "end": "Inf",
+      "sku": "632ER6GPTGJJD87W",
+      "unit": "GB",
+      "usd": "0.0300000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "Africa (Cape Town)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "af-south-1",
@@ -6089,6 +6189,31 @@
       "sku": "ZBEWYSKYB4M2BGF4",
       "unit": "GB",
       "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (Oregon)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-2",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-2",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USW2-USW1-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USW1-MultipathResilience-Out-Bytes in US West (Oregon)",
+      "end": "Inf",
+      "sku": "35XU7HSA49RHC957",
+      "unit": "GB",
+      "usd": "0.0300000000"
     },
     {
       "attributes": {
@@ -8801,6 +8926,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US East (N. Virginia)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-east-1",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-east-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USE1-USW1-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USW1-MultipathResilience-In-Bytes in US East (N. Virginia)",
+      "end": "Inf",
+      "sku": "DJYFGZ3YW9KDBJJG",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "External",
         "fromLocationType": "Other",
         "fromRegionCode": "",
@@ -10607,6 +10757,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US East (Ohio)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-east-2",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USW1-USE2-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USE2-MultipathResilience-In-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "AGGZK727HU4EJH7R",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "Poland (Warsaw)",
         "fromLocationType": "AWS Local Zone",
         "fromRegionCode": "eu-central-1-waw-1",
@@ -10854,6 +11029,31 @@
       "description": "$0.000 per GB - Mexico (Queretaro) data transfer from US West (N. California)",
       "end": "Inf",
       "sku": "ZZBXRGZ3JBY59EZQ",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US East (Ohio)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-east-2",
+        "location": "US East (Ohio)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-east-2",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USE2-USW1-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USW1-MultipathResilience-In-Bytes in US East (Ohio)",
+      "end": "Inf",
+      "sku": "AXKFEUVRX68DP9UR",
       "unit": "GB",
       "usd": "0.0000000000"
     },
@@ -11216,6 +11416,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "EU (Ireland)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "eu-west-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USW1-EU-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for EU-MultipathResilience-In-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "FJC6B8NGHG2W9R6U",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "US West (N. California)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "us-west-1",
@@ -11297,6 +11522,31 @@
       "sku": "ZV8E2DBSEQQDRZVN",
       "unit": "GB",
       "usd": "0.0400000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US East (N. Virginia)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-east-1",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-east-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USE1-USW1-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USW1-MultipathResilience-Out-Bytes in US East (N. Virginia)",
+      "end": "Inf",
+      "sku": "BCU6Q4XDAR6J3WYA",
+      "unit": "GB",
+      "usd": "0.0300000000"
     },
     {
       "attributes": {
@@ -11864,6 +12114,31 @@
       "sku": "VDBF7PY6RZNZDYVJ",
       "unit": "GB",
       "usd": "0.0200000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (Oregon)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-2",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-2",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USW2-USW1-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USW1-MultipathResilience-In-Bytes in US West (Oregon)",
+      "end": "Inf",
+      "sku": "Q9H7U685E675T9FK",
+      "unit": "GB",
+      "usd": "0.0000000000"
     },
     {
       "attributes": {
@@ -12959,6 +13234,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US East (N. Virginia)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-east-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USW1-USE1-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USE1-MultipathResilience-In-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "2PVPXB6NV6E2XA6Y",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "US West (N. California)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "us-west-1",
@@ -13778,6 +14078,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "EU (Ireland)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "eu-west-1",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (N. California)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-1",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "EU-USW1-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USW1-MultipathResilience-In-Bytes in EU (Ireland)",
+      "end": "Inf",
+      "sku": "VSXYZR4H5WJC2FMW",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "Canada (BELL) - Toronto",
         "fromLocationType": "AWS Wavelength Zone",
         "fromRegionCode": "ca-central-1-wl1-yto1",
@@ -13943,6 +14268,31 @@
       "sku": "G3WBZ9Z7AYC2WGBT",
       "unit": "GB",
       "usd": "0.0400000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "EU (Ireland)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "eu-west-1",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USW1-EU-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for EU-MultipathResilience-Out-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "QBFPZMTJTQ46PEYW",
+      "unit": "GB",
+      "usd": "0.0300000000"
     },
     {
       "attributes": {
@@ -16988,6 +17338,31 @@
       "sku": "BTTQC6BY4FB3Q9PQ",
       "unit": "GB",
       "usd": "0.0400000000"
+    },
+    {
+      "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US East (Ohio)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-east-2",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "USW1-USE2-MultipathResilience-Out-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.03 per GB for USE2-MultipathResilience-Out-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "4N279BD8TCQ6FKHG",
+      "unit": "GB",
+      "usd": "0.0300000000"
     },
     {
       "attributes": {
@@ -20162,6 +20537,31 @@
     },
     {
       "attributes": {
+        "cross-regionDtType": "Multipath Resilience",
+        "fromLocation": "US West (N. California)",
+        "fromLocationType": "AWS Region",
+        "fromRegionCode": "us-west-1",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "operation": "",
+        "regionCode": "us-west-1",
+        "servicecode": "AWSDataTransfer",
+        "servicename": "AWS Data Transfer",
+        "toLocation": "US West (Oregon)",
+        "toLocationType": "AWS Region",
+        "toRegionCode": "us-west-2",
+        "transferType": "InterRegion Inbound",
+        "usagetype": "USW1-USW2-MultipathResilience-In-Bytes"
+      },
+      "begin": "0",
+      "description": "$0.00 per GB for USW2-MultipathResilience-In-Bytes in US West (N. California)",
+      "end": "Inf",
+      "sku": "FBCEWYEKWP8CNRFG",
+      "unit": "GB",
+      "usd": "0.0000000000"
+    },
+    {
+      "attributes": {
         "fromLocation": "AWS GovCloud (US-West)",
         "fromLocationType": "AWS Region",
         "fromRegionCode": "us-gov-west-1",
@@ -22597,8 +22997,8 @@
       "usd": "0.0400000000"
     }
   ],
-  "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSDataTransfer-77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab.json",
-  "publication_date": "2026-11-11T19:19:41Z",
-  "sha256": "77520d68577ec2ff175c1d5d74be23aceba66749c9daea98cf66d422ffd941ab",
+  "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AWSDataTransfer-347fd12834a3c442320593f41aeaa41e6b0a8b104317c4b1de79b3312d406884.json",
+  "publication_date": "2026-11-19T10:58:41Z",
+  "sha256": "347fd12834a3c442320593f41aeaa41e6b0a8b104317c4b1de79b3312d406884",
   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
 }

@@ -17,6 +17,6 @@
     "terminal_full_block": true
   },
   "name": "platform-faults",
-  "receipt_path": "evidence/actions/92d6fa9a70074a9baf508c17bb228457/terminal.json",
-  "receipt_sha256": "cf98d994bb516467b27d203dd90357e190b24748930ba6581d741b27f926bfab"
+  "receipt_path": "evidence/actions/179efe15e5c44ebcb226c6e47aa5eba2/terminal.json",
+  "receipt_sha256": "29809b3c4983a8f69b565095314fd77ed2d9807c486f0cca1b330cbc1de93cce"
 }

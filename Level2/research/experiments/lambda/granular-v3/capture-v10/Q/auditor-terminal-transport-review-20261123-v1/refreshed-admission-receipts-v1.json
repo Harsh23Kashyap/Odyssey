@@ -1,0 +1,83 @@
+{
+  "status": "FIFTEEN_EXISTING_ADMISSION_RECEIPTS_VERIFIED_PENDING_REVIEW_REBIND",
+  "recorded_utc": "2026-11-23T12:19:03.473687+00:00",
+  "refs": [
+    {
+      "gate": "verify-local",
+      "receipt_path": "evidence/actions/852033e7467a4d30abf5a3c49db03a8d/terminal.json",
+      "receipt_sha256": "56085811035aa7902037d5bc0202ddcdda7d2b1bebfcb2ce9dd71688a75bffe7"
+    },
+    {
+      "gate": "freeze-source",
+      "receipt_path": "evidence/actions/9fa7fd9bc3b640c78d7f523b952f7637/terminal.json",
+      "receipt_sha256": "de73cb27b3fbafac9701fa6bb540ed4acece886c5b995d44a52718f65cc5a813"
+    },
+    {
+      "gate": "build",
+      "receipt_path": "evidence/actions/b53bbd27f45f4aa89a6fffa47c69c21d/terminal.json",
+      "receipt_sha256": "ea7e4c03d2bd27c4ce75f21f2169a8057f34806539a98fd06a699e8d3a559d6b"
+    },
+    {
+      "gate": "platform-readiness",
+      "receipt_path": "evidence/actions/de8d0aeae10949d687311816a818fc89/terminal.json",
+      "receipt_sha256": "a5ebb440dec3619cf9741ec540cb2d2c7eaf813ad14d9b2e0ca9bf9096d4c7ab"
+    },
+    {
+      "gate": "platform-calibration",
+      "receipt_path": "evidence/actions/033ba93b98ba406eb9e309002b21ca56/terminal.json",
+      "receipt_sha256": "e4b9bb9911f28abf66ef3de5889401a864d07dd127b8b3b5aac73e16b94341f9"
+    },
+    {
+      "gate": "platform-faults",
+      "receipt_path": "evidence/actions/179efe15e5c44ebcb226c6e47aa5eba2/terminal.json",
+      "receipt_sha256": "29809b3c4983a8f69b565095314fd77ed2d9807c486f0cca1b330cbc1de93cce"
+    },
+    {
+      "gate": "readiness",
+      "receipt_path": "evidence/actions/ec0c99cf5c2a45049bb7267acb94fc96/terminal.json",
+      "receipt_sha256": "1b7c4dd11f67bcc3f873dfaabc1797b93a37d1cd0f20d36b044992e272768321"
+    },
+    {
+      "gate": "faults",
+      "receipt_path": "evidence/actions/e4d1981a520443f9af78b8299359b668/terminal.json",
+      "receipt_sha256": "76acdf64765a401c7a3e394b594571b36b4c9f2fb5f7091a0cd870689c4821f0"
+    },
+    {
+      "gate": "stress",
+      "receipt_path": "evidence/actions/84b1ad1e79ff46beab87e0e9048b82a5/terminal.json",
+      "receipt_sha256": "b7b9870a1f45c9c840d1d5bef54ed3a7d61540653d7477cc2a4d62e33534b1d1"
+    },
+    {
+      "gate": "calibration",
+      "receipt_path": "evidence/actions/e78a6dca14034668a05318f3be3e615b/terminal.json",
+      "receipt_sha256": "08c7a86ae5b5f43173904e2acc4fd4efad15f31292e31a26b2fd712c063d392c"
+    },
+    {
+      "gate": "forecast",
+      "receipt_path": "evidence/actions/2a09bb20827b4593968bdca3d2823ad5/terminal.json",
+      "receipt_sha256": "ccd22844153e2e45541634d5088109ba9e6d3f4afde30c9e5f40dd6e3458ba70"
+    },
+    {
+      "gate": "input-heads",
+      "receipt_path": "evidence/actions/c137fdc898a84df98ca68c3f1d36d5bb/terminal.json",
+      "receipt_sha256": "e3b89b6af0707cd7d0496bb8d3cd27a07d3e575e272da38be6ef6b53a80f6824"
+    },
+    {
+      "gate": "inputs",
+      "receipt_path": "evidence/actions/fc4d916088f54efc80a5080ac31f216a/terminal.json",
+      "receipt_sha256": "d3da52cc5df1d4cbda0c0eb52efec383b09a721f985322e872d422c9d6cb111d"
+    },
+    {
+      "gate": "operator-mapping",
+      "receipt_path": "evidence/actions/7ab0c2f84aee4255b07391767e0d34ee/terminal.json",
+      "receipt_sha256": "2908b8c893529ac4e32e68236fa0c4d7dd0ed100d5a64de68ac6defc700aa769"
+    },
+    {
+      "gate": "deploy",
+      "receipt_path": "evidence/actions/34239613fd1e4fd295b1e43dd32a9208/terminal.json",
+      "receipt_sha256": "88c5c5c745257461ece82baf68a1d91d6a013f5793bd82f0a7c943cedecc94fe"
+    }
+  ],
+  "query_invoked": false,
+  "reserve_accessed": false
+}

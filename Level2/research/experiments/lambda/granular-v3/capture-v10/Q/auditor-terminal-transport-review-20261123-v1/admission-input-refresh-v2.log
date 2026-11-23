@@ -1,0 +1,9 @@
+{"status": "STARTING", "command": "forecast", "utc": "2026-11-23T12:13:12.654270+00:00"}
+{"status": "VERIFIED", "command": "forecast", "receipt_path": "evidence/actions/2a09bb20827b4593968bdca3d2823ad5/terminal.json"}
+{"status": "STARTING", "command": "input-heads", "utc": "2026-11-23T12:13:12.657563+00:00"}
+{"status": "VERIFIED", "command": "input-heads", "receipt_path": "evidence/actions/c137fdc898a84df98ca68c3f1d36d5bb/terminal.json"}
+{"status": "STARTING", "command": "inputs", "utc": "2026-11-23T12:13:12.659897+00:00"}
+{"status": "VERIFIED", "command": "inputs", "receipt_path": "evidence/actions/fc4d916088f54efc80a5080ac31f216a/terminal.json"}
+{"status": "STARTING", "command": "operator-mapping", "utc": "2026-11-23T12:13:12.660235+00:00"}
+{"status": "VERIFIED", "command": "operator-mapping", "receipt_path": "evidence/actions/7ab0c2f84aee4255b07391767e0d34ee/terminal.json"}
+{"status": "NORMAL_ADMISSION_INPUT_CHECKS_FINISHED", "query_invoked": false, "deployed": false}

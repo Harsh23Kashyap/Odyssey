@@ -1,0 +1,56 @@
+{
+  "status": "LOCAL_AND_HISTORICAL_GATES_REFRESHED_NOT_LAUNCH_ADMISSION",
+  "recorded_utc": "2026-11-23T12:12:02.643934+00:00",
+  "refs": [
+    {
+      "gate": "verify-local",
+      "receipt_path": "evidence/actions/852033e7467a4d30abf5a3c49db03a8d/terminal.json",
+      "receipt_sha256": "56085811035aa7902037d5bc0202ddcdda7d2b1bebfcb2ce9dd71688a75bffe7"
+    },
+    {
+      "gate": "freeze-source",
+      "receipt_path": "evidence/actions/9fa7fd9bc3b640c78d7f523b952f7637/terminal.json",
+      "receipt_sha256": "de73cb27b3fbafac9701fa6bb540ed4acece886c5b995d44a52718f65cc5a813"
+    },
+    {
+      "gate": "build",
+      "receipt_path": "evidence/actions/b53bbd27f45f4aa89a6fffa47c69c21d/terminal.json",
+      "receipt_sha256": "ea7e4c03d2bd27c4ce75f21f2169a8057f34806539a98fd06a699e8d3a559d6b"
+    },
+    {
+      "gate": "platform-readiness",
+      "receipt_path": "evidence/actions/de8d0aeae10949d687311816a818fc89/terminal.json",
+      "receipt_sha256": "a5ebb440dec3619cf9741ec540cb2d2c7eaf813ad14d9b2e0ca9bf9096d4c7ab"
+    },
+    {
+      "gate": "platform-calibration",
+      "receipt_path": "evidence/actions/033ba93b98ba406eb9e309002b21ca56/terminal.json",
+      "receipt_sha256": "e4b9bb9911f28abf66ef3de5889401a864d07dd127b8b3b5aac73e16b94341f9"
+    },
+    {
+      "gate": "platform-faults",
+      "receipt_path": "evidence/actions/179efe15e5c44ebcb226c6e47aa5eba2/terminal.json",
+      "receipt_sha256": "29809b3c4983a8f69b565095314fd77ed2d9807c486f0cca1b330cbc1de93cce"
+    },
+    {
+      "gate": "readiness",
+      "receipt_path": "evidence/actions/ec0c99cf5c2a45049bb7267acb94fc96/terminal.json",
+      "receipt_sha256": "1b7c4dd11f67bcc3f873dfaabc1797b93a37d1cd0f20d36b044992e272768321"
+    },
+    {
+      "gate": "faults",
+      "receipt_path": "evidence/actions/e4d1981a520443f9af78b8299359b668/terminal.json",
+      "receipt_sha256": "76acdf64765a401c7a3e394b594571b36b4c9f2fb5f7091a0cd870689c4821f0"
+    },
+    {
+      "gate": "stress",
+      "receipt_path": "evidence/actions/84b1ad1e79ff46beab87e0e9048b82a5/terminal.json",
+      "receipt_sha256": "b7b9870a1f45c9c840d1d5bef54ed3a7d61540653d7477cc2a4d62e33534b1d1"
+    },
+    {
+      "gate": "calibration",
+      "receipt_path": "evidence/actions/e78a6dca14034668a05318f3be3e615b/terminal.json",
+      "receipt_sha256": "08c7a86ae5b5f43173904e2acc4fd4efad15f31292e31a26b2fd712c063d392c"
+    }
+  ]
+}

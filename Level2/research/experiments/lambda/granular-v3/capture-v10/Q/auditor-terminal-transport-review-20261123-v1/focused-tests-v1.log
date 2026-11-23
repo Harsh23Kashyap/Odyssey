@@ -1,0 +1,22 @@
+....E..........................................................................................
+======================================================================
+ERROR: test_activated_client_extracts_inner_binding_from_actual_wrapper_with_fake_clients (test_controller_current_generation_auditor.CurrentGenerationAuditorControllerTests.test_activated_client_extracts_inner_binding_from_actual_wrapper_with_fake_clients)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_controller_current_generation_auditor.py", line 315, in test_activated_client_extracts_inner_binding_from_actual_wrapper_with_fake_clients
+    result=controller.create_activated_current_generation_archive_auditor_client(
+        ROOT,config,FakeSession(),"readiness",selection)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py", line 924, in create_activated_current_generation_archive_auditor_client
+    lambda_client = configure_auditor_keepalive(session.client(
+        'lambda', region_name=binding['region'], config=Config(
+            connect_timeout=5, read_timeout=900, tcp_keepalive=True,
+            retries={'total_max_attempts': 1, 'mode': 'standard'})))
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/auditor_transport.py", line 6, in configure_auditor_keepalive
+    session = client._endpoint.http_session
+              ^^^^^^^^^^^^^^^^
+AttributeError: 'FakeLambda' object has no attribute '_endpoint'
+
+----------------------------------------------------------------------
+Ran 95 tests in 2.169s
+
+FAILED (errors=1)

@@ -634222,3 +634222,18 @@ Normal reconciliation `7b619c7f381c41cf9f7f63894d68928a` settled Q1 attempt `b9c
 ### 2026-11-23 — closed suffix preserved through Q1 reconciliation
 
 Archive `718af116b402426aa8e318c886720eb1` conditionally preserved overhead bytes 824683832..838035430 (13,351,598 bytes): 18 settled pairs, nine conditioning and nine retained. Full S3 GET SHA and complete local gzip decode matched. This extends the verified prefix to SHA `64d41944610766460de389857c6313839d670de600bdd1d6bbe53892b435dbf5`; it is partial campaign preservation, not full closure or Object Lock. No query invocation or reserve access occurred.
+
+
+### 2026-11-23 — client-scoped auditor keepalive locally qualified
+
+Installed the reviewed connection change on both auditor Lambda clients: keepalive idle 30 seconds, interval 10 seconds and five probes, scoped to newly created supported SDK transports. Real localhost socket options and a deliberately dropped response were tested; the latter issued exactly one invoke. Exact accounting pins and predecessor fixture bindings were refreshed without changing validator conditions. Official verification `852033e7467a4d30abf5a3c49db03a8d` passed 1,009 Python tests plus 490 fresh native tests. This establishes local qualification only: recurring cloud disconnect causality and a robust resumed campaign remain unproven. Source freeze and admission refresh are in progress; normal capture remains stopped.
+
+
+### 2026-11-23 — transport successor admitted through existing deployment
+
+Controller source freeze `08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564` and build manifest `cb6ade53fe7c11670e1f3a71f4b6b36eb73940bce11d18bda309edc1bc3390b7` preserve the existing native worker/layer identities. Seven historical platform/capture gates passed normal revalidation. Changed official pricing snapshots were refreshed by action `364a51c0a8704c5b86b5996b592bf700`; normal forecast `2a09bb20827b4593968bdca3d2823ad5` then passed. Input identity evidence and operator mapping were verified. Deployment action `34239613fd1e4fd295b1e43dd32a9208` succeeded for the four existing functions with the original native generation. Nine historical recorder-loss source bindings are being refreshed after a fresh read-only factual continuity audit; their evidence, exclusions, charges and protected flags remain unchanged. Capture has not restarted yet.
+
+
+### 2026-11-23 — normal overhead continuation after qualified keepalive transition
+
+Historical review rebind `0156ee0b06724609b16edf08ff2cee20` succeeded for exactly nine existing source bindings. The overhead ledger hash remained `64d41944610766460de389857c6313839d670de600bdd1d6bbe53892b435dbf5`; no new exception, charge refund, cap or scientific-coverage change occurred. Normal overhead continuation started as session 1333 under the reserve-denial sandbox. Startup validation is live; no new cloud result or robust terminal session is claimed yet. Full approved objective remains incomplete.

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2329, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2310, in main
+    receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+        lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+        why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 2311, in <lambda>
+    lambda directory: dispatch(args, root, config, directory), inputs=action_inputs,
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1932, in dispatch
+    return forecast(root, config, args.output)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/forecast.py", line 255, in forecast
+    price_head_check = verify_live_price_sources(root, price, transfer)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/forecast.py", line 60, in verify_live_price_sources
+    raise ValueError('LIVE_PRICE_INDEX_IDENTITY_MISMATCH:' + source['path'])
+ValueError: LIVE_PRICE_INDEX_IDENTITY_MISMATCH:evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json

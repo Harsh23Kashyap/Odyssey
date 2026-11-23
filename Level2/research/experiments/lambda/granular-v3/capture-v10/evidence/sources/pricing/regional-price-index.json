@@ -817,6 +817,25 @@
         },
         {
           "attributes": {
+            "group": "AWS-Lambda-MicroVM-vCPU-Second-ARM",
+            "groupDescription": "vCPU usage duration weighted by amount of vCPU used for ARM",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-vCPU-Second-ARM"
+          },
+          "begin": "0",
+          "description": "$0.0000330702 per vCPU-Second for Lambda-MicroVM-vCPU-Second-ARM in US West (N. California)",
+          "end": "Inf",
+          "sku": "3H2TYUB3TU94G4C5",
+          "unit": "vCPU-Seconds",
+          "usd": "0.0000330702"
+        },
+        {
+          "attributes": {
             "lambdaManagedInstanceType": "c6a.xlarge",
             "location": "US West (N. California)",
             "locationType": "AWS Region",
@@ -832,6 +851,24 @@
           "sku": "PFFZ7Q2GJ3PMAMKJ",
           "unit": "Hours",
           "usd": "0.0286200000"
+        },
+        {
+          "attributes": {
+            "lambdaManagedInstanceType": "g4dn.2xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.2xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.087945 per Hour for Lambda-Managed-Instances-g4dn.2xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "K6DRM9R332R29W9M",
+          "unit": "Hours",
+          "usd": "0.0879450000"
         },
         {
           "attributes": {
@@ -2302,6 +2339,24 @@
         },
         {
           "attributes": {
+            "lambdaManagedInstanceType": "g4dn.xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.0615225 per Hour for Lambda-Managed-Instances-g4dn.xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "T9X9GHU9ZJR4P5V2",
+          "unit": "Hours",
+          "usd": "0.0615225000"
+        },
+        {
+          "attributes": {
             "lambdaManagedInstanceType": "r7gd.8xlarge",
             "location": "US West (N. California)",
             "locationType": "AWS Region",
@@ -2588,6 +2643,24 @@
           "sku": "J29EBUDNNXEDJ7DG",
           "unit": "Hours",
           "usd": "0.0594750000"
+        },
+        {
+          "attributes": {
+            "lambdaManagedInstanceType": "g4dn.8xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.8xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.2545725 per Hour for Lambda-Managed-Instances-g4dn.8xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "98AWEFKXHPRTAQU6",
+          "unit": "Hours",
+          "usd": "0.2545725000"
         },
         {
           "attributes": {
@@ -3260,6 +3333,24 @@
         },
         {
           "attributes": {
+            "lambdaManagedInstanceType": "g4dn.16xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.16xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.509145 per Hour for Lambda-Managed-Instances-g4dn.16xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "SZRUP66HJBEF9UDR",
+          "unit": "Hours",
+          "usd": "0.5091450000"
+        },
+        {
+          "attributes": {
             "lambdaManagedInstanceType": "r5d.12xlarge",
             "location": "US West (N. California)",
             "locationType": "AWS Region",
@@ -3311,6 +3402,25 @@
           "sku": "NC6TFPBVP4BMKQBT",
           "unit": "Hours",
           "usd": "0.0134400000"
+        },
+        {
+          "attributes": {
+            "group": "AWS-Lambda-MicroVM-Memory-GB-Second",
+            "groupDescription": "Memory usage duration weighted by amount of memory used",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-Memory-GB-Second"
+          },
+          "begin": "0",
+          "description": "$0.0000050784 per GB-Second for Lambda-MicroVM-Memory-GB-Second in US West (N. California)",
+          "end": "Inf",
+          "sku": "94GKQJAXSTSY3Y54",
+          "unit": "GB-Seconds",
+          "usd": "0.0000050784"
         },
         {
           "attributes": {
@@ -3527,6 +3637,24 @@
           "sku": "KRCK79QN2VCZP76R",
           "unit": "Hours",
           "usd": "0.5376000000"
+        },
+        {
+          "attributes": {
+            "lambdaManagedInstanceType": "g4dn.4xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.4xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.1408875 per Hour for Lambda-Managed-Instances-g4dn.4xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "E6BERZ8SK65PGXJC",
+          "unit": "Hours",
+          "usd": "0.1408875000"
         },
         {
           "attributes": {
@@ -4324,6 +4452,25 @@
         },
         {
           "attributes": {
+            "group": "AWS-Lambda-MicroVM-Snapshot-Storage-GB-Hour",
+            "groupDescription": "Duration a MicroVM snapshot is stored for, weighted by snapshot memory and disk used, measured in GB-Hours",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-Snapshot-Storage-GB-Hour"
+          },
+          "begin": "0",
+          "description": "$0.0001333333 per GB-Hour for Lambda-MicroVM-Snapshot-Storage-GB-Hour in US West (N. California)",
+          "end": "Inf",
+          "sku": "28NXCAQSGEHSAWJ7",
+          "unit": "GB-Hours",
+          "usd": "0.0001333333"
+        },
+        {
+          "attributes": {
             "lambdaManagedInstanceType": "c7a.16xlarge",
             "location": "US West (N. California)",
             "locationType": "AWS Region",
@@ -4339,6 +4486,25 @@
           "sku": "6JCSEWVXSTW39JU7",
           "unit": "Hours",
           "usd": "0.6143520000"
+        },
+        {
+          "attributes": {
+            "group": "AWS-Lambda-MicroVM-Snapshot-Read-GB",
+            "groupDescription": "Size of snapshot read during MicroVM run or resume, measured in GB of memory and disk used by snapshot",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-Snapshot-Read-GB"
+          },
+          "begin": "0",
+          "description": "$0.0019115579 per GB for Lambda-MicroVM-Snapshot-Read-GB in US West (N. California)",
+          "end": "Inf",
+          "sku": "3BSSGH3RNED9HZVE",
+          "unit": "GB",
+          "usd": "0.0019115579"
         },
         {
           "attributes": {
@@ -4849,6 +5015,25 @@
           "sku": "2CD5TMU45RP3QAAX",
           "unit": "Hours",
           "usd": "0.6840000000"
+        },
+        {
+          "attributes": {
+            "group": "AWS-Lambda-MicroVM-Memory-GB-Second-ARM",
+            "groupDescription": "Memory usage duration weighted by amount of memory used for ARM",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-Memory-GB-Second-ARM"
+          },
+          "begin": "0",
+          "description": "$0.0000043784 per GB-Second for Lambda-MicroVM-Memory-GB-Second-ARM in US West (N. California)",
+          "end": "Inf",
+          "sku": "VSGV2Z9RCJVFK572",
+          "unit": "GB-Seconds",
+          "usd": "0.0000043784"
         },
         {
           "attributes": {
@@ -5624,6 +5809,25 @@
           "sku": "JAZJ4F9SCF9FTN88",
           "unit": "Hours",
           "usd": "0.2028000000"
+        },
+        {
+          "attributes": {
+            "group": "AWS-Lambda-MicroVM-vCPU-Second",
+            "groupDescription": "vCPU usage duration weighted by amount of vCPU used",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-vCPU-Second"
+          },
+          "begin": "0",
+          "description": "$0.0000383571 per vCPU-Second for Lambda-MicroVM-vCPU-Second in US West (N. California)",
+          "end": "Inf",
+          "sku": "UJ557C6V8ZS9FE8U",
+          "unit": "vCPU-Seconds",
+          "usd": "0.0000383571"
         },
         {
           "attributes": {
@@ -6838,6 +7042,24 @@
         },
         {
           "attributes": {
+            "lambdaManagedInstanceType": "g4dn.12xlarge",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-Managed-Instances-g4dn.12xlarge-Management-Hours"
+          },
+          "begin": "0",
+          "description": "$0.457665 per Hour for Lambda-Managed-Instances-g4dn.12xlarge-Management-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "52HFSZVZWY4PC9QG",
+          "unit": "Hours",
+          "usd": "0.4576650000"
+        },
+        {
+          "attributes": {
             "lambdaManagedInstanceType": "m6i.24xlarge",
             "location": "US West (N. California)",
             "locationType": "AWS Region",
@@ -6871,6 +7093,25 @@
           "sku": "BQXYEZA3AQF68SNG",
           "unit": "Hours",
           "usd": "0.0756000000"
+        },
+        {
+          "attributes": {
+            "group": "AWS-Lambda-MicroVM-Snapshot-Write-GB",
+            "groupDescription": "Size of snapshot written during MicroVM suspend, measured in GB of memory and disk used by snapshot",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "",
+            "regionCode": "us-west-1",
+            "servicecode": "AWSLambda",
+            "servicename": "AWS Lambda",
+            "usagetype": "USW1-Lambda-MicroVM-Snapshot-Write-GB"
+          },
+          "begin": "0",
+          "description": "$0.0048450574 per GB for Lambda-MicroVM-Snapshot-Write-GB in US West (N. California)",
+          "end": "Inf",
+          "sku": "ZZCKZF3WENZ48BA6",
+          "unit": "GB",
+          "usd": "0.0048450574"
         },
         {
           "attributes": {
@@ -7128,9 +7369,9 @@
           "usd": "0.4524600000"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AWSLambda-2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c.json",
-      "publication_date": "2026-11-11T22:30:04Z",
-      "sha256": "2ca8e67d6e0d94af5dbc3b0606b0ac00828fd25ae239674b7a22b499950e155c",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AWSLambda-e1c2eec159b7e724cd98f33af1374903e011cb80ed86de1fb5ab0f02b1a69e9a.json",
+      "publication_date": "2026-11-20T20:36:47Z",
+      "sha256": "e1c2eec159b7e724cd98f33af1374903e011cb80ed86de1fb5ab0f02b1a69e9a",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
     },
     "AmazonCloudWatch": {
@@ -7287,6 +7528,24 @@
           "sku": "R3DG33TM3YUMDDBM",
           "unit": "vCPU-Hours",
           "usd": "0.0022550000"
+        },
+        {
+          "attributes": {
+            "group": "CW-PM-Free",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "PutResources",
+            "regionCode": "us-west-1",
+            "servicecode": "AmazonCloudWatch",
+            "servicename": "AmazonCloudWatch",
+            "usagetype": "USW1-CW:PM-Free-1000000Flow-Hours"
+          },
+          "begin": "0",
+          "description": "$0.00 per 1000000 Flow-Hour for CW:PM-Free-1000000Flow-Hours in US West (N. California)",
+          "end": "Inf",
+          "sku": "G9ANAXDJFRJVGR5Z",
+          "unit": "1000000 Flow-Hours",
+          "usd": "0.0000000000"
         },
         {
           "attributes": {
@@ -7790,6 +8049,24 @@
           "sku": "98K2QUQMAVATEYVE",
           "unit": "GB",
           "usd": "0.0530000000"
+        },
+        {
+          "attributes": {
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "PutResources",
+            "regionCode": "us-west-1",
+            "servicecode": "AmazonCloudWatch",
+            "servicename": "AmazonCloudWatch",
+            "subscriptiontype": "FlowSubscriptionFree",
+            "usagetype": "USW1-CW:PM-FlowSubscriptionFree"
+          },
+          "begin": "0",
+          "description": "$0.00 per month for CW:PM-FlowSubscriptionFree in US West (N. California)",
+          "end": "Inf",
+          "sku": "86CE9MD8MF77A7TE",
+          "unit": "Hours",
+          "usd": "0.0000000000"
         },
         {
           "attributes": {
@@ -10412,9 +10689,9 @@
           "usd": "0.1200000000"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonCloudWatch-fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602.json",
-      "publication_date": "2026-11-04T21:35:32Z",
-      "sha256": "fce470068b111e6573c7c0ba124f3de4d2bccae0e51ecdfd6d8ee118e166d602",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AmazonCloudWatch-884fd0298004211b66a6ddc9017c6c5b5d458add4828ac28468d94c5574959e5.json",
+      "publication_date": "2026-11-19T17:10:40Z",
+      "sha256": "884fd0298004211b66a6ddc9017c6c5b5d458add4828ac28468d94c5574959e5",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
     },
     "AmazonS3": {
@@ -11245,6 +11522,25 @@
           "sku": "NW75MCAQ9V42XJYQ",
           "unit": "GB-Mo",
           "usd": "0.0242000000"
+        },
+        {
+          "attributes": {
+            "feeCode": "S3-Vectors-Query-Processed-Bytes-Text",
+            "feeDescription": "Fee for text bytes processed by S3 Vectors Query",
+            "location": "US West (N. California)",
+            "locationType": "AWS Region",
+            "operation": "QueryVectors",
+            "regionCode": "us-west-1",
+            "servicecode": "AmazonS3",
+            "servicename": "Amazon Simple Storage Service",
+            "usagetype": "USW1-Vectors-Query-ProcessedBytes-Text"
+          },
+          "begin": "0",
+          "description": "$0.000000117 per GB fee for text bytes processed by S3 Vectors Query",
+          "end": "Inf",
+          "sku": "2GZQBE9XVS6NK8WG",
+          "unit": "GB",
+          "usd": "0.0000001170"
         },
         {
           "attributes": {
@@ -18479,13 +18775,13 @@
           "usd": "0.0000004400"
         }
       ],
-      "path": "evidence/sources/pricing/refresh-20261113-q18-v1/AmazonS3-54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e.json",
-      "publication_date": "2026-11-09T15:43:10Z",
-      "sha256": "54ca27ad52df17e736bde7e2ca1c3065a9750f298017554a6aa0272a66f3649e",
+      "path": "evidence/sources/pricing/refresh-20261123-auditor-transport-v1/AmazonS3-7b9927ca0d962b39694ae83e433cbb31d356bbccebaad69ef7b485d5d8f659ab.json",
+      "publication_date": "2026-11-21T17:29:19Z",
+      "sha256": "7b9927ca0d962b39694ae83e433cbb31d356bbccebaad69ef7b485d5d8f659ab",
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
     }
   },
   "region": "us-west-1",
-  "retrieved_at": "2026-11-13T09:42:17.943463+00:00",
+  "retrieved_at": "2026-11-23T12:06:21.066380+00:00",
   "schema_version": 3
 }

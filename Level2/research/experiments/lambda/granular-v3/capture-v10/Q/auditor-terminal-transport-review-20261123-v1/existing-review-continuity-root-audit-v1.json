@@ -1,0 +1,45 @@
+{
+  "allowed_actual_changes": [
+    "controller_sha256",
+    "source_freeze_sha256",
+    "reviewed_utc"
+  ],
+  "attempt_ids": [
+    "2f495869-014d-4cc3-a224-35f142190820",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+    "64997002-9107-4576-b0a8-19e7821f6c17",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5"
+  ],
+  "audit_execution": "Root reran read-only audit; no claim of a new independent reviewer",
+  "audit_ref": {
+    "bytes": 30987,
+    "path": "Q/auditor-terminal-transport-review-20261123-v1/review-binding-audit-v1/root-review-binding-audit.json",
+    "sha256": "ed6ee3685539eb81a998850157839acdd5a98b194aeeeadbb7757b3e7c794a06"
+  },
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_sha256": "850ed8247586f3c198ae3973fe355cf240d9217b289ae22442d87ddb32c624b9",
+  "ledger_bytes": 838035430,
+  "ledger_sha256": "64d41944610766460de389857c6313839d670de600bdd1d6bbe53892b435dbf5",
+  "no_new_recovery_permission": true,
+  "protected_flags_preserved": true,
+  "review_sha256s": {
+    "2f495869-014d-4cc3-a224-35f142190820": "7400b55d5a167dd4e0f0754ab8943ab73bfa35583d1bea8c67b41680fd366018",
+    "371dc6b5-19c4-4c92-8faa-67af30e9380f": "87aac37a5e6f7c8eac9927a6f979032376c34e80af17db7a149c2b367d416c7b",
+    "4bef18e4-c007-484a-85ad-da8efa6cdf27": "6dbbb9bbd36ce723b751d071fcff53ea6c9a459f3156453887cd3b11fdb17c86",
+    "56763f9a-7f06-4fa0-9e16-c5f38a8214cc": "e6343bdcb2c19c5eaa5d237f76734d6b99fb968ca11ba08bccedb1dd013022a3",
+    "64997002-9107-4576-b0a8-19e7821f6c17": "503e08efed3632aa6dc94f39aa7678d3ad565c0c075088500904a6dba8766068",
+    "82ed40f0-973b-492b-9bd8-3c779b803a6a": "c126e1a803577e48a90f7aa3d8d085770bc7e5f4072be82fd9f9b2229ceac36a",
+    "8bb88a27-e892-4867-bedc-722d0058fcfa": "4740f3015a51d86827a2af732979ffcaa2f3deafd525c93f6f47cb50e1b957d6",
+    "b7d90a34-dc12-4f59-b6ac-3fce136453ad": "e10e733edd6112a49deaa8e7175ba7c10a77c81e05d0b7eea0c7e2404f3f6a01",
+    "fcad928b-9cfb-41ca-ad0b-42a646d647f5": "a6b905c6518ca1cd6090ed2d0fea1c47953a6c6028749e5c657bbf0bc4b02e1e"
+  },
+  "reviewed_utc": "2026-11-23T12:03:50.652217+00:00",
+  "reviewer": "root",
+  "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "status": "ROOT_FACTUAL_CONTINUITY_REVIEW_PASS"
+}

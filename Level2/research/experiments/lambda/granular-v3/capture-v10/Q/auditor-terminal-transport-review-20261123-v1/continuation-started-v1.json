@@ -1,0 +1,11 @@
+{
+  "build_manifest_sha256": "cb6ade53fe7c11670e1f3a71f4b6b36eb73940bce11d18bda309edc1bc3390b7",
+  "campaign_complete": false,
+  "cloud_robustness_proven": false,
+  "rebind_action_id": "0156ee0b06724609b16edf08ff2cee20",
+  "recorded_utc": "2026-11-23T12:21:16.060390+00:00",
+  "reserve_accessed": false,
+  "session_id": 1333,
+  "source_freeze_sha256": "08b465cc0b11cb68d341078ce83c80bad8f99c9da94dc0330ded90608ac77564",
+  "status": "NORMAL_OVERHEAD_CONTROLLER_STARTED_STARTUP_PENDING"
+}
