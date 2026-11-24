@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-24T15:12:53.252018+00:00",
+  "status": "AWS_IDENTITY_AND_QUALIFIED_SOURCE_REVERIFIED_PLATFORM_COLLECTION_RUNNING",
+  "account": "356764711652",
+  "principal_arn": "arn:aws:iam::356764711652:user/harsh",
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "qualified_sources_verified": true,
+  "overhead_gate_verified": true,
+  "overhead_gate_sha256": "a4c08640f1c86731222a6ab47fd332e880c13cea2dcb7ed1e7b49ad039c812d3",
+  "approved_plan_sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+  "platform_collection_exec_session": 56896,
+  "platform_log": "Q/fresh-budget-ledger-cache-performance-v1/platform-overhead-complete-v2.log",
+  "previous_partial_capture_preserved": true,
+  "query_invoked": false,
+  "platform_gate_written": false,
+  "qualification_gate_written": false,
+  "reserve_accessed": false
+}
