@@ -1,0 +1,27 @@
+{
+  "status": "FAILED_PLATFORM_CAPTURE_PRESERVED_NOT_ADMITTED",
+  "capture_id": "41c89d92a1314603a329039600dbc380",
+  "terminal_refs": [
+    {
+      "path": "evidence/actions/21ee53ec0d3348ba978208d28952f293/terminal.json",
+      "sha256": "b8aa683589813ab4330adb24086827be5edd9dd433a14fb9bc62cf50ca13ed56",
+      "bytes": 22609
+    },
+    {
+      "path": "Q/fresh-budget-ledger-cache-performance-v1/platform-overhead-complete-v2.log",
+      "sha256": "3229363f813d2ac0269e8fc4da94c01011d60f88d8c108a598fb708a91fb9a53",
+      "bytes": 2482
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/started.json",
+      "sha256": "a282a2d453ac57e44d99becd9fd2f1a5db2fdbe2e3591a246cc16d3b3afb8d9a",
+      "bytes": 3438
+    }
+  ],
+  "error": "PLATFORM_COHORT_ENVIRONMENT_ATTRIBUTION_MISSING_OR_CONFLICT",
+  "global_objects_listed_and_downloaded": 19777,
+  "grouped_telemetry_objects": 5128,
+  "gate_written": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}
