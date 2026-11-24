@@ -1,0 +1,6 @@
+{"state": "RUNNING", "operation": "operator-mapping"}
+{"state": "SUCCEEDED", "operation": "operator-mapping"}
+{"state": "RUNNING", "operation": "rebind-existing-reviews"}
+{"state": "SUCCEEDED", "operation": "rebind-existing-reviews"}
+{"state": "RUNNING", "operation": "renew-existing-activations"}
+{"state": "SUCCEEDED", "operation": "renew-existing-activations"}

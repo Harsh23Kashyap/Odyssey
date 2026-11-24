@@ -1,0 +1,36 @@
+{
+  "active_identities": {
+    "build": "1f913058e829dfe962b40f8746c69e3deaf094e32f2406594a038c0270a83077",
+    "deployment": "ea62a952fb482fb9840ec1171d16ba64ede7146cb3a2890c247f082207e69732",
+    "freeze": "864fc19e4a666607f949fe0ff45b51801eff016526f3e037e279068a22ecf9c1"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "evidence": {
+    "approval_sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17",
+    "attempt_ids": [
+      "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+      "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "e39203c5-7d05-4b77-94f1-0f22e2b35446"
+    ],
+    "cell_cap": 8,
+    "charged_attempts": 3,
+    "lambda_oom_inferred_from_pool_failure": false,
+    "missing_control_comparison": true,
+    "physical_infeasibility_claim": false,
+    "proposal_sha256": "2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c",
+    "status": "REVIEWED_CAPTURE_UNAVAILABLE"
+  },
+  "kind": "n1",
+  "owner_approval_sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17",
+  "query_invoked": false,
+  "status": "EXACT_OWNER_DECISION_ACTIVATED_NO_QUERY",
+  "stopped_ledger_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "successor_binding_evidence": {
+    "completed_overhead_ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+    "n1_unavailable_charges": 3,
+    "no_new_owner_permission": true,
+    "q6_cap": 16,
+    "q6_charges": 15,
+    "q6_retained": 3
+  }
+}
