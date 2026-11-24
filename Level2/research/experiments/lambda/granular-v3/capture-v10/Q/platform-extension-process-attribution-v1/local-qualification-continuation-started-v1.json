@@ -1,0 +1,20 @@
+{
+  "status": "LOCAL_CONTINUATION_WAITING_FOR_EXACT_COLLECTOR",
+  "updated_utc": "2026-11-24T19:49:12.715029+00:00",
+  "collector_action_id": "f3b8ab6902db4c1bb548292a12667eea",
+  "collector_exec_session": 31400,
+  "collector_pid": 49271,
+  "continuation_exec_session": 31032,
+  "script_ref": {
+    "path": "Q/platform-extension-process-attribution-v1/continue_after_platform.py",
+    "sha256": "6dbd0b611d8e5edea127818dac6c042338fe3c99526c01142bb4449d5b4dd9f7"
+  },
+  "required_first_gate": "platform-overhead from the exact collector action",
+  "subsequent_steps": [
+    "offline completed-overhead revalidation and gate refresh",
+    "normal qualification with the exact auxiliary T manifest"
+  ],
+  "new_measurements_authorized": false,
+  "automatic_retries": false,
+  "source_changes": false
+}
