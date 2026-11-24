@@ -1,0 +1,87 @@
+{
+  "status": "FULL_PLAN_REREAD_AND_ORIGINAL_CORRESPONDENCE_UI_REVIEW_SCOPE_REAFFIRMED",
+  "read_utc": "2026-11-24T22:48:40.963535+00:00",
+  "reading_coverage": [
+    {
+      "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+      "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7",
+      "lines": 1179,
+      "coverage": "ALL_LINES_TO_EOF",
+      "ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          420
+        ],
+        [
+          421,
+          670
+        ],
+        [
+          671,
+          920
+        ],
+        [
+          921,
+          1179
+        ]
+      ]
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/HANDOFF-REFERENCES/04-SHYAM-THREAD.md",
+      "sha256": "cd7a0f5bee07beccbdc0b58fb0deebf25cb6a42585adfca6451a5a1538b5833f",
+      "lines": 113,
+      "coverage": "ALL_LINES_TO_EOF",
+      "source_type": "DISTILLED_CORRESPONDENCE_REFERENCE_NOT_ORIGINAL_MAILBOX"
+    }
+  ],
+  "mentor_core": [
+    "DataFusion on AWS Lambda",
+    "Parquet inputs on S3",
+    "Scale factors at or below 10",
+    "Vary memory as resource proxy",
+    "Separate remote read and decompression"
+  ],
+  "approved_expansion": [
+    "Full declared event hooks on main attempts",
+    "124 auxiliary cells",
+    "160 configurations per main block with discovery, confirmation, unopened future reserve",
+    "Reproducible models and frozen predictions",
+    "Complete remote evidence closure, network-disabled model-analysis replay, canonical journal and scoped cleanup"
+  ],
+  "scope_decision": "Preserve full approved plan plus later exact owner amendments. Add no new experiments, model families, or stricter overhead rejection target. Continue normal capture and qualification, then auxiliary/discovery/fitting/confirmation/integrity-only reserve/archive/replay/report/cleanup.",
+  "verified_no_unapproved_overhead_rejection": "qualification.overhead_report returns overhead_is_a_rejection_gate false; exceeding preferred overhead targets remains a disclosed result.",
+  "current_delay_boundary": "Overhead platform evidence qualification and prior controller admission corrections; discovery/model fitting not yet executed. No claim that every historical delay has been audited.",
+  "missing_reading": [
+    "Raw MIME audit, attachments, calendar-only updates and credential-delivery body not part of this review",
+    "External reference URLs and transitive files not reread during plan-text pass"
+  ],
+  "completion_proven": false,
+  "reserve_accessed": false,
+  "query_invoked": false,
+  "original_mail_review": {
+    "read_utc": "2026-11-24T22:53:27.572765+00:00",
+    "surface": "Existing authenticated research Gmail session via Chrome extension; connector remains work account.",
+    "main_conversation_subject": "SWE at Apple | Inquiry regarding a Research Internship position under your guidance at University of Edinburgh",
+    "displayed_conversation_count": 74,
+    "coverage": "Expanded conversation and read all displayed original bodies, including two initially unloaded older entries. Opened latest View entire message and read unclipped page to EOF with quoted history. Separate Odyssey project and research experience message dated 22 August read.",
+    "mailbox_interval": "24 May through 20 October 2026 search results; substantive main conversation through 14 October",
+    "limitations": [
+      "Gmail clipping and collapsed quoted duplicates prevent claiming a raw MIME byte audit of every message.",
+      "Attachments were not reread during this body-text review.",
+      "Calendar-only invitations and credential-delivery message excluded.",
+      "No raw mailbox snapshots, credentials, meeting links, or personal recommendation content archived in this evidence file."
+    ],
+    "mentor_scope_confirmed": [
+      "3 August: separate remote read and decompression with S3",
+      "11 September: DataFusion on Lambda, SF at most 10, memory proxy",
+      "2 October and 13 October: clearer timeline, short updates, and conversation encouraged",
+      "13 October: current model received positive feedback; next steps requested for discussion, not a new larger experiment requirement"
+    ],
+    "implication": "Full granular scope remains an owner-approved extension. Continue it without additional experiments or report-generation detours; make final research explanation concise."
+  },
+  "prior_access_limitation_resolved_by": "Authenticated browser fallback; no new sign-in or permission grant required."
+}
