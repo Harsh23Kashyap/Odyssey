@@ -1,0 +1,70 @@
+{
+  "status": "NORMAL_PREREQUISITES_AND_EXISTING_BINDINGS_PASSED_PLATFORM_RUNNING",
+  "checks": [
+    {
+      "operation": "forecast",
+      "result": {
+        "action_id": "08d93f6b5f6f4436a1e7a53cd6be3c4d",
+        "status": "SUCCEEDED",
+        "result": {
+          "status": "FORECAST_ARCHIVED_NO_CLOUD_EXECUTION",
+          "maximum_attempts": 15584,
+          "planned_attempts_if_no_failure": 8292
+        }
+      }
+    },
+    {
+      "operation": "input-heads",
+      "result": {
+        "action_id": "1f193a9be24c421889399864658edf55",
+        "status": "SUCCEEDED",
+        "result": {
+          "status": "ARCHIVED_HEAD_LOCATORS_REVALIDATED_WITH_CURRENT_MANIFEST",
+          "files": 32,
+          "head_archive_sha256": "8e8f7fb7f5e64a814c5cbed706de54883d0d1f8cbccf21dd5b564a5a7d31b044",
+          "scope": "Offline validation of prior raw HEAD identities; no fresh remote observation is claimed. Every worker download still verifies actual SHA-256."
+        }
+      }
+    },
+    {
+      "operation": "inputs",
+      "result": {
+        "status": "ALREADY_COMPLETED_AND_VERIFIED",
+        "command": "inputs"
+      }
+    }
+  ],
+  "archived_platform_refresh": {
+    "status": "REFRESHED",
+    "blocks": [
+      "platform-readiness",
+      "platform-calibration",
+      "platform-faults",
+      "readiness",
+      "faults",
+      "stress",
+      "calibration"
+    ]
+  },
+  "source_freeze_sha256": "9aed699533bcebb03eddc23882dc15e2a907e762defdfdf9d748969437721d92",
+  "build_manifest_sha256": "91979cf73b70ca029e7904ab7d6f32235addd8d2a00d8d5600be2d3c5b17550d",
+  "runtime_verification": "SUCCEEDED",
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "runtime_verification_action": "4eef9d19b6534ae5838877bbce88a548",
+  "existing_functions_verified": 4,
+  "resources_created_or_updated": false,
+  "remaining_bindings": "SUCCEEDED",
+  "operator_mapping": "dd6bbda0d26248b8a87312d847b3e58e",
+  "existing_review_rebind_action": "aa4852260fb34612bc2b6e41704bcee6",
+  "existing_activation_rebind_action": "88b5a02487744abb85079d49aa075f65",
+  "collection_exec_session": 27918,
+  "collection_command": "python/campaign.py platform --block overhead",
+  "collection_completed": false,
+  "new_exceptions": false,
+  "charges_refunded": false,
+  "action_id": "32432a0c9f54439ca06f8418d12193d2",
+  "capture_id": "f178057305b841389bc2e2ee763c92f8",
+  "collector_pid": 79932,
+  "checkpoint_commit": "7b036d895"
+}
