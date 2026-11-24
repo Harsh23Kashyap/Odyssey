@@ -1,0 +1,19 @@
+{
+  "status": "FACTUAL_REVIEW_FINDING_ASSESSMENT_NOT_ADMISSION",
+  "export_error_processes": 22,
+  "all_export_error_processes_flushed_and_accepted_equals_exported": true,
+  "pending_processes": 5,
+  "all_shutdown_incomplete_processes_shutdown_not_requested": true,
+  "native_semantics": {
+    "export_errors": "Cumulative Shared.error counter; increments on interrupted export even if later export succeeds. Never reset.",
+    "shutdown_flush_complete": "Assigned at upload-loop termination, not per-invocation completion. False on a still-running process is not evidence of loss.",
+    "pending_files": "Process-wide spool queue. Five current latest statuses have one queued batch each. Exact archived raw OOM events and owner scope crosschecked separately; no claim that remote metadata proves unseen local spool identity."
+  },
+  "decision": "Do not require every cumulative export-error counter to be zero or a shutdown flag on active processes. Keep request-specific joins and immutable raw completeness flags. Further final-source review remains required before admission.",
+  "references": [
+    "exporter-status-details-v1.json",
+    "pending-export-owner-scope-crosscheck-v1.json"
+  ],
+  "gate_written": false,
+  "query_invoked": false
+}

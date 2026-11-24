@@ -328,9 +328,18 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
             'qualification_scope': 'FINAL_FULL_BLOCK' if platform_complete else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE',
             'artifact_paths': [path]}
     telemetry = []; telemetry_by_attempt = defaultdict(list); raw_batches = {}; environments = set()
-    def mirror_platform_object(key, destination, expected=None):
-        response = s3_client.get_object(Bucket=config['aws']['bucket'], Key=key)
-        data = response['Body'].read(); sha = hashlib.sha256(data).hexdigest()
+    from platform_downloads import download_page
+    def mirror_platform_object(key, destination, expected=None, downloaded=None):
+        if downloaded is None:
+            response = s3_client.get_object(Bucket=config['aws']['bucket'], Key=key)
+            body = response['Body']
+            try:
+                data = body.read()
+            finally:
+                body.close()
+        else:
+            response, data = downloaded
+        sha = hashlib.sha256(data).hexdigest()
         if response.get('Metadata', {}).get('sha256') != sha or expected and expected != sha:
             raise ValueError('TELEMETRY_OBJECT_SHA256_METADATA_MISMATCH')
         path = destination / (sha + '.json'); atomic_create(path, data)
@@ -355,9 +364,8 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
             # boto3 datetime values in S3 listings are preserved as their ISO representation.
             normalized = json.loads(json.dumps(listed, default=lambda value: value.isoformat()))
             atomic_create_json(listing, {'request': args, 'response': normalized})
-            for item in listed.get('Contents', []):
-                response = s3_client.get_object(Bucket=config['aws']['bucket'], Key=item['Key'])
-                data = response['Body'].read(); sha = hashlib.sha256(data).hexdigest()
+            for item, response, data in download_page(s3_client, config['aws']['bucket'], listed.get('Contents', [])):
+                sha = hashlib.sha256(data).hexdigest()
                 if response.get('Metadata', {}).get('sha256') != sha:
                     raise ValueError('TELEMETRY_OBJECT_SHA256_METADATA_MISMATCH')
                 path = directory / 'telemetry-objects' / (sha + '.json')
@@ -415,8 +423,9 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
             listed = s3_client.list_objects_v2(**args)
             atomic_create_json(raw_directory / 'global-listings' / f'{kind}-{page:04d}.json',
                                {'request': args, 'response': json.loads(json.dumps(listed, default=lambda v: v.isoformat()))})
-            for item in listed.get('Contents', []):
-                meta, parsed = mirror_platform_object(item['Key'], raw_directory / 'global-platform-objects')
+            for item, response, data in download_page(s3_client, config['aws']['bucket'], listed.get('Contents', [])):
+                meta, parsed = mirror_platform_object(item['Key'], raw_directory / 'global-platform-objects',
+                                                     downloaded=(response, data))
                 global_objects.append(meta)
                 if kind == 'platform-unjoined' and isinstance(parsed, dict):
                     # A terminal runtime failure can prevent the worker correlation file.

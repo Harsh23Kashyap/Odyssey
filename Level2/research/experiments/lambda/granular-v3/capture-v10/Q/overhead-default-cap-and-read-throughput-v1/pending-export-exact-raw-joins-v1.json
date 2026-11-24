@@ -1,0 +1,111 @@
+{
+  "diagnostic_only": true,
+  "gate_written": false,
+  "matches": [
+    {
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/fe659f66-d29d-42f2-8494-553847396559.json",
+      "listed_size": 233,
+      "sha256": "102b9982a5e2556343360e8b28636ac29c75d5e237f3856bd498e1c02728168d",
+      "events": [
+        {
+          "time": "2026-11-09T22:43:41.547Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 71785.647,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "environment_id": "7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc/2f0828c1-fb66-48e6-bd83-5b11d1291afc.json",
+      "listed_size": 232,
+      "sha256": "c2633fd42c66a48c2ae4866445a23bfe1703092148692296812e27826ba62333",
+      "events": [
+        {
+          "time": "2026-11-09T23:10:01.636Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "e41f5b10-bb53-4097-a327-d7f0f12d2bbb",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 96465.17,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "environment_id": "a31fe765-ccc3-4f4a-8652-2a711378a109",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a31fe765-ccc3-4f4a-8652-2a711378a109/06095a88-a77a-4967-97f5-0d13598ffd15.json",
+      "listed_size": 234,
+      "sha256": "5c350388af2b208730b7632855ba2846f9ed5c5383250831feaa790bbefe8263",
+      "events": [
+        {
+          "time": "2026-11-09T23:27:07.455Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "7184e0c7-05d9-4926-aad5-9b04f3fb5e9f",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 100714.938,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "environment_id": "ffcafdaa-6fda-4c45-8181-f0ab1b49f420",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/ffcafdaa-6fda-4c45-8181-f0ab1b49f420/1b4c76a6-e71c-404d-9ea9-7c9a6304c199.json",
+      "listed_size": 233,
+      "sha256": "29c825820c9973574033d3c6344c6624a0c914c993ab26622e4b8b2351dba4b4",
+      "events": [
+        {
+          "time": "2026-11-09T22:55:58.039Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "681a1d2d-54da-4f82-be44-4ef25042fd79",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 95590.338,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/cc277adc-b9d4-4b17-a180-df2914aced40.json",
+      "listed_size": 234,
+      "sha256": "1ef3eaf3e782da5753db692562fa954ae3e84a62f1d63b8f6078ebb5a986874d",
+      "events": [
+        {
+          "time": "2026-11-11T00:46:40.976Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 127585.222,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

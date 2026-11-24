@@ -1,0 +1,1760 @@
+{
+  "diagnostic_only": true,
+  "gate_written": false,
+  "statuses": [
+    {
+      "schema_version": 4,
+      "environment_id": "1169e4b7-0123-4585-80d0-3a2a7eb32f7a",
+      "updated_unix_ms": 1794647296407,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 341,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/1169e4b7-0123-4585-80d0-3a2a7eb32f7a/2409d330-2c1b-4a46-952b-cbd706d0a768.json",
+        "sha256": "fb2624680e881a8c77c12d2ea1045e9daf0676b771c5b9aaf4f60f128fd732ab",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "1384ac37-9656-4763-bb93-963caa8ef1c2",
+        "32fbc4c4-39e4-42d5-b261-2a212c6811cb",
+        "bdab846c-9a04-4687-87b2-943c0cc07d5f",
+        "401a159c-ac83-49a5-a4fa-94d1defcc0ff",
+        "30efe80d-1c0a-4b57-89ea-2f8f7cbb2f50",
+        "00ba691d-2b82-41e5-bf17-9f3a6668a6f0",
+        "46e06eeb-e5ff-497a-8117-6da89cf41ed4",
+        "e3fad17f-8fb7-436a-8db3-0d078fef01d4",
+        "183bc510-f577-4be5-9da7-9515863d16cf",
+        "0a6b75fe-9860-4887-b4c0-10ebcf61e61d"
+      ],
+      "helper_capture_archived_requests": [
+        "1384ac37-9656-4763-bb93-963caa8ef1c2",
+        "32fbc4c4-39e4-42d5-b261-2a212c6811cb",
+        "bdab846c-9a04-4687-87b2-943c0cc07d5f",
+        "401a159c-ac83-49a5-a4fa-94d1defcc0ff",
+        "30efe80d-1c0a-4b57-89ea-2f8f7cbb2f50",
+        "00ba691d-2b82-41e5-bf17-9f3a6668a6f0",
+        "46e06eeb-e5ff-497a-8117-6da89cf41ed4",
+        "e3fad17f-8fb7-436a-8db3-0d078fef01d4",
+        "183bc510-f577-4be5-9da7-9515863d16cf",
+        "0a6b75fe-9860-4887-b4c0-10ebcf61e61d"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "1384ac37-9656-4763-bb93-963caa8ef1c2",
+        "32fbc4c4-39e4-42d5-b261-2a212c6811cb",
+        "bdab846c-9a04-4687-87b2-943c0cc07d5f",
+        "401a159c-ac83-49a5-a4fa-94d1defcc0ff",
+        "30efe80d-1c0a-4b57-89ea-2f8f7cbb2f50",
+        "00ba691d-2b82-41e5-bf17-9f3a6668a6f0",
+        "46e06eeb-e5ff-497a-8117-6da89cf41ed4",
+        "e3fad17f-8fb7-436a-8db3-0d078fef01d4",
+        "183bc510-f577-4be5-9da7-9515863d16cf",
+        "0a6b75fe-9860-4887-b4c0-10ebcf61e61d"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1695799308,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "bfa19b56-6a8a-4401-b44b-0179e453ebc9",
+      "updated_unix_ms": 1794665514840,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 343,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/bfa19b56-6a8a-4401-b44b-0179e453ebc9/c8f548af-55d7-4ab9-82d6-466f8c27bf72.json",
+        "sha256": "b6b27d61e4a93b6f0a88c639675bf61dbd33b1af1c82cf2abee05e61c9b7d86e",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "0fb100ea-ea8a-4aa5-9e44-5f3188483790",
+        "9fb37ef9-ca67-493d-b330-13ef2e7a6c0c",
+        "8c619ed7-7827-45c9-a39c-83b2f6c3690a",
+        "92f4e6cc-0934-4e78-8f73-c43fe488aa5c",
+        "1ccf0ff6-e6c0-43bc-9fa1-282b7f7423b3"
+      ],
+      "helper_capture_archived_requests": [
+        "0fb100ea-ea8a-4aa5-9e44-5f3188483790",
+        "9fb37ef9-ca67-493d-b330-13ef2e7a6c0c",
+        "8c619ed7-7827-45c9-a39c-83b2f6c3690a",
+        "92f4e6cc-0934-4e78-8f73-c43fe488aa5c",
+        "1ccf0ff6-e6c0-43bc-9fa1-282b7f7423b3"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "0fb100ea-ea8a-4aa5-9e44-5f3188483790",
+        "9fb37ef9-ca67-493d-b330-13ef2e7a6c0c",
+        "8c619ed7-7827-45c9-a39c-83b2f6c3690a",
+        "92f4e6cc-0934-4e78-8f73-c43fe488aa5c",
+        "1ccf0ff6-e6c0-43bc-9fa1-282b7f7423b3"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1384,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 846389331,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "539e1674-0927-45ad-9402-9cd9ddfd7595",
+      "updated_unix_ms": 1794651691171,
+      "revision": 109,
+      "status_write_errors": 0,
+      "accepted_batches": 45,
+      "exported_batches": 45,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 343,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/539e1674-0927-45ad-9402-9cd9ddfd7595/b02a3411-558c-4e76-9cf1-b644e4b34898.json",
+        "sha256": "4f0b5d69e75ed1403e33dfb7019b23ea6a172802fcace791b19f8c54746dcf69",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "7f5b4314-3727-4b9f-8928-013b61e3a19c",
+        "b87b0aed-e4e2-476a-8918-c385d9f440b0",
+        "b29dc474-9e68-420d-9133-8c946a8ce224",
+        "df4cae80-8304-4794-80cf-eb59e8db84b1",
+        "8863d13e-0ed5-476a-8899-a97c003be0c8",
+        "8319c18b-cb23-4bee-917f-b31c28702225",
+        "bdb53858-ac97-455c-830f-0f2320707ba3",
+        "4b1c81e5-d317-4989-980d-454eefded87a",
+        "441923cb-af92-4793-a8eb-e6fc003fff97",
+        "7a079b06-7448-4cdb-9dcc-174b4e840b18",
+        "5632a7bf-9977-411a-ba11-403dd619bd9d",
+        "5a845115-17cd-46c8-bd2e-fdbd2f277b56",
+        "462c5f4f-040f-4591-981a-574bd2fd0be3",
+        "eba0bd79-5681-44c8-b95f-5c97417a5b1b",
+        "e98e25e6-a2f6-4ac1-8d93-cc95c95412c0"
+      ],
+      "helper_capture_archived_requests": [
+        "7f5b4314-3727-4b9f-8928-013b61e3a19c",
+        "b87b0aed-e4e2-476a-8918-c385d9f440b0",
+        "b29dc474-9e68-420d-9133-8c946a8ce224",
+        "df4cae80-8304-4794-80cf-eb59e8db84b1",
+        "8863d13e-0ed5-476a-8899-a97c003be0c8",
+        "8319c18b-cb23-4bee-917f-b31c28702225",
+        "bdb53858-ac97-455c-830f-0f2320707ba3",
+        "4b1c81e5-d317-4989-980d-454eefded87a",
+        "441923cb-af92-4793-a8eb-e6fc003fff97",
+        "7a079b06-7448-4cdb-9dcc-174b4e840b18",
+        "5632a7bf-9977-411a-ba11-403dd619bd9d",
+        "5a845115-17cd-46c8-bd2e-fdbd2f277b56",
+        "462c5f4f-040f-4591-981a-574bd2fd0be3",
+        "eba0bd79-5681-44c8-b95f-5c97417a5b1b",
+        "e98e25e6-a2f6-4ac1-8d93-cc95c95412c0"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "7f5b4314-3727-4b9f-8928-013b61e3a19c",
+        "b87b0aed-e4e2-476a-8918-c385d9f440b0",
+        "b29dc474-9e68-420d-9133-8c946a8ce224",
+        "df4cae80-8304-4794-80cf-eb59e8db84b1",
+        "8863d13e-0ed5-476a-8899-a97c003be0c8",
+        "8319c18b-cb23-4bee-917f-b31c28702225",
+        "bdb53858-ac97-455c-830f-0f2320707ba3",
+        "4b1c81e5-d317-4989-980d-454eefded87a",
+        "441923cb-af92-4793-a8eb-e6fc003fff97",
+        "7a079b06-7448-4cdb-9dcc-174b4e840b18",
+        "5632a7bf-9977-411a-ba11-403dd619bd9d",
+        "5a845115-17cd-46c8-bd2e-fdbd2f277b56",
+        "462c5f4f-040f-4591-981a-574bd2fd0be3",
+        "eba0bd79-5681-44c8-b95f-5c97417a5b1b",
+        "e98e25e6-a2f6-4ac1-8d93-cc95c95412c0"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1384,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 2757597984,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "44910990-29f1-4623-a4c1-57cf62d74a6c",
+      "updated_unix_ms": 1794580399999,
+      "revision": 38,
+      "status_write_errors": 0,
+      "accepted_batches": 16,
+      "exported_batches": 16,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/44910990-29f1-4623-a4c1-57cf62d74a6c/a4102610-9684-4a7f-a65b-070e6adf5c77.json",
+        "sha256": "45ebbfd6645efd918a5cdd384e6ab0c032314d73c73ef0af4b5eec024e45c7dd",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "5c5ae995-f537-409b-b81b-7626a242450b",
+        "c6643ec6-6701-4b8a-9f45-710b37d68950",
+        "c608efb4-5b7b-438b-8ae4-f7f0ef15a04a",
+        "a176702a-782c-4b8c-87f8-3bae2e1d4eba",
+        "e568cfcc-b989-4355-a5b3-602a0822a5ea"
+      ],
+      "helper_capture_archived_requests": [
+        "5c5ae995-f537-409b-b81b-7626a242450b",
+        "c6643ec6-6701-4b8a-9f45-710b37d68950",
+        "c608efb4-5b7b-438b-8ae4-f7f0ef15a04a",
+        "a176702a-782c-4b8c-87f8-3bae2e1d4eba",
+        "e568cfcc-b989-4355-a5b3-602a0822a5ea"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "5c5ae995-f537-409b-b81b-7626a242450b",
+        "c6643ec6-6701-4b8a-9f45-710b37d68950",
+        "c608efb4-5b7b-438b-8ae4-f7f0ef15a04a",
+        "a176702a-782c-4b8c-87f8-3bae2e1d4eba",
+        "e568cfcc-b989-4355-a5b3-602a0822a5ea"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 983788298,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "a3d926c9-f2fe-4b34-911e-a2546a1302ae",
+      "updated_unix_ms": 1794311508580,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a3d926c9-f2fe-4b34-911e-a2546a1302ae/bf468241-9747-4d79-82e4-d76c326249fa.json",
+        "sha256": "86a3de923e0352d5788f3952f697d2492071fb9a092d36753ac98d085b435a81",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "89b8004f-46f2-4e61-896d-572605e19578",
+        "c973bca7-34a3-41a6-835f-48ebed80ff6a",
+        "3e22c042-2178-4679-8751-d61535e99195",
+        "dffdbf77-75f4-44d8-91bb-15265cba8756",
+        "5b8c67c3-9272-4d6a-932e-51f7e8a08c57",
+        "de2065e5-e898-473c-9451-fa20a9774cff",
+        "b56e2c7a-f21c-450e-be91-6afa0124f8b4",
+        "d9e49033-e4fa-498d-bfa8-ea0f1ee764b8",
+        "a9c75ca3-8257-45bb-a09d-15632b810f64",
+        "26f84717-3fd3-49f8-b3e3-4984dae882e9"
+      ],
+      "helper_capture_archived_requests": [
+        "89b8004f-46f2-4e61-896d-572605e19578",
+        "c973bca7-34a3-41a6-835f-48ebed80ff6a",
+        "3e22c042-2178-4679-8751-d61535e99195",
+        "dffdbf77-75f4-44d8-91bb-15265cba8756",
+        "5b8c67c3-9272-4d6a-932e-51f7e8a08c57",
+        "de2065e5-e898-473c-9451-fa20a9774cff",
+        "b56e2c7a-f21c-450e-be91-6afa0124f8b4",
+        "d9e49033-e4fa-498d-bfa8-ea0f1ee764b8",
+        "a9c75ca3-8257-45bb-a09d-15632b810f64",
+        "26f84717-3fd3-49f8-b3e3-4984dae882e9"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "89b8004f-46f2-4e61-896d-572605e19578",
+        "c973bca7-34a3-41a6-835f-48ebed80ff6a",
+        "3e22c042-2178-4679-8751-d61535e99195",
+        "dffdbf77-75f4-44d8-91bb-15265cba8756",
+        "5b8c67c3-9272-4d6a-932e-51f7e8a08c57",
+        "de2065e5-e898-473c-9451-fa20a9774cff",
+        "b56e2c7a-f21c-450e-be91-6afa0124f8b4",
+        "d9e49033-e4fa-498d-bfa8-ea0f1ee764b8",
+        "a9c75ca3-8257-45bb-a09d-15632b810f64",
+        "26f84717-3fd3-49f8-b3e3-4984dae882e9"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1767692305,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "a31fe765-ccc3-4f4a-8652-2a711378a109",
+      "updated_unix_ms": 1794266828458,
+      "revision": 18,
+      "status_write_errors": 0,
+      "accepted_batches": 8,
+      "exported_batches": 7,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a31fe765-ccc3-4f4a-8652-2a711378a109/609f8313-3437-4c3e-940d-f0860c77e933.json",
+        "sha256": "c9809d58ea3b9add19d21e8905f5be4837de15b31fc73fe4559ff84985a58f3b",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "helper_capture_archived_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 234,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 419017122,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "c970bbf7-9843-40dc-9224-e8c96529f80f",
+      "updated_unix_ms": 1794315196935,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/c970bbf7-9843-40dc-9224-e8c96529f80f/d8894015-8490-410b-a7c3-e487469d58fc.json",
+        "sha256": "bced3d11399dc3f530eb5e4a64a954145a324767906c55a0d644ae1c69eb6ca8",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "e078620f-d7be-4f47-a1be-ab823faa3706",
+        "b89c2002-b94a-490b-8c63-17298ec85ad9",
+        "541e0303-21e3-4786-8de3-2f60477dbcef",
+        "5f46558c-4450-489e-b087-5ffe59ac74da",
+        "85a88dc1-9a73-4abc-af8d-3ca0380c096d"
+      ],
+      "helper_capture_archived_requests": [
+        "e078620f-d7be-4f47-a1be-ab823faa3706",
+        "b89c2002-b94a-490b-8c63-17298ec85ad9",
+        "541e0303-21e3-4786-8de3-2f60477dbcef",
+        "5f46558c-4450-489e-b087-5ffe59ac74da",
+        "85a88dc1-9a73-4abc-af8d-3ca0380c096d"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "e078620f-d7be-4f47-a1be-ab823faa3706",
+        "b89c2002-b94a-490b-8c63-17298ec85ad9",
+        "541e0303-21e3-4786-8de3-2f60477dbcef",
+        "5f46558c-4450-489e-b087-5ffe59ac74da",
+        "85a88dc1-9a73-4abc-af8d-3ca0380c096d"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 892325729,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "4c3c8386-847c-4991-a1d4-4af6e645b442",
+      "updated_unix_ms": 1795440186890,
+      "revision": 10,
+      "status_write_errors": 0,
+      "accepted_batches": 4,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/4c3c8386-847c-4991-a1d4-4af6e645b442/7b1e257c-0923-4174-84d6-42b9e17fdacf.json",
+        "sha256": "1c295bf38650813ba18354ea8418667431a881b9261897906f81872f70e310ba",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "ddf9a11c-e8dc-4b3b-8320-23600ffc57ca"
+      ],
+      "helper_capture_archived_requests": [
+        "ddf9a11c-e8dc-4b3b-8320-23600ffc57ca"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "ddf9a11c-e8dc-4b3b-8320-23600ffc57ca"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 349360339,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "a8bc6aab-1dac-464d-ba57-b240e8f30559",
+      "updated_unix_ms": 1794313580145,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 343,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a8bc6aab-1dac-464d-ba57-b240e8f30559/e6d33521-8e7f-4dc1-b111-5c6c45f4f8c8.json",
+        "sha256": "b6ee1378c4e104016330c74e37f9785dc14a3940755d5e5e24cc27668ee3f8ee",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "0ab99658-1d6e-4583-99fd-62bbd499d279",
+        "976bb816-0ff1-4c92-9365-534603f6bb36",
+        "91842d03-21d4-4f6f-86b8-c636dd9a47b4",
+        "99219530-09ef-4de2-a3e8-7bb8da78705e",
+        "182231f3-5dd8-44a8-824d-aba18611ca33"
+      ],
+      "helper_capture_archived_requests": [
+        "0ab99658-1d6e-4583-99fd-62bbd499d279",
+        "976bb816-0ff1-4c92-9365-534603f6bb36",
+        "91842d03-21d4-4f6f-86b8-c636dd9a47b4",
+        "99219530-09ef-4de2-a3e8-7bb8da78705e",
+        "182231f3-5dd8-44a8-824d-aba18611ca33"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "0ab99658-1d6e-4583-99fd-62bbd499d279",
+        "976bb816-0ff1-4c92-9365-534603f6bb36",
+        "91842d03-21d4-4f6f-86b8-c636dd9a47b4",
+        "99219530-09ef-4de2-a3e8-7bb8da78705e",
+        "182231f3-5dd8-44a8-824d-aba18611ca33"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1384,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 854920003,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "8855316e-d5ab-409c-ba72-93d0d48482ba",
+      "updated_unix_ms": 1794286020477,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/8855316e-d5ab-409c-ba72-93d0d48482ba/74e5fec6-91e9-4f5f-bc05-9ce1975ae815.json",
+        "sha256": "c56ff4513ad60ba11efc71ee8bcbf4d6847ee680dafa790e25dafe2b31d599f1",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "b40a6840-0013-49b9-96ea-acb2ce145bf2",
+        "1e497c46-4bf7-40d8-9d38-086819ad4031",
+        "5d6a51fb-2def-4e2a-b580-9bfd6bd6d4d0",
+        "9ebee29f-8ef8-46c8-aa89-bc7745347b31",
+        "1d3588ec-c942-43a6-81d4-0597056f35c5"
+      ],
+      "helper_capture_archived_requests": [
+        "b40a6840-0013-49b9-96ea-acb2ce145bf2",
+        "1e497c46-4bf7-40d8-9d38-086819ad4031",
+        "5d6a51fb-2def-4e2a-b580-9bfd6bd6d4d0",
+        "9ebee29f-8ef8-46c8-aa89-bc7745347b31",
+        "1d3588ec-c942-43a6-81d4-0597056f35c5"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "b40a6840-0013-49b9-96ea-acb2ce145bf2",
+        "1e497c46-4bf7-40d8-9d38-086819ad4031",
+        "5d6a51fb-2def-4e2a-b580-9bfd6bd6d4d0",
+        "9ebee29f-8ef8-46c8-aa89-bc7745347b31",
+        "1d3588ec-c942-43a6-81d4-0597056f35c5"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 867094994,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "eb0cc4cd-8c2c-41e7-9e91-b477ef32c312",
+      "updated_unix_ms": 1794318072082,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/eb0cc4cd-8c2c-41e7-9e91-b477ef32c312/1134a0bb-0524-43de-8731-a23f506b3f7a.json",
+        "sha256": "f2f392337927dafbba9be887573911c2886b8f743e539b3d60cd65869ba4dfe3",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "ce881c31-acfa-40b8-aff2-15fc0c94c340",
+        "675659f4-5cec-46ee-a8cc-8933bc5c512d",
+        "7f24984c-e85a-41de-99b3-0e4315dbf551",
+        "8e7d5792-bf3e-416a-ac78-a20213f90ae6",
+        "481da1c8-ec94-487d-bce0-ec44c3932745",
+        "07356351-9902-42a9-9af5-39265e3c8e3b",
+        "886efa1f-a819-499d-ab7a-7e195cd98bbb",
+        "a9a85d36-7a0c-45ac-a619-a39487946f19",
+        "6baff9ed-fdae-486e-bda0-27bda59a4c95",
+        "0a98a0e9-b40d-4ada-a5bb-3154b462486a"
+      ],
+      "helper_capture_archived_requests": [
+        "ce881c31-acfa-40b8-aff2-15fc0c94c340",
+        "675659f4-5cec-46ee-a8cc-8933bc5c512d",
+        "7f24984c-e85a-41de-99b3-0e4315dbf551",
+        "8e7d5792-bf3e-416a-ac78-a20213f90ae6",
+        "481da1c8-ec94-487d-bce0-ec44c3932745",
+        "07356351-9902-42a9-9af5-39265e3c8e3b",
+        "886efa1f-a819-499d-ab7a-7e195cd98bbb",
+        "a9a85d36-7a0c-45ac-a619-a39487946f19",
+        "6baff9ed-fdae-486e-bda0-27bda59a4c95",
+        "0a98a0e9-b40d-4ada-a5bb-3154b462486a"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "ce881c31-acfa-40b8-aff2-15fc0c94c340",
+        "675659f4-5cec-46ee-a8cc-8933bc5c512d",
+        "7f24984c-e85a-41de-99b3-0e4315dbf551",
+        "8e7d5792-bf3e-416a-ac78-a20213f90ae6",
+        "481da1c8-ec94-487d-bce0-ec44c3932745",
+        "07356351-9902-42a9-9af5-39265e3c8e3b",
+        "886efa1f-a819-499d-ab7a-7e195cd98bbb",
+        "a9a85d36-7a0c-45ac-a619-a39487946f19",
+        "6baff9ed-fdae-486e-bda0-27bda59a4c95",
+        "0a98a0e9-b40d-4ada-a5bb-3154b462486a"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1384,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1987470504,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "3fe0b252-6720-43bb-b0e5-8a3471790003",
+      "updated_unix_ms": 1794284762969,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 344,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/3fe0b252-6720-43bb-b0e5-8a3471790003/4299fb68-8343-4c8a-bd92-3ad9f28ec636.json",
+        "sha256": "ce60e9a297e6a4a1ea590b3283633ed814aecbd0c981fab478de708584ba16e8",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "f431662d-99e7-4463-a2a0-d01807316310",
+        "74dff760-52e0-4a43-97e4-afbad5ac25b3",
+        "e2c8a1d5-7d03-4267-974a-635dc0e5a7c4",
+        "9e9a8df5-3c2e-4070-9b1c-6c47eb3fe071",
+        "92e6df76-f6bb-4ea5-a31f-9a5085504f32"
+      ],
+      "helper_capture_archived_requests": [
+        "f431662d-99e7-4463-a2a0-d01807316310",
+        "74dff760-52e0-4a43-97e4-afbad5ac25b3",
+        "e2c8a1d5-7d03-4267-974a-635dc0e5a7c4",
+        "9e9a8df5-3c2e-4070-9b1c-6c47eb3fe071",
+        "92e6df76-f6bb-4ea5-a31f-9a5085504f32"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "f431662d-99e7-4463-a2a0-d01807316310",
+        "74dff760-52e0-4a43-97e4-afbad5ac25b3",
+        "e2c8a1d5-7d03-4267-974a-635dc0e5a7c4",
+        "9e9a8df5-3c2e-4070-9b1c-6c47eb3fe071",
+        "92e6df76-f6bb-4ea5-a31f-9a5085504f32"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 879054991,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "79be26d2-a15d-4d5d-86a3-0f0f0cf9bcb0",
+      "updated_unix_ms": 1794618613575,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/79be26d2-a15d-4d5d-86a3-0f0f0cf9bcb0/2735d588-810d-4878-a293-9d24bcba837c.json",
+        "sha256": "8a581fe8c3b6b420555ad0c48b57b606f1d298c378ee6315a5c605d42b8415ab",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "ed965b0f-2ea0-4397-95c0-c6dba9cc8882",
+        "f9959b99-e278-4a3d-942d-87da35b3522d",
+        "b4c50722-121d-4b7a-8be5-c30b637b7725",
+        "de3f022a-f919-4e19-ad8f-b8693caeda59",
+        "937cecf9-740b-4384-a5a2-3aa260db16a7",
+        "da74d673-6697-427b-aa67-7cbaf86fe626",
+        "5ef4094b-2186-4055-a247-ea2a63237103",
+        "62b0565f-7388-4ec9-b354-01e754b9c197",
+        "d70d1d35-628d-4312-8df2-793d6b48122b",
+        "3376b6b9-a0d5-4639-bb3e-bfbe6fcbbd7e"
+      ],
+      "helper_capture_archived_requests": [
+        "ed965b0f-2ea0-4397-95c0-c6dba9cc8882",
+        "f9959b99-e278-4a3d-942d-87da35b3522d",
+        "b4c50722-121d-4b7a-8be5-c30b637b7725",
+        "de3f022a-f919-4e19-ad8f-b8693caeda59",
+        "937cecf9-740b-4384-a5a2-3aa260db16a7",
+        "da74d673-6697-427b-aa67-7cbaf86fe626",
+        "5ef4094b-2186-4055-a247-ea2a63237103",
+        "62b0565f-7388-4ec9-b354-01e754b9c197",
+        "d70d1d35-628d-4312-8df2-793d6b48122b",
+        "3376b6b9-a0d5-4639-bb3e-bfbe6fcbbd7e"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "ed965b0f-2ea0-4397-95c0-c6dba9cc8882",
+        "f9959b99-e278-4a3d-942d-87da35b3522d",
+        "b4c50722-121d-4b7a-8be5-c30b637b7725",
+        "de3f022a-f919-4e19-ad8f-b8693caeda59",
+        "937cecf9-740b-4384-a5a2-3aa260db16a7",
+        "da74d673-6697-427b-aa67-7cbaf86fe626",
+        "5ef4094b-2186-4055-a247-ea2a63237103",
+        "62b0565f-7388-4ec9-b354-01e754b9c197",
+        "d70d1d35-628d-4312-8df2-793d6b48122b",
+        "3376b6b9-a0d5-4639-bb3e-bfbe6fcbbd7e"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1708331504,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "cc6e5976-911c-4beb-b746-aedfef50af48",
+      "updated_unix_ms": 1794273588616,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 344,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/cc6e5976-911c-4beb-b746-aedfef50af48/45f559b1-c2cf-4474-9342-22b8ce0f0b70.json",
+        "sha256": "92890a87aefc313c6444c1237914aef7ff2a4eec2f70f98ee95421fde8e10eda",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "aae21906-44fa-47f4-b83c-ea9063bcf79a",
+        "a00333b7-87c2-4315-b697-485b7ad39029",
+        "11cfa65c-75f3-412b-ba0f-202a99c333a1",
+        "1e01019b-b92e-4237-92c4-cc26ae9892e9",
+        "773f4645-7341-4126-b754-7db2211e2ee3",
+        "60adbb2d-b92a-47d5-aa45-9229913e16a0",
+        "775dfca4-a951-4402-9c86-f8cd90ab5c93",
+        "d48c94ee-6405-48e8-a809-d3ee785dc5bd",
+        "e1c3a7a7-8faa-4731-8861-db087d93c234",
+        "ed8c9652-8e8a-4194-945f-d1de109f4773"
+      ],
+      "helper_capture_archived_requests": [
+        "aae21906-44fa-47f4-b83c-ea9063bcf79a",
+        "a00333b7-87c2-4315-b697-485b7ad39029",
+        "11cfa65c-75f3-412b-ba0f-202a99c333a1",
+        "1e01019b-b92e-4237-92c4-cc26ae9892e9",
+        "773f4645-7341-4126-b754-7db2211e2ee3",
+        "60adbb2d-b92a-47d5-aa45-9229913e16a0",
+        "775dfca4-a951-4402-9c86-f8cd90ab5c93",
+        "d48c94ee-6405-48e8-a809-d3ee785dc5bd",
+        "e1c3a7a7-8faa-4731-8861-db087d93c234",
+        "ed8c9652-8e8a-4194-945f-d1de109f4773"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "aae21906-44fa-47f4-b83c-ea9063bcf79a",
+        "a00333b7-87c2-4315-b697-485b7ad39029",
+        "11cfa65c-75f3-412b-ba0f-202a99c333a1",
+        "1e01019b-b92e-4237-92c4-cc26ae9892e9",
+        "773f4645-7341-4126-b754-7db2211e2ee3",
+        "60adbb2d-b92a-47d5-aa45-9229913e16a0",
+        "775dfca4-a951-4402-9c86-f8cd90ab5c93",
+        "d48c94ee-6405-48e8-a809-d3ee785dc5bd",
+        "e1c3a7a7-8faa-4731-8861-db087d93c234",
+        "ed8c9652-8e8a-4194-945f-d1de109f4773"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1664287482,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "7986d662-5b54-4403-9852-80c81588507d",
+      "updated_unix_ms": 1794621592354,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/7986d662-5b54-4403-9852-80c81588507d/c80e4f15-ec3d-491a-81b6-01fa551259b5.json",
+        "sha256": "e9a608e632cc222d4acf0ce88b0face626d803c67fc32c31c662e6c95b46ea38",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "a0baa014-9d5d-4dd6-9964-b63ec9ee51cb",
+        "0f5858e4-7eee-4fb0-8a82-169bda8229fe",
+        "2caa0146-3eb6-4ac9-955b-21c16c4cde26",
+        "67a08262-14eb-407e-be11-f75492ebd077",
+        "16f3610a-d8e9-4974-a4db-69a51672987c",
+        "e1770228-5507-4923-bcd7-c7971d7c2458",
+        "5dfefc2c-91a4-4536-a3a7-49dd04de865b",
+        "b3b09178-a263-450c-9899-0b2c602e2c29",
+        "8ef9cf25-e9f9-4950-87ad-7c24a6a4bad3",
+        "e8527dc5-93d6-44d5-a11e-62dc0877792a"
+      ],
+      "helper_capture_archived_requests": [
+        "a0baa014-9d5d-4dd6-9964-b63ec9ee51cb",
+        "0f5858e4-7eee-4fb0-8a82-169bda8229fe",
+        "2caa0146-3eb6-4ac9-955b-21c16c4cde26",
+        "67a08262-14eb-407e-be11-f75492ebd077",
+        "16f3610a-d8e9-4974-a4db-69a51672987c",
+        "e1770228-5507-4923-bcd7-c7971d7c2458",
+        "5dfefc2c-91a4-4536-a3a7-49dd04de865b",
+        "b3b09178-a263-450c-9899-0b2c602e2c29",
+        "8ef9cf25-e9f9-4950-87ad-7c24a6a4bad3",
+        "e8527dc5-93d6-44d5-a11e-62dc0877792a"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "a0baa014-9d5d-4dd6-9964-b63ec9ee51cb",
+        "0f5858e4-7eee-4fb0-8a82-169bda8229fe",
+        "2caa0146-3eb6-4ac9-955b-21c16c4cde26",
+        "67a08262-14eb-407e-be11-f75492ebd077",
+        "16f3610a-d8e9-4974-a4db-69a51672987c",
+        "e1770228-5507-4923-bcd7-c7971d7c2458",
+        "5dfefc2c-91a4-4536-a3a7-49dd04de865b",
+        "b3b09178-a263-450c-9899-0b2c602e2c29",
+        "8ef9cf25-e9f9-4950-87ad-7c24a6a4bad3",
+        "e8527dc5-93d6-44d5-a11e-62dc0877792a"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 2160214596,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "567e1682-f33c-4d98-b86c-93e4bba4ed4e",
+      "updated_unix_ms": 1794303612844,
+      "revision": 27,
+      "status_write_errors": 0,
+      "accepted_batches": 10,
+      "exported_batches": 10,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/567e1682-f33c-4d98-b86c-93e4bba4ed4e/20d72db5-d4b6-4053-b854-0b55631f298f.json",
+        "sha256": "33887a049a83b9d08d584ae6bf4123f21160faf14f86a0ffddd4be8edd4998a4",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "62ccdbba-9bf5-475f-9b81-357ef058919d",
+        "49adbcb5-6869-475e-b70e-4f6464c78b51",
+        "3148c120-9620-49eb-8672-c24d79c8cec2"
+      ],
+      "helper_capture_archived_requests": [
+        "62ccdbba-9bf5-475f-9b81-357ef058919d",
+        "49adbcb5-6869-475e-b70e-4f6464c78b51",
+        "3148c120-9620-49eb-8672-c24d79c8cec2"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "62ccdbba-9bf5-475f-9b81-357ef058919d",
+        "49adbcb5-6869-475e-b70e-4f6464c78b51",
+        "3148c120-9620-49eb-8672-c24d79c8cec2"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1122,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 636707750,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "6b48235d-fdf4-4cad-8259-2b8fb4f4a8d5",
+      "updated_unix_ms": 1794264116105,
+      "revision": 25,
+      "status_write_errors": 0,
+      "accepted_batches": 9,
+      "exported_batches": 9,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/6b48235d-fdf4-4cad-8259-2b8fb4f4a8d5/205abe8c-d18b-47a0-ab0a-97f266ff709d.json",
+        "sha256": "cb6255429eef15f26063234ae7ac13b9719f931ebffcf5a363a86414f050f080",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "7f1bdb8e-320b-4354-a00f-d529facc3ec7",
+        "28d52414-728b-4a87-8e4b-d8d667bdc125",
+        "d7e83b24-325d-4498-afac-90a3f2f9d428"
+      ],
+      "helper_capture_archived_requests": [
+        "7f1bdb8e-320b-4354-a00f-d529facc3ec7",
+        "28d52414-728b-4a87-8e4b-d8d667bdc125",
+        "d7e83b24-325d-4498-afac-90a3f2f9d428"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "7f1bdb8e-320b-4354-a00f-d529facc3ec7",
+        "28d52414-728b-4a87-8e4b-d8d667bdc125",
+        "d7e83b24-325d-4498-afac-90a3f2f9d428"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 518301947,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "83544ecb-17ce-4596-9e89-dd8c82a85e14",
+      "updated_unix_ms": 1794577996525,
+      "revision": 74,
+      "status_write_errors": 0,
+      "accepted_batches": 30,
+      "exported_batches": 30,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 343,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/83544ecb-17ce-4596-9e89-dd8c82a85e14/1a0a45ab-e9d4-4aad-a2d8-f2e9d3dbf073.json",
+        "sha256": "ec61b7d6e7a423117d3e5f7a1f6e2d83f2eef6f8d29a6d3d973ef1c38d88a68f",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "d69b430e-617f-4a43-9627-dcfe9025f8da",
+        "0d01acf6-ee3a-4a81-a373-420f7c2565f8",
+        "8fec8d5a-e397-4c4c-84c9-e8922363e018",
+        "ae91a400-e989-40c7-b893-8266575e115e",
+        "67b69339-d8c5-4963-bc63-0c47d726739f",
+        "4630300a-8af9-4c09-baec-de537e9beb3e",
+        "052ae51d-d583-4182-9fce-03650cff71eb",
+        "c8a70b79-5e98-48fd-8224-756c59fe79e2",
+        "f81438ac-9ed5-44f1-ab4f-c2ce0f25d902",
+        "b2b0fd91-3296-426a-a74a-d95a456eaf48"
+      ],
+      "helper_capture_archived_requests": [
+        "d69b430e-617f-4a43-9627-dcfe9025f8da",
+        "0d01acf6-ee3a-4a81-a373-420f7c2565f8",
+        "8fec8d5a-e397-4c4c-84c9-e8922363e018",
+        "ae91a400-e989-40c7-b893-8266575e115e",
+        "67b69339-d8c5-4963-bc63-0c47d726739f",
+        "4630300a-8af9-4c09-baec-de537e9beb3e",
+        "052ae51d-d583-4182-9fce-03650cff71eb",
+        "c8a70b79-5e98-48fd-8224-756c59fe79e2",
+        "f81438ac-9ed5-44f1-ab4f-c2ce0f25d902",
+        "b2b0fd91-3296-426a-a74a-d95a456eaf48"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "d69b430e-617f-4a43-9627-dcfe9025f8da",
+        "0d01acf6-ee3a-4a81-a373-420f7c2565f8",
+        "8fec8d5a-e397-4c4c-84c9-e8922363e018",
+        "ae91a400-e989-40c7-b893-8266575e115e",
+        "67b69339-d8c5-4963-bc63-0c47d726739f",
+        "4630300a-8af9-4c09-baec-de537e9beb3e",
+        "052ae51d-d583-4182-9fce-03650cff71eb",
+        "c8a70b79-5e98-48fd-8224-756c59fe79e2",
+        "f81438ac-9ed5-44f1-ab4f-c2ce0f25d902",
+        "b2b0fd91-3296-426a-a74a-d95a456eaf48"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1384,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1878269681,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "updated_unix_ms": 1794264222554,
+      "revision": 25,
+      "status_write_errors": 0,
+      "accepted_batches": 11,
+      "exported_batches": 10,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/e564549e-f663-4730-8f15-2e697711b62e.json",
+        "sha256": "e2c50ecde57c05def35b557e0d9e1e42a04091381dd81a618988740238a1886e",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "helper_capture_archived_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 233,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 592032382,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "d932b956-079d-4d1f-a1b7-b3080d2af1c9",
+      "updated_unix_ms": 1794591918251,
+      "revision": 10,
+      "status_write_errors": 0,
+      "accepted_batches": 4,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/d932b956-079d-4d1f-a1b7-b3080d2af1c9/5fee71a7-7b48-437d-8ff5-4e04829055f6.json",
+        "sha256": "ca851b8858da3ccd66a14e83e4d24dfced00fb4e586184173aa3a53ab4bba8c2",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "27fbc8b2-e85e-4ca7-bf95-97fab0501113"
+      ],
+      "helper_capture_archived_requests": [
+        "27fbc8b2-e85e-4ca7-bf95-97fab0501113"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "27fbc8b2-e85e-4ca7-bf95-97fab0501113"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 254656531,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "d5251a0b-997c-4078-b58c-e7a078343203",
+      "updated_unix_ms": 1794112334864,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/d5251a0b-997c-4078-b58c-e7a078343203/0016912c-eff0-463b-a0a8-175fda9ee9bc.json",
+        "sha256": "40eddc87c54abf554585f1684dc6d13f631f925c6c9ca75c1e923dbf5608e495",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "cff6b549-5cf1-453a-98a6-a85dea2843d2",
+        "4eb4e275-5020-4859-bbad-86644360aa0c",
+        "7123f5e5-cad3-4f3a-bfe3-013b4c937db0",
+        "ec3accbf-7bc1-41df-9e38-94e642455c52",
+        "c6222dee-830f-429d-ab2a-d6579e60b1d2"
+      ],
+      "helper_capture_archived_requests": [
+        "cff6b549-5cf1-453a-98a6-a85dea2843d2",
+        "4eb4e275-5020-4859-bbad-86644360aa0c",
+        "7123f5e5-cad3-4f3a-bfe3-013b4c937db0",
+        "ec3accbf-7bc1-41df-9e38-94e642455c52",
+        "c6222dee-830f-429d-ab2a-d6579e60b1d2"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "cff6b549-5cf1-453a-98a6-a85dea2843d2",
+        "4eb4e275-5020-4859-bbad-86644360aa0c",
+        "7123f5e5-cad3-4f3a-bfe3-013b4c937db0",
+        "ec3accbf-7bc1-41df-9e38-94e642455c52",
+        "c6222dee-830f-429d-ab2a-d6579e60b1d2"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 812614296,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "updated_unix_ms": 1794358001984,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/d209a227-61a5-4e06-b6a5-689cbef33985.json",
+        "sha256": "c302d1f81f52dfcb44fe6cd1e203437194673d2b13fe4a6a56863a8ce00e09bb",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "helper_capture_archived_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 234,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 247377426,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5",
+      "updated_unix_ms": 1794265044532,
+      "revision": 34,
+      "status_write_errors": 0,
+      "accepted_batches": 13,
+      "exported_batches": 13,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 341,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5/fe603652-36c5-4c8a-a6e3-f8bde3ec42f5.json",
+        "sha256": "fc42d9ef134811f28352d6f9e98b272ecab2de95f35ca9b5dc2ea889fab2a9ae",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "a6d8b242-4b4d-4108-b5e0-db2e4b072315",
+        "e75e64bf-0f23-4195-90b1-12f13b9b1f4a",
+        "64d7583f-e05b-4671-a78b-507b61e2cb63",
+        "56ba471c-e3d6-46f6-a56c-1ef0a13df52b"
+      ],
+      "helper_capture_archived_requests": [
+        "a6d8b242-4b4d-4108-b5e0-db2e4b072315",
+        "e75e64bf-0f23-4195-90b1-12f13b9b1f4a",
+        "64d7583f-e05b-4671-a78b-507b61e2cb63",
+        "56ba471c-e3d6-46f6-a56c-1ef0a13df52b"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "a6d8b242-4b4d-4108-b5e0-db2e4b072315",
+        "e75e64bf-0f23-4195-90b1-12f13b9b1f4a",
+        "64d7583f-e05b-4671-a78b-507b61e2cb63",
+        "56ba471c-e3d6-46f6-a56c-1ef0a13df52b"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1395,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1219958922,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "c030d748-5928-491c-8e1e-29df6d65ca29",
+      "updated_unix_ms": 1795459819475,
+      "revision": 32,
+      "status_write_errors": 0,
+      "accepted_batches": 12,
+      "exported_batches": 12,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 342,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/c030d748-5928-491c-8e1e-29df6d65ca29/7ee2ed35-355f-43de-8ff4-feadac0d74c8.json",
+        "sha256": "c185633b76e487421a328d9275a32b9a14edb432d65b1d026ee17dbad5feb224",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "8139deef-9e91-480b-b421-c9c87b1ca4e8",
+        "e8f6bd1e-a9a4-4d7e-88e1-2de099b46877",
+        "170bf821-4b01-47da-8a12-817739a638f5",
+        "b0a79fcb-cb72-474c-868e-dcfcb028807b"
+      ],
+      "helper_capture_archived_requests": [
+        "8139deef-9e91-480b-b421-c9c87b1ca4e8",
+        "e8f6bd1e-a9a4-4d7e-88e1-2de099b46877",
+        "170bf821-4b01-47da-8a12-817739a638f5",
+        "b0a79fcb-cb72-474c-868e-dcfcb028807b"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "8139deef-9e91-480b-b421-c9c87b1ca4e8",
+        "e8f6bd1e-a9a4-4d7e-88e1-2de099b46877",
+        "170bf821-4b01-47da-8a12-817739a638f5",
+        "b0a79fcb-cb72-474c-868e-dcfcb028807b"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 1081140996,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc",
+      "updated_unix_ms": 1794265802639,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc/8c61d41f-7223-4823-9b24-718e5128b730.json",
+        "sha256": "1a9b044ae928c6d5d8bf9094af691796461d549a4657d197d63a7fd1e9a3e6bc",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "helper_capture_archived_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 232,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 238248244,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "d9301203-8495-4c9b-a9e7-143eb0ad60fb",
+      "updated_unix_ms": 1794346403391,
+      "revision": 39,
+      "status_write_errors": 0,
+      "accepted_batches": 15,
+      "exported_batches": 15,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 339,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/d9301203-8495-4c9b-a9e7-143eb0ad60fb/873f17b6-41c4-4d26-8f6e-71c85a1b2ffe.json",
+        "sha256": "27ee3bd1ac86d1a133d603b14080cea46f390bb6ad51ca6f5a02c8872fad35e0",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "77f42fa9-c62a-45cb-bc17-851013106dc0",
+        "7fd07c72-4879-412c-9ddf-2d2f8cd10042",
+        "c6b9e655-23e8-413f-9df2-6c764e174cda",
+        "7983a734-3355-4fd6-aaa1-26cab0f1a47e",
+        "cb5aed31-c294-454e-a774-b2921a8d1ef3"
+      ],
+      "helper_capture_archived_requests": [
+        "77f42fa9-c62a-45cb-bc17-851013106dc0",
+        "7fd07c72-4879-412c-9ddf-2d2f8cd10042",
+        "c6b9e655-23e8-413f-9df2-6c764e174cda",
+        "7983a734-3355-4fd6-aaa1-26cab0f1a47e",
+        "cb5aed31-c294-454e-a774-b2921a8d1ef3"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "77f42fa9-c62a-45cb-bc17-851013106dc0",
+        "7fd07c72-4879-412c-9ddf-2d2f8cd10042",
+        "c6b9e655-23e8-413f-9df2-6c764e174cda",
+        "7983a734-3355-4fd6-aaa1-26cab0f1a47e",
+        "cb5aed31-c294-454e-a774-b2921a8d1ef3"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 893358879,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "ffcafdaa-6fda-4c45-8181-f0ab1b49f420",
+      "updated_unix_ms": 1794264959043,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/ffcafdaa-6fda-4c45-8181-f0ab1b49f420/aaa6ee9d-f938-443f-b92c-554791abe0ae.json",
+        "sha256": "71486a8618ce887cbb8fe23e03a485b22643d26b6e15beeaa8de00a7e2080f7c",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "helper_capture_archived_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 233,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 531666435,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "2adcd223-65c2-4eb5-8e53-d909c225d2e6",
+      "updated_unix_ms": 1794658179590,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 3,
+      "exported_batches": 3,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 367,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/2adcd223-65c2-4eb5-8e53-d909c225d2e6/ac58ba1e-c217-426b-8f60-5bad0caaa9dc.json",
+        "sha256": "b4a8f17d188f0ae8185c93a1546cda7834bc037dbaaca2e959db989ca60bc787",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "4c5b4d87-45bc-4525-8aa0-00a75fcd533e"
+      ],
+      "helper_capture_archived_requests": [
+        "4c5b4d87-45bc-4525-8aa0-00a75fcd533e"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "4c5b4d87-45bc-4525-8aa0-00a75fcd533e"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 177198400,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "27f62706-4cb2-4758-9344-13ef548dad85",
+      "updated_unix_ms": 1794358141885,
+      "revision": 12,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 5,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/27f62706-4cb2-4758-9344-13ef548dad85/aed09bdf-837a-4426-814b-13f09628cd43.json",
+        "sha256": "b6f6952bf1d62c8a59aeee50a355683e989737c7b8ba9e25f05dd8c0486672d3",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "668ed078-6b4f-4d29-9b0c-bca2e55a05ba"
+      ],
+      "helper_capture_archived_requests": [
+        "668ed078-6b4f-4d29-9b0c-bca2e55a05ba"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "668ed078-6b4f-4d29-9b0c-bca2e55a05ba"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1395,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 295289564,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "b20b1633-9008-4e54-918e-9173f7145bb3",
+      "updated_unix_ms": 1794564337843,
+      "revision": 10,
+      "status_write_errors": 0,
+      "accepted_batches": 4,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/b20b1633-9008-4e54-918e-9173f7145bb3/daee1698-89c4-4ecb-b072-149418824abc.json",
+        "sha256": "8b33a7eb2fce49da91413fead823f0cabe764169109664bc1d92cb821e4e5545",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "f7e1803d-c985-46ae-9b09-bb19c2b85c28"
+      ],
+      "helper_capture_archived_requests": [
+        "f7e1803d-c985-46ae-9b09-bb19c2b85c28"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "f7e1803d-c985-46ae-9b09-bb19c2b85c28"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 260637061,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "f850bcb6-ee7a-4a07-a30b-9c3e0e4f2bcb",
+      "updated_unix_ms": 1794267866025,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 3,
+      "exported_batches": 3,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 366,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/f850bcb6-ee7a-4a07-a30b-9c3e0e4f2bcb/1dd12e21-a935-4a25-a7b0-7a1967785741.json",
+        "sha256": "770ef69db9f5db7474fd458520c63a1a6beab65e8fd6856cae38847ca095350b",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "962613da-9a9c-48a2-afe0-158854d83fe4"
+      ],
+      "helper_capture_archived_requests": [
+        "962613da-9a9c-48a2-afe0-158854d83fe4"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "962613da-9a9c-48a2-afe0-158854d83fe4"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 243799409,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "2de64d5b-9f52-4f22-9184-5210bb8f874e",
+      "updated_unix_ms": 1795444417484,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 3,
+      "exported_batches": 3,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 366,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/2de64d5b-9f52-4f22-9184-5210bb8f874e/bbdf4171-ad28-4dc6-b6cc-025037240496.json",
+        "sha256": "2446162508a5a00e4af1ace7f24956c6fb6856d44303493a8b07108b76ea9de9",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "02717dd6-4714-43f6-9d3a-5958f9dc2947"
+      ],
+      "helper_capture_archived_requests": [
+        "02717dd6-4714-43f6-9d3a-5958f9dc2947"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "02717dd6-4714-43f6-9d3a-5958f9dc2947"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 0,
+      "pending_bytes": 0,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 1,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 218424063,
+      "last_errors": [
+        "export: export interrupted for finite shutdown"
+      ],
+      "shutdown_requested": true,
+      "shutdown_flush_complete": true
+    }
+  ]
+}

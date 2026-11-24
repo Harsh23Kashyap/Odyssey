@@ -1,0 +1,26 @@
+{
+  "status": "EXACT_FAILURES_ACCOUNTED_PLATFORM_STILL_INCOMPLETE",
+  "approved_scope_conditions_satisfied": true,
+  "current_attempt_count": 1704,
+  "fully_observed_current_attempt_count": 1694,
+  "accounted_attempt_ids": [
+    "02723e14-0626-4d54-996b-5088e9ebb05b",
+    "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+    "37734908-0b71-4b13-8251-1533ea70eedc",
+    "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+    "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+    "ae34f567-4887-49f7-acce-64c2c620dce4",
+    "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+    "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+    "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+    "fe924b59-d1c4-4ecc-8051-3074376e1518"
+  ],
+  "shared_charged_dispatches": 3462,
+  "raw_platform_completeness_preserved": true,
+  "diagnostic_only": true,
+  "gate_written": false,
+  "source_freeze_sha256": "9aed699533bcebb03eddc23882dc15e2a907e762defdfdf9d748969437721d92",
+  "build_manifest_sha256": "91979cf73b70ca029e7904ab7d6f32235addd8d2a00d8d5600be2d3c5b17550d",
+  "full_wrapper": "approved_overhead_scope",
+  "limitations": "Offline preserved capture; normal terminal ledger and pagination collector gate still required."
+}

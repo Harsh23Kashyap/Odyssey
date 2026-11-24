@@ -1,4 +1,4 @@
-"""Inactive implementation of the exact approved overhead admission scope."""
+"""Exact approved overhead admission scope, without changing raw completeness."""
 from platform_exact_failure_accounting import account
 
 def scoped_admission(records, proposal, approval, scope, integrity, joins, process_status):
@@ -11,6 +11,8 @@ def scoped_admission(records, proposal, approval, scope, integrity, joins, proce
             approval.get('automatic_future_exceptions') is False and
             approval.get('prior_charges_preserved') is True, 'APPROVAL')
     expected = {r['attempt_id'] for r in proposal['failure_attempts']}
+    require(len(proposal['failure_attempts']) == 10 and len(expected) == 10 and
+            len(approval.get('attempt_ids', [])) == 10, 'FAILURE_CARDINALITY')
     require(scope.get('platform_completeness_scope') ==
             'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS' and
             'scientific_platform_complete' not in scope and
@@ -61,11 +63,34 @@ DOCUMENT_PINS = {'platform-overhead-owner-approval-v1.json': '5c4c1e9694e72bf235
 
 def validated_shared_charge_total(shared):
     total = shared.get('total_dispatches')
+    blocks = shared.get('blocks', {})
+    sessions = shared.get('auditor_session_dispatches')
+    query = shared.get('query_dispatches')
     if (shared.get('attempt_ceiling') != 15584 or type(total) is not int or not 0 <= total <= 15584
-            or any(row['allocation'] is not None and row['dispatches'] > row['allocation']
-                   for row in shared['blocks'].values())):
+            or not blocks or type(sessions) is not int or sessions < 0
+            or type(query) is not int or query < 0
+            or any(type(row.get('dispatches')) is not int or row['dispatches'] < 0
+                   or (row.get('allocation') is not None and
+                       (type(row['allocation']) is not int or row['allocation'] < 0
+                        or row['dispatches'] > row['allocation'])) for row in blocks.values())
+            or query != sum(row['dispatches'] for row in blocks.values())
+            or total != query + sessions):
         raise ValueError('EXACT_OVERHEAD_SHARED_BUDGET_EXCEEDED')
     return total
+
+
+def effective_overhead_cell_caps(config, overrides):
+    """Apply sparse approved exceptions to the original frozen treatment catalog."""
+    from controller import CellState, cells
+    catalog = cells(config, 'overhead')
+    known = {cell['cell_id'] for cell in catalog}
+    if (type(config['blocks']['overhead']['cap']) is not int
+            or config['blocks']['overhead']['cap'] != 8
+            or not isinstance(overrides, dict) or set(overrides) - known
+            or any(type(cap) is not int or cap <= 0 for cap in overrides.values())):
+        raise ValueError('EXACT_OVERHEAD_CELL_CAP_CATALOG_INVALID')
+    control = {**config['blocks']['overhead'], 'approved_cell_caps': overrides}
+    return {cell: CellState(control, [], cell_id=cell).definition['cap'] for cell in sorted(known)}
 
 
 def approved_overhead_scope(root, config, block, records, scope, integrity, joins, process_status):
@@ -113,7 +138,7 @@ def approved_overhead_scope(root, config, block, records, scope, integrity, join
     from fresh_qualification_budget_policy import approved_cell_caps, recovery_effective_allocations
     from collections import Counter
     effective = recovery_effective_allocations(root, config)
-    caps = approved_cell_caps(root, config)['overhead']
+    caps = effective_overhead_cell_caps(config, approved_cell_caps(root, config)['overhead'])
     charges = Counter(row['cell_id'] for row in records if row.get('record_type') == 'DISPATCH')
     if effective.get('overhead') != 2291 or sum(charges.values()) > 2291 or any(
             cell not in caps or count > caps[cell] for cell, count in charges.items()):

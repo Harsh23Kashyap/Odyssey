@@ -1,0 +1,359 @@
+{
+  "diagnostic_only": true,
+  "pending_statuses": [
+    {
+      "schema_version": 4,
+      "environment_id": "a31fe765-ccc3-4f4a-8652-2a711378a109",
+      "updated_unix_ms": 1794266828458,
+      "revision": 18,
+      "status_write_errors": 0,
+      "accepted_batches": 8,
+      "exported_batches": 7,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a31fe765-ccc3-4f4a-8652-2a711378a109/609f8313-3437-4c3e-940d-f0860c77e933.json",
+        "sha256": "c9809d58ea3b9add19d21e8905f5be4837de15b31fc73fe4559ff84985a58f3b",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "helper_capture_archived_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "d8a116df-5625-4382-9a95-a96f7ec11a4b",
+        "1031294e-9a1e-48ef-ba6c-2d3fcb7831c4"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 234,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 419017122,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "updated_unix_ms": 1794264222554,
+      "revision": 25,
+      "status_write_errors": 0,
+      "accepted_batches": 11,
+      "exported_batches": 10,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/e564549e-f663-4730-8f15-2e697711b62e.json",
+        "sha256": "e2c50ecde57c05def35b557e0d9e1e42a04091381dd81a618988740238a1886e",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "helper_capture_archived_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "0436c074-c7dc-44fa-8dcc-18d7210ffccb",
+        "4d385ef2-70d4-49b9-81a3-d03623db468f",
+        "dfd1d818-5680-4a1f-b3f5-0b0c96b6aa6c"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 233,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 592032382,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "updated_unix_ms": 1794358001984,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/d209a227-61a5-4e06-b6a5-689cbef33985.json",
+        "sha256": "c302d1f81f52dfcb44fe6cd1e203437194673d2b13fe4a6a56863a8ce00e09bb",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "helper_capture_archived_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "eaea2469-2b56-4f5a-8104-0aea2f612646"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 234,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 247377426,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc",
+      "updated_unix_ms": 1794265802639,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc/8c61d41f-7223-4823-9b24-718e5128b730.json",
+        "sha256": "1a9b044ae928c6d5d8bf9094af691796461d549a4657d197d63a7fd1e9a3e6bc",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "helper_capture_archived_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "efca4e99-f176-4c4e-a7dd-b7d061cf0723"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 232,
+      "spool_high_water_bytes": 1381,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 238248244,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    },
+    {
+      "schema_version": 4,
+      "environment_id": "ffcafdaa-6fda-4c45-8181-f0ab1b49f420",
+      "updated_unix_ms": 1794264959043,
+      "revision": 11,
+      "status_write_errors": 0,
+      "accepted_batches": 5,
+      "exported_batches": 4,
+      "remote_status_errors": 0,
+      "last_exported_raw_batch": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 260,
+        "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/ffcafdaa-6fda-4c45-8181-f0ab1b49f420/aaa6ee9d-f938-443f-b92c-554791abe0ae.json",
+        "sha256": "71486a8618ce887cbb8fe23e03a485b22643d26b6e15beeaa8de00a7e2080f7c",
+        "version_id": null
+      },
+      "runtime_done_archived_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "helper_capture_archived_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "helper_capture_complete_requests": [
+        "53dd1217-1864-4b54-bd5e-2e5fd791f60b"
+      ],
+      "invocation_drain_failures": 0,
+      "pending_files": 1,
+      "pending_bytes": 233,
+      "spool_high_water_bytes": 1380,
+      "orphan_files": 0,
+      "archived_orphan_files": 0,
+      "receive_errors": 0,
+      "export_errors": 0,
+      "malformed_batches": 0,
+      "unjoined_events": 5,
+      "aws_drop_notifications": 0,
+      "upload_elapsed_ns": 531666435,
+      "last_errors": [],
+      "shutdown_requested": false,
+      "shutdown_flush_complete": false
+    }
+  ],
+  "same_size_raw_objects": [
+    {
+      "sha256": "c2633fd42c66a48c2ae4866445a23bfe1703092148692296812e27826ba62333",
+      "bytes": 232,
+      "content": [
+        {
+          "time": "2026-11-09T23:10:01.636Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "e41f5b10-bb53-4097-a327-d7f0f12d2bbb",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 96465.17,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "29c825820c9973574033d3c6344c6624a0c914c993ab26622e4b8b2351dba4b4",
+      "bytes": 233,
+      "content": [
+        {
+          "time": "2026-11-09T22:55:58.039Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "681a1d2d-54da-4f82-be44-4ef25042fd79",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 95590.338,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "1ef3eaf3e782da5753db692562fa954ae3e84a62f1d63b8f6078ebb5a986874d",
+      "bytes": 234,
+      "content": [
+        {
+          "time": "2026-11-11T00:46:40.976Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 127585.222,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "bce7a865bcdc67c7481a3c8d145edab395e315290fd51bf05ef84e1a52c43bb3",
+      "bytes": 234,
+      "content": [
+        {
+          "time": "2026-11-07T03:05:33.219Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "8f962e80-7caf-4d3e-801e-45a33ee73035",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 130659.842,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "f5d9fa4e08387c62cf654b5ee36902b87130e135a59078d69724309dff530378",
+      "bytes": 233,
+      "content": [
+        {
+          "time": "2026-11-07T02:23:38.089Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "6412b8dc-6445-4ceb-aaff-44023dd3eb21",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 132184.36,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "102b9982a5e2556343360e8b28636ac29c75d5e237f3856bd498e1c02728168d",
+      "bytes": 233,
+      "content": [
+        {
+          "time": "2026-11-09T22:43:41.547Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 71785.647,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sha256": "5c350388af2b208730b7632855ba2846f9ed5c5383250831feaa790bbefe8263",
+      "bytes": 234,
+      "content": [
+        {
+          "time": "2026-11-09T23:27:07.455Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "7184e0c7-05d9-4926-aad5-9b04f3fb5e9f",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 100714.938,
+              "producedBytes": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

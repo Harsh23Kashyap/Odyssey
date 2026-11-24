@@ -1,0 +1,912 @@
+Read-only review. No tools or external access. Review actual code and factual evidence below for actionable defects. Prior findings: cumulative export_errors and shutdown flags allegedly must always be zero/true; prefetch cancellation; listing/read object identity; sparse cap merger authorization. Evaluate against native semantics and exact request-scoped evidence. Do not assume a process status queue necessarily identifies a missing retained request. Explicitly distinguish proof, inference, missing evidence. Do not demand new scientific exceptions or grant admission. The cap helper is a mechanical merger, called only after upstream approved_cell_caps validates pinned owner approvals; campaign holds the normal campaign lock. Shared total includes auditor sessions in addition to query-block counts. S3 client is created before threads with Botocore Config default connect/read timeouts and bounded configured SDK retry count; no added application retries. Joining running reads is deliberate to guarantee response body closure before releasing lock; queued reads cancel on exit. Socket read timeout is not a global absolute wall-clock deadline. Report material defects, or say no material defect found in shown scope.
+
+FILE python/platform_downloads.py
+
+"""Bounded post-capture S3 reads, yielded in the original listing order."""
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+
+
+def download_page(client, bucket, contents, *, workers=8):
+    """Read at most eight objects ahead; preserve each actual SDK response."""
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError('PLATFORM_DOWNLOAD_WORKER_LIMIT')
+    remaining = iter(contents)
+    pending = deque()
+
+    def read(item):
+        request = {'Bucket': bucket, 'Key': item['Key']}
+        if item.get('ETag'):
+            request['IfMatch'] = item['ETag']
+        if item.get('VersionId'):
+            request['VersionId'] = item['VersionId']
+        response = client.get_object(**request)
+        body = response['Body']
+        try:
+            if item.get('ETag') and response.get('ETag') != item['ETag']:
+                raise ValueError('PLATFORM_LISTED_OBJECT_ETAG_CHANGED')
+            if item.get('VersionId') and response.get('VersionId') != item['VersionId']:
+                raise ValueError('PLATFORM_LISTED_OBJECT_VERSION_CHANGED')
+            data = body.read()
+        finally:
+            body.close()
+        return response, data
+
+    executor = ThreadPoolExecutor(max_workers=workers)
+    try:
+        def enqueue():
+            try:
+                item = next(remaining)
+            except StopIteration:
+                return False
+            pending.append((item, executor.submit(read, item)))
+            return True
+
+        for _ in range(workers):
+            if not enqueue():
+                break
+        while pending:
+            item, future = pending.popleft()
+            response, data = future.result()
+            yield item, response, data
+            enqueue()
+    finally:
+        for _, future in pending:
+            future.cancel()
+        # Active SDK reads own their response bodies; join them so every body is
+        # closed before releasing the collection lock. S3 socket timeouts apply.
+        executor.shutdown(wait=True, cancel_futures=True)
+
+
+FILE python/platform_overhead_accounting.py
+
+"""Exact approved overhead admission scope, without changing raw completeness."""
+from platform_exact_failure_accounting import account
+
+def scoped_admission(records, proposal, approval, scope, integrity, joins, process_status):
+    """Assess approved scope independently from unchanged raw completeness flags."""
+    def require(condition, code):
+        if not condition:
+            raise ValueError('EXACT_FAILURE_ADMISSION_' + code)
+
+    require(approval.get('owner_answer') == 'Approve this exact amendment' and
+            approval.get('automatic_future_exceptions') is False and
+            approval.get('prior_charges_preserved') is True, 'APPROVAL')
+    expected = {r['attempt_id'] for r in proposal['failure_attempts']}
+    require(len(proposal['failure_attempts']) == 10 and len(expected) == 10 and
+            len(approval.get('attempt_ids', [])) == 10, 'FAILURE_CARDINALITY')
+    require(scope.get('platform_completeness_scope') ==
+            'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS' and
+            'scientific_platform_complete' not in scope and
+            'scientific_platform_evidence_scope' not in scope, 'SCIENTIFIC_SCOPE')
+    require(set(approval.get('attempt_ids', [])) == expected and
+            approval.get('overhead_ceiling') == 2291 and
+            approval.get('global_ceiling') == 15584, 'APPROVAL_SCOPE')
+    current = set(scope['current_cohort_attempt_ids'])
+    require(expected <= current, 'FAILURE_COHORT')
+    runtime = {r['attempt_id']: r for r in integrity}
+    reports = {r['attempt_id']: r for r in joins}
+    require(len(runtime) == len(integrity) and len(reports) == len(joins) and
+            current <= runtime.keys() and current <= reports.keys(), 'COVERAGE')
+    missing = {aid for aid in current if runtime[aid].get('complete') is not True}
+    accounting = account(records, proposal, missing)
+    require(all(reports[aid].get('status') == 'JOINED' for aid in current), 'REPORTS')
+    require(all(runtime[aid].get('logs_dropped_observed') is False for aid in current), 'DROPPED_LOGS')
+    status_ids = [row.get('environment_id') for row in process_status]
+    required_ids = set(scope.get('current_cohort_environment_ids', []))
+    require(bool(required_ids) and len(status_ids) == len(set(status_ids)) and
+            set(status_ids) == required_ids, 'PROCESS_STATUS_COVERAGE')
+    attributed = set()
+    for aid in current:
+        ids = runtime[aid].get('environment_ids')
+        require(isinstance(ids, list) and bool(ids) and len(ids) == len(set(ids)) and
+                set(ids) <= required_ids, 'ATTEMPT_PROCESS_COVERAGE')
+        attributed.update(ids)
+    require(attributed == required_ids, 'ATTRIBUTED_PROCESS_COVERAGE')
+    require(bool(process_status) and all(r.get('status_found') is True and
+            r.get('integrity_complete') is True for r in process_status), 'PROCESS_INTEGRITY')
+    require(scope.get('current_cohort_reports_complete') is True and
+            scope.get('current_cohort_environment_integrity_complete') is True, 'RAW_SCOPE')
+    require(scope.get('current_cohort_runtime_done_complete') is False and
+            scope.get('current_cohort_platform_complete') is False, 'RAW_FLAGS_PRESERVED')
+    # The accounting helper cannot write a gate. The collector separately decides
+    # eligibility after terminal-ledger and pagination checks.
+    accounting = {key: value for key, value in accounting.items()
+                  if key not in ('platform_gate_eligible', 'gate_written')}
+    return {**accounting, 'approved_scope_conditions_satisfied': True,
+            'accounting_writes_gate': False,
+            'collector_terminal_ledger_and_pagination_checks_required': True,
+            'admission_scope': 'EXACT_TEN_EXCLUDED_FAILURES_ACCOUNTED_ALL_OTHER_CURRENT_ATTEMPTS_COMPLETE',
+            'raw_platform_completeness_preserved': True,
+            'current_attempt_count': len(current), 'fully_observed_current_attempt_count': len(current - expected)}
+
+
+DOCUMENT_PINS = {'platform-overhead-owner-approval-v1.json': '5c4c1e9694e72bf235420c36927915bc59114412f025ded41f94efb88cb64ed8', 'platform-overhead-amendment-proposal-v1.json': 'ccc15ba8638155d7f6eb90c7a71c5536f32113f0184320cbb2a16fa9fb324efc', 'platform-overhead-failure-policy-v1.json': '7cb24cd8d3b88ac001ec18b99e3d174b1bdad9e402fd958cd60ddf47d83dca60'}
+
+def validated_shared_charge_total(shared):
+    total = shared.get('total_dispatches')
+    blocks = shared.get('blocks', {})
+    sessions = shared.get('auditor_session_dispatches')
+    query = shared.get('query_dispatches')
+    if (shared.get('attempt_ceiling') != 15584 or type(total) is not int or not 0 <= total <= 15584
+            or not blocks or type(sessions) is not int or sessions < 0
+            or type(query) is not int or query < 0
+            or any(type(row.get('dispatches')) is not int or row['dispatches'] < 0
+                   or (row.get('allocation') is not None and
+                       (type(row['allocation']) is not int or row['allocation'] < 0
+                        or row['dispatches'] > row['allocation'])) for row in blocks.values())
+            or query != sum(row['dispatches'] for row in blocks.values())
+            or total != query + sessions):
+        raise ValueError('EXACT_OVERHEAD_SHARED_BUDGET_EXCEEDED')
+    return total
+
+
+def effective_overhead_cell_caps(config, overrides):
+    """Apply sparse approved exceptions to the original frozen treatment catalog."""
+    from controller import CellState, cells
+    catalog = cells(config, 'overhead')
+    known = {cell['cell_id'] for cell in catalog}
+    if (type(config['blocks']['overhead']['cap']) is not int
+            or config['blocks']['overhead']['cap'] != 8
+            or not isinstance(overrides, dict) or set(overrides) - known
+            or any(type(cap) is not int or cap <= 0 for cap in overrides.values())):
+        raise ValueError('EXACT_OVERHEAD_CELL_CAP_CATALOG_INVALID')
+    control = {**config['blocks']['overhead'], 'approved_cell_caps': overrides}
+    return {cell: CellState(control, [], cell_id=cell).definition['cap'] for cell in sorted(known)}
+
+
+def approved_overhead_scope(root, config, block, records, scope, integrity, joins, process_status):
+    """Load the exact approved amendment; every raw completeness flag is preserved."""
+    if block != 'overhead' or config.get('campaign_id') != 'lambda-granular-v3-capture-r10':
+        return None
+    from campaign import require_gate, require_verified_sources
+    from archive import verify_sources
+    for gate in ('verify-local', 'freeze-source', 'build'):
+        require_gate(root, gate)
+    require_verified_sources(root)
+    verify_sources(root)
+    from pathlib import Path
+    import hashlib, json
+    root = Path(root).resolve()
+    documents = {}
+    refs = []
+    for name, expected in DOCUMENT_PINS.items():
+        path = root / 'python' / name
+        if path.is_symlink() or path.resolve() != path or not path.is_file():
+            raise ValueError('EXACT_OVERHEAD_POLICY_PATH')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError('EXACT_OVERHEAD_POLICY_HASH')
+        documents[name] = json.loads(data)
+        refs.append({'path': 'python/' + name, 'sha256': expected, 'bytes': len(data)})
+    approval = documents['platform-overhead-owner-approval-v1.json']
+    proposal = documents['platform-overhead-amendment-proposal-v1.json']
+    policy = documents['platform-overhead-failure-policy-v1.json']
+    policy_ids = [row['attempt_id'] for row in policy['failure_attempts']]
+    policy_bindings = [ref for ref in proposal['evidence_refs'] if ref['path'] ==
+        'Q/platform-extension-process-attribution-v1/retained-cohort-and-exact-failure-accounting-v2.json']
+    if (approval['proposal_sha256'] != DOCUMENT_PINS['platform-overhead-amendment-proposal-v1.json']
+            or approval['attempt_ids'] != proposal['attempt_ids']
+            or len(policy_ids) != len(set(policy_ids))
+            or sorted(policy_ids) != proposal['attempt_ids']
+            or len(policy_bindings) != 1
+            or policy_bindings[0]['sha256'] != DOCUMENT_PINS['platform-overhead-failure-policy-v1.json']
+            or policy['ledger_sha256'] != proposal['ledger_sha256']
+            or config.get('attempt_ceiling') != 15584):
+        raise ValueError('EXACT_OVERHEAD_APPROVAL_BINDING')
+    from controller import ledger_path
+    if hashlib.sha256(ledger_path(root, block).read_bytes()).hexdigest() != policy['ledger_sha256']:
+        raise ValueError('EXACT_OVERHEAD_LEDGER_CHANGED')
+    from fresh_qualification_budget_policy import approved_cell_caps, recovery_effective_allocations
+    from collections import Counter
+    effective = recovery_effective_allocations(root, config)
+    caps = effective_overhead_cell_caps(config, approved_cell_caps(root, config)['overhead'])
+    charges = Counter(row['cell_id'] for row in records if row.get('record_type') == 'DISPATCH')
+    if effective.get('overhead') != 2291 or sum(charges.values()) > 2291 or any(
+            cell not in caps or count > caps[cell] for cell, count in charges.items()):
+        raise ValueError('EXACT_OVERHEAD_ACTIVE_BUDGET_OR_CHARGES_CHANGED')
+    # Use the same live shared ledger accounting required before any dispatch.
+    # Ordinary callers retain reserve protection; no outcome/timing data is exported.
+    from controller import shared_budget_summary
+    shared = shared_budget_summary(root, config)
+    shared_total = validated_shared_charge_total(shared)
+    assessment = scoped_admission(records, policy, approval, scope, integrity, joins, process_status)
+    return {**assessment, 'owner_approval_sha256': DOCUMENT_PINS['platform-overhead-owner-approval-v1.json'],
+            'amendment_proposal_sha256': approval['proposal_sha256'], 'consumed_refs': refs,
+            'shared_charged_dispatches': shared_total,
+            'validated_shared_budget_summary': shared,
+            'validated_effective_overhead_cell_caps': caps,
+            'validated_overhead_dispatch_charges_by_cell': dict(sorted(charges.items())),
+            'charged_dispatches': sum(charges.values()), 'active_overhead_ceiling': effective['overhead']}
+
+
+FILE tests/test_platform_downloads.py
+
+import io
+import threading
+import unittest
+import sys
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+from platform_downloads import download_page
+
+
+class DownloadPageTests(unittest.TestCase):
+    def test_parallel_reads_are_bounded_and_yield_original_order_and_metadata(self):
+        release = threading.Event()
+        eight_started = threading.Event()
+        lock = threading.Lock()
+        calls, bodies = [], []
+
+        class Body(io.BytesIO):
+            def __init__(self, key):
+                super().__init__(key.encode())
+                self.key = key
+
+            def read(self):
+                if self.key == '0' and not release.wait(5):
+                    raise RuntimeError('test release missing')
+                return super().read()
+
+        class S3:
+            def get_object(self, *, Bucket, Key):
+                with lock:
+                    calls.append((Bucket, Key))
+                    body = Body(Key)
+                    bodies.append(body)
+                    if len(calls) == 8:
+                        eight_started.set()
+                return {'Body': body, 'VersionId': 'version-' + Key,
+                        'Metadata': {'sha256': 'metadata-' + Key},
+                        'ResponseMetadata': {'RequestId': 'request-' + Key}}
+
+        items = [{'Key': str(i)} for i in range(40)]
+        stream = download_page(S3(), 'bucket', items)
+        with ThreadPoolExecutor(max_workers=1) as consumer:
+            first = consumer.submit(next, stream)
+            try:
+                self.assertTrue(eight_started.wait(3))
+                with lock:
+                    self.assertEqual(len(calls), 8)
+            finally:
+                release.set()
+            rows = [first.result(timeout=3), *stream]
+        self.assertEqual([item for item, _, _ in rows], items)
+        self.assertEqual([data for _, _, data in rows], [str(i).encode() for i in range(40)])
+        self.assertEqual(len(set(calls)), 40)
+        self.assertTrue(all(body.closed for body in bodies))
+        for item, response, _ in rows:
+            key = item['Key']
+            self.assertEqual(response['VersionId'], 'version-' + key)
+            self.assertEqual(response['Metadata'], {'sha256': 'metadata-' + key})
+            self.assertEqual(response['ResponseMetadata'], {'RequestId': 'request-' + key})
+
+    def test_body_failure_is_propagated_without_retry_and_closes_streams(self):
+        calls, bodies = [], []
+
+        class Body(io.BytesIO):
+            def __init__(self, key):
+                super().__init__(b'data')
+                self.key = key
+
+            def read(self):
+                if self.key == '1':
+                    raise OSError('body interrupted')
+                return super().read()
+
+        class S3:
+            def get_object(self, *, Bucket, Key):
+                calls.append(Key)
+                body = Body(Key)
+                bodies.append(body)
+                return {'Body': body}
+
+        with self.assertRaisesRegex(OSError, 'body interrupted'):
+            list(download_page(S3(), 'bucket', [{'Key': str(i)} for i in range(40)]))
+        self.assertEqual(len(calls), len(set(calls)))
+        self.assertLessEqual(len(calls), 9)
+        self.assertTrue(all(body.closed for body in bodies))
+
+    def test_consumer_close_does_not_fetch_the_rest_of_the_page(self):
+        calls, bodies = [], []
+
+        class S3:
+            def get_object(self, *, Bucket, Key):
+                calls.append(Key)
+                body = io.BytesIO(Key.encode())
+                bodies.append(body)
+                return {'Body': body}
+
+        stream = download_page(S3(), 'bucket', [{'Key': str(i)} for i in range(40)])
+        self.assertEqual(next(stream)[0]['Key'], '0')
+        stream.close()
+        self.assertLessEqual(len(calls), 8)
+        self.assertGreaterEqual(len(calls), 1)
+        self.assertTrue(all(body.closed for body in bodies))
+
+    def test_listed_identity_is_bound_to_get_and_verified(self):
+        class S3:
+            def get_object(self, **kwargs):
+                self.request = kwargs
+                self.body = io.BytesIO(b'exact')
+                return {'Body': self.body, 'ETag': 'etag', 'VersionId': 'v1'}
+        client = S3()
+        item = {'Key': 'key', 'ETag': 'etag', 'VersionId': 'v1'}
+        self.assertEqual(list(download_page(client, 'bucket', [item]))[0][2], b'exact')
+        self.assertEqual(client.request, {'Bucket': 'bucket', 'Key': 'key',
+                                         'IfMatch': 'etag', 'VersionId': 'v1'})
+        for field, expected in [('ETag', 'other'), ('VersionId', 'other')]:
+            with self.assertRaisesRegex(ValueError, 'LISTED_OBJECT_'):
+                list(download_page(client, 'bucket', [{**item, field: expected}]))
+            self.assertTrue(client.body.closed)
+
+    def test_empty_page_and_invalid_parallelism(self):
+        class S3:
+            def get_object(self, **kwargs):
+                raise AssertionError('empty page must not fetch')
+
+        self.assertEqual(list(download_page(S3(), 'bucket', [])), [])
+        for workers in (True, 0, 9, -1, 1.5):
+            with self.assertRaisesRegex(ValueError, 'WORKER_LIMIT'):
+                list(download_page(S3(), 'bucket', [], workers=workers))
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+FILE tests/test_platform_overhead_accounting.py
+
+import copy
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+import json
+import hashlib
+import tempfile
+
+from platform_exact_failure_accounting import canonical_sha
+from platform_overhead_accounting import (scoped_admission, approved_overhead_scope, DOCUMENT_PINS,
+    validated_shared_charge_total, effective_overhead_cell_caps)
+
+
+class ApprovedOverheadScopeTests(unittest.TestCase):
+    def test_sparse_approved_caps_preserve_original_limits_for_every_other_cell(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / 'config/campaign.json').read_bytes())
+        overrides = {'Q6-sf10-m3072-n2-off': 16, 'Q18-sf10-m1769-n2-off': 9}
+        caps = effective_overhead_cell_caps(config, overrides)
+        self.assertEqual(len(caps), 320)
+        self.assertEqual(caps['Q6-sf10-m3072-n2-off'], 16)
+        self.assertEqual(caps['Q18-sf10-m1769-n2-off'], 9)
+        self.assertEqual(caps['Q1-sf1-m1769-n1-off'], 8)
+        self.assertEqual({cap for cell, cap in caps.items() if cell not in overrides}, {8})
+        for bad in ({'unknown-cell': 8}, {'Q6-sf10-m3072-n2-off': True},
+                    {'Q6-sf10-m3072-n2-off': 0}):
+            with self.assertRaisesRegex(ValueError, 'CAP_CATALOG_INVALID'):
+                effective_overhead_cell_caps(config, bad)
+        changed = copy.deepcopy(config)
+        changed['blocks']['overhead']['cap'] = 9
+        with self.assertRaisesRegex(ValueError, 'CAP_CATALOG_INVALID'):
+            effective_overhead_cell_caps(changed, overrides)
+
+    def test_live_global_and_other_block_charges_cannot_exceed_limits(self):
+        good = {'attempt_ceiling': 15584, 'total_dispatches': 15584,
+                'query_dispatches': 15574, 'auditor_session_dispatches': 10,
+                'blocks': {'overhead': {'dispatches': 1714, 'allocation': 2291},
+                           'other': {'dispatches': 13860, 'allocation': 13860}}}
+        self.assertEqual(validated_shared_charge_total(good), 15584)
+        for change in ('global-charge', 'global-limit', 'other-block-charge'):
+            value = copy.deepcopy(good)
+            if change == 'global-charge': value['total_dispatches'] += 1
+            elif change == 'global-limit': value['attempt_ceiling'] += 1
+            else: value['blocks']['other']['dispatches'] += 1
+            with self.assertRaisesRegex(ValueError, 'SHARED_BUDGET_EXCEEDED'):
+                validated_shared_charge_total(value)
+
+    def test_shared_summary_must_preserve_query_and_auditor_session_charges(self):
+        good = {'attempt_ceiling': 15584, 'total_dispatches': 1724,
+                'query_dispatches': 1714, 'auditor_session_dispatches': 10,
+                'blocks': {'overhead': {'dispatches': 1714, 'allocation': 2291}}}
+        self.assertEqual(validated_shared_charge_total(good), 1724)
+        for fault in ('query', 'sessions', 'total', 'negative-block', 'boolean-block'):
+            value = copy.deepcopy(good)
+            if fault == 'query': value['query_dispatches'] = 0
+            elif fault == 'sessions': value['auditor_session_dispatches'] = -1
+            elif fault == 'total': value['total_dispatches'] = 0
+            elif fault == 'negative-block': value['blocks']['overhead']['dispatches'] = -1
+            else: value['blocks']['overhead']['dispatches'] = True
+            with self.assertRaisesRegex(ValueError, 'SHARED_BUDGET_EXCEEDED'):
+                validated_shared_charge_total(value)
+
+    def test_missing_source_or_build_gate_blocks_before_policy_loading(self):
+        with patch('campaign.require_gate', side_effect=ValueError('PREREQUISITE_MISSING')):
+            with self.assertRaisesRegex(ValueError, 'PREREQUISITE_MISSING'):
+                approved_overhead_scope(Path('/nonexistent'),
+                    {'campaign_id': 'lambda-granular-v3-capture-r10'}, 'overhead', [], {}, [], [], [])
+
+    def test_policy_failure_ids_must_match_owner_and_proposal(self):
+        source = Path(__file__).resolve().parents[1] / 'python'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'python').mkdir()
+            pins = dict(DOCUMENT_PINS)
+            for name in pins:
+                data = (source / name).read_bytes()
+                if name == 'platform-overhead-failure-policy-v1.json':
+                    policy = json.loads(data)
+                    policy['failure_attempts'][0]['attempt_id'] = 'unapproved-failure'
+                    data = json.dumps(policy).encode()
+                    pins[name] = hashlib.sha256(data).hexdigest()
+                (root / 'python' / name).write_bytes(data)
+            with patch('campaign.require_gate'), patch('campaign.require_verified_sources'), \
+                    patch('archive.verify_sources'), patch('platform_overhead_accounting.DOCUMENT_PINS', pins):
+                with self.assertRaisesRegex(ValueError, 'EXACT_OVERHEAD_APPROVAL_BINDING'):
+                    approved_overhead_scope(root, {'campaign_id': 'lambda-granular-v3-capture-r10',
+                        'attempt_ceiling': 15584}, 'overhead', [], {}, [], [], [])
+
+    def fixture(self):
+        rows, pins, integrity, joins = [], [], [], []
+        for i in range(10):
+            aid, request = 'failed-' + str(i), 'request-' + str(i)
+            dispatch = {'record_type': 'DISPATCH', 'attempt_id': aid}
+            outcome = {'record_type': 'OUTCOME', 'attempt_id': aid, 'block': 'overhead',
+                'cell_id': 'cell', 'cohort': 'excluded',
+                'qualification': {'benchmark_eligible': False, 'failure_identity_complete': True,
+                                  'platform_join_complete': True},
+                'observation': {'request_id': request, 'failure': {'category': 'OOM'}}}
+            rows.extend([dispatch, outcome])
+            pins.append({'attempt_id': aid, 'cell_id': 'cell', 'request_id': request,
+                'failure_category': 'OOM', 'dispatch_canonical_sha256': canonical_sha(dispatch),
+                'outcome_canonical_sha256': canonical_sha(outcome)})
+            integrity.append({'attempt_id': aid, 'complete': False, 'logs_dropped_observed': False,
+                              'environment_ids': ['process']})
+            joins.append({'attempt_id': aid, 'status': 'JOINED'})
+        integrity.append({'attempt_id': 'measurement', 'complete': True, 'logs_dropped_observed': False,
+                          'environment_ids': ['process']})
+        joins.append({'attempt_id': 'measurement', 'status': 'JOINED'})
+        approval = {'owner_answer': 'Approve this exact amendment', 'automatic_future_exceptions': False,
+            'prior_charges_preserved': True, 'attempt_ids': [p['attempt_id'] for p in pins],
+            'overhead_ceiling': 2291, 'global_ceiling': 15584}
+        scope = {'current_cohort_attempt_ids': [i['attempt_id'] for i in integrity],
+            'platform_completeness_scope': 'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS',
+            'current_cohort_environment_ids': ['process'],
+            'current_cohort_reports_complete': True, 'current_cohort_environment_integrity_complete': True,
+            'current_cohort_runtime_done_complete': False, 'current_cohort_platform_complete': False}
+        return [rows, {'failure_attempts': pins}, approval, scope, integrity, joins,
+                [{'environment_id': 'process', 'status_found': True, 'integrity_complete': True}]]
+
+    def test_accounted_admission_preserves_raw_incompleteness(self):
+        args = self.fixture()
+        before = copy.deepcopy(args)
+        result = scoped_admission(*args)
+        self.assertTrue(result['approved_scope_conditions_satisfied'])
+        self.assertFalse(result['platform_complete'])
+        self.assertNotIn('platform_gate_eligible', result)
+        self.assertNotIn('gate_written', result)
+        self.assertFalse(result['accounting_writes_gate'])
+        self.assertEqual(args, before)
+
+    def test_the_fixed_amendment_requires_exactly_ten_distinct_failures(self):
+        for change in ('remove-one', 'duplicate-policy-row', 'duplicate-approval-id'):
+            args = self.fixture()
+            if change == 'remove-one':
+                args[0] = args[0][2:]
+                args[1]['failure_attempts'] = args[1]['failure_attempts'][1:]
+                args[2]['attempt_ids'] = args[2]['attempt_ids'][1:]
+                args[3]['current_cohort_attempt_ids'] = args[3]['current_cohort_attempt_ids'][1:]
+                args[4] = args[4][1:]
+                args[5] = args[5][1:]
+            elif change == 'duplicate-policy-row':
+                args[1]['failure_attempts'].append(copy.deepcopy(args[1]['failure_attempts'][0]))
+            else:
+                args[2]['attempt_ids'].append(args[2]['attempt_ids'][0])
+            with self.assertRaisesRegex(ValueError, 'FAILURE_CARDINALITY'):
+                scoped_admission(*args)
+
+    def test_every_other_attempt_and_all_integrity_checks_remain_required(self):
+        for fault in ('new-gap', 'missing-report', 'dropped', 'missing-status', 'bad-status',
+                      'duplicate-runtime', 'raw-flags', 'approval', 'budget',
+                      'scientific-scope', 'historical-scientific-gap', 'foreign-status',
+                      'missing-attribution', 'uncovered-process', 'duplicate-status'):
+            with self.subTest(fault=fault):
+                args = self.fixture()
+                if fault == 'new-gap': args[4][-1]['complete'] = False
+                elif fault == 'missing-report': args[5][-1]['status'] = 'MISSING_REPORT'
+                elif fault == 'dropped': args[4][-1]['logs_dropped_observed'] = True
+                elif fault == 'missing-status': args[6][0]['status_found'] = False
+                elif fault == 'bad-status': args[6][0]['integrity_complete'] = False
+                elif fault == 'duplicate-runtime': args[4].append(copy.deepcopy(args[4][0]))
+                elif fault == 'raw-flags': args[3]['current_cohort_platform_complete'] = True
+                elif fault == 'approval': args[2]['automatic_future_exceptions'] = True
+                elif fault == 'budget': args[2]['global_ceiling'] += 1
+                elif fault == 'scientific-scope': args[3]['platform_completeness_scope'] = 'CALIBRATION_EPOCH'
+                elif fault == 'historical-scientific-gap': args[3]['scientific_platform_complete'] = False
+                elif fault == 'foreign-status': args[6][0]['environment_id'] = 'other'
+                elif fault == 'missing-attribution': args[4][-1]['environment_ids'] = []
+                elif fault == 'uncovered-process': args[4][-1]['environment_ids'] = ['other']
+                else: args[6].append(copy.deepcopy(args[6][0]))
+                with self.assertRaises(ValueError):
+                    scoped_admission(*args)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+FILE Q/overhead-default-cap-and-read-throughput-v1/exporter-status-native-semantics-assessment-v1.json
+
+{
+  "status": "FACTUAL_REVIEW_FINDING_ASSESSMENT_NOT_ADMISSION",
+  "export_error_processes": 22,
+  "all_export_error_processes_flushed_and_accepted_equals_exported": true,
+  "pending_processes": 5,
+  "all_shutdown_incomplete_processes_shutdown_not_requested": true,
+  "native_semantics": {
+    "export_errors": "Cumulative Shared.error counter; increments on interrupted export even if later export succeeds. Never reset.",
+    "shutdown_flush_complete": "Assigned at upload-loop termination, not per-invocation completion. False on a still-running process is not evidence of loss.",
+    "pending_files": "Process-wide spool queue. Five current latest statuses have one queued batch each. Exact archived raw OOM events and owner scope crosschecked separately; no claim that remote metadata proves unseen local spool identity."
+  },
+  "decision": "Do not require every cumulative export-error counter to be zero or a shutdown flag on active processes. Keep request-specific joins and immutable raw completeness flags. Further final-source review remains required before admission.",
+  "references": [
+    "exporter-status-details-v1.json",
+    "pending-export-owner-scope-crosscheck-v1.json"
+  ],
+  "gate_written": false,
+  "query_invoked": false
+}
+
+
+FILE Q/overhead-default-cap-and-read-throughput-v1/pending-export-owner-scope-crosscheck-v1.json
+
+{
+  "diagnostic_only": true,
+  "gate_written": false,
+  "matches": [
+    {
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/fe659f66-d29d-42f2-8494-553847396559.json",
+      "listed_size": 233,
+      "sha256": "102b9982a5e2556343360e8b28636ac29c75d5e237f3856bd498e1c02728168d",
+      "events": [
+        {
+          "time": "2026-11-09T22:43:41.547Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 71785.647,
+              "producedBytes": 0
+            }
+          }
+        }
+      ],
+      "attempt_id": "37734908-0b71-4b13-8251-1533ea70eedc",
+      "exact_owner_approved_failure": true
+    },
+    {
+      "environment_id": "7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/7a5387d4-4bbe-402a-82c2-1bbf2ff52cfc/2f0828c1-fb66-48e6-bd83-5b11d1291afc.json",
+      "listed_size": 232,
+      "sha256": "c2633fd42c66a48c2ae4866445a23bfe1703092148692296812e27826ba62333",
+      "events": [
+        {
+          "time": "2026-11-09T23:10:01.636Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "e41f5b10-bb53-4097-a327-d7f0f12d2bbb",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 96465.17,
+              "producedBytes": 0
+            }
+          }
+        }
+      ],
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "exact_owner_approved_failure": true
+    },
+    {
+      "environment_id": "a31fe765-ccc3-4f4a-8652-2a711378a109",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/a31fe765-ccc3-4f4a-8652-2a711378a109/06095a88-a77a-4967-97f5-0d13598ffd15.json",
+      "listed_size": 234,
+      "sha256": "5c350388af2b208730b7632855ba2846f9ed5c5383250831feaa790bbefe8263",
+      "events": [
+        {
+          "time": "2026-11-09T23:27:07.455Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "7184e0c7-05d9-4926-aad5-9b04f3fb5e9f",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 100714.938,
+              "producedBytes": 0
+            }
+          }
+        }
+      ],
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "exact_owner_approved_failure": true
+    },
+    {
+      "environment_id": "ffcafdaa-6fda-4c45-8181-f0ab1b49f420",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/ffcafdaa-6fda-4c45-8181-f0ab1b49f420/1b4c76a6-e71c-404d-9ea9-7c9a6304c199.json",
+      "listed_size": 233,
+      "sha256": "29c825820c9973574033d3c6344c6624a0c914c993ab26622e4b8b2351dba4b4",
+      "events": [
+        {
+          "time": "2026-11-09T22:55:58.039Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "681a1d2d-54da-4f82-be44-4ef25042fd79",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 95590.338,
+              "producedBytes": 0
+            }
+          }
+        }
+      ],
+      "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+      "exact_owner_approved_failure": true
+    },
+    {
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "listed_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/cc277adc-b9d4-4b17-a180-df2914aced40.json",
+      "listed_size": 234,
+      "sha256": "1ef3eaf3e782da5753db692562fa954ae3e84a62f1d63b8f6078ebb5a986874d",
+      "events": [
+        {
+          "time": "2026-11-11T00:46:40.976Z",
+          "type": "platform.runtimeDone",
+          "record": {
+            "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+            "status": "error",
+            "errorType": "Runtime.OutOfMemory",
+            "metrics": {
+              "durationMs": 127585.222,
+              "producedBytes": 0
+            }
+          }
+        }
+      ],
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "exact_owner_approved_failure": true
+    }
+  ],
+  "all_five_match_exact_owner_approved_failures": true,
+  "limitation": "Object sizes and listed ETags bind archived raw events to these processes; do not prove identity of a still-local pending file. Raw incompleteness remains unchanged."
+}
+
+
+NATIVE LINES 350-385
+
+        let mut status = self.status.lock().unwrap();
+        change(&mut status);
+        status.updated_unix_ms = now_ms();
+        status.revision = status.revision.saturating_add(1);
+        let temp = self.status_path.with_extension("writing");
+        let saved = (|| -> Result<()> {
+            let mut file = std::fs::File::create(&temp)?;
+            serde_json::to_writer(&mut file, &*status)?;
+            file.sync_all()?;
+            std::fs::rename(temp, &self.status_path)?;
+            Ok(())
+        })();
+        if let Err(error) = saved {
+            status.status_write_errors += 1;
+            eprintln!("GRANULAR_TELEMETRY_STATUS_WRITE_FAILED {error:#}");
+        }
+        self.changed.notify_all();
+    }
+    fn error(&self, scope: &str, error: impl std::fmt::Display) {
+        let mut message = BoundedMessage::new();
+        let _ = fmt::write(&mut message, format_args!("{scope}: {error}"));
+        let message = message.finish();
+        self.update(|s| {
+            if scope == "receive" {
+                s.receive_errors += 1
+            } else {
+                s.export_errors += 1
+            }
+            if s.last_errors.len() == 8 {
+                s.last_errors.remove(0);
+            }
+            s.last_errors.push(message.clone());
+        });
+        eprintln!(
+            "GRANULAR_TELEMETRY_INCOMPLETE {}",
+            json!({"scope":scope,"message":message})
+
+NATIVE LINES 1095-1125
+
+        .await?;
+        first = end;
+    }
+    std::fs::remove_file(path)?;
+    let duration = edinburgh_granular_v3::elapsed(started);
+    shared.update(|s| {
+        s.exported_batches += 1;
+        s.pending_files = s.pending_files.saturating_sub(1);
+        s.pending_bytes = s.pending_bytes.saturating_sub(length);
+        s.unjoined_events += unjoined;
+        s.aws_drop_notifications += dropped;
+        s.upload_elapsed_ns += duration;
+        s.last_exported_raw_batch = Some(raw.clone());
+        for request in runtime_done {
+            let _ = trace_runtime_done.try_send(request.clone());
+            if !s.runtime_done_archived_requests.contains(&request) {
+                if s.runtime_done_archived_requests.len() == 32 {
+                    s.runtime_done_archived_requests.remove(0);
+                }
+                s.runtime_done_archived_requests.push(request);
+            }
+        }
+    });
+    Ok(())
+}
+
+async fn publish_status(
+    client: &aws_sdk_s3::Client,
+    bucket: &str,
+    campaign: &str,
+    shared: &Shared,
+
+NATIVE LINES 1150-1205
+
+// a finite grace period; only AWS runtimeDone proves the runtime boundary.
+fn worker_completion_marker(request: &str) -> PathBuf {
+    PathBuf::from(format!("/tmp/granular-correlations/{request}.done.json"))
+}
+fn wait_for_invocation_drain(
+    request: &str,
+    deadline_ms: u64,
+    shared: &Shared,
+    upload: &thread::JoinHandle<Result<()>>,
+) -> Result<()> {
+    let mut completion_seen = None;
+    let mut drain_revision = None;
+    loop {
+        let now = Instant::now();
+        if worker_completion_marker(request).exists() && completion_seen.is_none() {
+            completion_seen = Some(now);
+        }
+        let status = shared.status.lock().unwrap();
+        let runtime_done = status
+            .runtime_done_archived_requests
+            .iter()
+            .any(|id| id == request);
+        let helper_archived = status
+            .helper_capture_archived_requests
+            .iter()
+            .any(|id| id == request);
+        if runtime_done && helper_archived && status.pending_files == 0 && status.orphan_files == 0
+        {
+            let revision = *drain_revision.get_or_insert(status.revision);
+            if shared.remote_status_revision.load(Ordering::Acquire) >= revision {
+                return Ok(());
+            }
+        } else {
+            drain_revision = None;
+        }
+        if runtime_done && completion_seen.is_none() {
+            completion_seen = Some(now);
+        }
+        if now_ms() >= deadline_ms.saturating_sub(100)
+            || completion_seen.is_some_and(|start| now.duration_since(start) >= COMPLETION_GRACE)
+            || upload.is_finished()
+        {
+            drop(status);
+            shared.update(|s| s.invocation_drain_failures += 1);
+            bail!(
+                "current runtimeDone/archive/status did not complete within invocation deadline or 10-second post-worker grace"
+            )
+        }
+        let _ = shared
+            .changed
+            .wait_timeout(status, Duration::from_millis(25))
+            .unwrap();
+    }
+}
+
+fn persist_worker_chunk(
+
+NATIVE LINES 1460-1510
+
+                }
+                continue;
+            }
+            if shared.stop.load(Ordering::Acquire) && shared.receiver_done.load(Ordering::Acquire) {
+                break;
+            }
+            let guard = shared.status.lock().unwrap();
+            let _ = shared
+                .changed
+                .wait_timeout(guard, Duration::from_millis(100))
+                .unwrap();
+            continue;
+        }
+        match runtime.block_on(export_batch(
+            &client,
+            &bucket,
+            &campaign,
+            &files[0],
+            &shared,
+            &trace_runtime_done,
+        )) {
+            Ok(()) => backoff = 50,
+            Err(error) => {
+                shared.error("export", error);
+                let wait = Duration::from_millis(backoff).min(shared.deadline_remaining());
+                if !wait.is_zero() {
+                    let guard = shared.status.lock().unwrap();
+                    let _ = shared.changed.wait_timeout(guard, wait).unwrap();
+                }
+                backoff = (backoff * 2).min(2000);
+            }
+        }
+    }
+    shared.update(|s| {
+        s.shutdown_flush_complete = shared.receiver_done.load(Ordering::Acquire)
+            && s.pending_files == 0
+            && s.orphan_files == 0
+            && s.archived_orphan_files == 0
+            && s.malformed_batches == 0
+            && s.aws_drop_notifications == 0
+            && s.receive_errors == 0
+            && s.status_write_errors == 0
+            && s.invocation_drain_failures == 0
+    });
+    let status = shared.status.lock().unwrap().clone();
+    if let Err(error) = runtime.block_on(publish_status(&client, &bucket, &campaign, &shared)) {
+        eprintln!("GRANULAR_TELEMETRY_FINAL_STATUS_NOT_REMOTE {error:#}");
+    }
+    eprintln!(
+        "GRANULAR_TELEMETRY_FINAL_STATUS {}",
+        serde_json::to_string(&status)?
+
+Platform status integrity and per-request completeness code
+
+    status_checks = []
+    for environment in sorted(environments):
+        status = latest_status.get(environment, ('', {}))[1]
+        bad = {key: status.get(key) for key in ('aws_drop_notifications', 'malformed_batches', 'orphan_files', 'archived_orphan_files', 'receive_errors', 'status_write_errors', 'invocation_drain_failures') if status.get(key, 0)}
+        status_checks.append({'environment_id': environment, 'status_found': bool(status),
+            'integrity_complete': bool(status) and not bad, 'violations': bad,
+            'pending_files': status.get('pending_files'), 'pending_bytes': status.get('pending_bytes'),
+            'export_errors': status.get('export_errors'), 'shutdown_flush_complete': status.get('shutdown_flush_complete')})
+    telemetry_integrity = []
+    for attempt in attempts:
+        if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'PROVEN_NONEXECUTION_BEFORE_SEND':
+            from presend_resolution import validate
+            proof = validate(root, attempt)
+            telemetry_integrity.append({'attempt_id':attempt['attempt_id'], 'request_id':None, 'complete':True, 'status':'NOT_APPLICABLE_PROVEN_PRESEND', 'joined_event_types':[], 'logs_dropped_observed':False, 'nonexecution_proof':proof})
+            continue
+        if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'DEFINITE_REJECTION_NO_EXECUTION':
+            telemetry_integrity.append({'attempt_id': attempt['attempt_id'], 'request_id': None,
+                'complete': True, 'status': 'NOT_APPLICABLE_DEFINITE_REJECTION', 'joined_event_types': [],
+                'logs_dropped_observed': False})
+            continue
+        request_id = attempt.get('observation', {}).get('request_id', attempt.get('request_id'))
+        events = telemetry_by_attempt[attempt['attempt_id']]
+        joined_events = [e for e in events if e.get('record', {}).get('requestId') == request_id and request_id]
+        types = {e.get('type') for e in joined_events}
+        dropped = any(e.get('type') == 'platform.logsDropped' for e in events)
+        complete = bool(request_id) and 'platform.runtimeDone' in types and request_id in covered_runtime_requests and not dropped
+        telemetry_integrity.append({'attempt_id': attempt['attempt_id'], 'request_id': request_id,
+                                    'environment_ids': sorted(attempt_environments.get(attempt['attempt_id'], set())),
+                                    'complete': complete, 'joined_event_types': sorted(types), 'logs_dropped_observed': dropped,
+                                    'remote_status_covers_runtime_done': request_id in covered_runtime_requests,
+                                    'telemetry_report_status': 'ARCHIVED' if 'platform.report' in types else 'PENDING_LATE_DELIVERY',
+                                    'block_duration_source': 'EXACT_REQUEST_ID_CLOUDWATCH_REPORT',
+                                    'runtime_completion_source': 'RAW_TELEMETRY_API_RUNTIME_DONE'})
+    ledger_stable = block_ledger_binding(root, config, block) == binding
+    result.update(schema_version=3, block=block, capture_id=capture_id, groups=groups, raw_pages=pages, telemetry_objects=telemetry,
+                  ledger_binding=binding, ledger_stable=ledger_stable,

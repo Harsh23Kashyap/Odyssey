@@ -1,0 +1,40 @@
+{
+  "status": "BUILT_CONTROLLER_SUCCESSOR_NATIVE_ARTIFACTS_UNCHANGED",
+  "source_freeze_sha256": "9aed699533bcebb03eddc23882dc15e2a907e762defdfdf9d748969437721d92",
+  "build_manifest_sha256": "91979cf73b70ca029e7904ab7d6f32235addd8d2a00d8d5600be2d3c5b17550d",
+  "native_fields_unchanged": {
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b",
+    "launcher_source_sha256": "86b1f705182946ee5566e55762e9c079e00ea8a6f9c722df560b4ca77a97e1b3",
+    "launcher_rlimit_as_bytes": 41943040,
+    "remote_trace_memory_identity": {
+      "helper_rlimit_as_bytes": 41943040,
+      "helper_rust_global_alloc_cap_bytes": 32505856,
+      "producer_wait_ms": 100,
+      "ring_record_bytes": 176,
+      "ring_slots": 4096,
+      "shared_ring_mapping_bytes": 1052672,
+      "trace_protocol_version": 1,
+      "worker_fixed_heap_bytes": 16777216,
+      "worker_producer_arena_bytes": 4194304
+    },
+    "architecture": "x86_64",
+    "platform_capture_mode": "telemetry_api"
+  },
+  "source_delta_paths": [
+    "python/platform_downloads.py",
+    "python/platform_logs.py",
+    "python/platform_overhead_accounting.py",
+    "tests/test_platform_downloads.py",
+    "tests/test_platform_overhead_accounting.py"
+  ],
+  "build_action": "aa1c334c6a37402fbe00223e5021ee84",
+  "verify_action": "6ecbe5a0885e44f9ac9c415448f1463a",
+  "freeze_action": "767726b2db2b4a589d83a59a8e9ff1ac",
+  "campaign_admission": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

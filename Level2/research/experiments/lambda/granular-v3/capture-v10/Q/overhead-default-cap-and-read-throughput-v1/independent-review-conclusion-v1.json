@@ -1,0 +1,40 @@
+{
+  "accepted_findings_implemented": [
+    "Expand sparse approved caps across the original treatment catalog without granting new overrides.",
+    "Validate exact ten-failure cardinality, original default cap, and query-plus-auditor shared totals.",
+    "Use bounded ordered reads with listed-object identity binding and returned-identity verification.",
+    "Cancel queued futures on exit; join active reads for body closure."
+  ],
+  "campaign_admission": false,
+  "independent_review_refs": [
+    {
+      "bytes": 2191,
+      "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-sol-review-v3.jsonl",
+      "sha256": "59276fc4aedcb46f45c9f849cccbb963a10ba96cd6e338ff335a7e8d7ee4a056"
+    },
+    {
+      "bytes": 2806,
+      "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-terra-review-v3.jsonl",
+      "sha256": "936227cd1067b48daca23ff34f908c7d67b0478fe146e0e5cb6f4d77ded5fe2d"
+    },
+    {
+      "bytes": 1138,
+      "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-review-reconciliation-v1.json",
+      "sha256": "f7dc0c1196b0cffbba2332b8fd1b5aabceb1eb9792d9e9f62f7383a0def96349"
+    }
+  ],
+  "query_invoked": false,
+  "rejected_findings_ref": {
+    "bytes": 1138,
+    "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-review-reconciliation-v1.json",
+    "sha256": "f7dc0c1196b0cffbba2332b8fd1b5aabceb1eb9792d9e9f62f7383a0def96349"
+  },
+  "reserve_accessed": false,
+  "review_limit": "External reviews returned findings, not blanket approval. Root reconciled them against source, tests and the full approved plan.",
+  "source_freeze": {
+    "bytes": 15161241,
+    "path": "evidence/source/freeze.json",
+    "sha256": "9aed699533bcebb03eddc23882dc15e2a907e762defdfdf9d748969437721d92"
+  },
+  "status": "ROOT_ACCEPTED_AFTER_INDEPENDENT_FINDING_RECONCILIATION"
+}

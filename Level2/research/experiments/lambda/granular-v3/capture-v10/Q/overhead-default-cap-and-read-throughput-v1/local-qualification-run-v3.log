@@ -1,0 +1,6 @@
+{"state": "RUNNING", "argv": ["/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python", "python/campaign.py", "prepare"]}
+{"state": "SUCCEEDED", "operation": "prepare"}
+{"state": "RUNNING", "argv": ["/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python", "python/campaign.py", "references"]}
+{"state": "SUCCEEDED", "operation": "references"}
+{"state": "RUNNING", "argv": ["/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python", "python/campaign.py", "verify-local"]}
+{"state": "SUCCEEDED", "operation": "verify-local"}

@@ -1,0 +1,62 @@
+{
+  "selected_ids": 291,
+  "latest_statuses": 291,
+  "field_values": {
+    "pending_files": {
+      "0": 286,
+      "1": 5
+    },
+    "pending_bytes": {
+      "0": 286,
+      "234": 2,
+      "233": 2,
+      "232": 1
+    },
+    "export_errors": {
+      "1": 22,
+      "0": 269
+    },
+    "shutdown_flush_complete": {
+      "True": 281,
+      "False": 10
+    },
+    "invocation_drain_failures": {
+      "0": 291
+    },
+    "status_write_errors": {
+      "0": 291
+    }
+  },
+  "example_keys": [
+    "accepted_batches",
+    "archived_orphan_files",
+    "aws_drop_notifications",
+    "environment_id",
+    "export_errors",
+    "exported_batches",
+    "helper_capture_archived_requests",
+    "helper_capture_complete_requests",
+    "helper_capture_incomplete_requests",
+    "invocation_drain_failures",
+    "last_errors",
+    "last_exported_raw_batch",
+    "malformed_batches",
+    "orphan_files",
+    "pending_bytes",
+    "pending_files",
+    "receive_errors",
+    "remote_status_errors",
+    "revision",
+    "runtime_done_archived_requests",
+    "schema_version",
+    "shutdown_flush_complete",
+    "shutdown_requested",
+    "spool_high_water_bytes",
+    "status_write_errors",
+    "unjoined_events",
+    "updated_unix_ms",
+    "upload_elapsed_ns"
+  ],
+  "diagnostic_only": true,
+  "gate_written": false
+}

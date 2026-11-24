@@ -7,20 +7,56 @@ import hashlib
 import tempfile
 
 from platform_exact_failure_accounting import canonical_sha
-from platform_overhead_accounting import scoped_admission, approved_overhead_scope, DOCUMENT_PINS, validated_shared_charge_total
+from platform_overhead_accounting import (scoped_admission, approved_overhead_scope, DOCUMENT_PINS,
+    validated_shared_charge_total, effective_overhead_cell_caps)
 
 
 class ApprovedOverheadScopeTests(unittest.TestCase):
+    def test_sparse_approved_caps_preserve_original_limits_for_every_other_cell(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / 'config/campaign.json').read_bytes())
+        overrides = {'Q6-sf10-m3072-n2-off': 16, 'Q18-sf10-m1769-n2-off': 9}
+        caps = effective_overhead_cell_caps(config, overrides)
+        self.assertEqual(len(caps), 320)
+        self.assertEqual(caps['Q6-sf10-m3072-n2-off'], 16)
+        self.assertEqual(caps['Q18-sf10-m1769-n2-off'], 9)
+        self.assertEqual(caps['Q1-sf1-m1769-n1-off'], 8)
+        self.assertEqual({cap for cell, cap in caps.items() if cell not in overrides}, {8})
+        for bad in ({'unknown-cell': 8}, {'Q6-sf10-m3072-n2-off': True},
+                    {'Q6-sf10-m3072-n2-off': 0}):
+            with self.assertRaisesRegex(ValueError, 'CAP_CATALOG_INVALID'):
+                effective_overhead_cell_caps(config, bad)
+        changed = copy.deepcopy(config)
+        changed['blocks']['overhead']['cap'] = 9
+        with self.assertRaisesRegex(ValueError, 'CAP_CATALOG_INVALID'):
+            effective_overhead_cell_caps(changed, overrides)
+
     def test_live_global_and_other_block_charges_cannot_exceed_limits(self):
         good = {'attempt_ceiling': 15584, 'total_dispatches': 15584,
+                'query_dispatches': 15574, 'auditor_session_dispatches': 10,
                 'blocks': {'overhead': {'dispatches': 1714, 'allocation': 2291},
-                           'other': {'dispatches': 10, 'allocation': 10}}}
+                           'other': {'dispatches': 13860, 'allocation': 13860}}}
         self.assertEqual(validated_shared_charge_total(good), 15584)
         for change in ('global-charge', 'global-limit', 'other-block-charge'):
             value = copy.deepcopy(good)
             if change == 'global-charge': value['total_dispatches'] += 1
             elif change == 'global-limit': value['attempt_ceiling'] += 1
             else: value['blocks']['other']['dispatches'] += 1
+            with self.assertRaisesRegex(ValueError, 'SHARED_BUDGET_EXCEEDED'):
+                validated_shared_charge_total(value)
+
+    def test_shared_summary_must_preserve_query_and_auditor_session_charges(self):
+        good = {'attempt_ceiling': 15584, 'total_dispatches': 1724,
+                'query_dispatches': 1714, 'auditor_session_dispatches': 10,
+                'blocks': {'overhead': {'dispatches': 1714, 'allocation': 2291}}}
+        self.assertEqual(validated_shared_charge_total(good), 1724)
+        for fault in ('query', 'sessions', 'total', 'negative-block', 'boolean-block'):
+            value = copy.deepcopy(good)
+            if fault == 'query': value['query_dispatches'] = 0
+            elif fault == 'sessions': value['auditor_session_dispatches'] = -1
+            elif fault == 'total': value['total_dispatches'] = 0
+            elif fault == 'negative-block': value['blocks']['overhead']['dispatches'] = -1
+            else: value['blocks']['overhead']['dispatches'] = True
             with self.assertRaisesRegex(ValueError, 'SHARED_BUDGET_EXCEEDED'):
                 validated_shared_charge_total(value)
 
@@ -91,6 +127,23 @@ class ApprovedOverheadScopeTests(unittest.TestCase):
         self.assertNotIn('gate_written', result)
         self.assertFalse(result['accounting_writes_gate'])
         self.assertEqual(args, before)
+
+    def test_the_fixed_amendment_requires_exactly_ten_distinct_failures(self):
+        for change in ('remove-one', 'duplicate-policy-row', 'duplicate-approval-id'):
+            args = self.fixture()
+            if change == 'remove-one':
+                args[0] = args[0][2:]
+                args[1]['failure_attempts'] = args[1]['failure_attempts'][1:]
+                args[2]['attempt_ids'] = args[2]['attempt_ids'][1:]
+                args[3]['current_cohort_attempt_ids'] = args[3]['current_cohort_attempt_ids'][1:]
+                args[4] = args[4][1:]
+                args[5] = args[5][1:]
+            elif change == 'duplicate-policy-row':
+                args[1]['failure_attempts'].append(copy.deepcopy(args[1]['failure_attempts'][0]))
+            else:
+                args[2]['attempt_ids'].append(args[2]['attempt_ids'][0])
+            with self.assertRaisesRegex(ValueError, 'FAILURE_CARDINALITY'):
+                scoped_admission(*args)
 
     def test_every_other_attempt_and_all_integrity_checks_remain_required(self):
         for fault in ('new-gap', 'missing-report', 'dropped', 'missing-status', 'bad-status',

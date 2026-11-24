@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-24T22:06:42.307676+00:00",
+  "status": "FAILED_COMPLETE_DOWNLOAD_PRESERVED_BEFORE_SOURCE_CORRECTION",
+  "refs": [
+    {
+      "path": "python/platform_overhead_accounting.py",
+      "sha256": "dc2d0da452d1c93658b3af901e8774828b1a2e02719b0ff4d43267df1d7f17a3",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/python/platform_overhead_accounting.py"
+    },
+    {
+      "path": "python/platform_logs.py",
+      "sha256": "8408e5f3e27c12be507066d60be04735e28fc69ed8d5eb577e869f5e521dc7e4",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/python/platform_logs.py"
+    },
+    {
+      "path": "tests/test_platform_overhead_accounting.py",
+      "sha256": "0fa7c83f66d8b56989aa4767ac1ae472936f9f7bda954c4b01f98fd268963f71",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/tests/test_platform_overhead_accounting.py"
+    },
+    {
+      "path": "evidence/source/freeze.json",
+      "sha256": "864fc19e4a666607f949fe0ff45b51801eff016526f3e037e279068a22ecf9c1",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/evidence/source/freeze.json"
+    },
+    {
+      "path": "evidence/build/manifest.json",
+      "sha256": "1f913058e829dfe962b40f8746c69e3deaf094e32f2406594a038c0270a83077",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/evidence/build/manifest.json"
+    },
+    {
+      "path": "evidence/actions/f3b8ab6902db4c1bb548292a12667eea/terminal.json",
+      "sha256": "12e67a3b87b8e50a8df082dde24fc1d9bed326dc8d1f67d46dda55b0d4046b3f",
+      "preserved_path": "Q/overhead-default-cap-and-read-throughput-v1/before/evidence/actions/f3b8ab6902db4c1bb548292a12667eea/terminal.json"
+    }
+  ],
+  "collector_action": "f3b8ab6902db4c1bb548292a12667eea",
+  "capture": "evidence/platform/overhead/8efd720f61cd43179563638a6146db8a",
+  "query_invoked": false,
+  "ceilings_changed": false,
+  "gate_written": false
+}

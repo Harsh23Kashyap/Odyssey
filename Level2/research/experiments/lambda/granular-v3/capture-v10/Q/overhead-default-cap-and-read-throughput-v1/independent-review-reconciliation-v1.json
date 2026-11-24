@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_ACCEPTED_AFTER_INDEPENDENT_FINDING_RECONCILIATION",
+  "reviews": [
+    "independent-sol-review-v3.jsonl",
+    "independent-terra-review-v3.jsonl"
+  ],
+  "accepted": [
+    "Bind listed object identity on GET and verify actual response identity.",
+    "Cancel queued reads on abort; join active body owners.",
+    "Expand sparse approved overrides over authoritative catalog; reconcile query and auditor charges; enforce original default cap and exact failure cardinality."
+  ],
+  "reconciled": [
+    "Cumulative interrupted-export count is not permanent data loss; completed export counts and native status semantics documented.",
+    "Shutdown flush applies only to terminated uploader, not running invocation.",
+    "Pending spool identity remains unknown, not promoted to completeness; exact per-request checks and raw incompleteness flags unchanged.",
+    "Mechanical cap expansion does not authorize overrides; pinned upstream validator remains authority."
+  ],
+  "review_result": "Both v3 reviewers found no material defect in supplied scope; review does not grant campaign admission.",
+  "gate_written": false
+}

@@ -1,0 +1,10 @@
+{
+  "status": "REVIEW_RECONCILIATION_IN_PROGRESS",
+  "qualification_v2": "SUCCEEDED_BEFORE_LISTED_IDENTITY_CORRECTION",
+  "transport_change": "Bind listed ETag with IfMatch and verify response ETag; bind and verify VersionId when supplied. Cancel queued futures on abort; join active reads for body closure. No application retry added.",
+  "focused_platform_tests": 46,
+  "exporter_status_review": "OPEN: native export_errors is cumulative across retryable errors; shutdown_flush_complete set only at uploader termination. Pending queue entries need object-level attribution before determining whether current request coverage is affected. No new scientific exception or gate granted.",
+  "cap_review": "Mechanical cap merger follows upstream approved_cell_caps authorization; wrapper validates full catalog. No new caps granted.",
+  "gate_written": false,
+  "lambda_dispatched": false
+}

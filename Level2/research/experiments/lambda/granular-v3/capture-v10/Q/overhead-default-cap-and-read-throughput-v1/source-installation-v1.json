@@ -1,0 +1,14 @@
+{
+  "status": "INSTALLED_AWAITING_FINAL_QUALIFICATION_AND_REVIEW",
+  "created_utc": "2026-11-24T22:25:38.646785+00:00",
+  "changed_sources": {
+    "python/platform_overhead_accounting.py": "5176a019a19bf5b2a98ce3386f2b37b36f125893b316d8ccf0cd4c33e18e0ad6",
+    "python/platform_logs.py": "0fa32d6e561ea4e95478856aa92978e24db4533e313e0d208000d9b190ebe23f",
+    "python/platform_downloads.py": "34e07d39dd97600c0b04beeb6221456b79558b1bea845b5cf718a49f0aee0c74",
+    "tests/test_platform_overhead_accounting.py": "e5d6bc45f5aadf1130f06d34a772f7d783eed29e9e29a2d67c9e7ed50fbc46fd",
+    "tests/test_platform_downloads.py": "2169e3da11f243db38ee20ce98cfbf4a127af93c5f82256d155f46bf5996622c"
+  },
+  "native_runtime_changed": false,
+  "query_invoked": false,
+  "gate_written": false
+}
