@@ -1,0 +1,28 @@
+{
+  "inactive_candidate": true,
+  "capture_id": "41c89d92a1314603a329039600dbc380",
+  "real_splits_validated": [
+    {
+      "request_id": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+      "runtime_process_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "late_report_process_id": "27f62706-4cb2-4758-9344-13ef548dad85",
+      "required_integrity_process_ids": [
+        "06063e98-3d10-4269-9941-0ff9e9fc8649",
+        "27f62706-4cb2-4758-9344-13ef548dad85"
+      ],
+      "basis": "EXACT_REQUEST_START_RUNTIME_DONE_AND_LATE_OOM_REPORT"
+    },
+    {
+      "request_id": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+      "runtime_process_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "late_report_process_id": "0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5",
+      "required_integrity_process_ids": [
+        "0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5",
+        "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3"
+      ],
+      "basis": "EXACT_REQUEST_START_RUNTIME_DONE_AND_LATE_OOM_REPORT"
+    }
+  ],
+  "negative_cases_rejected": 10,
+  "gate_written": false
+}

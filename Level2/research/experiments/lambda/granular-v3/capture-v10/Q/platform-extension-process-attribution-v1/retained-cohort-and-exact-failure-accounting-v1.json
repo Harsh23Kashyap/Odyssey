@@ -1,0 +1,157 @@
+{
+  "status": "RETAINED_COHORT_CHECKED_EXCLUDED_FAILURE_ACCOUNTING_PROPOSAL_INACTIVE",
+  "ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+  "retained_measurements": 952,
+  "retained_incomplete": [],
+  "failure_attempts": [
+    {
+      "attempt_id": "37734908-0b71-4b13-8251-1533ea70eedc",
+      "cell_id": "Q18-sf10-m3072-n2-off",
+      "request_id": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+      "failure_category": "OOM",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m3072-n2-off/37734908-0b71-4b13-8251-1533ea70eedc/request.json",
+        "sha256": "9419e5516ab8d3aad1ae8a2628c9b6d4fd6c40a5950df0eb86e44e2951bbdb44"
+      },
+      "dispatch_canonical_sha256": "5f15b2065ab20f4e7777fb35e58032b2faf0e9aca06bc7eee2e41a247dd48cce",
+      "outcome_canonical_sha256": "bb8ca7d96f9a1061e5a0659180fd030f159a75daeb00bb06b98d5e4193deee36"
+    },
+    {
+      "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "request_id": "681a1d2d-54da-4f82-be44-4ef25042fd79",
+      "failure_category": "OOM",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/b8fdc41b-6962-40d2-98e9-f08c6da77f9a/request.json",
+        "sha256": "c0a5f88da252587524ab20f5f3afc267d0b0035d648e0f88f2d88ec033d3df0f"
+      },
+      "dispatch_canonical_sha256": "acc61f79ef529e4c947b4e27cd88ceadc31eb71a7e933897bf74d22873125ccc",
+      "outcome_canonical_sha256": "8603b0b07673f6fcfb775e99f68c8d598ded6f2a1e34ba55a08ef7dece35474e"
+    },
+    {
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "request_id": "e41f5b10-bb53-4097-a327-d7f0f12d2bbb",
+      "failure_category": "OOM",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/02723e14-0626-4d54-996b-5088e9ebb05b/request.json",
+        "sha256": "83406f773c7b33297b42fce37f3950be3e36ace103aac507f7eab0b4c06c04f6"
+      },
+      "dispatch_canonical_sha256": "1943417312582df0e64b8685b9b2fc6e3ea57afb3468d74d8199a6462a4b7abb",
+      "outcome_canonical_sha256": "cfbb1fd63d5fc511ed2d717518f5a7f76f1dd82a51487018799ff98393d503ad"
+    },
+    {
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "request_id": "7184e0c7-05d9-4926-aad5-9b04f3fb5e9f",
+      "failure_category": "OOM",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-on/2c0c3f60-e27f-4f4a-b018-6c3556153c36/request.json",
+        "sha256": "fcb0efaece8fda1f95dc9363a7e32da71c718efd8dc474b47a3b9c993c3b24ce"
+      },
+      "dispatch_canonical_sha256": "25863cddf9333163363bce9756d1c4110580fbf49b67a626040ae6b80f34a743",
+      "outcome_canonical_sha256": "3cd11ba3bb7da8f6166eebd9e0dea2d0616be7b8d06e8652bb38d63971123039"
+    },
+    {
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "request_id": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+      "failure_category": "OOM",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-off/d7a22af8-6668-45cf-9e7c-fa0f6aab9270/request.json",
+        "sha256": "f2eaa7c85b1eaed06ceb96728efcca82a85976dc951a16a8b724a00abed4bdc7"
+      },
+      "dispatch_canonical_sha256": "37f23a201c12b0c51eb5648f5526aa5e77596a840221f30ac95723c3b5d9a532",
+      "outcome_canonical_sha256": "9b62341c8eb279b5f3e883a4b0f0888753230ab4db6fed53c9a495ac1007bf2e"
+    },
+    {
+      "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "request_id": "1eba3817-c379-4d40-ab8c-fd0526a5b285",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-off/c7bf902c-0b1d-44f6-b077-7c3bbaeae70f/request.json",
+        "sha256": "168a72ff2c3f24e025d39fe02ba7685f6c0027d780d3dcadc64224bcfc02f589"
+      },
+      "dispatch_canonical_sha256": "8c7e39cb656510fd8206f22edfa0e6ee8e1d2a8ada001afdac81f9de1563cfcc",
+      "outcome_canonical_sha256": "9e06e246f2158d3c614c721813a347db09c9d60f4337bd7a3c7b63ae00562e7e"
+    },
+    {
+      "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "request_id": "541ccfb6-267a-492b-b6ff-5660ea170c67",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-off/fe924b59-d1c4-4ecc-8051-3074376e1518/request.json",
+        "sha256": "172bec99deffd4544cbf502d57268d28d59931eb39e3bc4afce33a33c9e7a47d"
+      },
+      "dispatch_canonical_sha256": "0d44ac156f6ef8665aa357f4152cf5d6313add2a117b9e92a43ad0e3ae8c2953",
+      "outcome_canonical_sha256": "106257e9beaedacaa3877ecadd645e351fcc2d5803f26931f9400311d2c63afe"
+    },
+    {
+      "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+      "cell_id": "Q18-sf10-m1769-n2-on",
+      "request_id": "ad9fbe93-afa8-4df9-8068-2f26a254556a",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/a92bb782-a2c7-4229-89d2-12c6d855ad03/request.json",
+        "sha256": "edd34b68c57e64ad18a09935a85f5d21123a0ffd8cf9a5e2e62820b366daa46d"
+      },
+      "dispatch_canonical_sha256": "c5092a0215fe73b9618d1428c833365a72578056c89da3580b0fd91e434af3ce",
+      "outcome_canonical_sha256": "287d90521e9242899cc7fc4d253415f1882d9ffb2b07adee3a490373fee0d464"
+    },
+    {
+      "attempt_id": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+      "cell_id": "Q18-sf10-m1769-n2-on",
+      "request_id": "9c07f3c6-afe5-46b5-a388-2dc0076f832b",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n2-on/9ec8b762-beda-42fb-8057-05dcd73f6c9d/request.json",
+        "sha256": "4bddc8785049b71c6369683b96fe1ebb84d152b74d26745437a760dafa6f7ef1"
+      },
+      "dispatch_canonical_sha256": "5c1110d201e5207309e69e0acc869660b19de1fb756458ac29cb307f2dbc434a",
+      "outcome_canonical_sha256": "609998868cc620bdf6f6d3b6f23c738495d4e375d619a2e333c35d5f31a91556"
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "cell_id": "Q18-sf10-m1769-n1-off",
+      "request_id": "323b76c0-a613-40e5-8bcc-4115e5e8b379",
+      "failure_category": "TELEMETRY_EXTENSION_FAILURE",
+      "cohort": "excluded",
+      "benchmark_eligible": false,
+      "request_ref": {
+        "path": "evidence/attempts/overhead/Q18-sf10-m1769-n1-off/ae34f567-4887-49f7-acce-64c2c620dce4/request.json",
+        "sha256": "99a5841e12fa46ec33281e0d82cfdbbb1e8a6bddb59381d9a1aeac642bf3ea60"
+      },
+      "dispatch_canonical_sha256": "3e5b18b6d9f1f1a6470331a29feb6bd928e0c9d861cc293aa4837f64a367ce45",
+      "outcome_canonical_sha256": "7c51a65cb34ca753697a8c5d5fe2fdd530e8ad4c4a99d4e644def8d0112c9b36"
+    }
+  ],
+  "failure_category_counts": {
+    "OOM": 5,
+    "TELEMETRY_EXTENSION_FAILURE": 5
+  },
+  "proposed_semantics": "Require complete telemetry for retained and conditioning measurements; preserve the ten exact excluded terminal failures as platform-incomplete accounted failures. No success, runtimeDone, full archival completeness or physical infeasibility is inferred. No future failures covered.",
+  "platform_gate_eligible": false,
+  "gate_written": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

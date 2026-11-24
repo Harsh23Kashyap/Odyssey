@@ -1,0 +1,123 @@
+{
+  "schema": "platform-attribution-diagnostic-v1",
+  "recorded_utc": "2026-11-24T17:19:30.546695+00:00",
+  "collector_terminal": "FAILED",
+  "error": "PLATFORM_COHORT_ENVIRONMENT_ATTRIBUTION_MISSING_OR_CONFLICT",
+  "capture_id": "41c89d92a1314603a329039600dbc380",
+  "observed_pattern": "Each exact request has START and runtimeDone in one extension environment; its later OOM REPORT is archived by a different extension environment. This does not establish a correction or gate eligibility.",
+  "evidence": [
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/985e5f398695ddadd64a7773f66cacfb3352681c404acbbec8da87a279a3dbee.json",
+      "sha256": "985e5f398695ddadd64a7773f66cacfb3352681c404acbbec8da87a279a3dbee",
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/cc277adc-b9d4-4b17-a180-df2914aced40.json",
+      "event": {
+        "time": "2026-11-11T00:46:40.976Z",
+        "type": "platform.runtimeDone",
+        "record": {
+          "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+          "status": "error",
+          "errorType": "Runtime.OutOfMemory",
+          "metrics": {
+            "durationMs": 127585.222,
+            "producedBytes": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/0049a04d4676aa846e012bdd9a3dee838e5158c95b1ad29bdadbcb4902fec395.json",
+      "sha256": "0049a04d4676aa846e012bdd9a3dee838e5158c95b1ad29bdadbcb4902fec395",
+      "environment_id": "0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/0bc3cd7c-2ecc-43c9-88f3-462b8de9cbe5/e41d7809-a0ba-471a-a319-faaa143f3911.json",
+      "event": {
+        "time": "2026-11-09T22:43:43.563Z",
+        "type": "platform.report",
+        "record": {
+          "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+          "metrics": {
+            "durationMs": 73800.762,
+            "billedDurationMs": 73801,
+            "memorySizeMB": 3072,
+            "maxMemoryUsedMB": 3072
+          },
+          "status": "error",
+          "errorType": "Runtime.OutOfMemory"
+        }
+      }
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/15e3653153f1a22dba3e883f497836beba90e8f91ee8d8381c9b7bdd5eed6e0e.json",
+      "sha256": "15e3653153f1a22dba3e883f497836beba90e8f91ee8d8381c9b7bdd5eed6e0e",
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/e564549e-f663-4730-8f15-2e697711b62e.json",
+      "event": {
+        "time": "2026-11-09T22:42:29.762Z",
+        "type": "platform.start",
+        "record": {
+          "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+          "functionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m3072:1",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/8c5a96344baaadaa4e37d51e914e5aa3c648cfa265ea86fcc7097706bdd11255.json",
+      "sha256": "8c5a96344baaadaa4e37d51e914e5aa3c648cfa265ea86fcc7097706bdd11255",
+      "environment_id": "5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/5a1b31cf-f1f6-4ffe-8d26-46ad7c833bb3/fe659f66-d29d-42f2-8494-553847396559.json",
+      "event": {
+        "time": "2026-11-09T22:43:41.547Z",
+        "type": "platform.runtimeDone",
+        "record": {
+          "requestId": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+          "status": "error",
+          "errorType": "Runtime.OutOfMemory",
+          "metrics": {
+            "durationMs": 71785.647,
+            "producedBytes": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/5c5acf68d3c0560db8aebe7e4224b8412e3da01556a2fa2aaa13204112d16b05.json",
+      "sha256": "5c5acf68d3c0560db8aebe7e4224b8412e3da01556a2fa2aaa13204112d16b05",
+      "environment_id": "27f62706-4cb2-4758-9344-13ef548dad85",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/27f62706-4cb2-4758-9344-13ef548dad85/6ea38d1f-7936-4db3-b7cf-92c53a7e5860.json",
+      "event": {
+        "time": "2026-11-11T00:46:42.993Z",
+        "type": "platform.report",
+        "record": {
+          "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+          "metrics": {
+            "durationMs": 129600.922,
+            "billedDurationMs": 129601,
+            "memorySizeMB": 1769,
+            "maxMemoryUsedMB": 1769
+          },
+          "status": "error",
+          "errorType": "Runtime.OutOfMemory"
+        }
+      }
+    },
+    {
+      "path": "evidence/platform/overhead/41c89d92a1314603a329039600dbc380/telemetry-objects/58fb127e2488bf6e293fad91bba5cf9f170e8189b3d6003cc0f85d1f2df890e2.json",
+      "sha256": "58fb127e2488bf6e293fad91bba5cf9f170e8189b3d6003cc0f85d1f2df890e2",
+      "environment_id": "06063e98-3d10-4269-9941-0ff9e9fc8649",
+      "raw_batch_key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/06063e98-3d10-4269-9941-0ff9e9fc8649/d209a227-61a5-4e06-b6a5-689cbef33985.json",
+      "event": {
+        "time": "2026-11-11T00:44:33.391Z",
+        "type": "platform.start",
+        "record": {
+          "requestId": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+          "functionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75-m1769:1",
+          "version": "1"
+        }
+      }
+    }
+  ],
+  "gate_written": false,
+  "query_invoked": false,
+  "reserve_accessed": false
+}

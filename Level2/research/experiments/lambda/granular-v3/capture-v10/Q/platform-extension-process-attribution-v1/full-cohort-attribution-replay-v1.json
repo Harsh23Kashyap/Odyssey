@@ -1,0 +1,105 @@
+{
+  "diagnostic_only": true,
+  "capture_id": "41c89d92a1314603a329039600dbc380",
+  "hash_verified_object_files": 24905,
+  "current_attempt_count": 1704,
+  "multiple_process_attempts": [
+    "37734908-0b71-4b13-8251-1533ea70eedc",
+    "d7a22af8-6668-45cf-9e7c-fa0f6aab9270"
+  ],
+  "selected_process_count": 291,
+  "status_timestamp_ties": [],
+  "current_bad_process_integrity": [],
+  "current_missing_runtime_completion": [
+    {
+      "attempt_id": "37734908-0b71-4b13-8251-1533ea70eedc",
+      "request_id": "af7e69fa-4555-4f2b-a0ed-60c708c3a1f7",
+      "complete": false,
+      "joined_event_types": [
+        "platform.report",
+        "platform.runtimeDone",
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+      "request_id": "681a1d2d-54da-4f82-be44-4ef25042fd79",
+      "complete": false,
+      "joined_event_types": [
+        "platform.runtimeDone",
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "request_id": "e41f5b10-bb53-4097-a327-d7f0f12d2bbb",
+      "complete": false,
+      "joined_event_types": [
+        "platform.runtimeDone",
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "request_id": "7184e0c7-05d9-4926-aad5-9b04f3fb5e9f",
+      "complete": false,
+      "joined_event_types": [
+        "platform.runtimeDone",
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "request_id": "9085863e-9ea1-4e94-a2d8-8dc5c4360ccd",
+      "complete": false,
+      "joined_event_types": [
+        "platform.report",
+        "platform.runtimeDone",
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+      "request_id": "1eba3817-c379-4d40-ab8c-fd0526a5b285",
+      "complete": false,
+      "joined_event_types": [
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+      "request_id": "541ccfb6-267a-492b-b6ff-5660ea170c67",
+      "complete": false,
+      "joined_event_types": [
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+      "request_id": "ad9fbe93-afa8-4df9-8068-2f26a254556a",
+      "complete": false,
+      "joined_event_types": [
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+      "request_id": "9c07f3c6-afe5-46b5-a388-2dc0076f832b",
+      "complete": false,
+      "joined_event_types": [
+        "platform.start"
+      ]
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "request_id": "323b76c0-a613-40e5-8bcc-4115e5e8b379",
+      "complete": false,
+      "joined_event_types": [
+        "platform.start"
+      ]
+    }
+  ],
+  "current_missing_reports": [],
+  "gate_written": false,
+  "limitations": "Local diagnostic only; status tie ambiguity refuses selection. Does not replace normal collector or qualification gates."
+}

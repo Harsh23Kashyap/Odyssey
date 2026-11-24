@@ -1,0 +1,176 @@
+{
+  "diagnostic_only": true,
+  "attempts": [
+    {
+      "attempt_id": "37734908-0b71-4b13-8251-1533ea70eedc",
+      "cell_id": "Q18-sf10-m3072-n2-off",
+      "cohort": "excluded",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: af7e69fa-4555-4f2b-a0ed-60c708c3a1f7 Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "cohort": "excluded",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: 681a1d2d-54da-4f82-be44-4ef25042fd79 Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "02723e14-0626-4d54-996b-5088e9ebb05b",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "cohort": "excluded",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: e41f5b10-bb53-4097-a327-d7f0f12d2bbb Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+      "cell_id": "Q18-sf10-m1769-n1-on",
+      "cohort": "excluded",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: 7184e0c7-05d9-4926-aad5-9b04f3fb5e9f Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "cohort": "excluded",
+      "failure": {
+        "category": "OOM",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Runtime.OutOfMemory",
+          "errorMessage": "RequestId: 9085863e-9ea1-4e94-a2d8-8dc5c4360ccd Error: Runtime exited with error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "cohort": "excluded",
+      "failure": {
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Extension.Crash",
+          "errorMessage": "RequestId: 1eba3817-c379-4d40-ab8c-fd0526a5b285 Error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "fe924b59-d1c4-4ecc-8051-3074376e1518",
+      "cell_id": "Q18-sf10-m1769-n2-off",
+      "cohort": "excluded",
+      "failure": {
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Extension.Crash",
+          "errorMessage": "RequestId: 541ccfb6-267a-492b-b6ff-5660ea170c67 Error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+      "cell_id": "Q18-sf10-m1769-n2-on",
+      "cohort": "excluded",
+      "failure": {
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Extension.Crash",
+          "errorMessage": "RequestId: ad9fbe93-afa8-4df9-8068-2f26a254556a Error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+      "cell_id": "Q18-sf10-m1769-n2-on",
+      "cohort": "excluded",
+      "failure": {
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Extension.Crash",
+          "errorMessage": "RequestId: 9c07f3c6-afe5-46b5-a388-2dc0076f832b Error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    },
+    {
+      "attempt_id": "ae34f567-4887-49f7-acce-64c2c620dce4",
+      "cell_id": "Q18-sf10-m1769-n1-off",
+      "cohort": "excluded",
+      "failure": {
+        "category": "TELEMETRY_EXTENSION_FAILURE",
+        "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+        "raw_lambda_payload": {
+          "errorType": "Extension.Crash",
+          "errorMessage": "RequestId: 323b76c0-a613-40e5-8bcc-4115e5e8b379 Error: signal: killed"
+        },
+        "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+      },
+      "platform_status": null,
+      "platform_error": null,
+      "benchmark_eligible": false
+    }
+  ],
+  "gate_written": false
+}

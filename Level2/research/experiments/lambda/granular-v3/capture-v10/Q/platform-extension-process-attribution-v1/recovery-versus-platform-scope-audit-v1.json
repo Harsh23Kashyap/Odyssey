@@ -1,0 +1,33 @@
+{
+  "schema": "overhead-platform-scope-audit-v1",
+  "status": "NO_PLATFORM_GATE_AUTHORITY_FROM_RECOVERY_ALONE",
+  "findings": [
+    "Current collector requires runtime completion for every current-generation attempt, including excluded terminal failures.",
+    "Approved recovery preserves excluded failures and permits bounded continuation; it does not claim their missing runtimeDone or archival status exists.",
+    "Exact reviewed-unavailable cell dispositions forbid promoting their failed attempts or granting automatic future exceptions.",
+    "Existing expected stress failure accounting explicitly preserves incomplete platform flags and does not itself admit a platform gate.",
+    "The full plan explicitly recognizes that abrupt termination can lose an unexported suffix; independent failure and completeness flags must remain distinct."
+  ],
+  "next_action": "Prepare exact failure-accounting evidence for the ten named attempts, with full retained-cohort checks and unchanged failure flags; do not activate a gate through process-attribution correction alone.",
+  "source_refs": [
+    {
+      "path": "python/platform_logs.py",
+      "sha256": "cf77a71431ed46ab55b6c8a4e041efc865fe711fb2a15c3db0fbf90238737a94"
+    },
+    {
+      "path": "python/q18_crash_recovery.py",
+      "sha256": "338302ee1361bd52e67a26cc963f6030662d9a50a9b121fc036ab2abbf7b969e"
+    },
+    {
+      "path": "python/q18_on_unavailable.py",
+      "sha256": "1b93d039cffedee31aabeedd2a623c6da9b161bf0ab450dc5b412168dce7cc43"
+    },
+    {
+      "path": "python/expected_failure_accounting.py",
+      "sha256": "dac9b9213327417c04644d07ca5288c639a32297f335de8f9d17c41e3a3574f7"
+    }
+  ],
+  "query_invoked": false,
+  "gate_written": false,
+  "reserve_accessed": false
+}

@@ -1,0 +1,29 @@
+{
+  "status": "EXACT_FAILURES_ACCOUNTED_PLATFORM_STILL_INCOMPLETE",
+  "accounted_attempt_ids": [
+    "02723e14-0626-4d54-996b-5088e9ebb05b",
+    "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+    "37734908-0b71-4b13-8251-1533ea70eedc",
+    "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+    "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+    "ae34f567-4887-49f7-acce-64c2c620dce4",
+    "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+    "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+    "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+    "fe924b59-d1c4-4ecc-8051-3074376e1518"
+  ],
+  "platform_complete": false,
+  "platform_gate_eligible": false,
+  "gate_written": false,
+  "future_exceptions": false,
+  "measurement_rows_promoted": false,
+  "negative_cases_rejected": [
+    "extra_failure",
+    "missing_failure",
+    "promoted",
+    "outcome_changed",
+    "dispatch_changed",
+    "duplicate",
+    "missing_row"
+  ]
+}
