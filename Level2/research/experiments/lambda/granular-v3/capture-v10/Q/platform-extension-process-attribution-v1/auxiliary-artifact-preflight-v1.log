@@ -1,0 +1,1 @@
+{"status": "AUXILIARY_ARTIFACT_PREFLIGHT_PASS_NOT_CAMPAIGN_QUALIFICATION", "updated_utc": "2026-11-24T19:43:50.169453+00:00", "source_freeze_sha256": "864fc19e4a666607f949fe0ff45b51801eff016526f3e037e279068a22ecf9c1", "artifact_count": 191, "query_invoked": false, "gate_written": false, "aws_measurements_claimed": false}
