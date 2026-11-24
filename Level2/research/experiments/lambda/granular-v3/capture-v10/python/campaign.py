@@ -1366,6 +1366,42 @@ def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
     return identity_rows, sorted(archive_incomplete_attempt_ids)
 
 
+REVIEWED_IDENTITY_LOSS_ATTEMPT_IDS = frozenset((
+    '2f495869-014d-4cc3-a224-35f142190820',
+    '371dc6b5-19c4-4c92-8faa-67af30e9380f',
+    '4bef18e4-c007-484a-85ad-da8efa6cdf27',
+    '56763f9a-7f06-4fa0-9e16-c5f38a8214cc',
+    '64997002-9107-4576-b0a8-19e7821f6c17',
+    '82ed40f0-973b-492b-9bd8-3c779b803a6a',
+    '8bb88a27-e892-4867-bedc-722d0058fcfa',
+    'b7d90a34-dc12-4f59-b6ac-3fce136453ad',
+    'fcad928b-9cfb-41ca-ad0b-42a646d647f5',
+))
+
+
+def separate_reviewed_recorder_loss_identity_rows(root, config, rows, records_by_block):
+    """Disclose settled capture losses without treating their traces as samples."""
+    from controller import reviewed_recorder_capacity_loss
+    identity_rows, reviewed_losses = [], []
+    for row in rows:
+        coverage = row.get('observation', {}).get('trace_identity_coverage', {})
+        qualification = row.get('qualification', {})
+        if (row.get('attempt_id') in REVIEWED_IDENTITY_LOSS_ATTEMPT_IDS
+                and row.get('block') == 'overhead'
+                and qualification.get('benchmark_eligible') is False
+                and qualification.get('trace_complete') is False
+                and coverage == {'complete': False, 'errors': ['TRACE_AUDIT_NOT_RUN']}
+                and reviewed_recorder_capacity_loss(
+                    root, config, 'overhead', row, records_by_block['overhead'])):
+            reviewed_losses.append(row['attempt_id'])
+        else:
+            identity_rows.append(row)
+    if (len(reviewed_losses) != len(REVIEWED_IDENTITY_LOSS_ATTEMPT_IDS)
+            or set(reviewed_losses) != REVIEWED_IDENTITY_LOSS_ATTEMPT_IDS):
+        raise ValueError('REVIEWED_IDENTITY_LOSS_EXACT_POPULATION_REQUIRED')
+    return identity_rows, sorted(reviewed_losses)
+
+
 EXPECTED_STRESS_ACCOUNTING_SHA256 = 'dac9b9213327417c04644d07ca5288c639a32297f335de8f9d17c41e3a3574f7'
 EXPECTED_FAULT_ACCOUNTING_SHA256 = '371d584fefe32be802c1fd31cc20246b02a0b949d14fee381650c743c8912f12'
 EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
@@ -1656,6 +1692,13 @@ def qualify_capture(root, config, *, allocation_evidence=None):
     from trace_reader import IDENTITY_CONTRACT
     identity_rows, archive_incomplete_attempt_ids = identity_coverage_rows(
         root, records, records_by_block, generation_cohorts)
+    identity_candidate_attempt_count = len(identity_rows)
+    reviewed_recorder_loss_attempt_ids = []
+    if allocation_evidence is not None:
+        # Production dispatch always supplies validated allocation evidence.
+        # Direct isolated fixtures do not represent this campaign's nine losses.
+        identity_rows, reviewed_recorder_loss_attempt_ids = separate_reviewed_recorder_loss_identity_rows(
+            root, config, identity_rows, records_by_block)
     if not identity_rows or any(r['observation'].get('trace_identity_coverage', {}).get('contract') != IDENTITY_CONTRACT
             or r['observation'].get('trace_identity_coverage', {}).get('complete') is not True for r in identity_rows):
         raise ValueError('PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED')
@@ -1723,6 +1766,9 @@ def qualify_capture(root, config, *, allocation_evidence=None):
                                     identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
                                     archive_incomplete_attempt_ids=archive_incomplete_attempt_ids,
                                     archive_incomplete_attempt_count=len(archive_incomplete_attempt_ids),
+                                    identity_candidate_attempt_count=identity_candidate_attempt_count,
+                                    reviewed_recorder_loss_attempt_ids=reviewed_recorder_loss_attempt_ids,
+                                    reviewed_recorder_loss_attempt_count=len(reviewed_recorder_loss_attempt_ids),
                                     deployment_generation_cohorts={block: ({
                                         'identity': cohort['identity'],
                                         'restart_review_sha256': cohort['restart_review_sha256'],

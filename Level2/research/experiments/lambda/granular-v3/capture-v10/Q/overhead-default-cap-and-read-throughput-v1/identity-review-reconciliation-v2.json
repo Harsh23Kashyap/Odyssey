@@ -1,0 +1,32 @@
+{
+  "status": "ROOT_RECONCILED_REVISED_REVIEW_FINDINGS",
+  "accepted_prior_findings": "Exact nine allowlist/count and pre-filter candidate denominator implemented; seven focused tests passed.",
+  "revised_findings": [
+    {
+      "finding": "Production build/freeze enforcement absent in qualify_capture alone",
+      "assessment": "Direct helper fixtures are not production admission. dispatch qualification unconditionally calls qualification_allocation_evidence; it requires freeze-source/build gates, verify_sources, combined successor proof and native continuity before qualify_capture. Full normal command must pass after renewal.",
+      "source_refs": [
+        "python/campaign.py:qualification_allocation_evidence",
+        "python/campaign.py:dispatch"
+      ]
+    },
+    {
+      "finding": "Earlier partial audit predicate excludes these nine before fixed set validation",
+      "assessment": "Contradicted by actual diagnostic: 913 candidates, zero partial-audit exclusions, all nine missing identity rows. _partial_audit_outcome_shape requires cleanup_success true; all nine have false. Existing separate partial-audit policy unchanged.",
+      "evidence": "identity-coverage-diagnostic-v1.json"
+    },
+    {
+      "finding": "Duplicate nonfixed outcomes can inflate counts",
+      "assessment": "Helper alone does not validate the ledger. Production platform gates bind the exact completed ledgers, and overhead cell_terminal_states constructs CellState, rejecting duplicate/orphan outcomes before report publication. Full normal production qualification remains required.",
+      "source_refs": [
+        "python/campaign.py:require_gate",
+        "python/controller.py:cell_terminal_states",
+        "python/controller.py:CellState.consume"
+      ]
+    }
+  ],
+  "independent_reviews_are_blanket_approval": false,
+  "full_production_qualification_required": true,
+  "query_invoked": false,
+  "gate_written": false
+}

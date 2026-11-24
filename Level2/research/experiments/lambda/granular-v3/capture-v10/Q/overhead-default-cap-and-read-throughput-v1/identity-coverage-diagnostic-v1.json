@@ -1,0 +1,225 @@
+{
+  "identity_contract": "parquet-reader-page-batch-v1",
+  "identity_rows": 913,
+  "excluded_partial_audit_ids": [],
+  "bad_rows": [
+    {
+      "block": "overhead",
+      "cell_id": "Q1-sf5-m10240-n1-on",
+      "attempt_id": "2f495869-014d-4cc3-a224-35f142190820",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q9-sf5-m6144-n1-on",
+      "attempt_id": "56763f9a-7f06-4fa0-9e16-c5f38a8214cc",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q3-sf10-m10240-n1-on",
+      "attempt_id": "82ed40f0-973b-492b-9bd8-3c779b803a6a",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q3-sf10-m1769-n1-on",
+      "attempt_id": "fcad928b-9cfb-41ca-ad0b-42a646d647f5",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q6-sf5-m10240-n1-on",
+      "attempt_id": "b7d90a34-dc12-4f59-b6ac-3fce136453ad",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q9-sf5-m10240-n1-on",
+      "attempt_id": "8bb88a27-e892-4867-bedc-722d0058fcfa",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q3-sf10-m6144-n2-on",
+      "attempt_id": "4bef18e4-c007-484a-85ad-da8efa6cdf27",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q3-sf10-m10240-n2-on",
+      "attempt_id": "371dc6b5-19c4-4c92-8faa-67af30e9380f",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    },
+    {
+      "block": "overhead",
+      "cell_id": "Q3-sf5-m6144-n1-on",
+      "attempt_id": "64997002-9107-4576-b0a8-19e7821f6c17",
+      "coverage": {
+        "complete": false,
+        "errors": [
+          "TRACE_AUDIT_NOT_RUN"
+        ]
+      },
+      "qualification": {
+        "query_correct": true,
+        "trace_complete": false,
+        "archive_complete": false,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": false,
+        "benchmark_eligible": false,
+        "qualification_errors": [
+          "TRACE_ARCHIVE_AUDIT_INCOMPLETE"
+        ]
+      }
+    }
+  ],
+  "query_invoked": false,
+  "gate_written": false
+}

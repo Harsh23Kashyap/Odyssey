@@ -1,0 +1,15 @@
+{
+  "status": "MATERIAL_FINDINGS_ACCEPTED_REVISION_REQUIRED",
+  "accepted": [
+    "Bind exclusion to exact nine existing reviewed-loss IDs; no future review can extend it.",
+    "Require all nine validated IDs and uniqueness; changed/missing review fails closed.",
+    "Report pre-filter population, verified population, separate reviewed-loss count and IDs.",
+    "Add fixed-scope, extra-ID, duplicate-ID, parser-error and eligibility tests."
+  ],
+  "resolved_by_scope": [
+    "Three special crash-validator branches cannot apply to the exact-nine allowlist, which contains none of those crash IDs."
+  ],
+  "current_candidate_qualified": false,
+  "query_invoked": false,
+  "gate_written": false
+}

@@ -1,0 +1,13 @@
+test_duplicate_or_missing_known_loss_fails_closed (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_duplicate_or_missing_known_loss_fails_closed) ... ok
+test_extra_reviewed_loss_stays_subject_to_identity_checks (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_extra_reviewed_loss_stays_subject_to_identity_checks) ... ok
+test_fixed_population_excludes_special_crash_review_branches (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_fixed_population_excludes_special_crash_review_branches) ... ok
+test_invalid_review_fails_closed (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_invalid_review_fails_closed) ... ok
+test_qualification_rejects_additional_loss_before_publication (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_qualification_rejects_additional_loss_before_publication) ... ok
+test_review_cannot_hide_parser_error_or_promoted_sample (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_review_cannot_hide_parser_error_or_promoted_sample) ... ok
+test_unreviewed_failure_remains_in_identity_checks (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_unreviewed_failure_remains_in_identity_checks) ... ok
+test_validated_loss_is_separate_and_original_is_unchanged (test_qualification_reviewed_recorder_loss.ReviewedRecorderLossIdentityTests.test_validated_loss_is_separate_and_original_is_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "status": "ROOT_RECONCILED_REVISED_REVIEW_FINDINGS",
+  "final_reviews": {
+    "sol": {
+      "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-sol-identity-review-v3.jsonl",
+      "sha256": "c706b2cd78801dc9e2934b26e147d83bc74bc9de1a9db62111bd87ac978af5aa",
+      "finding": "No concrete new defects found in the supplied runtime changes.\n\nThe production path validates allocation evidence before enabling the exact-nine exclusion; direct fixture calls without evidence do not represent a production gate. The fixed set excludes the three special crash IDs, additional/missing/duplicate losses fail closed, and cleanup-failed losses cannot enter the unchanged partial-audit exclusion.\n\nThe focused tests adequately cover the new filtering logic. Final acceptance still requires the stated full normal qualification replay after renewing the source freeze and build, including regeneration/validation of source-bound review hashes."
+    },
+    "terra": {
+      "path": "Q/overhead-default-cap-and-read-throughput-v1/independent-terra-identity-review-v3.jsonl",
+      "sha256": "40aeeb1fc8d18990f2955b8a318dfe7a1727b6c3395415f71f15d96457c5265a",
+      "finding": "No concrete new runtime defect found.\n\n- Production qualification unconditionally derives allocation evidence before calling `qualify_capture`; the optional parameter only preserves isolated-fixture behavior.\n- The nine-ID filter is exact, overhead-only, requires the expected unqualified trace-audit shape, and is backed by the strict settled-loss reviewer. It cannot include special crash IDs.\n- Partial-audit handling remains upstream and unchanged; these losses cannot qualify as partial-audit exclusions because the reviewer requires `cleanup_success == false`.\n- Any missing, duplicate, unreviewed, altered, or additional loss fails closed before publication.\n- Source/build gates and runtime-continuity validation run on every production qualification replay.\n\nThe focused tests are sound for the new filter behavior. Their main limitation is intentional mocking of the deep reviewer; they do not independently exercise the nine real evidence bundles end-to-end, but that is coverage depth\u2014not a defect in the shown runtime path."
+    }
+  },
+  "source_sha256": {
+    "python/campaign.py": "d978abc3322bb0e2cadf4b0a22a77ad0dc0f06b39cd13c7ec7909eb6e7e3d04d",
+    "tests/test_qualification_reviewed_recorder_loss.py": "246395dc95684d6c7a5136ce16e157d51a99147d9a569dcb3aaf983f32773661"
+  },
+  "conclusion": "Both independent final reviewers found no concrete new runtime defect. Root accepts the exact nine-population correction subject to full source/build renewal and normal instrumentation qualification.",
+  "previous_findings_reconciliation": "identity-review-reconciliation-v2.json",
+  "actual_nine_evidence_replay": "exact-reviewed-loss-replay-v1.json",
+  "focused_tests": "reviewed-loss-identity-tests-v6.log",
+  "full_production_qualification_required": true,
+  "campaign_admission": false,
+  "query_invoked": false,
+  "gate_written": false
+}

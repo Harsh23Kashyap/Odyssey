@@ -1,0 +1,16 @@
+{
+  "status": "IDENTITY_SUCCESSOR_NATIVE_BYTES_UNCHANGED",
+  "build_action": "fbd59eefba964871a05aaaf5f7573118",
+  "source_freeze_sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1",
+  "build_manifest_sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c",
+  "verified_fields": [
+    "package_sha256",
+    "telemetry_layer_sha256",
+    "bootstrap_sha256",
+    "extension_sha256",
+    "launcher_sha256",
+    "remote_trace_memory_identity"
+  ],
+  "query_invoked": false,
+  "deployment_performed": false
+}
