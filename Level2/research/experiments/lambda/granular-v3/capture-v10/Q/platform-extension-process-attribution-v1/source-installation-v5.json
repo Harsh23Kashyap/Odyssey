@@ -1,0 +1,49 @@
+{
+  "status": "INSTALLED_PENDING_OFFICIAL_QUALIFICATION",
+  "changed_sources": {
+    "python/allocation_runtime_continuity.py": "2f6275bede18435911dd1988c05139f47a8a1ab417ef9311c94509529db8cbe5",
+    "python/platform-overhead-amendment-proposal-v1.json": "ccc15ba8638155d7f6eb90c7a71c5536f32113f0184320cbb2a16fa9fb324efc",
+    "python/platform-overhead-failure-policy-v1.json": "7cb24cd8d3b88ac001ec18b99e3d174b1bdad9e402fd958cd60ddf47d83dca60",
+    "python/platform-overhead-owner-approval-v1.json": "5c4c1e9694e72bf235420c36927915bc59114412f025ded41f94efb88cb64ed8",
+    "python/platform_exact_failure_accounting.py": "a9b987e5447b5bb24d012163185eb31671163e7511e6e3b2de9567db8b04a085",
+    "python/platform_logs.py": "8408e5f3e27c12be507066d60be04735e28fc69ed8d5eb577e869f5e521dc7e4",
+    "python/platform_overhead_accounting.py": "dc2d0da452d1c93658b3af901e8774828b1a2e02719b0ff4d43267df1d7f17a3",
+    "python/platform_process_attribution.py": "cea47216156fed148992a729299daf9ee089c705ee7a6bb893739611ca1cf661",
+    "tests/test_platform_logs.py": "93284de74e5c1db228f00bd690e8e2515037145ea26eb2583e86b0e5c77602bd",
+    "tests/test_platform_overhead_accounting.py": "0fa7c83f66d8b56989aa4767ac1ae472936f9f7bda954c4b01f98fd268963f71",
+    "tests/test_platform_process_attribution.py": "9968551e1712fd9fbdcc25bed272317d631ab3eab9a4770cf6277ea9d9796c39"
+  },
+  "preserved_prior_state": [
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/source/freeze.json",
+      "sha256": "542f6b2fda0b519d33a5e92a260d6dbc319b1236c6a51fd9e20d23caf8b3cb73"
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/build/manifest.json",
+      "sha256": "b2562f775e66099026bbe204f63b1882682d3a423b8bea059b6886b316fdc50c"
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/gates/verify-local.json",
+      "sha256": "b31c1b820db7173230ddb4c05db4b61ce393108c47db67b1a9feff9b2eb9689d"
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/gates/freeze-source.json",
+      "sha256": "6395ea502f561c9b70c3bd18923b50dafe716cea54735c9fc6e45652003dda12"
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/gates/build.json",
+      "sha256": "b4c667a6f6a4ceb01e0ce8dde1903ff7d3515a627fcb2081455feaeaf9630e7e"
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/pre-integration-state-v1/evidence/gates/deploy.json",
+      "sha256": "e7257ec84565b6d9efa47daa88bb82387a90e1ec12718eb91b97f6116893dec7"
+    }
+  ],
+  "prior_charges_preserved": true,
+  "query_invoked": false,
+  "reserve_accessed": false,
+  "additional_change_reason": "Archived predecessor view must select frozen platform_logs.py instead of changed live successor; full pinned hash verification remains unchanged.",
+  "review_corrections": "Explicit current scientific scope only; separate accounting authority from collector gate eligibility; exact-request process attribution; policy/owner ID equality; current source/build prerequisites; live effective cap and dispatch-charge checks.",
+  "additional_review_corrections": "Explicit approved proposal evidence_refs policy hash; live shared_budget_summary total/allocation checks; exact current process-status coverage; persisted per-attempt split-process attribution.",
+  "last_audit_output_addition": "Persist exact validated shared budget summary, effective overhead per-cell caps, and per-cell dispatch charges."
+}

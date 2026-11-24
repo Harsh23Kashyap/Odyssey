@@ -242,6 +242,30 @@ class PlatformTests(unittest.TestCase):
             self.assertEqual(index['joins'][0]['status'],'JOINED')
             self.assertFalse(index['telemetry_integrity'][0]['complete'])
 
+    def test_foreign_request_batch_cannot_attribute_an_environment(self):
+        import hashlib
+        import io
+        from platform_logs import collect
+        event = self.event()
+        grouped = {'source': 'AWS_TELEMETRY_API', 'environment_id': 'foreign-process',
+                   'events': [{'type': 'platform.runtimeDone', 'record': {'requestId': 'other'}}]}
+        payload = json.dumps(grouped).encode()
+        class Logs:
+            def filter_log_events(self, **kwargs): return {'events': [event]}
+        class S3:
+            def list_objects_v2(self, **kwargs):
+                return {'Contents': [{'Key': 'foreign'}] if kwargs['Prefix'].endswith('/platform/') else [],
+                        'IsTruncated': False}
+            def get_object(self, **kwargs):
+                return {'Body': io.BytesIO(payload), 'Metadata': {'sha256': hashlib.sha256(payload).hexdigest()}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = self.capture_fixture(root, mode=None)
+            result = collect(root, config, 'readiness', logs_client=Logs(), s3_client=S3())
+            index = json.loads(result['artifact_paths'][0].read_text())
+            self.assertEqual(index['environment_integrity'], [])
+            self.assertFalse(result['platform_gate_eligible'])
+
     def test_cloudwatch_only_overhead_names_extension_absent_in_both_treatments(self):
         from qualification import overhead_report
         config={'platform_capture':{'mode':'cloudwatch_only'},'qualification':{

@@ -1,0 +1,78 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_ACTIVE",
+  "scope": "overhead block only, ten exact pinned current excluded terminal failures",
+  "attempt_ids": [
+    "02723e14-0626-4d54-996b-5088e9ebb05b",
+    "2c0c3f60-e27f-4f4a-b018-6c3556153c36",
+    "37734908-0b71-4b13-8251-1533ea70eedc",
+    "9ec8b762-beda-42fb-8057-05dcd73f6c9d",
+    "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+    "ae34f567-4887-49f7-acce-64c2c620dce4",
+    "b8fdc41b-6962-40d2-98e9-f08c6da77f9a",
+    "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+    "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+    "fe924b59-d1c4-4ecc-8051-3074376e1518"
+  ],
+  "ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+  "amendment": "Permit scoped overhead qualification after reviewed collector correction and normal source qualification, requiring complete platform evidence for every other current attempt, while these exact ten failed attempts remain excluded and explicitly platform-incomplete accounted failures. Do not set raw full-platform completeness true.",
+  "conditions": [
+    "All948 current retained measurements must preserve complete telemetry and recorded measurement qualification.",
+    "All other current attempts must satisfy normal full platform checks.",
+    "Each named failure must match pinned dispatch/outcome/request identities and exact terminal REPORT.",
+    "Keep all failure/completeness flags, attempt charges, caps, allocations and unavailable comparisons unchanged.",
+    "No automatic future exceptions; any additional missing platform evidence blocks admission.",
+    "Source correction must pass normal source/build/review qualification before activation.",
+    "No reserve inspection or unsealing."
+  ],
+  "overhead_ceiling": 2291,
+  "global_ceiling": 15584,
+  "evidence_refs": [
+    {
+      "path": "Q/platform-extension-process-attribution-v1/retained-cohort-and-exact-failure-accounting-v2.json",
+      "sha256": "7cb24cd8d3b88ac001ec18b99e3d174b1bdad9e402fd958cd60ddf47d83dca60",
+      "bytes": 8294
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/full-cohort-attribution-replay-v1.json",
+      "sha256": "f1e98ce2007cb36ce474169ae59be2665e2965a9b30b727a58e6c556f98caa88",
+      "bytes": 3051
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/failure-accounting-candidate-validation-v1.json",
+      "sha256": "754be59d80012dfb1622b11bb1430e684c4cb2106c249fdf959f3d4754b5451e",
+      "bytes": 878
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/real-evidence-candidate-check-v1.json",
+      "sha256": "1b2d400f7b9e6e1b0776b240d19a78693e9bdb154c520fb1642b7d6164deb3e9",
+      "bytes": 1034
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/recovery-versus-platform-scope-audit-v1.json",
+      "sha256": "f9a32f9e6570843e77ab3c264f4dff5753d048ffb192007e460b61049543ffde",
+      "bytes": 1752
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/attribution_candidate.py",
+      "sha256": "1165de366272c8763c7948daef50bd44eda8f13edf50bdf15ee4c72b601159e6",
+      "bytes": 2458
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/platform_logs_candidate.py",
+      "sha256": "e9bd817980edea7a04a95e7cd82d4a0e57b2e996393c12133923df5a288eb58f",
+      "bytes": 36577
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/failure_accounting_candidate.py",
+      "sha256": "2e366a5e46de2eda6f353d6b91c99255663e2ae4761093e9f90f932ab992d82c",
+      "bytes": 2365
+    },
+    {
+      "path": "Q/platform-extension-process-attribution-v1/test_process_attribution.py",
+      "sha256": "39e4e43b453dcc24b47a25f69232c3401aac31c48716d4da910217d0065c5579",
+      "bytes": 3618
+    }
+  ],
+  "gate_written": false,
+  "query_invoked": false
+}

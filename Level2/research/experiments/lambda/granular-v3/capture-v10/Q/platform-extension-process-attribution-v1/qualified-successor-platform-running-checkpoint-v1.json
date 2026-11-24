@@ -1,0 +1,51 @@
+{
+  "status": "QUALIFIED_CONTROLLER_SUCCESSOR_PLATFORM_COLLECTION_RUNNING",
+  "updated_utc": "2026-11-24T19:36:37.069057+00:00",
+  "successful_action_refs": [
+    {
+      "path": "evidence/actions/cfe07722e2414272af8fcfa51293d4fa/terminal.json",
+      "sha256": "e85cab99cc2fa2690e6256bf6efdd97fc90ebd1ff374d007e8e59492d244d532",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/a5095b85ed024ce695827b13868ec84b/terminal.json",
+      "sha256": "b66e4ab4e560bf4c732857789dff9b96e45c10adfdaa59333049864ce939f735",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/6c78ce791cc24c7aa2a774ea87f794ab/terminal.json",
+      "sha256": "eb76279da2d57f210acceeaa02d7c6ac7927878b9327ebd29cb1a8cb2893ecb4",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/fd834f4aab7f488d9886fa0db6662b6f/terminal.json",
+      "sha256": "22f8fb1c78a28959aa9fcb8d2382ea16947b546f3de124cdc1f9b04fe5fb6ee2",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/40ca979572404ec6a6d62d0322657c18/terminal.json",
+      "sha256": "9abd95ddd43f7baa29fb7983857ea637e6c6e25212fce0e05c7a4c5a1cdac2c2",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/90c37b502c4a4dc29877a52f0a6eeef8/terminal.json",
+      "sha256": "827430a4b7d2b7f3685fcfb2cf0f0fb1a98b12c83e7d79bc4075dedafb3f9997",
+      "status": "SUCCEEDED"
+    },
+    {
+      "path": "evidence/actions/1c787fb669cc43628bf744501ee7be66/terminal.json",
+      "sha256": "e9adefbc32d9465510cc1eb035b492d464444ba7ada2f9b6ab92f3c06ecbe6cb",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "source_freeze_sha256": "864fc19e4a666607f949fe0ff45b51801eff016526f3e037e279068a22ecf9c1",
+  "build_manifest_sha256": "1f913058e829dfe962b40f8746c69e3deaf094e32f2406594a038c0270a83077",
+  "platform_collection_exec_session": 31400,
+  "platform_collection_log": "Q/platform-extension-process-attribution-v1/platform-overhead-v3.log",
+  "platform_gate_claimed": false,
+  "instrumentation_qualification_claimed": false,
+  "new_benchmark_queries": 0,
+  "global_ceiling": 15584,
+  "overhead_ceiling": 2291,
+  "full_goal_scope_unchanged": true
+}

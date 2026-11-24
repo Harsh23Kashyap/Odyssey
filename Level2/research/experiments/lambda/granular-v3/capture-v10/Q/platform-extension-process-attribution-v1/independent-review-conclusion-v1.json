@@ -1,0 +1,43 @@
+{
+  "accepted_findings_implemented": [
+    "Restrict amendment to original current-deployment scientific scope.",
+    "Separate raw completeness, accounting authority, and collector eligibility.",
+    "Attribute processes only from exact request events; persist split-process proof.",
+    "Cross-bind owner approval, proposal and detailed policy IDs and policy hash.",
+    "Require current source/local qualification/build before amended eligibility.",
+    "Validate and persist live shared/global and per-cell caps/charges.",
+    "Require exact process-status coverage of every current attempt."
+  ],
+  "campaign_admission": false,
+  "independent_review_refs": [
+    {
+      "bytes": 1273,
+      "path": "Q/platform-extension-process-attribution-v1/independent-sol-review-v6.jsonl",
+      "sha256": "bd5db70b1ed8f56430dab80ef58b555ec0c29ca06a1d5e300a4b7a5cb6618b94"
+    },
+    {
+      "bytes": 1647,
+      "path": "Q/platform-extension-process-attribution-v1/independent-terra-review-v6.jsonl",
+      "sha256": "51501454deea8e0e8f2186fe7b3772c4a1bd69534045e3a47f9d8a39b0c5f3e1"
+    },
+    {
+      "bytes": 2561,
+      "path": "Q/platform-extension-process-attribution-v1/independent-review-reconciliation-v1.json",
+      "sha256": "da39c0103d1ec7bef7e4e6c916781a57af4d03555d2d6ff2901a5515356481bb"
+    }
+  ],
+  "query_invoked": false,
+  "rejected_findings_ref": {
+    "bytes": 2561,
+    "path": "Q/platform-extension-process-attribution-v1/independent-review-reconciliation-v1.json",
+    "sha256": "da39c0103d1ec7bef7e4e6c916781a57af4d03555d2d6ff2901a5515356481bb"
+  },
+  "reserve_accessed": false,
+  "review_limit": "External reviews returned findings, not blanket approval. Root reconciled them against source, tests and the full approved plan.",
+  "source_freeze": {
+    "bytes": 15160679,
+    "path": "evidence/source/freeze.json",
+    "sha256": "864fc19e4a666607f949fe0ff45b51801eff016526f3e037e279068a22ecf9c1"
+  },
+  "status": "ROOT_ACCEPTED_AFTER_INDEPENDENT_FINDING_RECONCILIATION"
+}

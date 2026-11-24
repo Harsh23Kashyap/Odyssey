@@ -118,6 +118,7 @@ def archived_parent_view(root, references):
     frozen = source_rows(read_ref(root, parent["evidence/source/freeze.json"]))
     locations = {path: ref["path"] for path, ref in parent.items()}
     for path in ("python/campaign.py", "python/expected_fault_accounting.py",
+                 "python/platform_logs.py",
                  "python/runtime99_controller_bridge.py", "python/controller.py",
                  "python/expected_failure_accounting.py",
                  "tests/test_readiness_budget_epoch_admission.py",

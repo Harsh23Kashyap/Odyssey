@@ -118,7 +118,8 @@ def join_reports(attempts, events, root=None):
 
 
 def reviewed_cohort_environment_status(current_ids, attempt_environments, status_checks,
-                                       telemetry_integrity, joins):
+                                       telemetry_integrity, joins, process_observations=None,
+                                       attribution_proofs=None):
     """Select environment status only through exact current attempt attribution."""
     current = set(current_ids)
     telemetry_rows = {row['attempt_id']: row for row in telemetry_integrity}
@@ -156,7 +157,13 @@ def reviewed_cohort_environment_status(current_ids, attempt_environments, status
             raise ValueError('PLATFORM_COHORT_REQUEST_ID_MISSING_OR_CONFLICT')
         environments = attempt_environments.get(attempt_id, set())
         if not isinstance(environments, (set, frozenset)) or len(environments) != 1:
-            raise ValueError('PLATFORM_COHORT_ENVIRONMENT_ATTRIBUTION_MISSING_OR_CONFLICT')
+            if process_observations is None:
+                raise ValueError('PLATFORM_COHORT_ENVIRONMENT_ATTRIBUTION_MISSING_OR_CONFLICT')
+            from platform_process_attribution import validate_late_oom_report
+            proof = validate_late_oom_report(request_id, environments,
+                process_observations.get(attempt_id, []), report.get('platform', {}))
+            if attribution_proofs is not None:
+                attribution_proofs[attempt_id] = proof
         executed_environments.update(environments)
 
     selected = []
@@ -334,6 +341,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
         return {'key': key, 'version_id': response.get('VersionId'), 'path': str(path.relative_to(root)),
                 'bytes': len(data), 'sha256': sha}, parsed
     attempt_environments = {}
+    process_observations = defaultdict(list)
     for dispatch in dispatches:
         request = json.loads((root / dispatch['request_path']).read_text())
         prefix = request['artifact_prefix'] + '/platform/'
@@ -357,9 +365,15 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                 parsed = json.loads(data)
                 if parsed.get('source') != 'AWS_TELEMETRY_API':
                     raise ValueError('UNEXPECTED_TELEMETRY_SOURCE')
-                if parsed.get('environment_id'):
-                    environments.add(parsed['environment_id'])
-                    attempt_environments.setdefault(dispatch['attempt_id'],set()).add(parsed['environment_id'])
+                terminal = outcomes.get(dispatch['attempt_id'], {})
+                exact_request = terminal.get('observation', {}).get('request_id', terminal.get('request_id'))
+                for event in parsed.get('events', []):
+                    if event.get('record', {}).get('requestId') == exact_request and exact_request:
+                        if parsed.get('environment_id'):
+                            environments.add(parsed['environment_id'])
+                            attempt_environments.setdefault(dispatch['attempt_id'], set()).add(parsed['environment_id'])
+                        process_observations[dispatch['attempt_id']].append(
+                            {'environment_id': parsed.get('environment_id'), 'event': event})
                 raw = parsed.get('raw_batch')
                 if raw and raw['sha256'] not in raw_batches:
                     raw_meta, _ = mirror_platform_object(raw['key'], raw_directory / 'telemetry-raw-batches', raw['sha256'])
@@ -410,6 +424,8 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                     for event in parsed.get('events', []):
                         attempt_id = request_to_attempt.get(event.get('record', {}).get('requestId'))
                         if attempt_id:
+                            process_observations[attempt_id].append(
+                                {'environment_id': parsed.get('environment_id'), 'event': event})
                             if event not in telemetry_by_attempt[attempt_id]:
                                 telemetry_by_attempt[attempt_id].append(event)
                             if parsed.get('environment_id'):
@@ -459,6 +475,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
         dropped = any(e.get('type') == 'platform.logsDropped' for e in events)
         complete = bool(request_id) and 'platform.runtimeDone' in types and request_id in covered_runtime_requests and not dropped
         telemetry_integrity.append({'attempt_id': attempt['attempt_id'], 'request_id': request_id,
+                                    'environment_ids': sorted(attempt_environments.get(attempt['attempt_id'], set())),
                                     'complete': complete, 'joined_event_types': sorted(types), 'logs_dropped_observed': dropped,
                                     'remote_status_covers_runtime_done': request_id in covered_runtime_requests,
                                     'telemetry_report_status': 'ARCHIVED' if 'platform.report' in types else 'PENDING_LATE_DELIVERY',
@@ -474,6 +491,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                   collection_complete=all(g['pagination_complete'] for g in groups),
                   distinction='REPORT duration/billed/init/max-memory are platform observations, not application stage timers.')
     cohort = None
+    process_attribution_proofs = {}
     if block != 'reserve':
         from controller import deployment_generation_cohort
         order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
@@ -491,16 +509,33 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
         current_status = None
         if cohort is not None:
             current_status = reviewed_cohort_environment_status(cohort['current_attempt_ids'], attempt_environments,
-                status_checks, telemetry_integrity, result['joins'])
+                status_checks, telemetry_integrity, result['joins'], process_observations,
+                process_attribution_proofs)
         scope = platform_completeness_scope(result['joins'], telemetry_integrity, status_checks,
             [row['attempt_id'] for row in attempts], binding, cohort,
             current_environment_status=current_status)
     result.update(scope)
-    path = directory / 'index.json'; atomic_create_json(path, result)
+    result['validated_process_attributions'] = process_attribution_proofs
+    path = directory / 'index.json'
     if not result['collection_complete']:
+        atomic_create_json(path, result)
         raise ValueError('CLOUDWATCH_PAGE_CAP_REACHED; index preserves continuation token, no complete claim')
     platform_complete = (scope['scientific_platform_complete'] if binding.get('calibration_epoch') else scope['current_cohort_platform_complete'])
-    gate_eligible = platform_complete and ledger_stable and binding['terminal_full_block']
+    approved_accounting = None
+    if block == 'overhead' and not platform_complete:
+        if binding.get('calibration_epoch'):
+            raise ValueError('OVERHEAD_AMENDMENT_CANNOT_REPLACE_CALIBRATION_SCIENTIFIC_SCOPE')
+        from platform_overhead_accounting import approved_overhead_scope
+        approved_accounting = approved_overhead_scope(root, config, block, records, scope,
+            telemetry_integrity, result['joins'], current_status or [])
+    scoped_complete = bool(approved_accounting and approved_accounting.get('approved_scope_conditions_satisfied'))
+    result['approved_failure_accounting'] = approved_accounting
+    gate_eligible = (platform_complete or scoped_complete) and ledger_stable and binding['terminal_full_block']
+    result.update(platform_complete=platform_complete, platform_gate_eligible=gate_eligible,
+                  qualification_scope=(approved_accounting['admission_scope'] if scoped_complete
+                                       else scope['platform_completeness_scope']) if gate_eligible
+                                       else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE')
+    atomic_create_json(path, result)
     if block == 'reserve':
         return {'block': block, 'collection_complete': True, 'platform_complete': platform_complete,
                 'platform_gate_eligible': gate_eligible, 'ledger_binding': binding, 'integrity_only': True,
@@ -508,5 +543,6 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
     return {'block': block, 'joins': len(result['joins']), 'joined': sum(j['status'] == 'JOINED' for j in result['joins']),
             'missing': sum(j['status'] != 'JOINED' for j in result['joins']), 'platform_complete': platform_complete,
             'platform_gate_eligible': gate_eligible, 'ledger_binding': binding,
-            'qualification_scope': scope['platform_completeness_scope'] if gate_eligible else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE',
+            'approved_failure_accounting': approved_accounting,
+            'qualification_scope': (approved_accounting['admission_scope'] if scoped_complete else scope['platform_completeness_scope']) if gate_eligible else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE',
             **scope, 'artifact_paths': [path]}
