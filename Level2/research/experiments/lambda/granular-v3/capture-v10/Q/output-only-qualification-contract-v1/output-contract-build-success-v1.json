@@ -1,0 +1,17 @@
+{
+  "status": "OUTPUT_CONTRACT_CONTROLLER_BUILD_SUCCEEDED_NATIVE_IDENTITIES_UNCHANGED",
+  "build_receipt_path": "evidence/actions/7767b2f11ba74839bb21f56f9351a589/terminal.json",
+  "build_receipt_sha256": "d95e92f43b396648dcba808b9e0f850910fabf43607e08e20ae6a0d84bdb8a4c",
+  "source_freeze_sha256": "55aaa5d6f916c6bad5b2c34381bd3bcf69681ccea93a3d30437215108d0e924e",
+  "build_manifest_sha256": "45d5e53a8ba61b4fd1596968de7d9aa532fafb4304951906328e28eb6eb06f33",
+  "unchanged_native_identities": {
+    "package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad",
+    "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "bootstrap_sha256": "52069d3bb97e1eaca3722fbbcf03eac34f348957a03b76ac2199fa6c20807ccf",
+    "extension_sha256": "180feaee2d1a6281c99b9fc7b3c1fb70f69eba0ae54220e0c84d263548703430",
+    "launcher_sha256": "171b69ce291245c2585ee45546f4e2e77bdbced1dd27a58ad0c16190d269989b"
+  },
+  "benchmark_query_invoked": false,
+  "remote_mutation": false,
+  "created_utc": "2026-11-25T01:09:47.388797+00:00"
+}

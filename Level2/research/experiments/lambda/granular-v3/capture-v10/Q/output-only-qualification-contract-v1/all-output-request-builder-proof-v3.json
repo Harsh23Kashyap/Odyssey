@@ -1,0 +1,116 @@
+{
+  "status": "ALL_12_STAGED_REQUEST_CONTRACTS_VERIFIED",
+  "cells": [
+    {
+      "cell_id": "Wipc-100000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wipc-10000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-100000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wipc-1000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wipc-10000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-100000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-1000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wipc-100000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wipc-1000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-10000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-10000-m10240",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    },
+    {
+      "cell_id": "Wparquet-1000-m1769",
+      "new_top_level_fields": [],
+      "added_identity_keys": [
+        "output_qualification_contract",
+        "output_role_manifest",
+        "output_worker_source"
+      ]
+    }
+  ],
+  "query_invoked": false,
+  "native_worker_changed": false,
+  "candidate_controller_sha256": "295156ab95375010798fa6de46318db91ab200b73a9777ff3b5c8dafc0c62409"
+}

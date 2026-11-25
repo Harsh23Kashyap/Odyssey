@@ -1,0 +1,13 @@
+{
+  "status": "FULL_NORMAL_LOCAL_VERIFICATION_SUCCEEDED",
+  "verification_action": "bf05d773060747edbc31e7204cbde679",
+  "receipt_sha256": "9e3938ed5fe38da91257469ddbeeb4e9a0d7132162137855c43f3a624c2e13d6",
+  "python_tests": 1126,
+  "native_commands_all_exit_zero": true,
+  "source_freeze_sha256": "55aaa5d6f916c6bad5b2c34381bd3bcf69681ccea93a3d30437215108d0e924e",
+  "combined_source_review": "output-contract-combined-controller-review-v1.json",
+  "build_session": 62445,
+  "recovery_activation_written": false,
+  "query_invoked": false,
+  "created_utc": "2026-11-25T01:08:06.706155+00:00"
+}

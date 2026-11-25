@@ -1,0 +1,19 @@
+{
+  "status": "FULL_LOCAL_VERIFICATION_AND_CONTROLLER_BUILD_SUCCEEDED_ADMISSION_REVALIDATION_RUNNING",
+  "verify_action_id": "bf05d773060747edbc31e7204cbde679",
+  "build_receipt_path": "evidence/actions/7767b2f11ba74839bb21f56f9351a589/terminal.json",
+  "source_freeze_sha256": "55aaa5d6f916c6bad5b2c34381bd3bcf69681ccea93a3d30437215108d0e924e",
+  "build_manifest_sha256": "45d5e53a8ba61b4fd1596968de7d9aa532fafb4304951906328e28eb6eb06f33",
+  "python_tests": 1126,
+  "native_commands_all_passed": true,
+  "native_identities_unchanged": true,
+  "aws_access_verified": true,
+  "existing_review_raw_audit_count": 9,
+  "existing_review_raw_audit_passed": true,
+  "archived_gate_refresh_session": 16465,
+  "archived_gate_refresh_pid": 12717,
+  "normal_admission_runner_prepared": "refresh_output_admission_v1.py",
+  "recovery_activation_written": false,
+  "benchmark_query_invoked": false,
+  "created_utc": "2026-11-25T01:10:56.478098+00:00"
+}

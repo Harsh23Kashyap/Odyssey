@@ -1,0 +1,14 @@
+{
+  "status": "ALL_15_CORE_PREREQUISITE_GATES_CURRENT_EXISTING_REVIEW_BINDINGS_RENEWING",
+  "normal_admission_log": "admission-normal-admission-v1.log",
+  "all_normal_admission_prerequisites_verified": true,
+  "admission_session": 88999,
+  "existing_review_rebind_pid": 14792,
+  "qualification_continuation_session": 42075,
+  "qualification_continuation_pid": 15202,
+  "continuation_condition": "Wait for successful renewal of overhead gate, then require all17gates before scenario/normal qualification; exact recovery activation requires qualification; ordinary auxiliary limited to1 only after activation succeeds.",
+  "new_query_invoked": false,
+  "recovery_activation_written": false,
+  "automatic_future_recovery": false,
+  "created_utc": "2026-11-25T01:19:58.581363+00:00"
+}

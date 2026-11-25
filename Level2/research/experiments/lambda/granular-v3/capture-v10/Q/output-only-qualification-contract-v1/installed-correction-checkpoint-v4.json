@@ -1,0 +1,32 @@
+{
+  "status": "SEVEN_ARCHIVED_GATES_RENEWED_NORMAL_ADMISSION_RUNNING",
+  "refreshed_gates": [
+    "platform-readiness",
+    "platform-calibration",
+    "platform-faults",
+    "readiness",
+    "faults",
+    "stress",
+    "calibration"
+  ],
+  "normal_admission_passed": [
+    "forecast",
+    "input-heads",
+    "inputs"
+  ],
+  "current_read_only_step": "deploy runtime-bridge verification",
+  "admission_session": 88999,
+  "admission_pipeline_pid": 13716,
+  "runtime_check_pid": 14103,
+  "remaining_ordered_steps": [
+    "operator-mapping",
+    "rebind-nine-existing-reviewed-losses",
+    "renew-two-existing-owner-activation-source-bindings",
+    "platform-overhead-source-binding",
+    "completed-overhead-ledger-source-binding"
+  ],
+  "current_source_scenario_and_qualification_runner": "finish_output_qualification_v1.py",
+  "recovery_activation_written": false,
+  "query_invoked": false,
+  "created_utc": "2026-11-25T01:16:08.007718+00:00"
+}
