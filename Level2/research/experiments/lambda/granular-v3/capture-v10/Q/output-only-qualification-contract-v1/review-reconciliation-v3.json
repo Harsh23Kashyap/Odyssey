@@ -1,0 +1,50 @@
+{
+  "status": "REVIEW_FINDINGS_RECONCILED_PENDING_FINAL_COMBINED_REVIEW",
+  "accepted": [
+    {
+      "finding": "application completion optional",
+      "change": "Require application-future-wall-v1 explicitly for marked output role; no legacy fallback."
+    },
+    {
+      "finding": "malformed fixture hashes and sizes could self-match",
+      "change": "Require lower-case SHA256 syntax and bounded positive source bytes."
+    },
+    {
+      "finding": "required stages absent from outer partition",
+      "change": "Require all output-contract stages except handler_ns in declared outer partition."
+    },
+    {
+      "finding": "logical digest schema and roundtrip result insufficiently explicit",
+      "change": "Require integer rows matching frozen cell, exact algorithm, schema equality, valid component hashes and ENCODING_ROUNDTRIP_VALIDATED status."
+    },
+    {
+      "finding": "one-way role fixture guard",
+      "change": "Enforce both directions even though actual W descriptor_for already rejects missing fixtures."
+    }
+  ],
+  "scope_clarifications": [
+    {
+      "finding": "independently decode downloaded published artifact again",
+      "disposition": "No new experiment or native ABI required. Pinned source hashes the exact encoded IPC buffer, or writes and opens the same Parquet path; validate_roundtrip performs row-for-row comparison before the success status. Publication verifies disk hash against original artifact and full-GET hash against that exact SHA. Candidate now requires native roundtrip status; model cannot substitute unrelated published bytes without failing existing source/publication hash checks.",
+      "source_path": "pinned-worker-source/0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79.rs",
+      "source_lines": [
+        1345,
+        1430
+      ]
+    }
+  ],
+  "tests": {
+    "contract": 15,
+    "legacy_publication": 7,
+    "exact_recovery": 8,
+    "request_builders": 12
+  },
+  "candidate_sha256": {
+    "candidate-v3/controller.py": "295156ab95375010798fa6de46318db91ab200b73a9777ff3b5c8dafc0c62409",
+    "candidate-v3/qualification.py": "cc8b91542b25a5b6f3d3717cd033a02996553c3f463f0dfe068f081db8f48c61",
+    "candidate-v3/output_classifier_recovery.py": "983d69f825b1e191736f98fa7c933ed1be9cea0be42b8b5cd85d8d53ec4a646d"
+  },
+  "production_installed": false,
+  "recovery_activated": false,
+  "created_utc": "2026-11-25T00:56:46.086056+00:00"
+}

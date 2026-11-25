@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_PIN_RENEWAL_HAS_NO_LOGIC_CHANGE",
+  "files": [
+    {
+      "path": "python/expected_failure_accounting.py",
+      "logic_ast_unchanged_after_exact_hash_normalization": true
+    },
+    {
+      "path": "python/expected_fault_accounting.py",
+      "logic_ast_unchanged_after_exact_hash_normalization": true
+    },
+    {
+      "path": "python/campaign.py",
+      "logic_ast_unchanged_after_exact_hash_normalization": true
+    }
+  ],
+  "guards_removed": false,
+  "query_invoked": false
+}

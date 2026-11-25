@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_ENGINEERING_CLASSIFIER_RECOVERY_NOT_ACTIVATED",
+  "attempt_id": "1124a732-001c-4ba4-a5e6-e31281abfed6",
+  "cell_id": "Wipc-100000-m10240",
+  "block": "auxiliary",
+  "decision": "ALLOW_ONLY_ORDINARY_NEW_ATTEMPTS_AFTER_SOURCE_REVIEW_AND_ALL_NORMAL_ADMISSION_GATES",
+  "evidence": {
+    "original-dispatch.jsonl": "05fdeea346de6f79e9d221837853a79a4271a7ac97ac7c32c75f307c12595097",
+    "original-outcome.jsonl": "8f8391d5648e9bd3a3823c3519eaeee24b255305a5561299aca92a034d766bc4",
+    "preserved-attempt/request.json": "979877867be46a00e219857b78e8ab147f3ab83049da3d80304702b94dd8704b",
+    "preserved-attempt/invoke-response.bin": "82eea299ff79f473e351093e997e4737b112ef9a0e8cf6d7e6ca97a592949e86",
+    "preserved-attempt/artifact-index.json": "7ca495d773ec69ad0240c50392534bf5251391845f4c573656c3191d27bb322a",
+    "preserved-attempt/trace-audit.json": "037b01ee730e6c7a7413199abed93b974f8c191e34c08226146bdf1d31cd60fa",
+    "preserved-attempt/application-timing-join.json": "fe3e94ae3821d938cc0e19c8c269c9f5171b15a06ce123683e8e974857d88848"
+  },
+  "historical_qualification_errors": [
+    "MISSING_PLAN_IDENTITY",
+    "MISSING_OUTER_STAGE"
+  ],
+  "required_historical_flags": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": false,
+    "cleanup_success": true,
+    "benchmark_eligible": false
+  },
+  "validator_requirements": [
+    "Only this exact attempt, cell, block and frozen campaign identity are eligible for this review; all other failures retain the existing stop condition.",
+    "Require exactly one original DISPATCH followed by exactly one OUTCOME, exact canonical raw record hashes, identical in-memory ledger records, and no pending dispatch for this attempt.",
+    "Require unchanged original request, final wrapper, artifact index, trace audit and application timing join hashes. Never synthesize historical profile echoes into stored records.",
+    "Require old request has no prospective output qualification marker and reclassifies under the unchanged legacy branch to precisely the two known errors.",
+    "Require archived worker provenance, correct output, complete publication, trace and archive evidence. Future requests use only the reviewed explicit profile.",
+    "Require completed independent review evidence, installed helper/controller/qualification hashes, current source freeze/build binding and unchanged campaign configuration.",
+    "Run normal qualification and every existing admission gate before invoking a new attempt; this review is not an admission-gate waiver.",
+    "Preserve the failed attempt as excluded and charged, fixed cell cap8 and all shared/global limits. This review grants no retained measurement, unavailable disposition, refund, cap increase or automatic future recovery."
+  ],
+  "activation_written": false,
+  "query_invoked": false,
+  "created_utc": "2026-11-25T00:52:05.006980+00:00"
+}

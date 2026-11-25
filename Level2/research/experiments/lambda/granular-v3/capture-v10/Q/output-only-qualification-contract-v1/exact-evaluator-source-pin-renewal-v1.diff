@@ -1,0 +1,39 @@
+--- before/python/expected_failure_accounting.py
++++ python/expected_failure_accounting.py
+@@ -20,7 +20,7 @@
+ POLICY_MODULE_FILENAME = "current-stress-policy-v2.json"
+ POLICY_SHA256 = "fd5613b9136b1c61cbfe906d57666f6ee0cbf6744e12d96fdf601aaa51be9d0e"
+ POLICY_CANONICAL_SHA256 = "1c90b8246cc637154dc3112da47952a4cad67f94ce55304b491a1cc8f7966158"
+-CONTROLLER_REF = ("python/controller.py", "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636")
++CONTROLLER_REF = ("python/controller.py", "295156ab95375010798fa6de46318db91ab200b73a9777ff3b5c8dafc0c62409")
+ MAX_CONTROLLER_BYTES = 32 * 1024 * 1024
+ INPUT_PINS = {
+     "config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+--- before/python/expected_fault_accounting.py
++++ python/expected_fault_accounting.py
+@@ -22,10 +22,10 @@
+ STATUS = "ACCOUNTED_WITH_PLATFORM_COMPLETENESS_PRESERVED_NOT_ADMITTED"
+ CAMPAIGN_ID = "lambda-granular-v3-capture-r10"
+ CONFIG_REF = ("config/campaign.json", "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da")
+-CONTROLLER_REF = ("python/controller.py", "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636")
++CONTROLLER_REF = ("python/controller.py", "295156ab95375010798fa6de46318db91ab200b73a9777ff3b5c8dafc0c62409")
+ ORDER_REF = ("evidence/orders/faults.json", "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d")
+ V2_ACCOUNTING_REF = ("python/expected_failure_accounting.py",
+-                     "dac9b9213327417c04644d07ca5288c639a32297f335de8f9d17c41e3a3574f7")
++                     "95e42f6980425d9413355860059ef89a3608cd215cad543b624a657203f5b651")
+ BINDING_PATH = "evidence/qualification/current-expected-failure-accounting-v1/fault-capture-binding-v1.json"
+ LEDGER_PATH = "evidence/raw/faults.jsonl"
+ MAX_ORDER_BYTES = 1 * 1024 * 1024
+--- before/python/campaign.py
++++ python/campaign.py
+@@ -1402,8 +1402,8 @@
+     return identity_rows, sorted(reviewed_losses)
+ 
+ 
+-EXPECTED_STRESS_ACCOUNTING_SHA256 = 'dac9b9213327417c04644d07ca5288c639a32297f335de8f9d17c41e3a3574f7'
+-EXPECTED_FAULT_ACCOUNTING_SHA256 = '371d584fefe32be802c1fd31cc20246b02a0b949d14fee381650c743c8912f12'
++EXPECTED_STRESS_ACCOUNTING_SHA256 = '95e42f6980425d9413355860059ef89a3608cd215cad543b624a657203f5b651'
++EXPECTED_FAULT_ACCOUNTING_SHA256 = 'af4e69fad43c56967d1147cc16eb1d6b66f8546defc0ffb816609e8e6b338831'
+ EXPECTED_FAULT_BINDING_PRODUCER_SHA256 = 'dae27a0553e7963324d1b70ab9da00cf848f166facd3f3403ddca611b873437f'
+ HISTORICAL_STRESS_GATE_SHA256 = 'f95c1ec9668cacdc6f1ffe588c6457fbf6668a270cbc148fd79d78a9e327426f'
+ HISTORICAL_STRESS_RECEIPT_PATH = 'evidence/actions/6ac9ed1cbc3b4c61bf022302b305e10e/terminal.json'

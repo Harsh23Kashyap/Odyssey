@@ -1,0 +1,69 @@
+{
+  "status": "SAVED_COMPLETE_OUTPUT_RESPONSE_REJECTED_BY_GENERIC_QUERY_PREDICATES",
+  "attempt_id": "1124a732-001c-4ba4-a5e6-e31281abfed6",
+  "cell_id": "Wipc-100000-m10240",
+  "excluded_and_charged": true,
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": false,
+    "cleanup_success": true,
+    "benchmark_eligible": false,
+    "qualification_errors": [
+      "MISSING_PLAN_IDENTITY",
+      "MISSING_OUTER_STAGE"
+    ]
+  },
+  "declared_output_contract": "aux-output-publication-v1",
+  "declared_scope": "auxiliary_output_only_not_main_confirmation",
+  "plan_is_intentionally_absent": true,
+  "declared_stage_names": [
+    "cleanup_ns",
+    "encode_in_memory_ns",
+    "fixture_digest_ns",
+    "local_create_write_ns",
+    "local_fsync_close_ns",
+    "other_sequential_ns",
+    "output_fixture_fetch_ns",
+    "output_fixture_load_ns",
+    "output_hash_ns",
+    "output_local_read_ns",
+    "output_path_validate_ns",
+    "output_receipt_validate_ns",
+    "output_source_verify_ns",
+    "output_upload_ns",
+    "pre_execution_persist_ns",
+    "reference_load_ns",
+    "roundtrip_decode_validate_ns"
+  ],
+  "campaign_actions": [
+    {
+      "action_id": "7f2b30342db34a5d88a05bb8912dc1ef",
+      "status": "FAILED",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+        "auxiliary"
+      ]
+    },
+    {
+      "action_id": "bd2c260035444018afdd2d222cab8be2",
+      "status": "SUCCEEDED",
+      "argv": [
+        "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+        "auxiliary",
+        "--limit",
+        "1"
+      ]
+    }
+  ],
+  "source_changed": false,
+  "new_query_invoked": false,
+  "new_exception_granted": false,
+  "coverage_change_requested": false,
+  "captured_utc": "2026-11-25T00:27:29.800002+00:00"
+}

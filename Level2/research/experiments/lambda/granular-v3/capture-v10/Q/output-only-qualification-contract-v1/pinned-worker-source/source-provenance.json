@@ -1,0 +1,20 @@
+[
+  {
+    "descriptor_path": "source-overrides/src/auxiliary.rs",
+    "source": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/auxiliary.rs",
+    "preserved": "Q/output-only-qualification-contract-v1/pinned-worker-source/0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79.rs",
+    "sha256": "0818b7dcb83918e92907289b1d7e6ee18d8ef3bc6e72dba8b5b9e3c4bc26de79"
+  },
+  {
+    "descriptor_path": "source-overrides/src/bin/bootstrap.rs",
+    "source": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/bin/bootstrap.rs",
+    "preserved": "Q/output-only-qualification-contract-v1/pinned-worker-source/933c49e3ced7f4c30a5c8397a2997076d0124173447ae389f978ed4ab028b661.rs",
+    "sha256": "933c49e3ced7f4c30a5c8397a2997076d0124173447ae389f978ed4ab028b661"
+  },
+  {
+    "descriptor_path": "source-overrides/src/s3.rs",
+    "source": "evidence/qualification/current-output-w-rebuild-v1/source-overlay-v3/src/s3.rs",
+    "preserved": "Q/output-only-qualification-contract-v1/pinned-worker-source/8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435.rs",
+    "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+  }
+]

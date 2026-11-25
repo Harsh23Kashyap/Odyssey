@@ -1,0 +1,31 @@
+{
+  "status": "ROOT_RECONCILED_REVISED_REVIEW_FINDINGS",
+  "source_sha256": {
+    "python/controller.py": "295156ab95375010798fa6de46318db91ab200b73a9777ff3b5c8dafc0c62409",
+    "python/qualification.py": "cc8b91542b25a5b6f3d3717cd033a02996553c3f463f0dfe068f081db8f48c61",
+    "python/output_classifier_recovery.py": "28f2805f4a9134a2dd8486033bd181df18104da19e2d1b9c40fe19fe406073a0",
+    "python/output_classifier_recovery_review.json": "8dc44751e9a84f3dda4f0fbebd3d1aebdc918a7184b3e02628cf6ffc1ba7de9b",
+    "tests/test_archived_output_contract.py": "088f398288bf4d123e2d25998c4536f74b2ef5913704b54835066d74077d0ece",
+    "tests/test_output_classifier_recovery.py": "16ef5cef28d7ede8010ad83540bf6518bff626b6ff187a52211769f19f791b0f"
+  },
+  "independent_reviews": [
+    {
+      "model": "gpt-5.6-sol",
+      "path": "Q/output-only-qualification-contract-v1/independent-sol-output-contract-review-v5.jsonl",
+      "sha256": "dd0cd31de23dec9b1927d2394f29f0678f9024c06aa72cfd413362f32123bbfc",
+      "disposition": "FINDINGS_RECONCILED"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "path": "Q/output-only-qualification-contract-v1/independent-terra-output-contract-review-v5.jsonl",
+      "sha256": "0eb80db6303975d67cc015d667ad04e8ab48b30dda531d5818f5a485536c9b7a",
+      "disposition": "FINDINGS_RECONCILED"
+    }
+  ],
+  "accepted_findings": "Explicit future role contract, application completion, fixture identity validity, stage partition, digest schema, frozen review authorization and ledger symlink check implemented.",
+  "sol_final_finding_disposition": "Not reproduced: REVIEW is the required post-build activation file. Missing file returns False before authorization is read; active binding loop checks current freeze and build digests. test_absent_review_cannot_resume and test_changed_source_invalidates_review pass. Source comment clarifies lifecycle.",
+  "post_review_adjustment": "Moved authorization JSON from config to python frozen controller scope; preserves native/compiler input set. No semantic authorization change.",
+  "activation_written": false,
+  "query_invoked": false,
+  "reviewed_utc": "2026-11-25T00:59:28.075833+00:00"
+}
