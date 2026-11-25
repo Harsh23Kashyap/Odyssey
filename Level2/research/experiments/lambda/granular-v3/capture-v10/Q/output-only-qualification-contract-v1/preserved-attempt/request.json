@@ -1,0 +1,144 @@
+{
+  "application_timing_contract": "application-future-wall-v1",
+  "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+  "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-100000-m10240/1124a732-001c-4ba4-a5e6-e31281abfed6",
+  "attempt_id": "1124a732-001c-4ba4-a5e6-e31281abfed6",
+  "auxiliary_cell_id": "Wipc-100000-m10240",
+  "block": "auxiliary",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cell_id": "Wipc-100000-m10240",
+  "expected_identities": {
+    "build": "3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b",
+    "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "output_fixture_archive_receipt": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+    "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+    "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+    "reference": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+    "sql": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+    "telemetry": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+    "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  },
+  "fault_case": null,
+  "input_bucket": "harsh-lambda-full-v1-356764711652",
+  "inputs": [],
+  "mode": "auxiliary",
+  "output_capture_contract": "aux-output-publication-v1",
+  "output_fixture": {
+    "archive_receipt_sha256": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 4868882,
+    "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+    "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+    "fixture_id": "W100000",
+    "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+    "logical_digest": {
+      "algorithm": "v3-typed-row-v1",
+      "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+      "ordered_sha256": "1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7",
+      "rows": 100000,
+      "schema": [
+        {
+          "family": "integer",
+          "name": "l_orderkey"
+        },
+        {
+          "family": "integer",
+          "name": "l_linenumber"
+        },
+        {
+          "family": "decimal",
+          "name": "l_quantity"
+        },
+        {
+          "family": "decimal",
+          "name": "l_extendedprice"
+        },
+        {
+          "family": "date",
+          "name": "l_shipdate"
+        }
+      ],
+      "second_sum_sha256_mod_2_256": "6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798",
+      "sorted_hash_protocol": {
+        "algorithm": "external_merge_fixed32_bytes",
+        "chunk_rows": 262144,
+        "duplicates": "preserved",
+        "temporary_spools": "removed_after_successful_digest"
+      },
+      "sorted_row_hashes_sha256": "9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161",
+      "sum_sha256_mod_2_256": "5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7",
+      "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+    },
+    "logical_digest_sha256": "42175e444521b6ce4a3d14ad4e3ef42737a7708e2967c99ca8415856f5101bc8",
+    "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+    "reference_sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+    "row_count": 100000,
+    "schema": [
+      {
+        "family": "integer",
+        "name": "l_orderkey"
+      },
+      {
+        "family": "integer",
+        "name": "l_linenumber"
+      },
+      {
+        "family": "decimal",
+        "name": "l_quantity"
+      },
+      {
+        "family": "decimal",
+        "name": "l_extendedprice"
+      },
+      {
+        "family": "date",
+        "name": "l_shipdate"
+      }
+    ],
+    "schema_version": 1,
+    "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+    "sql_sha256": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+    "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+    "version_id": null,
+    "version_state": "UNVERSIONED",
+    "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  },
+  "preinvoke_snapshot": {
+    "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+    "available_at": "PREINVOKE",
+    "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+    "plan_fingerprint": null,
+    "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+    "prediction": null,
+    "prediction_status": "CAPTURE_ONLY",
+    "resource_guard": {
+      "catalog_path": "evidence/orders/auxiliary-storage-guard.json",
+      "catalog_sha256": "ec860879d624466e75e4e122e1a6b96006da0af477ecce24dacb14889034d038",
+      "lookup": "Wipc-100000-m10240-sf1-n1",
+      "semantics": "1.5 times maximum observed sum of native cumulative SpilledBytes, at least64MiB; conservative capacity reservation, not measured peak spill or model feature. Frozen per block; engine memory pool unchanged.",
+      "spill_allowance_bytes": 67108864
+    },
+    "snapshot_sha256": "ef5a81fd4a132a825b6823bb6505a7b3d2eeede4584afe4fb6fee9bbf91a1884",
+    "values": {
+      "fixture_arrow_bytes": 4868882,
+      "fixture_rows": 100000,
+      "input_bytes": 0,
+      "input_rows": 0,
+      "memory_mb": 10240,
+      "object_count": 0,
+      "target_partitions": 1
+    }
+  },
+  "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7\",\n    \"rows\": 100000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161\",\n    \"sum_sha256_mod_2_256\": \"5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W100000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 707089584,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2\"\n}\n",
+  "schema_version": 3,
+  "spec": {
+    "memory_mb": 10240,
+    "query": "Wipc-100000-m10240",
+    "scale_factor": 1,
+    "target_partitions": 1
+  },
+  "spill_allowance_bytes": 67108864,
+  "trace_enabled": true
+}

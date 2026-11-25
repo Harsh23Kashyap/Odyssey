@@ -1,6 +1,7 @@
 """Independent qualification flags: query correctness is not trace completeness."""
 from __future__ import annotations
 import base64
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -67,8 +68,125 @@ def output_publication_errors(request, observation):
     return errors
 
 
+ARCHIVED_OUTPUT_QUALIFICATION_CONTRACT = 'qualified-archived-output-role-v1'
+ARCHIVED_OUTPUT_ROLE_IDENTITIES = {
+    'build': '3a752e0890675c609568b258d1b99e7b52bfd7aacfec9fde7c5d28b4c9f57f3b',
+    'telemetry': 'eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a',
+    'workloads': '74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa',
+    'output_role_manifest': 'c98da22fb49ff54e8514aa646c838b079e8e161f64a07ac1566bbf5b92df0c35',
+    'output_worker_source': '13285c62e000909415cdc6b2c71ef1ff10d011a6cb0b2e73da9cdf1716b704b9',
+}
+
+
+ARCHIVED_OUTPUT_STAGE_AVAILABILITY = {
+    'fetch_ns': 'NOT_APPLICABLE_SOURCE_PARQUET_NOT_FETCHED',
+    'input_verify_ns': 'NOT_APPLICABLE_NO_SOURCE_PARQUET_INPUTS',
+    'registration_ns': 'NOT_APPLICABLE_NO_TABLE_REGISTRATION',
+    'planning_ns': 'NOT_APPLICABLE_NO_SQL_OR_PHYSICAL_PLAN',
+}
+ARCHIVED_OUTPUT_STAGES = ('handler_ns', 'cleanup_ns', 'pre_execution_persist_ns',
+    'output_fixture_fetch_ns', 'output_fixture_load_ns', 'fixture_digest_ns',
+    'encode_in_memory_ns', 'local_create_write_ns', 'local_fsync_close_ns',
+    'output_hash_ns', 'roundtrip_decode_validate_ns', *OUTPUT_PUBLICATION_TIMERS)
+
+
+def archived_output_errors(request, observation):
+    """Validate the archived-fixture role instead of inventing SQL-plan evidence."""
+    from application_timing import CONTRACT as APPLICATION_TIMING_CONTRACT
+    fixture = request['output_fixture']
+    post = observation.get('feature_snapshots', {}).get('postplan', {})
+    source = observation.get('output_fixture_source', {})
+    snapshot = post.get('fixture_identity', {})
+    logical = fixture.get('logical_digest', {})
+    measured = observation.get('fixture_digest', {})
+    if not all(isinstance(value, dict) for value in (source, snapshot, logical, measured)):
+        return ['ARCHIVED_OUTPUT_ROLE_CONTRACT_INVALID']
+    digest_fields = ('algorithm', 'rows', 'schema', 'sum_sha256_mod_2_256',
+        'second_sum_sha256_mod_2_256', 'sorted_row_hashes_sha256', 'ordered_sha256')
+    required = {'fixture_id', 'sha256', 'bytes', 'manifest_sha256', 'catalog_sha256',
+                'reference_sha256', 'schema', 'logical_digest', 'logical_digest_sha256'}
+    expected = request.get('expected_identities', {})
+    cell_match = re.fullmatch(r'W(ipc|parquet)-(1000|10000|100000)-m(1769|10240)', str(request.get('auxiliary_cell_id', '')))
+    cell = observation.get('cell', {})
+    correctness = observation.get('correctness', {})
+    canonical_logical = (json.dumps(logical, sort_keys=True, separators=(',', ':'), ensure_ascii=False) + '\n').encode()
+    identity_fields = ('sha256', 'manifest_sha256', 'catalog_sha256',
+        'archive_receipt_sha256', 'reference_sha256', 'sql_sha256', 'logical_digest_sha256')
+    valid = (request.get('schema_version') == 3
+        and request.get('application_timing_contract') == APPLICATION_TIMING_CONTRACT
+        and correctness.get('status') == 'ENCODING_ROUNDTRIP_VALIDATED'
+        and correctness.get('fixture_reference_validation', {}).get('success') is True
+        and logical.get('algorithm') == 'v3-typed-row-v1'
+        and type(logical.get('rows')) is int and logical['rows'] == fixture.get('row_count')
+        and logical.get('schema') == fixture.get('schema') and isinstance(logical.get('schema'), list)
+        and all(isinstance(logical.get(name), str)
+                and re.fullmatch(r'[0-9a-f]{64}', logical[name]) is not None
+                for name in ('sum_sha256_mod_2_256', 'second_sum_sha256_mod_2_256',
+                             'sorted_row_hashes_sha256', 'ordered_sha256'))
+        and all(isinstance(fixture.get(name), str)
+                and re.fullmatch(r'[0-9a-f]{64}', fixture[name]) is not None
+                for name in identity_fields)
+        and type(fixture.get('bytes')) is int and 0 < fixture['bytes'] <= 64 * 1024 * 1024
+        and set(ARCHIVED_OUTPUT_STAGES) - {'handler_ns'} <= set(observation.get('outer_stage_names', []))
+        and request.get('mode') == 'auxiliary' and request.get('block') == 'auxiliary'
+        and isinstance(request.get('auxiliary_cell_id'), str)
+        and re.fullmatch(r'W(?:ipc|parquet)-(?:1000|10000|100000)-m(?:1769|10240)', request['auxiliary_cell_id']) is not None
+        and request['auxiliary_cell_id'] == request.get('cell_id')
+        and cell_match is not None and cell.get('cell_id') == request['cell_id']
+        and cell.get('format') == cell_match[1]
+        and observation.get('artifact', {}).get('format') == cell_match[1]
+        and cell.get('row_count') == fixture.get('row_count') == int(cell_match[2])
+        and cell.get('memory_mb') == request.get('spec', {}).get('memory_mb') == int(cell_match[3])
+        and all(expected.get(key) == value for key, value in ARCHIVED_OUTPUT_ROLE_IDENTITIES.items())
+        and fixture.get('manifest_sha256') == expected.get('output_fixture_manifest')
+        and fixture.get('catalog_sha256') == expected.get('output_fixture_catalog')
+        and fixture.get('archive_receipt_sha256') == expected.get('output_fixture_archive_receipt')
+        and hashlib.sha256(canonical_logical).hexdigest() == fixture.get('logical_digest_sha256')
+        and post.get('sql_sha256') == fixture.get('sql_sha256') == request.get('expected_identities', {}).get('sql')
+        and fixture.get('reference_sha256') == request.get('expected_identities', {}).get('reference')
+        and all(key in logical and key in measured and measured[key] == logical[key]
+                for key in digest_fields)
+        and required <= fixture.keys() and required <= snapshot.keys()
+        and all(fixture.get(key) == value for key, value in snapshot.items())
+        and observation.get('scope') == 'auxiliary_output_only_not_main_confirmation'
+        and observation.get('cell', {}).get('kind') == 'output'
+        and post.get('sql_execution') is False
+        and post.get('plan_status') == 'NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE'
+        and post.get('availability') == 'OUTPUT_FIXTURE_DECODED_NO_QUERY_PLAN'
+        and post.get('fixture_digest_validation') == 'MATCH'
+        and post.get('decoded_fixture_schema') == fixture.get('schema')
+        and post.get('stage_availability') == ARCHIVED_OUTPUT_STAGE_AVAILABILITY
+        and post.get('nodes') == [] and observation.get('nodes') == []
+        and post.get('physical_plan') is None and post.get('plan_sha256') is None
+        and observation.get('physical_plan') is None and observation.get('plan_sha256') is None
+        and source.get('mode') == 'PREBUILT_ARCHIVED_ARROW_IPC'
+        and source.get('validation') == 'FULL_OBJECT_GET_STORAGE_IDENTITY_LENGTH_SHA256_AND_LOGICAL_DIGEST_VERIFIED')
+    mapping = {'fixture_id': 'fixture_id', 'manifest_sha256': 'manifest_sha256',
+        'catalog_sha256': 'catalog_sha256', 'source_sha256': 'sha256',
+        'source_bytes': 'bytes', 'source_version_id': 'version_id',
+        'storage_identity_mode': 'storage_identity_mode', 'version_state': 'version_state',
+        'etag': 'etag', 'archive_receipt_sha256': 'archive_receipt_sha256'}
+    valid = valid and all(key in source and name in fixture and source[key] == fixture[name]
+                          for key, name in mapping.items())
+    stages = observation.get('stages_ns', {})
+    forbidden = (*ARCHIVED_OUTPUT_STAGE_AVAILABILITY, 'fixture_prepare_collect_ns',
+                 'input_fetch_ns', 'query_plan_ns', 'query_collect_ns', 'table_register_ns',
+                 'query_stream_with_sink_ns', 'sink_sort_finalize_ns')
+    valid = valid and all(stages.get(name) is None for name in forbidden)
+    return [] if valid else ['ARCHIVED_OUTPUT_ROLE_CONTRACT_INVALID']
+
+
 def qualify(request, observation, platform, archive_complete):
     errors = output_publication_errors(request, observation)
+    marker = request.get('expected_identities', {}).get('output_qualification_contract')
+    archived_output = marker == ARCHIVED_OUTPUT_QUALIFICATION_CONTRACT
+    if marker is not None and not archived_output:
+        errors.append('UNSUPPORTED_OUTPUT_QUALIFICATION_CONTRACT')
+    if archived_output:
+        if not isinstance(request.get('output_fixture'), dict):
+            errors.append('ARCHIVED_OUTPUT_FIXTURE_DESCRIPTOR_REQUIRED')
+        else:
+            errors.extend(archived_output_errors(request, observation))
     ids = observation.get('ids', observation)
     for key in ('campaign_id', 'block', 'cell_id', 'attempt_id'):
         actual = ids.get(key, ids.get('block_id') if key == 'block' else None)
@@ -85,7 +203,7 @@ def qualify(request, observation, platform, archive_complete):
             errors.append('PROVENANCE_' + key.upper())
     postplan = observation.get('feature_snapshots', {}).get('postplan', {})
     query_mode = request.get('mode') != 'fetch_only'
-    if query_mode and observation.get('query_success') is True and (not postplan.get('plan_sha256') or not postplan.get('physical_plan')):
+    if query_mode and not archived_output and observation.get('query_success') is True and (not postplan.get('plan_sha256') or not postplan.get('physical_plan')):
         errors.append('MISSING_PLAN_IDENTITY')
     stages = observation.get('stages_ns', {})
     for name, value in stages.items():
@@ -95,6 +213,8 @@ def qualify(request, observation, platform, archive_complete):
                 'query_collect_ns', 'result_validate_ns', 'cleanup_ns')
     if not query_mode:
         required = ('handler_ns', 'fetch_ns', 'input_verify_ns', 'cleanup_ns')
+    elif archived_output:
+        required = ARCHIVED_OUTPUT_STAGES
     elif request.get('mode') == 'auxiliary':
         required = ('handler_ns', 'fetch_ns', 'input_verify_ns', 'registration_ns', 'planning_ns', 'cleanup_ns')
         if observation.get('cell', {}).get('kind') == 'output':
