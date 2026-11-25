@@ -1,0 +1,132 @@
+{
+  "configuration": {
+    "bytes": 11084,
+    "path": "config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "inputs": [
+    {
+      "bytes": 936675571,
+      "path": "evidence/raw/overhead.jsonl",
+      "sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7"
+    },
+    {
+      "bytes": 69165,
+      "path": "evidence/validation/scenario-evidence.json",
+      "sha256": "7481f216cbea0a6dedb89b9adbdde4aa5b4308031bfb822763fc0377229dcc8b"
+    },
+    {
+      "bytes": 797,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/owner-unavailable-approval-20261113.json",
+      "sha256": "d67f4ecad0bc478310c540ba7f67589a4028d9cb1d0f1882029a548be295dc45"
+    },
+    {
+      "bytes": 7332,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/proposed-unavailable-disposition.json",
+      "sha256": "e04d5c7f7511eb2da198ab85202cbfa96d65f143bb4977a31396a45d6ae2097b"
+    },
+    {
+      "bytes": 6631,
+      "path": "Q/settled-recorder-loss-fe924b59-v1/assessment-and-preservation.json",
+      "sha256": "6df16025a8b8eeb0e40c0058c77eecf5424863e95ead2e399db04ed78507fb49"
+    },
+    {
+      "bytes": 878,
+      "path": "Q/settled-memory-failure-ee118de1-v1/owner-on-unavailable-approval-20261114.json",
+      "sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da"
+    },
+    {
+      "bytes": 4329,
+      "path": "Q/settled-memory-failure-ee118de1-v1/proposed-on-unavailable-disposition.json",
+      "sha256": "8d7e0f9fc2733206a7995539565cb353a7c8de5890c438d359a00620d23647c0"
+    },
+    {
+      "bytes": 1046,
+      "path": "Q/settled-engine-memory-e39203c5-v1/owner-unavailable-approval.json",
+      "sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17"
+    },
+    {
+      "bytes": 2550,
+      "path": "Q/settled-engine-memory-e39203c5-v1/proposed-unavailable-disposition-v1.json",
+      "sha256": "2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c"
+    },
+    {
+      "bytes": 3380,
+      "path": "Q/settled-engine-memory-e39203c5-v1/assessment-and-preservation-v1.json",
+      "sha256": "2648429f381d3136165ebf0706103c46096110063493ce6c11eff765f047a1e9"
+    }
+  ],
+  "operation": "instrumentation_admission_supplement",
+  "outputs": [
+    {
+      "bytes": 6943522,
+      "path": "evidence/qualification/admission/a6b810633db9469cadebd0c03051b7ee/admission-supplement.json",
+      "sha256": "0606449ed3ed81f857bc5346ecafc779dcc629a4cf658645f31bbe29508a99e1"
+    }
+  ],
+  "schema_version": 3,
+  "semantics": "Raw observations are unchanged; every derived output is reproducible from these explicit bytes.",
+  "source_freeze": {
+    "bytes": 15161541,
+    "path": "evidence/source/freeze.json",
+    "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+  },
+  "source_freeze_status": "BOUND",
+  "transform_sources": [
+    {
+      "bytes": 46635,
+      "path": "python/qualification.py",
+      "sha256": "1c0f9bc93ca3a33b2257bd942029f4e5cff824565e1260fa5ab5d758f0fec1a8"
+    },
+    {
+      "bytes": 228215,
+      "path": "python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "bytes": 4341,
+      "path": "python/q18_unavailable.py",
+      "sha256": "9838476c1b67d710596e37a24e8cf5a87b8b4f3ddca181a6e9e3d44c03ce0a32"
+    },
+    {
+      "bytes": 3082,
+      "path": "python/q18_on_unavailable.py",
+      "sha256": "1b93d039cffedee31aabeedd2a623c6da9b161bf0ab450dc5b412168dce7cc43"
+    },
+    {
+      "bytes": 4919,
+      "path": "python/q18_n1_unavailable.py",
+      "sha256": "d6ca88c87f77c1db31127450ce156176e2f02019065e2a929d3cb0b9fa08a05f"
+    },
+    {
+      "bytes": 3542,
+      "path": "python/q6_cap16_extension.py",
+      "sha256": "fc58555357962b87e3273de4499bbaedfbf800325bf58098709f4b2c158f2326"
+    },
+    {
+      "bytes": 26869,
+      "path": "python/fresh_qualification_budget_policy.py",
+      "sha256": "e84e19e2aa5952ea539e003c28350409242d198a137493d5fe738144c2a8d344"
+    },
+    {
+      "bytes": 43754,
+      "path": "python/budget_policy.py",
+      "sha256": "77923fd09ec23eee183367b5d2184518a74c1cc774ddd89a11f66136f34a9f45"
+    },
+    {
+      "bytes": 4958,
+      "path": "python/recovery_activation.py",
+      "sha256": "b268ff5940fff38b20400c8ec83fb5d39dcd3de3452f1628d5f1992b7c5cd469"
+    },
+    {
+      "bytes": 1871,
+      "path": "python/q6_activation_state.py",
+      "sha256": "aad231e7b020c0a697da3f14d0ed4524e35b1933b6dc2a9ab20186844063a95c"
+    },
+    {
+      "bytes": 25103,
+      "path": "python/operations.py",
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    }
+  ]
+}

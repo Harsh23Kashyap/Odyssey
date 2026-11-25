@@ -1,0 +1,15 @@
+{
+  "status": "NORMAL_QUALIFICATION_GATE_VERIFIED",
+  "gate": {
+    "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "name": "qualification",
+    "receipt_path": "evidence/actions/ac2c732b77c44a71930bfbfcfe298f12/terminal.json",
+    "receipt_sha256": "cff1e52ba9cc195d001d65c86f0d7925bdf50b0fa42118308edd741e698d7305"
+  },
+  "qualification_status": "QUALIFIED_INSTRUMENTED_TIMINGS_WITH_REVIEWED_UNAVAILABLE_CONTROL",
+  "original_full_matched_comparison_satisfied": false,
+  "verified_identity_attempts": 904,
+  "reviewed_losses": 9,
+  "artifact_count": 6890,
+  "query_invoked": false
+}

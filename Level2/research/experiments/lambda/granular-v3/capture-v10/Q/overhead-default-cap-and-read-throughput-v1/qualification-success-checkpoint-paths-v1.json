@@ -1,0 +1,10 @@
+[
+  "Q/overall-progress-estimate-20261125-qualified-v1/estimate.json",
+  "Q/overhead-default-cap-and-read-throughput-v1/instrumentation-qualification-success-v1.json",
+  "evidence/actions/ac2c732b77c44a71930bfbfcfe298f12/started.json",
+  "evidence/actions/ac2c732b77c44a71930bfbfcfe298f12/terminal.json",
+  "evidence/gates/qualification.json",
+  "evidence/qualification/admission/a6b810633db9469cadebd0c03051b7ee/admission-supplement.json",
+  "evidence/qualification/admission/a6b810633db9469cadebd0c03051b7ee/admission-supplement.provenance.json",
+  "evidence/qualification/overhead.json"
+]
