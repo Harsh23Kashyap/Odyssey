@@ -1708,6 +1708,8 @@ def build_request(root, config, block, cell, attempt_id, worker_selection=None):
             raise ValueError('AUXILIARY_PREINVOKE_CATALOG_CELL_MISSING')
     elif workload:
         raise ValueError('AUXILIARY_PREINVOKE_CATALOG_REQUIRED')
+    if (output_fixture is not None) != (isinstance(worker_selection, dict) and worker_selection.get('role') == 'output'):
+        raise ValueError('ARCHIVED_OUTPUT_ROLE_REQUIRED')
     selected_build = (worker_selection['package_sha256'] if worker_selection
                       and worker_selection.get('role') in ('output', 'auxiliary_t')
                       else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')))
@@ -1728,7 +1730,10 @@ def build_request(root, config, block, cell, attempt_id, worker_selection=None):
                                 **({'workloads': output_fixture['workload_catalog_sha256'],
                                     'output_fixture_manifest': output_fixture['manifest_sha256'],
                                     'output_fixture_catalog': output_fixture_catalog_sha256,
-                                    'output_fixture_archive_receipt': output_fixture['archive_receipt_sha256']}
+                                    'output_fixture_archive_receipt': output_fixture['archive_receipt_sha256'],
+                                    'output_qualification_contract': 'qualified-archived-output-role-v1',
+                                    'output_role_manifest': worker_selection['role_manifest_sha256'],
+                                    'output_worker_source': worker_selection['source_freeze_sha256']}
                                    if output_fixture is not None else {})},
         'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': ('OUTPUT_FIXTURE_ONLY_PREINVOKE' if output_fixture is not None else 'CONTROLLER_PREINVOKE'), 'values': features, **snapshot_extra,
             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
@@ -2881,6 +2886,7 @@ def run_block(root, config, block, limit=None):
                 reviewed_capacity_losses.add(record['attempt_id'])
             else:
                 return recorder_pause_result(root, block, failure, 0, existing=True)
+    from output_classifier_recovery import reviewed_classifier_failure
     dispatch_by_attempt = {r.get('attempt_id'): r for r in records if r.get('record_type') == 'DISPATCH'}
     if block != 'faults' and any(
             (current_attempt_ids is None or r.get('attempt_id') in current_attempt_ids)
@@ -2889,6 +2895,7 @@ def run_block(root, config, block, limit=None):
                   and r.get('qualification', {}).get('query_correct') is False) or
                  terminal_failure_requires_review(r.get('observation', {})))
             and r.get('attempt_id') not in reviewed_capacity_losses
+            and not reviewed_classifier_failure(root, config, block, r, records)
             and not is_partial_audit_incomplete_outcome(
                 root, r, dispatch_by_attempt.get(r.get('attempt_id')))
             for r in records if r['record_type'] == 'OUTCOME'):
