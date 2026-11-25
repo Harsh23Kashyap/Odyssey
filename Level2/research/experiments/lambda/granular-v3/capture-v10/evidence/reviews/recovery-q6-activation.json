@@ -1,0 +1,28 @@
+{
+  "active_identities": {
+    "build": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c",
+    "deployment": "512fec2b5cbe29d96d140b2e81ca25c8896bbf8ddfacde4ca66ff44c4fb529c3",
+    "freeze": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "evidence": {
+    "charged_attempts": 12,
+    "prefix_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+    "retained": 2,
+    "retained_target": 3,
+    "status": "EXACT_STOPPED_Q6_ACCOUNTING_VERIFIED_NOT_AUTHORIZATION"
+  },
+  "kind": "q6",
+  "owner_approval_sha256": "8c6d997db3be90a3025159ed9cac182dbc48cf7f3bfbc186f0de44f1078f529e",
+  "query_invoked": false,
+  "status": "EXACT_OWNER_DECISION_ACTIVATED_NO_QUERY",
+  "stopped_ledger_sha256": "f8da5f6ac03990265bcdf06ae3a351fb8e5a4a47ca002791288301ff1fb68295",
+  "successor_binding_evidence": {
+    "completed_overhead_ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+    "n1_unavailable_charges": 3,
+    "no_new_owner_permission": true,
+    "q6_cap": 16,
+    "q6_charges": 15,
+    "q6_retained": 3
+  }
+}

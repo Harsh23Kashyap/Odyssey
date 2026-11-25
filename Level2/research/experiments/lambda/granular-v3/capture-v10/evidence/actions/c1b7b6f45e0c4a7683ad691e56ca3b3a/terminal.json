@@ -1,0 +1,96 @@
+{
+  "action_id": "c1b7b6f45e0c4a7683ad691e56ca3b3a",
+  "argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/rebind_identity_existing_reviews_v1.py"
+  ],
+  "completed_utc_ns": 1795564636487212000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 126500799958,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/rebind_identity_existing_reviews_v1.py",
+      "sha256": "5ce6253eceb3baba5c695520814310759ebcc448f26835ddfd0116737fa30d70"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/identity-review-continuity-root-audit-v1.json",
+      "sha256": "b43d4f7ba17d310ef515e5d16a4541ba27e6e00e06b6658bd951502cf3ab383d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "512fec2b5cbe29d96d140b2e81ca25c8896bbf8ddfacde4ca66ff44c4fb529c3"
+    }
+  ],
+  "operation": "rebind-existing-reviewed-losses",
+  "outputs": [
+    {
+      "bytes": 3054,
+      "path": "evidence/reviews/recorder-capacity-loss/2f495869-014d-4cc3-a224-35f142190820.json",
+      "sha256": "959e72b77d0bcf3f5887777d03eb7ab87a85c67756f645052692d06e3bbff49a"
+    },
+    {
+      "bytes": 3060,
+      "path": "evidence/reviews/recorder-capacity-loss/371dc6b5-19c4-4c92-8faa-67af30e9380f.json",
+      "sha256": "2da6d744bd30ba2670fe97441c60f865cbbb58967d37b2abfcf64b46e631c3f1"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/4bef18e4-c007-484a-85ad-da8efa6cdf27.json",
+      "sha256": "3a56098a4fb4b417e03f59cedacfeb1943156fc6dfa6ee4ef114e4a76884e8b1"
+    },
+    {
+      "bytes": 3051,
+      "path": "evidence/reviews/recorder-capacity-loss/56763f9a-7f06-4fa0-9e16-c5f38a8214cc.json",
+      "sha256": "a3b8b83c46640fe2e08f91bfe53a89983a317cd9c28ef053d377e1221e48deff"
+    },
+    {
+      "bytes": 3264,
+      "path": "evidence/reviews/recorder-capacity-loss/64997002-9107-4576-b0a8-19e7821f6c17.json",
+      "sha256": "2d3323ac19e912489c47a52fde7e3455620a2f3588db371a3f4acf186305a6d2"
+    },
+    {
+      "bytes": 3061,
+      "path": "evidence/reviews/recorder-capacity-loss/82ed40f0-973b-492b-9bd8-3c779b803a6a.json",
+      "sha256": "7661b35158bf4055fe2e2e883f0fea2eece815d870797fda2ea824d80818d1b8"
+    },
+    {
+      "bytes": 3056,
+      "path": "evidence/reviews/recorder-capacity-loss/8bb88a27-e892-4867-bedc-722d0058fcfa.json",
+      "sha256": "2482ab98c49eaee1b80d91c282b14ee78adbfb423cd173d279b3d97669246d85"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/b7d90a34-dc12-4f59-b6ac-3fce136453ad.json",
+      "sha256": "faa33fc962b5a3b41a9fd77c2d6ff58cf9912f10febe3cd55bb7eb1f847df870"
+    },
+    {
+      "bytes": 3055,
+      "path": "evidence/reviews/recorder-capacity-loss/fcad928b-9cfb-41ca-ad0b-42a646d647f5.json",
+      "sha256": "be3f0fb409ae8186174014fd426c2db23624b8526d5d4ac8e682c2b9fb267410"
+    }
+  ],
+  "result": {
+    "campaign_admission": false,
+    "charges_refunded": false,
+    "ledger_sha256_unchanged": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+    "new_exceptions": false,
+    "query_invoked": false,
+    "status": "NINE_EXISTING_SOURCE_BINDINGS_RENEWED_NO_NEW_RECOVERY"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795564509963128000,
+  "status": "SUCCEEDED",
+  "why": "Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags."
+}

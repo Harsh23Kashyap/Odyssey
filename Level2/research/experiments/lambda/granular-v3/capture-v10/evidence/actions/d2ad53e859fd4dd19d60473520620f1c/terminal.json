@@ -1,0 +1,98 @@
+{
+  "action_id": "d2ad53e859fd4dd19d60473520620f1c",
+  "argv": [
+    "Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+    "readiness",
+    "calibration",
+    "faults",
+    "readiness-capture",
+    "fault-capture",
+    "stress-capture",
+    "calibration-capture",
+    "--apply"
+  ],
+  "completed_utc_ns": 1795564257057789000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 3042,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+      "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/stress-calibration-terminal-revalidation-v1.json",
+      "sha256": "ed72b93f59a1b504f2ee9aa97419e538ffc274f07d5d7d8d8a7b3d8ba7ebf8a8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/calibration.jsonl",
+      "sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/calibration.json",
+      "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/3f46cadd94ff4a26ba7748941acba29a/terminal.json",
+      "sha256": "6bf80bf76107fed61f872ff51def78ace0d2fd06a7d69025ca8a1599aa91ad43"
+    }
+  ],
+  "operation": "calibration",
+  "outputs": [
+    {
+      "bytes": 69012284,
+      "path": "evidence/raw/calibration.jsonl",
+      "sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4"
+    }
+  ],
+  "result": {
+    "archive_audit_closure": {
+      "state": "CLOSED"
+    },
+    "block": "calibration",
+    "carried_complete_cells": 0,
+    "completed_cells": 47,
+    "exhausted_cell_feasibility": {
+      "Q6-sf5-m6144-n1": "UNKNOWN"
+    },
+    "exhausted_cells": 1,
+    "historical_receipt_ref": {
+      "path": "evidence/actions/3f46cadd94ff4a26ba7748941acba29a/terminal.json",
+      "sha256": "6bf80bf76107fed61f872ff51def78ace0d2fd06a7d69025ca8a1599aa91ad43"
+    },
+    "ledger_binding": {
+      "block": "calibration",
+      "deployment_cohort": {
+        "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+        "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+        "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+        "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+        "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+      },
+      "ledger_path": "evidence/raw/calibration.jsonl",
+      "ledger_sha256": "4f8fd21a34545870d0076a4363ce3c523ab1e6a605d67692f7d7fb40ff95bcc4",
+      "order_path": "evidence/orders/calibration.json",
+      "order_sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839",
+      "restart_review_sha256": "6e4a59b7695e65d14ef0f441e17fa87844bf520c0824ad03cff8c7f6e52eeb81",
+      "terminal_full_block": true
+    },
+    "new_attempts": 0,
+    "state": "CAPTURE_COMPLETE"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795564257013464000,
+  "status": "SUCCEEDED",
+  "why": "Revalidate archived outputs against the current terminal block."
+}

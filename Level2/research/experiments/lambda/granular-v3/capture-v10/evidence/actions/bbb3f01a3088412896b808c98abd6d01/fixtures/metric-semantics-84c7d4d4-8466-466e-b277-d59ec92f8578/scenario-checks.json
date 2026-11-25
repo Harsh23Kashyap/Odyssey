@@ -1,0 +1,10 @@
+{
+  "future_count_preserved": true,
+  "future_custom_preserved": true,
+  "measured_zero_count_preserved": true,
+  "minimum_recorded_duration_preserved": true,
+  "missing_vs_zero": true,
+  "native_unrecorded_time_zero_preserved": true,
+  "unknown_native_metrics": true,
+  "unset_timestamp_not_measured": true
+}

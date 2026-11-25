@@ -1,0 +1,200 @@
+{
+  "action_id": "f1e20153f1394e779af9b14c20379cbc",
+  "argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/refresh_completed_overhead.py",
+    "--apply"
+  ],
+  "completed_utc_ns": 1795565014869463000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 2417,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/refresh_completed_overhead.py",
+      "sha256": "b7c9838a59b38233ea14e9a5f3029d19187cceb9a5060f960a44418c57e9be02"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/1f15d9c9bce04f3d80c7ab293ffdc465/terminal.json",
+      "sha256": "123e8c25d2436808ff7e9ad1f19f56810eaaac15f4f8886907dad913add3befe"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/raw/overhead.jsonl",
+      "sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/orders/overhead.json",
+      "sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+    }
+  ],
+  "operation": "overhead",
+  "outputs": [
+    {
+      "bytes": 936675571,
+      "path": "evidence/raw/overhead.jsonl",
+      "sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7"
+    }
+  ],
+  "result": {
+    "archive_audit_closure": {
+      "state": "CLOSED"
+    },
+    "block": "overhead",
+    "capture_completion_status": "COMPLETE_WITH_REVIEWED_UNAVAILABLE_CONTROL",
+    "carried_complete_cells": 0,
+    "completed_cells": 316,
+    "exhausted_cell_feasibility": {
+      "Q18-sf10-m1769-n1-on": "CONFIRMED_INFEASIBLE_IN_CAPTURE"
+    },
+    "exhausted_cells": 1,
+    "historical_receipt_ref": {
+      "path": "evidence/actions/1f15d9c9bce04f3d80c7ab293ffdc465/terminal.json",
+      "sha256": "123e8c25d2436808ff7e9ad1f19f56810eaaac15f4f8886907dad913add3befe"
+    },
+    "ledger_binding": {
+      "block": "overhead",
+      "deployment_cohort": {
+        "build_manifest_sha256": "2731cf75f942e937a06d874f624c940b7031f5c4836ddde087cdb0d80fa04b3b",
+        "function_prefix": "harsh-lambda-granular-v3-r10-g99a0fdc081f4-2731cf75",
+        "source_freeze_sha256": "99a0fdc081f4435d23820418dc2d0b8ba85c9f2a2e208ce276e8dc2f0078b084",
+        "telemetry_layer_sha256": "eba0ae73fd2ec7a82d466fab5e705ae3e3a6ec94d5fdda2e679349fffe00224a",
+        "worker_package_sha256": "abb21034d154c6129e7dd73bfd63cc4e29f4f91759c0ac7245ac3daa375d1aad"
+      },
+      "ledger_path": "evidence/raw/overhead.jsonl",
+      "ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+      "order_path": "evidence/orders/overhead.json",
+      "order_sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb",
+      "restart_review_sha256": "99b3805f9642114f87c95e8d746400ec96ed87431b99650f37c474acc5edb4c1",
+      "reviewed_unavailable_controls": {
+        "Q18-sf10-m1769-n1-off": {
+          "approval_sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17",
+          "attempt_ids": [
+            "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+            "ae34f567-4887-49f7-acce-64c2c620dce4",
+            "e39203c5-7d05-4b77-94f1-0f22e2b35446"
+          ],
+          "cell_cap": 8,
+          "charged_attempts": 3,
+          "lambda_oom_inferred_from_pool_failure": false,
+          "missing_control_comparison": true,
+          "physical_infeasibility_claim": false,
+          "proposal_sha256": "2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c",
+          "status": "REVIEWED_CAPTURE_UNAVAILABLE"
+        },
+        "Q18-sf10-m1769-n2-off": {
+          "approval_sha256": "d67f4ecad0bc478310c540ba7f67589a4028d9cb1d0f1882029a548be295dc45",
+          "attempt_ids": [
+            "94557ba7-9deb-4b84-9290-33e4e9d036c8",
+            "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+            "3d62a7d3-2ab7-4405-bd01-95e660d9be6a",
+            "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+            "6313004f-f9ba-4f37-ba6f-b2e92827c28b",
+            "fe924b59-d1c4-4ecc-8051-3074376e1518"
+          ],
+          "cell_cap": 9,
+          "charged_attempts": 6,
+          "missing_control_comparison": true,
+          "physical_infeasibility_claim": false,
+          "proposal_sha256": "e04d5c7f7511eb2da198ab85202cbfa96d65f143bb4977a31396a45d6ae2097b",
+          "status": "REVIEWED_CAPTURE_UNAVAILABLE"
+        },
+        "Q18-sf10-m1769-n2-on": {
+          "approval_sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da",
+          "attempt_ids": [
+            "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+            "ee118de1-7c3c-441d-b046-e859423f9dcb",
+            "9ec8b762-beda-42fb-8057-05dcd73f6c9d"
+          ],
+          "cell_cap": 8,
+          "charged_attempts": 3,
+          "further_attempts_permitted": false,
+          "missing_control_comparison": true,
+          "physical_infeasibility_claim": false,
+          "proposal_sha256": "8d7e0f9fc2733206a7995539565cb353a7c8de5890c438d359a00620d23647c0",
+          "status": "REVIEWED_CAPTURE_UNAVAILABLE",
+          "unused_attempt_slots": 5
+        }
+      },
+      "terminal_full_block": true
+    },
+    "new_attempts": 0,
+    "new_permission": false,
+    "original_full_matched_comparison_satisfied": false,
+    "query_invoked": false,
+    "revalidated_terminal_counts": {
+      "CAP_EXHAUSTED": 1,
+      "COMPLETE": 316,
+      "REVIEWED_CAPTURE_UNAVAILABLE": 3
+    },
+    "reviewed_unavailable_controls": {
+      "Q18-sf10-m1769-n1-off": {
+        "approval_sha256": "3454f6dc020f0d74f6e3b3e32a07362ee68ae254875ff50a89e702ff33429f17",
+        "attempt_ids": [
+          "a522aad7-7641-4a96-85ec-8d6861c3cb98",
+          "ae34f567-4887-49f7-acce-64c2c620dce4",
+          "e39203c5-7d05-4b77-94f1-0f22e2b35446"
+        ],
+        "cell_cap": 8,
+        "charged_attempts": 3,
+        "lambda_oom_inferred_from_pool_failure": false,
+        "missing_control_comparison": true,
+        "physical_infeasibility_claim": false,
+        "proposal_sha256": "2b9c1846e602378500703a69bfc305cabc7c8df1ef4fe9fc17c66b55b2ec536c",
+        "status": "REVIEWED_CAPTURE_UNAVAILABLE"
+      },
+      "Q18-sf10-m1769-n2-off": {
+        "approval_sha256": "d67f4ecad0bc478310c540ba7f67589a4028d9cb1d0f1882029a548be295dc45",
+        "attempt_ids": [
+          "94557ba7-9deb-4b84-9290-33e4e9d036c8",
+          "d7a22af8-6668-45cf-9e7c-fa0f6aab9270",
+          "3d62a7d3-2ab7-4405-bd01-95e660d9be6a",
+          "c7bf902c-0b1d-44f6-b077-7c3bbaeae70f",
+          "6313004f-f9ba-4f37-ba6f-b2e92827c28b",
+          "fe924b59-d1c4-4ecc-8051-3074376e1518"
+        ],
+        "cell_cap": 9,
+        "charged_attempts": 6,
+        "missing_control_comparison": true,
+        "physical_infeasibility_claim": false,
+        "proposal_sha256": "e04d5c7f7511eb2da198ab85202cbfa96d65f143bb4977a31396a45d6ae2097b",
+        "status": "REVIEWED_CAPTURE_UNAVAILABLE"
+      },
+      "Q18-sf10-m1769-n2-on": {
+        "approval_sha256": "d25440319a0353334f35bd0615cd287e3beb0549b93f0f71fe1d36aec7b6f9da",
+        "attempt_ids": [
+          "a92bb782-a2c7-4229-89d2-12c6d855ad03",
+          "ee118de1-7c3c-441d-b046-e859423f9dcb",
+          "9ec8b762-beda-42fb-8057-05dcd73f6c9d"
+        ],
+        "cell_cap": 8,
+        "charged_attempts": 3,
+        "further_attempts_permitted": false,
+        "missing_control_comparison": true,
+        "physical_infeasibility_claim": false,
+        "proposal_sha256": "8d7e0f9fc2733206a7995539565cb353a7c8de5890c438d359a00620d23647c0",
+        "status": "REVIEWED_CAPTURE_UNAVAILABLE",
+        "unused_attempt_slots": 5
+      }
+    },
+    "state": "CAPTURE_COMPLETE"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795565014520897000,
+  "status": "SUCCEEDED",
+  "why": "Revalidate the exact completed overhead ledger under the qualified controller successor; no query, auditor invocation, cap change or new exception."
+}

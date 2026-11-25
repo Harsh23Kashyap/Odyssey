@@ -1,0 +1,16 @@
+{
+  "status": "ALL_23_CURRENT_SCENARIOS_FINALIZED",
+  "finalization_action": "eb25f98f74904e2293e78597cfc8fbc1",
+  "scenario_evidence_ref": {
+    "path": "evidence/validation/scenario-evidence.json",
+    "bytes": 69165,
+    "sha256": "7481f216cbea0a6dedb89b9adbdde4aa5b4308031bfb822763fc0377229dcc8b"
+  },
+  "scenario_count": 23,
+  "pending": [],
+  "source_binding_errors": [],
+  "qualification_rerun_session": 57683,
+  "qualification_gate_written": false,
+  "query_invoked": false,
+  "new_source_change": false
+}

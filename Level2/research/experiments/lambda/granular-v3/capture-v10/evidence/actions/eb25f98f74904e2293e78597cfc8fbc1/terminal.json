@@ -1,0 +1,60 @@
+{
+  "action_id": "eb25f98f74904e2293e78597cfc8fbc1",
+  "argv": [
+    "/Users/harshkashyap/.cache/edinburgh-granular-v3/controller-runtime-v1/bin/python",
+    "python/scenario_evidence.py",
+    "--receipt",
+    "evidence/actions/bbb3f01a3088412896b808c98abd6d01/terminal.json",
+    "--fixture-dir",
+    "evidence/actions/bbb3f01a3088412896b808c98abd6d01/fixtures",
+    "--include-faults"
+  ],
+  "completed_utc_ns": 1795565349824312000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 23126172208,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/scenario_evidence.py",
+      "sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/qualification.py",
+      "sha256": "1c0f9bc93ca3a33b2257bd942029f4e5cff824565e1260fa5ab5d758f0fec1a8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/bbb3f01a3088412896b808c98abd6d01/terminal.json",
+      "sha256": "bb487e99c950c0345b25e8943295ea5d807df2f7c98f6db68b74378f0b76afe8"
+    }
+  ],
+  "operation": "finalize-scenario-evidence",
+  "outputs": [
+    {
+      "bytes": 69165,
+      "path": "evidence/validation/scenario-runs/62076efec53d4194803f1f1b535d1cfc/scenario-evidence.json",
+      "sha256": "7481f216cbea0a6dedb89b9adbdde4aa5b4308031bfb822763fc0377229dcc8b"
+    },
+    {
+      "bytes": 45384,
+      "path": "evidence/validation/scenario-runs/62076efec53d4194803f1f1b535d1cfc/finalization.json",
+      "sha256": "db2f86a108f0c31242b3eef67150c5528894d1852f3f43c4e8fed8e4e0735c83"
+    },
+    {
+      "bytes": 69165,
+      "path": "evidence/validation/scenario-evidence.json",
+      "sha256": "7481f216cbea0a6dedb89b9adbdde4aa5b4308031bfb822763fc0377229dcc8b"
+    }
+  ],
+  "result": {
+    "advertised": true,
+    "complete": true,
+    "pending": [],
+    "scenario_evidence_path": "evidence/validation/scenario-runs/62076efec53d4194803f1f1b535d1cfc/scenario-evidence.json",
+    "source_binding_errors": [],
+    "state": "COMPLETE"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795565326695426000,
+  "status": "SUCCEEDED",
+  "why": "Bind completed current-source test assertions and deployed fault outcomes to explicit scenario coverage without rerunning queries"
+}

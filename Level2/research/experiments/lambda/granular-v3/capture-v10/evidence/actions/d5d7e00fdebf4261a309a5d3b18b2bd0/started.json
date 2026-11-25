@@ -1,0 +1,34 @@
+{
+  "action_id": "d5d7e00fdebf4261a309a5d3b18b2bd0",
+  "argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/refresh_identity_platform_overhead_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/refresh_identity_platform_overhead_v1.py",
+      "sha256": "48e4565da168dff178b111b4d6b3bdede516ef984d644a5c830c8472d3fc1586"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/allocation-gate-controller-candidate-v1/refresh_verified_platform_gates.py",
+      "sha256": "3b69fe75cb94c742ddf332f8b40071caec9afcfdb0b1342467ee1c2b6be8d1e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/32432a0c9f54439ca06f8418d12193d2/terminal.json",
+      "sha256": "36d850a47fab05d0425d7580c1b76ca24185c0efba7a1f8f44b61920522462e6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    }
+  ],
+  "operation": "platform-overhead",
+  "schema_version": 3,
+  "started_utc_ns": 1795564748838826000,
+  "status": "STARTED",
+  "why": "Revalidate the exact successful immutable overhead snapshot across a reviewed identity-population-only controller correction; preserve raw incomplete flags and exact owner scope."
+}

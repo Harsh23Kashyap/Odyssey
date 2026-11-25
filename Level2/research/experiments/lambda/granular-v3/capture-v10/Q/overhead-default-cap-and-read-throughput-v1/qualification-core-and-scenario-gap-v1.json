@@ -1,0 +1,17 @@
+{
+  "status": "CORE_QUALIFICATION_REPORT_WRITTEN_SCENARIO_ADMISSION_PENDING",
+  "report_ref": {
+    "path": "evidence/qualification/overhead.json",
+    "bytes": 6404903,
+    "sha256": "667decffc6264c00378c702924feceea0f984a9deabd46e7fc93b79d64f5a1c3"
+  },
+  "identity_candidate_attempts": 913,
+  "identity_verified_attempts": 904,
+  "reviewed_recorder_losses": 9,
+  "accounted_base_cells": 160,
+  "feasibility_accounting_complete": true,
+  "qualification_gate_written": false,
+  "failure": "INSTRUMENTATION_SCENARIO_COVERAGE_INCOMPLETE: canonical scenario evidence not yet finalized",
+  "query_invoked": false,
+  "new_source_change": false
+}

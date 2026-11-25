@@ -1,0 +1,47 @@
+{
+  "action_id": "b2e49b87e4fc49cebed1a68089ba3ac1",
+  "argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/renew_identity_activation_bindings_v1.py"
+  ],
+  "completed_utc_ns": 1795564748733921000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 112151534833,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/renew_identity_activation_bindings_v1.py",
+      "sha256": "411a49086f0b04719ab61fa98dc782dcf3a1ad659235b69b6023b6f68c91567c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    }
+  ],
+  "operation": "renew-completed-owner-activation-bindings",
+  "outputs": [
+    {
+      "bytes": 1151,
+      "path": "evidence/reviews/recovery-q6-activation.json",
+      "sha256": "5b12f95b1f1bbbfd7cbda935cae38f996649b92a55cc059d7cbb41fb40188422"
+    },
+    {
+      "bytes": 1491,
+      "path": "evidence/reviews/recovery-n1-activation.json",
+      "sha256": "11ef13466487d86ca31a03c2906451dc899b123e116b5126721bad843d4c0b6b"
+    }
+  ],
+  "result": {
+    "ledger_sha256": "bf3564756fb57fed5020d766cc56ccbacb731744a0665bd6112cab2e5366c6d7",
+    "new_permission": false,
+    "query_invoked": false,
+    "status": "UNCHANGED_OWNER_ACTIVATION_BINDINGS_RENEWED_AFTER_COMPLETED_SWEEP"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1795564636564753000,
+  "status": "SUCCEEDED",
+  "why": "Renew only source identities of already activated exact owner decisions after a fully qualified controller successor; preserve all original evidence and limits."
+}

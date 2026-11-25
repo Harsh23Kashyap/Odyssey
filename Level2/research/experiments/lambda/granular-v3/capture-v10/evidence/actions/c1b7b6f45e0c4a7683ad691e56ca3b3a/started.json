@@ -1,0 +1,38 @@
+{
+  "action_id": "c1b7b6f45e0c4a7683ad691e56ca3b3a",
+  "argv": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/rebind_identity_existing_reviews_v1.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/rebind_identity_existing_reviews_v1.py",
+      "sha256": "5ce6253eceb3baba5c695520814310759ebcc448f26835ddfd0116737fa30d70"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/Q/overhead-default-cap-and-read-throughput-v1/identity-review-continuity-root-audit-v1.json",
+      "sha256": "b43d4f7ba17d310ef515e5d16a4541ba27e6e00e06b6658bd951502cf3ab383d"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "d507ebda2f418adbd60b4a9ea00d1f6bbc623f28dde6efc9ce908c0f7937b636"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "1a6d4be14f10954a8134f6f1c3a5fe162b40251588205f02877c14eaa52a90e1"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "8b6701e702a3c0b8ecfeb287a92db008b2dde5b47ecceb3713ed4d6cadece24c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/gates/deploy.json",
+      "sha256": "512fec2b5cbe29d96d140b2e81ca25c8896bbf8ddfacde4ca66ff44c4fb529c3"
+    }
+  ],
+  "operation": "rebind-existing-reviewed-losses",
+  "schema_version": 3,
+  "started_utc_ns": 1795564509963128000,
+  "status": "STARTED",
+  "why": "Renew only independently re-audited source bindings; preserve all evidence, outcomes, charges and protected flags."
+}
