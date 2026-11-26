@@ -15,6 +15,8 @@ import threading
 import time
 import uuid
 
+from auditor_cost_reference import load_reference
+
 MAX_SESSIONS = 1536
 MAX_AUDIT_JOB_ASSIGNMENTS = 46752
 MAX_ANALYSIS_JOBS = MAX_AUDIT_JOB_ASSIGNMENTS
@@ -540,6 +542,7 @@ class SessionClient:
         self.s3 = s3
         self.lambda_client = lambda_client
         self.binding = validate_auditor_binding(binding)
+        self._cost_reference = load_reference(self.root, self.binding)
         self.budget_path = Path(session_budget_path)
         self.analysis_budget_path = Path(analysis_budget_path or self.root /
             "evidence/qualification/in-region-archive-auditor/analysis-budget.jsonl")
@@ -562,6 +565,11 @@ class SessionClient:
                 or self.observed_cost_multiplier < 1.0
                 or self.min_observed_job_estimate_seconds <= 0):
             raise ValueError("AUDITOR_ROTATION_POLICY_INVALID")
+        if self._cost_reference is not None and (
+                self.cold_job_estimate_seconds != 600
+                or self.observed_cost_multiplier != 2.0
+                or self.min_observed_job_estimate_seconds != 60):
+            raise ValueError("COST_REFERENCE_POLICY_OVERRIDE_FORBIDDEN")
         self._mode = None
         self._session_id = None
         self._next_job = 0
@@ -1041,6 +1049,9 @@ class SessionClient:
     def _estimated_job_seconds(self, manifest):
         """Use an explicit cold-start floor and scale only from completed jobs."""
         byte_count, object_count = self._manifest_cost(manifest)
+        if self._cost_reference is not None:
+            return max(float(self.min_observed_job_estimate_seconds),
+                       self._cost_reference.estimate(byte_count, object_count))
         if not self._has_successful_job_sample:
             return float(self.cold_job_estimate_seconds)
         return max(float(self.min_observed_job_estimate_seconds),
@@ -1092,6 +1103,8 @@ class SessionClient:
 
     def _record_job_sample(self, elapsed, manifest):
         byte_count, object_count = self._manifest_cost(manifest)
+        if self._cost_reference is not None:
+            self._cost_reference.accepted_sample(elapsed, byte_count, object_count)
         self._high_water_seconds_per_byte = max(
             self._high_water_seconds_per_byte, max(0.0, elapsed) / byte_count)
         self._high_water_seconds_per_object = max(

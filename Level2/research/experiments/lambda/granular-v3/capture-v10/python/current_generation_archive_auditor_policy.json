@@ -21,7 +21,7 @@
   },
   "auditor_session_client": {
     "path": "python/archive_auditor_session.py",
-    "sha256": "5d578d420bc1933b05a777ab732218c6ce52507baaf8a9f1db1c2ce2837d2b59"
+    "sha256": "2a6d2b81b3288e3e9e112ff99520db3a5071a5d9f712e76940a8ca826bd80f85"
   },
   "bootstrap": {
     "block": "readiness",
