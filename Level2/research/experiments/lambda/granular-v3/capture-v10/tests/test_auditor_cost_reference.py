@@ -22,7 +22,7 @@ class ReferenceTests(unittest.TestCase):
         self.cost.accepted_sample(1,1,1)
         self.assertLessEqual(self.cost.estimate(300000000,216)+135,840)
         self.assertLessEqual(self.cost.estimate(self.ref['reference_bytes'],self.ref['reference_objects'])+135,840)
-        for b,n in [(self.ref['reference_bytes']+1,1),(1,self.ref['reference_objects']+1)]:
+        for b,n in [(self.ref['reference_bytes']+1,1),(1,2*self.ref['reference_objects']+1)]:
             with self.assertRaises(ValueError):self.cost.estimate(b,n)
     def test_digest_and_identity_fail_closed(self):
         with self.assertRaises(ValueError):CostReference(self.raw+b' ',self.digest,self.ref['auditor'])
@@ -53,4 +53,24 @@ class ReferenceTests(unittest.TestCase):
         for row in rows:
             self.assertTrue(row['receipt_path'].startswith(('evidence/attempts/overhead/','evidence/attempts/auxiliary/')))
             self.assertGreaterEqual(self.cost.estimate(row['total_verified_bytes'],row['total_verified_objects']),2*max(row['controller_full_audit_call_seconds']))
+
+    def test_pending_295_object_manifest_fits_without_larger_cold_budget(self):
+        self.assertEqual(self.cost.estimate(171826355,295),600)
+        self.assertLessEqual(self.cost.estimate(171826355,295)+135,840)
+    def test_weighted_boundary_is_exact_at_half_bytes_and_369_objects(self):
+        b=self.ref['reference_bytes']//2
+        self.assertEqual(self.cost.estimate(b,369),600)
+        for pair in [(b+1,369),(b,370),(1,493)]:
+            with self.assertRaisesRegex(ValueError,'DOMAIN'):self.cost.estimate(*pair)
+    def test_reference_dimensions_remain_empirical_integers(self):
+        self.assertIs(type(self.cost.bytes),int);self.assertIs(type(self.cost.objects),int)
+        self.assertEqual(self.cost.objects,246)
+        bad=dict(self.ref,reference_objects=246.0)
+        raw=json.dumps(bad).encode()
+        with self.assertRaisesRegex(ValueError,'DIMENSIONS_NOT_INTEGER'):
+            CostReference(raw,hashlib.sha256(raw).hexdigest(),self.ref['auditor'])
+    def test_new_domain_does_not_suppress_slow_sample_guard(self):
+        self.cost.accepted_sample(300,171826355,295)
+        self.assertGreater(self.cost.estimate(171826355,295)+135,840)
+
 if __name__=='__main__':unittest.main(verbosity=2)

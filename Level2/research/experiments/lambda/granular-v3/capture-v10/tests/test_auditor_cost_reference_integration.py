@@ -28,4 +28,6 @@ class IntegratedReferenceTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'AUDITOR_MISMATCH'):self.make()
   self.binding.update(REF['auditor'])
   with self.assertRaisesRegex(ValueError,'POLICY_OVERRIDE'):self.make(cold_job_estimate_seconds=300)
+ def test_pending_manifest_enters_normal_client_and_still_stops_on_slow_upper(self):
+  c=self.make();m=self.manifest(171826355,295);self.assertEqual(c._estimated_job_seconds(m),600);self.assertTrue(c._job_fits_fresh_session(m));c._record_job_sample(300,m);self.assertFalse(c._job_fits_fresh_session(m))
 if __name__=='__main__':unittest.main(verbosity=2)

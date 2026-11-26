@@ -1,5 +1,4 @@
 {
-  "schema": "auditor-cost-reference-v2",
   "auditor": {
     "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
     "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
@@ -7,16 +6,17 @@
     "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
     "version": "1"
   },
+  "cold_estimate": "max(600,ceil(2*upper*scale))",
+  "domain": "empirical byte maximum retained; object count may extrapolate up to twice empirical maximum only while exact bytes/reference_bytes + objects/reference_objects <= 2; model-based tradeoff, not empirical coverage or latency guarantee",
   "evidence_sha256": "0b2898309cc649764cf8147c1211aed3aa9fc9df855aafa9f3c698952c7d6f67",
-  "sample_count": 880,
+  "formula": "sum-v2: 1+bytes/reference_bytes+objects/reference_objects",
+  "historical_fit_is_not_future_guarantee": true,
+  "online_upper_scope": "single locked SessionClient only, never described as globally durable",
+  "production_installed": false,
   "reference_bytes": 686991230,
   "reference_objects": 246,
+  "sample_count": 880,
+  "schema": "auditor-cost-reference-v2",
   "upper_seconds": 83.719448583,
-  "formula": "sum-v2: 1+bytes/reference_bytes+objects/reference_objects",
-  "domain": "positive byte and object totals each no larger than the verified maxima; reject outside domain",
-  "cold_estimate": "max(600,ceil(2*upper*scale))",
-  "warm_estimate": "ceil(2*upper*scale)",
-  "online_upper_scope": "single locked SessionClient only, never described as globally durable",
-  "historical_fit_is_not_future_guarantee": true,
-  "production_installed": false
+  "warm_estimate": "ceil(2*upper*scale)"
 }

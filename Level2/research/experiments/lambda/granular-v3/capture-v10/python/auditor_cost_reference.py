@@ -26,19 +26,27 @@ class CostReference:
         if reference.get("auditor") != auditor or set(auditor) != {
                 "code_sha256", "source_sha256", "trace_reader_sha256", "function_arn", "version"}:
             raise ValueError("COST_REFERENCE_AUDITOR_MISMATCH")
-        expected_policy = {'schema': 'auditor-cost-reference-v2', 'evidence_sha256': '0b2898309cc649764cf8147c1211aed3aa9fc9df855aafa9f3c698952c7d6f67', 'sample_count': 880, 'formula': 'sum-v2: 1+bytes/reference_bytes+objects/reference_objects', 'domain': 'positive byte and object totals each no larger than the verified maxima; reject outside domain', 'cold_estimate': 'max(600,ceil(2*upper*scale))', 'warm_estimate': 'ceil(2*upper*scale)', 'online_upper_scope': 'single locked SessionClient only, never described as globally durable', 'historical_fit_is_not_future_guarantee': True, 'production_installed': False}
+        expected_policy = {'schema': 'auditor-cost-reference-v2', 'evidence_sha256': '0b2898309cc649764cf8147c1211aed3aa9fc9df855aafa9f3c698952c7d6f67', 'sample_count': 880, 'formula': 'sum-v2: 1+bytes/reference_bytes+objects/reference_objects', 'domain': 'empirical byte maximum retained; object count may extrapolate up to twice empirical maximum only while exact bytes/reference_bytes + objects/reference_objects <= 2; model-based tradeoff, not empirical coverage or latency guarantee', 'cold_estimate': 'max(600,ceil(2*upper*scale))', 'warm_estimate': 'ceil(2*upper*scale)', 'online_upper_scope': 'single locked SessionClient only, never described as globally durable', 'historical_fit_is_not_future_guarantee': True, 'production_installed': False}
         if {key: value for key, value in reference.items() if key not in {"auditor", "reference_bytes", "reference_objects", "upper_seconds"}} != expected_policy:
             raise ValueError("COST_REFERENCE_POLICY_MISMATCH")
-        self.bytes = positive(reference["reference_bytes"])
-        self.objects = positive(reference["reference_objects"])
+        if (type(reference["reference_bytes"]) is not int
+                or type(reference["reference_objects"]) is not int):
+            raise ValueError("COST_REFERENCE_DIMENSIONS_NOT_INTEGER")
+        positive(reference["reference_bytes"])
+        positive(reference["reference_objects"])
+        self.bytes = reference["reference_bytes"]
+        self.objects = reference["reference_objects"]
         self.upper = positive(reference["upper_seconds"])
         self.has_sample = False
 
     def scale(self, byte_count, object_count):
         if type(byte_count) is not int or type(object_count) is not int:
             raise ValueError("COST_DIMENSIONS_NOT_INTEGER")
-        byte_count, object_count = positive(byte_count), positive(object_count)
-        if byte_count > self.bytes or object_count > self.objects:
+        positive(byte_count)
+        positive(object_count)
+        if (byte_count > self.bytes or object_count > 2 * self.objects
+                or byte_count * self.objects + object_count * self.bytes
+                    > 2 * self.bytes * self.objects):
             raise ValueError("COST_REFERENCE_DOMAIN_EXCEEDED")
         return 1.0 + byte_count / self.bytes + object_count / self.objects
 
@@ -54,7 +62,7 @@ class CostReference:
         self.has_sample = True
 
 
-REFERENCE_SHA256 = 'abe6ca2572ecb5db3d5b8930115ac194071710e6d36528f026aaf047f9b6dbcb'
+REFERENCE_SHA256 = '5fe01f08d9258596322729ed63a199f92716fb9ae688bd13b74c6cc5492442d9'
 REFERENCE_AUDITOR_CODE_SHA256 = 'd4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639'
 
 def load_reference(root, binding):
