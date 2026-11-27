@@ -109,8 +109,10 @@ def derivation_provenance(root, outputs, inputs, modules, operation):
 
 def salvage_attempt_artifacts(root, config, s3, base, request, *, max_pages=32,
                               max_objects=8192, max_bytes=20*1024**3):
-    """Fetch an exact attempt prefix after terminal failure. Never promotes completeness."""
+    """Fetch a failed attempt with two bounded transfers; never promote completeness."""
     from archive import contained
+    from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
     root = Path(root).resolve(); base = contained(root, Path(base).resolve().relative_to(root))
     bucket = request['artifact_bucket']; prefix = request['artifact_prefix'].rstrip('/')+'/'
     allowed = config['aws']['artifact_prefix'].rstrip('/')+'/'
@@ -125,69 +127,118 @@ def salvage_attempt_artifacts(root, config, s3, base, request, *, max_pages=32,
         'bucket': bucket, 'prefix': prefix, 'complete': False,
         'limits': {'pages': max_pages, 'objects': max_objects, 'bytes': max_bytes}})
     artifacts=[]; errors=[]; token=None; downloaded=0; listing_complete=False; examined=0
-    try:
-        for page_number in range(max_pages):
-            args={'Bucket':bucket,'Prefix':prefix,'MaxKeys': min(1000, max_objects-examined)}
-            if token: args['ContinuationToken']=token
-            page=s3.list_objects_v2(**args)
-            # Preserve source listing metadata, including native timestamps, as diagnostic text.
-            atomic_create_json(folder/f'list-{page_number:04d}.json', json.loads(json.dumps(page,default=str)))
-            for item in page.get('Contents',[]):
-                examined+=1; key=item['Key']; declared=item.get('Size')
-                if not key.startswith(prefix) or key==prefix or not isinstance(declared,int) or declared<0:
-                    errors.append({'key':key,'error':'INVALID_LISTED_OBJECT'});continue
-                if examined>max_objects or downloaded+declared>max_bytes:
-                    errors.append({'key':key,'error':'SALVAGE_CAP_REACHED'});break
-                if shutil.disk_usage(root).free < declared+2*1024**3:
-                    errors.append({'key':key,'error':'SALVAGE_LOCAL_DISK_GUARD'});break
-                response=None; temporary=folder/('.download-'+uuid.uuid4().hex)
-                try:
-                    response=s3.get_object(Bucket=bucket,Key=key)
-                    size=0; sha=hashlib.sha256()
-                    with temporary.open('xb') as target:
-                        while data:=response['Body'].read(1024*1024):
-                            size+=len(data)
-                            if size>declared or downloaded+size>max_bytes:
-                                raise ValueError('SALVAGE_OBJECT_SIZE_OR_CAP_CHANGED')
-                            target.write(data);sha.update(data)
-                        target.flush();os.fsync(target.fileno())
-                    if size!=declared:raise ValueError('SALVAGE_OBJECT_SIZE_MISMATCH')
-                    actual=sha.hexdigest(); claimed=response.get('Metadata',{}).get('sha256')
-                    if claimed and claimed!=actual:raise ValueError('SALVAGE_DECLARED_SHA_MISMATCH')
-                    stored=folder/'objects'/actual;stored.parent.mkdir(parents=True,exist_ok=True)
-                    if stored.exists():
-                        if digest(stored)!=actual:raise ValueError('SALVAGE_LOCAL_CONTENT_CONFLICT')
-                    else:os.link(temporary,stored)
-                    downloaded+=size
-                    record={'path':str(stored.relative_to(root)),'sha256':actual,'bytes':size,
-                        'source':{'bucket':bucket,'key':key,'version_id':response.get('VersionId'),
-                            'etag':response.get('ETag'),'declared_sha256':claimed},
-                        'integrity':'MATCHING_DECLARED_SHA' if claimed else 'LOCALLY_HASHED_NO_PRODUCER_SHA',
-                        'trace_complete':False}
-                    # A raw chunk can identify its own last durable sequence without an end index.
-                    if key.endswith('.gtrace') and size>=8:
-                        import struct
-                        from trace_reader import MAGIC,RECORD
-                        with stored.open('rb') as stream:
-                            if stream.read(8)==MAGIC and (size-8)%RECORD.size==0:
-                                largest=None;count=0
-                                while raw:=stream.read(RECORD.size):
-                                    seq=struct.unpack_from('<Q',raw)[0];largest=seq if largest is None else max(largest,seq);count+=1
-                                record['partial_chunk']={'events':count,'largest_durable_sequence':largest,
-                                    'boundary_dictionary':'NOT_INFERRED','complete':False}
-                    artifacts.append(record)
-                except Exception as error:
-                    errors.append({'key':key,'error':type(error).__name__,'message':str(error)})
-                finally:
-                    if response is not None and hasattr(response.get('Body'),'close'):response['Body'].close()
-                    temporary.unlink(missing_ok=True)
-            if errors and errors[-1].get('error') in ('SALVAGE_CAP_REACHED','SALVAGE_LOCAL_DISK_GUARD'):break
-            token=page.get('NextContinuationToken')
-            if not page.get('IsTruncated'):
-                listing_complete=True;break
-            if not token or examined>=max_objects:break
-    except Exception as error:
-        errors.append({'error':type(error).__name__,'message':str(error)})
+    pending=deque(); reserved=0
+
+    def fetch(item):
+        key=item['Key']; declared=item['Size']; response=None
+        temporary=folder/('.download-'+uuid.uuid4().hex)
+        record=None;error=None;committed=False;cleanup_errors=[]
+        try:
+            response=s3.get_object(Bucket=bucket,Key=key)
+            size=0; sha=hashlib.sha256()
+            with temporary.open('xb') as target:
+                while data:=response['Body'].read(1024*1024):
+                    size+=len(data)
+                    if size>declared:
+                        raise ValueError('SALVAGE_OBJECT_SIZE_OR_CAP_CHANGED')
+                    target.write(data);sha.update(data)
+                target.flush();os.fsync(target.fileno())
+            if size!=declared:raise ValueError('SALVAGE_OBJECT_SIZE_MISMATCH')
+            actual=sha.hexdigest(); claimed=response.get('Metadata',{}).get('sha256')
+            if claimed and claimed!=actual:raise ValueError('SALVAGE_DECLARED_SHA_MISMATCH')
+            stored=folder/'objects'/actual;stored.parent.mkdir(parents=True,exist_ok=True)
+            record={'path':str(stored.relative_to(root)),'sha256':actual,'bytes':size,
+                'source':{'bucket':bucket,'key':key,'version_id':response.get('VersionId'),
+                    'etag':response.get('ETag'),'declared_sha256':claimed},
+                'integrity':'MATCHING_DECLARED_SHA' if claimed else 'LOCALLY_HASHED_NO_PRODUCER_SHA',
+                'trace_complete':False}
+            if key.endswith('.gtrace') and size>=8:
+                import struct
+                from trace_reader import MAGIC,RECORD
+                with temporary.open('rb') as stream:
+                    if stream.read(8)==MAGIC and (size-8)%RECORD.size==0:
+                        largest=None;count=0
+                        while raw:=stream.read(RECORD.size):
+                            seq=struct.unpack_from('<Q',raw)[0];largest=seq if largest is None else max(largest,seq);count+=1
+                        record['partial_chunk']={'events':count,'largest_durable_sequence':largest,
+                            'boundary_dictionary':'NOT_INFERRED','complete':False}
+            try:os.link(temporary,stored)
+            except FileExistsError:
+                if digest(stored)!=actual:raise ValueError('SALVAGE_LOCAL_CONTENT_CONFLICT')
+            committed=True
+        except Exception as exception:
+            error={'key':key,'error':type(exception).__name__,'message':str(exception)}
+        finally:
+            try:
+                if response is not None and hasattr(response.get('Body'),'close'):response['Body'].close()
+            except Exception as exception:
+                cleanup_errors.append({'key':key,'error':type(exception).__name__,'message':str(exception)})
+            try:temporary.unlink(missing_ok=True)
+            except Exception as exception:
+                cleanup_errors.append({'key':key,'error':type(exception).__name__,'message':str(exception)})
+        if cleanup_errors:
+            if error is None:error=cleanup_errors.pop(0)
+            if cleanup_errors:error['cleanup_errors']=cleanup_errors
+        return record if committed else None,error
+
+    def admitted_fetch(item,admission):
+        admission['ready'].wait()
+        if admission['cancelled']:return None,None
+        return fetch(item)
+
+    def drain_one():
+        nonlocal downloaded,reserved
+        admission=pending.popleft()
+        key,declared,future=admission['key'],admission['declared'],admission['future']
+        try:record,error=future.result()
+        except Exception as exception:
+            record,error=None,{'key':key,'error':type(exception).__name__,'message':str(exception)}
+        finally:reserved-=declared
+        if record is not None:artifacts.append(record);downloaded+=record['bytes']
+        if error is not None:errors.append(error)
+
+    def drain():
+        while pending:drain_one()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        try:
+            for page_number in range(max_pages):
+                args={'Bucket':bucket,'Prefix':prefix,'MaxKeys': min(1000, max_objects-examined)}
+                if token:args['ContinuationToken']=token
+                page=s3.list_objects_v2(**args)
+                atomic_create_json(folder/f'list-{page_number:04d}.json',json.loads(json.dumps(page,default=str)))
+                for item in page.get('Contents',[]):
+                    examined+=1;key=item['Key'];declared=item.get('Size')
+                    if not key.startswith(prefix) or key==prefix or not isinstance(declared,int) or declared<0:
+                        drain();errors.append({'key':key,'error':'INVALID_LISTED_OBJECT'});continue
+                    # Count each pending object's declared bytes before starting another GET.
+                    # Drain before rejecting so a failed predecessor cannot consume its reservation.
+                    while pending and (downloaded+reserved+declared>max_bytes or
+                            shutil.disk_usage(root).free<declared+reserved+2*1024**3):
+                        drain_one()
+                    if examined>max_objects or downloaded+declared>max_bytes:
+                        drain();errors.append({'key':key,'error':'SALVAGE_CAP_REACHED'});break
+                    if shutil.disk_usage(root).free<declared+reserved+2*1024**3:
+                        drain();errors.append({'key':key,'error':'SALVAGE_LOCAL_DISK_GUARD'});break
+                    admission={'key':key,'declared':declared,'future':None,
+                        'ready':threading.Event(),'cancelled':False}
+                    reserved+=declared;pending.append(admission)
+                    try:admission['future']=pool.submit(admitted_fetch,item,admission)
+                    except BaseException:
+                        admission['cancelled']=True;pending.pop();reserved-=declared
+                        raise
+                    finally:admission['ready'].set()
+                    if len(pending)==2:drain_one()
+                drain()
+                if errors and errors[-1].get('error') in ('SALVAGE_CAP_REACHED','SALVAGE_LOCAL_DISK_GUARD'):break
+                token=page.get('NextContinuationToken')
+                if not page.get('IsTruncated'):
+                    listing_complete=True;break
+                if not token or examined>=max_objects:break
+        except Exception as error:
+            drain();errors.append({'error':type(error).__name__,'message':str(error)})
+        finally:
+            drain()
     result={'schema_version':3,'status':'INCOMPLETE_TERMINAL_ATTEMPT_SALVAGE','attempt_id':request['attempt_id'],
         'trace_complete':False,'archive_complete':False,'benchmark_eligible':False,
         'listing_complete':listing_complete,'artifacts':artifacts,'errors':errors,'downloaded_bytes':downloaded,
@@ -196,7 +247,6 @@ def salvage_attempt_artifacts(root, config, s3, base, request, *, max_pages=32,
     atomic_create_json(folder/'result.json',result)
     result['salvage_record_path']=str((folder/'result.json').relative_to(root))
     return result
-
 
 COMMAND_ALIASES={'inspect':'status','freeze-model':'freeze','verify-archive':'verify-archive'}
 RUN_UNTIL={

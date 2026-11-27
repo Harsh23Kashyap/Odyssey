@@ -24,7 +24,8 @@ def issue(root,ledger_ref,attempt_id,record,source_freeze_ref,evidence_refs,owne
    fixed={'invoke_response':'invoke-response.bin','metadata':'invoke-metadata.json','error_response':'aws-error-response.json','platform':'platform-tail.log','archive_index':'artifact-index.json'}
    if name in fixed:p.f.need(p.scoped(root,ref['path'],allow)==request_path.parent/fixed[name],'EXCLUDED_EVIDENCE_EXACT_ATTEMPT')
   data=p.read_bound(root,ref,allow);available[name]={'availability':'PRESERVED','reference':ref};objects[name]=data
- category=obs.get('failure',{}).get('category','EXCLUDED_NATIVE_OUTCOME')
+ failure=obs.get('failure');p.f.need(failure is None or isinstance(failure,dict),'EXCLUDED_FAILURE_FIELD_TYPE')
+ category=(failure or {}).get('category','EXCLUDED_NATIVE_OUTCOME')
  if t['record_type']=='RESOLUTION':
   p.f.need(t.get('attempt_cap_refunded')is False,'RESOLUTION_CHARGE_PRESERVED')
   if t.get('outcome')=='OWNER_ACCEPTED_TRANSPORT_AMBIGUITY':
